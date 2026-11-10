@@ -1,0 +1,69 @@
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.Invoice;
+
+public class InvoiceCRUD {
+
+    public static void addInvoice(Invoice obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Invoice (ticket_id, invoice_number, total_amount, issue_date) VALUES (?, ?, ?, ?)");
+        pstmt.setInt(1, obj.getTicketId());
+        pstmt.setString(2, obj.getInvoiceNumber());
+        pstmt.setBigDecimal(3, obj.getTotalAmount());
+        pstmt.setTimestamp(4, obj.getIssueDate());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void deleteInvoice(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Invoice WHERE invoice_id = ?");
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void updateInvoice(Invoice obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Invoice SET ticket_id = ?, invoice_number = ?, total_amount = ?, issue_date = ? WHERE invoice_id = ?");
+        pstmt.setInt(1, obj.getTicketId());
+        pstmt.setString(2, obj.getInvoiceNumber());
+        pstmt.setBigDecimal(3, obj.getTotalAmount());
+        pstmt.setTimestamp(4, obj.getIssueDate());
+        pstmt.setInt(5, obj.getInvoiceId());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static Invoice getInvoiceById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Invoice WHERE invoice_id = ?");
+        pstmt.setInt(1, id);
+        ResultSet rs = pstmt.executeQuery();
+        Invoice obj = null;
+        if (rs.next()) obj = mapInvoice(rs);
+        rs.close(); pstmt.close(); conn.close();
+        return obj;
+    }
+
+    public static List<Invoice> getAllInvoice() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Invoice");
+        ResultSet rs = pstmt.executeQuery();
+        List<Invoice> list = new ArrayList<>();
+        while (rs.next()) list.add(mapInvoice(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    private static Invoice mapInvoice(ResultSet rs) throws SQLException {
+        Invoice obj = new Invoice();
+        obj.setInvoiceId(rs.getInt("invoice_id"));
+        obj.setTicketId(rs.getInt("ticket_id"));
+        obj.setInvoiceNumber(rs.getString("invoice_number"));
+        obj.setTotalAmount(rs.getBigDecimal("total_amount"));
+        obj.setIssueDate(rs.getTimestamp("issue_date"));
+        return obj;
+    }
+}

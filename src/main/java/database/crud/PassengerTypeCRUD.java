@@ -1,0 +1,63 @@
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.PassengerType;
+
+public class PassengerTypeCRUD {
+
+    public static void addPassengerType(PassengerType obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Passenger_Type (type_name, discount_rate) VALUES (?, ?)");
+        pstmt.setString(1, obj.getTypeName());
+        pstmt.setBigDecimal(2, obj.getDiscountRate());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void deletePassengerType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Passenger_Type WHERE passenger_type_id = ?");
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void updatePassengerType(PassengerType obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Passenger_Type SET type_name = ?, discount_rate = ? WHERE passenger_type_id = ?");
+        pstmt.setString(1, obj.getTypeName());
+        pstmt.setBigDecimal(2, obj.getDiscountRate());
+        pstmt.setInt(3, obj.getPassengerTypeId());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static PassengerType getPassengerTypeById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Passenger_Type WHERE passenger_type_id = ?");
+        pstmt.setInt(1, id);
+        ResultSet rs = pstmt.executeQuery();
+        PassengerType obj = null;
+        if (rs.next()) obj = mapPassengerType(rs);
+        rs.close(); pstmt.close(); conn.close();
+        return obj;
+    }
+
+    public static List<PassengerType> getAllPassengerType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Passenger_Type");
+        ResultSet rs = pstmt.executeQuery();
+        List<PassengerType> list = new ArrayList<>();
+        while (rs.next()) list.add(mapPassengerType(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    private static PassengerType mapPassengerType(ResultSet rs) throws SQLException {
+        PassengerType obj = new PassengerType();
+        obj.setPassengerTypeId(rs.getInt("passenger_type_id"));
+        obj.setTypeName(rs.getString("type_name"));
+        obj.setDiscountRate(rs.getBigDecimal("discount_rate"));
+        return obj;
+    }
+}

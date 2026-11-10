@@ -1,0 +1,63 @@
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.Role;
+
+public class RoleCRUD {
+
+    public static void addRole(Role obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Role (role_name, department) VALUES (?, ?)");
+        pstmt.setString(1, obj.getRoleName());
+        pstmt.setString(2, obj.getDepartment());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void deleteRole(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Role WHERE role_id = ?");
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void updateRole(Role obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Role SET role_name = ?, department = ? WHERE role_id = ?");
+        pstmt.setString(1, obj.getRoleName());
+        pstmt.setString(2, obj.getDepartment());
+        pstmt.setInt(3, obj.getRoleId());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static Role getRoleById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Role WHERE role_id = ?");
+        pstmt.setInt(1, id);
+        ResultSet rs = pstmt.executeQuery();
+        Role obj = null;
+        if (rs.next()) obj = mapRole(rs);
+        rs.close(); pstmt.close(); conn.close();
+        return obj;
+    }
+
+    public static List<Role> getAllRole() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Role");
+        ResultSet rs = pstmt.executeQuery();
+        List<Role> list = new ArrayList<>();
+        while (rs.next()) list.add(mapRole(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    private static Role mapRole(ResultSet rs) throws SQLException {
+        Role obj = new Role();
+        obj.setRoleId(rs.getInt("role_id"));
+        obj.setRoleName(rs.getString("role_name"));
+        obj.setDepartment(rs.getString("department"));
+        return obj;
+    }
+}

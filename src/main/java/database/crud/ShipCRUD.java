@@ -1,0 +1,69 @@
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.Ship;
+
+public class ShipCRUD {
+
+    public static void addShip(Ship obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Ship (ship_model_id, ship_name, registry_number, is_active) VALUES (?, ?, ?, ?)");
+        pstmt.setInt(1, obj.getShipModelId());
+        pstmt.setString(2, obj.getShipName());
+        pstmt.setString(3, obj.getRegistryNumber());
+        pstmt.setBoolean(4, obj.isActive());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void deleteShip(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Ship WHERE ship_id = ?");
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void updateShip(Ship obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Ship SET ship_model_id = ?, ship_name = ?, registry_number = ?, is_active = ? WHERE ship_id = ?");
+        pstmt.setInt(1, obj.getShipModelId());
+        pstmt.setString(2, obj.getShipName());
+        pstmt.setString(3, obj.getRegistryNumber());
+        pstmt.setBoolean(4, obj.isActive());
+        pstmt.setInt(5, obj.getShipId());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static Ship getShipById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship WHERE ship_id = ?");
+        pstmt.setInt(1, id);
+        ResultSet rs = pstmt.executeQuery();
+        Ship obj = null;
+        if (rs.next()) obj = mapShip(rs);
+        rs.close(); pstmt.close(); conn.close();
+        return obj;
+    }
+
+    public static List<Ship> getAllShip() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship");
+        ResultSet rs = pstmt.executeQuery();
+        List<Ship> list = new ArrayList<>();
+        while (rs.next()) list.add(mapShip(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    private static Ship mapShip(ResultSet rs) throws SQLException {
+        Ship obj = new Ship();
+        obj.setShipId(rs.getInt("ship_id"));
+        obj.setShipModelId(rs.getInt("ship_model_id"));
+        obj.setShipName(rs.getString("ship_name"));
+        obj.setRegistryNumber(rs.getString("registry_number"));
+        obj.setActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}

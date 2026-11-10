@@ -1,0 +1,63 @@
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.TicketType;
+
+public class TicketTypeCRUD {
+
+    public static void addTicketType(TicketType obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Ticket_Type (type_name, price_multiplier) VALUES (?, ?)");
+        pstmt.setString(1, obj.getTypeName());
+        pstmt.setBigDecimal(2, obj.getPriceMultiplier());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void deleteTicketType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Ticket_Type WHERE ticket_type_id = ?");
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void updateTicketType(TicketType obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Ticket_Type SET type_name = ?, price_multiplier = ? WHERE ticket_type_id = ?");
+        pstmt.setString(1, obj.getTypeName());
+        pstmt.setBigDecimal(2, obj.getPriceMultiplier());
+        pstmt.setInt(3, obj.getTicketTypeId());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static TicketType getTicketTypeById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ticket_Type WHERE ticket_type_id = ?");
+        pstmt.setInt(1, id);
+        ResultSet rs = pstmt.executeQuery();
+        TicketType obj = null;
+        if (rs.next()) obj = mapTicketType(rs);
+        rs.close(); pstmt.close(); conn.close();
+        return obj;
+    }
+
+    public static List<TicketType> getAllTicketType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ticket_Type");
+        ResultSet rs = pstmt.executeQuery();
+        List<TicketType> list = new ArrayList<>();
+        while (rs.next()) list.add(mapTicketType(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    private static TicketType mapTicketType(ResultSet rs) throws SQLException {
+        TicketType obj = new TicketType();
+        obj.setTicketTypeId(rs.getInt("ticket_type_id"));
+        obj.setTypeName(rs.getString("type_name"));
+        obj.setPriceMultiplier(rs.getBigDecimal("price_multiplier"));
+        return obj;
+    }
+}

@@ -1,0 +1,69 @@
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.Port;
+
+public class PortCRUD {
+
+    public static void addPort(Port obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Port (country_id, port_type_id, port_name, capacity) VALUES (?, ?, ?, ?)");
+        pstmt.setInt(1, obj.getCountryId());
+        pstmt.setInt(2, obj.getPortTypeId());
+        pstmt.setString(3, obj.getPortName());
+        pstmt.setInt(4, obj.getCapacity());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void deletePort(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Port WHERE port_id = ?");
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void updatePort(Port obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Port SET country_id = ?, port_type_id = ?, port_name = ?, capacity = ? WHERE port_id = ?");
+        pstmt.setInt(1, obj.getCountryId());
+        pstmt.setInt(2, obj.getPortTypeId());
+        pstmt.setString(3, obj.getPortName());
+        pstmt.setInt(4, obj.getCapacity());
+        pstmt.setInt(5, obj.getPortId());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static Port getPortById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port WHERE port_id = ?");
+        pstmt.setInt(1, id);
+        ResultSet rs = pstmt.executeQuery();
+        Port obj = null;
+        if (rs.next()) obj = mapPort(rs);
+        rs.close(); pstmt.close(); conn.close();
+        return obj;
+    }
+
+    public static List<Port> getAllPort() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port");
+        ResultSet rs = pstmt.executeQuery();
+        List<Port> list = new ArrayList<>();
+        while (rs.next()) list.add(mapPort(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    private static Port mapPort(ResultSet rs) throws SQLException {
+        Port obj = new Port();
+        obj.setPortId(rs.getInt("port_id"));
+        obj.setCountryId(rs.getInt("country_id"));
+        obj.setPortTypeId(rs.getInt("port_type_id"));
+        obj.setPortName(rs.getString("port_name"));
+        obj.setCapacity(rs.getInt("capacity"));
+        return obj;
+    }
+}

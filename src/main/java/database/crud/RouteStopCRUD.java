@@ -1,0 +1,67 @@
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.RouteStop;
+
+
+public class RouteStopCRUD {
+
+    public static void addRouteStop(RouteStop obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Route_Stop (route_id, port_id, stop_order) VALUES (?, ?, ?)");
+        pstmt.setInt(1, obj.getRouteId());
+        pstmt.setInt(2, obj.getPortId());
+        pstmt.setInt(3, obj.getStopOrder());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void deleteRouteStop(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Route_Stop WHERE route_stop_id = ?");
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void updateRouteStop(RouteStop obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Route_Stop SET route_id = ?, port_id = ?, stop_order = ? WHERE route_stop_id = ?");
+        pstmt.setInt(1, obj.getRouteId());
+        pstmt.setInt(2, obj.getPortId());
+        pstmt.setInt(3, obj.getStopOrder());
+        pstmt.setInt(4, obj.getRouteStopId());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static RouteStop getRouteStopById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route_Stop WHERE route_stop_id = ?");
+        pstmt.setInt(1, id);
+        ResultSet rs = pstmt.executeQuery();
+        RouteStop obj = null;
+        if (rs.next()) obj = mapRouteStop(rs);
+        rs.close(); pstmt.close(); conn.close();
+        return obj;
+    }
+
+    public static List<RouteStop> getAllRouteStop() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route_Stop");
+        ResultSet rs = pstmt.executeQuery();
+        List<RouteStop> list = new ArrayList<>();
+        while (rs.next()) list.add(mapRouteStop(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    private static RouteStop mapRouteStop(ResultSet rs) throws SQLException {
+        RouteStop obj = new RouteStop();
+        obj.setRouteStopId(rs.getInt("route_stop_id"));
+        obj.setRouteId(rs.getInt("route_id"));
+        obj.setPortId(rs.getInt("port_id"));
+        obj.setStopOrder(rs.getInt("stop_order"));
+        return obj;
+    }
+}

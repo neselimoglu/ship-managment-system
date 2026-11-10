@@ -1,0 +1,60 @@
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.PortType;
+
+public class PortTypeCRUD {
+
+    public static void addPortType(PortType obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Port_Type (type_name) VALUES (?)");
+        pstmt.setString(1, obj.getTypeName());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void deletePortType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Port_Type WHERE port_type_id = ?");
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void updatePortType(PortType obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Port_Type SET type_name = ? WHERE port_type_id = ?");
+        pstmt.setString(1, obj.getTypeName());
+        pstmt.setInt(2, obj.getPortTypeId());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static PortType getPortTypeById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port_Type WHERE port_type_id = ?");
+        pstmt.setInt(1, id);
+        ResultSet rs = pstmt.executeQuery();
+        PortType obj = null;
+        if (rs.next()) obj = mapPortType(rs);
+        rs.close(); pstmt.close(); conn.close();
+        return obj;
+    }
+
+    public static List<PortType> getAllPortType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port_Type");
+        ResultSet rs = pstmt.executeQuery();
+        List<PortType> list = new ArrayList<>();
+        while (rs.next()) list.add(mapPortType(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    private static PortType mapPortType(ResultSet rs) throws SQLException {
+        PortType obj = new PortType();
+        obj.setPortTypeId(rs.getInt("port_type_id"));
+        obj.setTypeName(rs.getString("type_name"));
+        return obj;
+    }
+}

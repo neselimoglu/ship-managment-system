@@ -1,0 +1,61 @@
+package database.crud;
+
+import database.DatabaseConnection;
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.Region;
+
+public class RegionCRUD {
+
+    public static void addRegion(Region obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Region (region_name) VALUES (?)");
+        pstmt.setString(1, obj.getRegionName());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void deleteRegion(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Region WHERE region_id = ?");
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void updateRegion(Region obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Region SET region_name = ? WHERE region_id = ?");
+        pstmt.setString(1, obj.getRegionName());
+        pstmt.setInt(2, obj.getRegionId());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static Region getRegionById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Region WHERE region_id = ?");
+        pstmt.setInt(1, id);
+        ResultSet rs = pstmt.executeQuery();
+        Region obj = null;
+        if (rs.next()) obj = mapRegion(rs);
+        rs.close(); pstmt.close(); conn.close();
+        return obj;
+    }
+
+    public static List<Region> getAllRegion() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Region");
+        ResultSet rs = pstmt.executeQuery();
+        List<Region> list = new ArrayList<>();
+        while (rs.next()) list.add(mapRegion(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    private static Region mapRegion(ResultSet rs) throws SQLException {
+        Region obj = new Region();
+        obj.setRegionId(rs.getInt("region_id"));
+        obj.setRegionName(rs.getString("region_name"));
+        return obj;
+    }
+}

@@ -1,0 +1,84 @@
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.Ticket;
+
+public class TicketCRUD {
+
+    public static void addTicket(Ticket obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Ticket (voyage_id, passenger_id, cabin_id, ticket_type_id, agency_id, pnr_code, sale_date, ticket_price, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        pstmt.setInt(1, obj.getVoyageId());
+        pstmt.setInt(2, obj.getPassengerId());
+        pstmt.setInt(3, obj.getCabinId());
+        pstmt.setInt(4, obj.getTicketTypeId());
+        pstmt.setObject(5, obj.getAgencyId(), Types.INTEGER);
+        pstmt.setString(6, obj.getPnrCode());
+        pstmt.setTimestamp(7, obj.getSaleDate());
+        pstmt.setBigDecimal(8, obj.getTicketPrice());
+        pstmt.setString(9, obj.getStatus());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void deleteTicket(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Ticket WHERE ticket_id = ?");
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void updateTicket(Ticket obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Ticket SET voyage_id = ?, passenger_id = ?, cabin_id = ?, ticket_type_id = ?, agency_id = ?, pnr_code = ?, sale_date = ?, ticket_price = ?, status = ? WHERE ticket_id = ?");
+        pstmt.setInt(1, obj.getVoyageId());
+        pstmt.setInt(2, obj.getPassengerId());
+        pstmt.setInt(3, obj.getCabinId());
+        pstmt.setInt(4, obj.getTicketTypeId());
+        pstmt.setObject(5, obj.getAgencyId(), Types.INTEGER);
+        pstmt.setString(6, obj.getPnrCode());
+        pstmt.setTimestamp(7, obj.getSaleDate());
+        pstmt.setBigDecimal(8, obj.getTicketPrice());
+        pstmt.setString(9, obj.getStatus());
+        pstmt.setInt(10, obj.getTicketId());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static Ticket getTicketById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ticket WHERE ticket_id = ?");
+        pstmt.setInt(1, id);
+        ResultSet rs = pstmt.executeQuery();
+        Ticket obj = null;
+        if (rs.next()) obj = mapTicket(rs);
+        rs.close(); pstmt.close(); conn.close();
+        return obj;
+    }
+
+    public static List<Ticket> getAllTicket() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ticket");
+        ResultSet rs = pstmt.executeQuery();
+        List<Ticket> list = new ArrayList<>();
+        while (rs.next()) list.add(mapTicket(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    private static Ticket mapTicket(ResultSet rs) throws SQLException {
+        Ticket obj = new Ticket();
+        obj.setTicketId(rs.getInt("ticket_id"));
+        obj.setVoyageId(rs.getInt("voyage_id"));
+        obj.setPassengerId(rs.getInt("passenger_id"));
+        obj.setCabinId(rs.getInt("cabin_id"));
+        obj.setTicketTypeId(rs.getInt("ticket_type_id"));
+        obj.setAgencyId(rs.getObject("agency_id", Integer.class));
+        obj.setPnrCode(rs.getString("pnr_code"));
+        obj.setSaleDate(rs.getTimestamp("sale_date"));
+        obj.setTicketPrice(rs.getBigDecimal("ticket_price"));
+        obj.setStatus(rs.getString("status"));
+        return obj;
+    }
+}

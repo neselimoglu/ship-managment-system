@@ -1,0 +1,69 @@
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.VoyageStop;
+
+public class VoyageStopCRUD {
+
+    public static void addVoyageStop(VoyageStop obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Voyage_Stop (voyage_id, route_stop_id, arrival_time, departure_time) VALUES (?, ?, ?, ?)");
+        pstmt.setInt(1, obj.getVoyageId());
+        pstmt.setInt(2, obj.getRouteStopId());
+        pstmt.setTimestamp(3, obj.getArrivalTime());
+        pstmt.setTimestamp(4, obj.getDepartureTime());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void deleteVoyageStop(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Voyage_Stop WHERE voyage_stop_id = ?");
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void updateVoyageStop(VoyageStop obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Voyage_Stop SET voyage_id = ?, route_stop_id = ?, arrival_time = ?, departure_time = ? WHERE voyage_stop_id = ?");
+        pstmt.setInt(1, obj.getVoyageId());
+        pstmt.setInt(2, obj.getRouteStopId());
+        pstmt.setTimestamp(3, obj.getArrivalTime());
+        pstmt.setTimestamp(4, obj.getDepartureTime());
+        pstmt.setInt(5, obj.getVoyageStopId());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static VoyageStop getVoyageStopById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Stop WHERE voyage_stop_id = ?");
+        pstmt.setInt(1, id);
+        ResultSet rs = pstmt.executeQuery();
+        VoyageStop obj = null;
+        if (rs.next()) obj = mapVoyageStop(rs);
+        rs.close(); pstmt.close(); conn.close();
+        return obj;
+    }
+
+    public static List<VoyageStop> getAllVoyageStop() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Stop");
+        ResultSet rs = pstmt.executeQuery();
+        List<VoyageStop> list = new ArrayList<>();
+        while (rs.next()) list.add(mapVoyageStop(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    private static VoyageStop mapVoyageStop(ResultSet rs) throws SQLException {
+        VoyageStop obj = new VoyageStop();
+        obj.setVoyageStopId(rs.getInt("voyage_stop_id"));
+        obj.setVoyageId(rs.getInt("voyage_id"));
+        obj.setRouteStopId(rs.getInt("route_stop_id"));
+        obj.setArrivalTime(rs.getTimestamp("arrival_time"));
+        obj.setDepartureTime(rs.getTimestamp("departure_time"));
+        return obj;
+    }
+}
