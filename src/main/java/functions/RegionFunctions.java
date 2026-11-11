@@ -9,7 +9,7 @@ import java.util.List;
 public class RegionFunctions {
     public RegionFunctions() {}
 
-    public void addRegion(Region obj) {
+    public  void addRegion(Region obj) {
         try {
             RegionCRUD.addRegion(obj);
         } catch (SQLException e) {

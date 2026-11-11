@@ -13,6 +13,7 @@ public class RegionCRUD {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Region (region_name) VALUES (?)");
         pstmt.setString(1, obj.getRegionName());
+        System.out.println("sa");
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
