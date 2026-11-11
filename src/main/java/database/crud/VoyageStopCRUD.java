@@ -13,16 +13,20 @@ public class VoyageStopCRUD {
         PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Voyage_Stop (voyage_id, route_stop_id, arrival_time, departure_time) VALUES (?, ?, ?, ?)");
         pstmt.setInt(1, obj.getVoyageId());
         pstmt.setInt(2, obj.getRouteStopId());
-        pstmt.setTimestamp(3, obj.getArrivalTime());
-        pstmt.setTimestamp(4, obj.getDepartureTime());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.setTimestamp(3, obj.getArrivalTime() != null ? java.sql.Timestamp.valueOf(obj.getArrivalTime()) : null);
+        pstmt.setTimestamp(4, obj.getDepartureTime() != null ? java.sql.Timestamp.valueOf(obj.getDepartureTime()) : null);
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static void deleteVoyageStop(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Voyage_Stop WHERE voyage_stop_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static void updateVoyageStop(VoyageStop obj) throws SQLException {
@@ -30,10 +34,12 @@ public class VoyageStopCRUD {
         PreparedStatement pstmt = conn.prepareStatement("UPDATE Voyage_Stop SET voyage_id = ?, route_stop_id = ?, arrival_time = ?, departure_time = ? WHERE voyage_stop_id = ?");
         pstmt.setInt(1, obj.getVoyageId());
         pstmt.setInt(2, obj.getRouteStopId());
-        pstmt.setTimestamp(3, obj.getArrivalTime());
-        pstmt.setTimestamp(4, obj.getDepartureTime());
+        pstmt.setTimestamp(3, obj.getArrivalTime() != null ? java.sql.Timestamp.valueOf(obj.getArrivalTime()) : null);
+        pstmt.setTimestamp(4, obj.getDepartureTime() != null ? java.sql.Timestamp.valueOf(obj.getDepartureTime()) : null);
         pstmt.setInt(5, obj.getVoyageStopId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static VoyageStop getVoyageStopById(int id) throws SQLException {
@@ -43,7 +49,9 @@ public class VoyageStopCRUD {
         ResultSet rs = pstmt.executeQuery();
         VoyageStop obj = null;
         if (rs.next()) obj = mapVoyageStop(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); 
+        pstmt.close(); 
+        conn.close();
         return obj;
     }
 
@@ -53,7 +61,9 @@ public class VoyageStopCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<VoyageStop> list = new ArrayList<>();
         while (rs.next()) list.add(mapVoyageStop(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); 
+        pstmt.close(); 
+        conn.close();
         return list;
     }
 
@@ -62,8 +72,10 @@ public class VoyageStopCRUD {
         obj.setVoyageStopId(rs.getInt("voyage_stop_id"));
         obj.setVoyageId(rs.getInt("voyage_id"));
         obj.setRouteStopId(rs.getInt("route_stop_id"));
-        obj.setArrivalTime(rs.getTimestamp("arrival_time"));
-        obj.setDepartureTime(rs.getTimestamp("departure_time"));
+        java.sql.Timestamp arrivalTime = rs.getTimestamp("arrival_time");
+        obj.setArrivalTime(arrivalTime != null ? arrivalTime.toLocalDateTime() : null);
+        java.sql.Timestamp departureTime = rs.getTimestamp("departure_time");
+        obj.setDepartureTime(departureTime != null ? departureTime.toLocalDateTime() : null);
         return obj;
     }
 }

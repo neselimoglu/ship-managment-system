@@ -13,15 +13,19 @@ public class BaggageCRUD {
         PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Baggage (ticket_id, weight_kg, is_delivered) VALUES (?, ?, ?)");
         pstmt.setInt(1, obj.getTicketId());
         pstmt.setBigDecimal(2, obj.getWeightKg());
-        pstmt.setBoolean(3, obj.isDelivered());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.setBoolean(3, obj.getIsDelivered()); 
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static void deleteBaggage(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Baggage WHERE baggage_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static void updateBaggage(Baggage obj) throws SQLException {
@@ -29,9 +33,11 @@ public class BaggageCRUD {
         PreparedStatement pstmt = conn.prepareStatement("UPDATE Baggage SET ticket_id = ?, weight_kg = ?, is_delivered = ? WHERE baggage_id = ?");
         pstmt.setInt(1, obj.getTicketId());
         pstmt.setBigDecimal(2, obj.getWeightKg());
-        pstmt.setBoolean(3, obj.isDelivered());
+        pstmt.setBoolean(3, obj.getIsDelivered()); 
         pstmt.setInt(4, obj.getBaggageId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static Baggage getBaggageById(int id) throws SQLException {
@@ -41,7 +47,9 @@ public class BaggageCRUD {
         ResultSet rs = pstmt.executeQuery();
         Baggage obj = null;
         if (rs.next()) obj = mapBaggage(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); 
+        pstmt.close(); 
+        conn.close();
         return obj;
     }
 
@@ -51,7 +59,9 @@ public class BaggageCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Baggage> list = new ArrayList<>();
         while (rs.next()) list.add(mapBaggage(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); 
+        pstmt.close(); 
+        conn.close();
         return list;
     }
 
@@ -60,7 +70,7 @@ public class BaggageCRUD {
         obj.setBaggageId(rs.getInt("baggage_id"));
         obj.setTicketId(rs.getInt("ticket_id"));
         obj.setWeightKg(rs.getBigDecimal("weight_kg"));
-        obj.setDelivered(rs.getBoolean("is_delivered"));
+        obj.setIsDelivered(rs.getBoolean("is_delivered"));
         return obj;
     }
 }

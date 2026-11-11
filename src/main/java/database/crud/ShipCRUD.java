@@ -14,15 +14,19 @@ public class ShipCRUD {
         pstmt.setInt(1, obj.getShipModelId());
         pstmt.setString(2, obj.getShipName());
         pstmt.setString(3, obj.getRegistryNumber());
-        pstmt.setBoolean(4, obj.isActive());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.setBoolean(4, obj.getIsActive());
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static void deleteShip(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Ship WHERE ship_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static void updateShip(Ship obj) throws SQLException {
@@ -31,9 +35,11 @@ public class ShipCRUD {
         pstmt.setInt(1, obj.getShipModelId());
         pstmt.setString(2, obj.getShipName());
         pstmt.setString(3, obj.getRegistryNumber());
-        pstmt.setBoolean(4, obj.isActive());
+        pstmt.setBoolean(4, obj.getIsActive());
         pstmt.setInt(5, obj.getShipId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static Ship getShipById(int id) throws SQLException {
@@ -43,7 +49,9 @@ public class ShipCRUD {
         ResultSet rs = pstmt.executeQuery();
         Ship obj = null;
         if (rs.next()) obj = mapShip(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); 
+        pstmt.close(); 
+        conn.close();
         return obj;
     }
 
@@ -53,7 +61,9 @@ public class ShipCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Ship> list = new ArrayList<>();
         while (rs.next()) list.add(mapShip(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); 
+        pstmt.close(); 
+        conn.close();
         return list;
     }
 
@@ -63,7 +73,7 @@ public class ShipCRUD {
         obj.setShipModelId(rs.getInt("ship_model_id"));
         obj.setShipName(rs.getString("ship_name"));
         obj.setRegistryNumber(rs.getString("registry_number"));
-        obj.setActive(rs.getBoolean("is_active"));
+        obj.setIsActive(rs.getBoolean("is_active"));
         return obj;
     }
 }

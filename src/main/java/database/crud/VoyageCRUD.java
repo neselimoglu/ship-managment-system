@@ -5,6 +5,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 import classes.Voyage;
+
 public class VoyageCRUD {
 
     public static void addVoyage(Voyage obj) throws SQLException {
@@ -13,17 +14,21 @@ public class VoyageCRUD {
         pstmt.setInt(1, obj.getVoyageTypeId());
         pstmt.setInt(2, obj.getRouteId());
         pstmt.setInt(3, obj.getShipId());
-        pstmt.setTimestamp(4, obj.getDepartureTime());
-        pstmt.setTimestamp(5, obj.getEstimatedArrival());
+        pstmt.setTimestamp(4, obj.getDepartureTime() != null ? java.sql.Timestamp.valueOf(obj.getDepartureTime()) : null);
+        pstmt.setTimestamp(5, obj.getEstimatedArrival() != null ? java.sql.Timestamp.valueOf(obj.getEstimatedArrival()) : null);
         pstmt.setString(6, obj.getStatus());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static void deleteVoyage(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Voyage WHERE voyage_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static void updateVoyage(Voyage obj) throws SQLException {
@@ -32,11 +37,13 @@ public class VoyageCRUD {
         pstmt.setInt(1, obj.getVoyageTypeId());
         pstmt.setInt(2, obj.getRouteId());
         pstmt.setInt(3, obj.getShipId());
-        pstmt.setTimestamp(4, obj.getDepartureTime());
-        pstmt.setTimestamp(5, obj.getEstimatedArrival());
+        pstmt.setTimestamp(4, obj.getDepartureTime() != null ? java.sql.Timestamp.valueOf(obj.getDepartureTime()) : null);
+        pstmt.setTimestamp(5, obj.getEstimatedArrival() != null ? java.sql.Timestamp.valueOf(obj.getEstimatedArrival()) : null);
         pstmt.setString(6, obj.getStatus());
         pstmt.setInt(7, obj.getVoyageId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static Voyage getVoyageById(int id) throws SQLException {
@@ -46,7 +53,9 @@ public class VoyageCRUD {
         ResultSet rs = pstmt.executeQuery();
         Voyage obj = null;
         if (rs.next()) obj = mapVoyage(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); 
+        pstmt.close(); 
+        conn.close();
         return obj;
     }
 
@@ -56,7 +65,9 @@ public class VoyageCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Voyage> list = new ArrayList<>();
         while (rs.next()) list.add(mapVoyage(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); 
+        pstmt.close(); 
+        conn.close();
         return list;
     }
 
@@ -66,8 +77,10 @@ public class VoyageCRUD {
         obj.setVoyageTypeId(rs.getInt("voyage_type_id"));
         obj.setRouteId(rs.getInt("route_id"));
         obj.setShipId(rs.getInt("ship_id"));
-        obj.setDepartureTime(rs.getTimestamp("departure_time"));
-        obj.setEstimatedArrival(rs.getTimestamp("estimated_arrival"));
+        java.sql.Timestamp departureTime = rs.getTimestamp("departure_time");
+        obj.setDepartureTime(departureTime != null ? departureTime.toLocalDateTime() : null);
+        java.sql.Timestamp estimatedArrival = rs.getTimestamp("estimated_arrival");
+        obj.setEstimatedArrival(estimatedArrival != null ? estimatedArrival.toLocalDateTime() : null);
         obj.setStatus(rs.getString("status"));
         return obj;
     }

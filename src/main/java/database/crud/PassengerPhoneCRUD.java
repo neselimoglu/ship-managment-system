@@ -4,7 +4,7 @@ import database.DatabaseConnection;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
-import classes.PassangerPhone;
+import classes.PassengerPhone;
 
 public class PassengerPhoneCRUD {
 
@@ -14,14 +14,18 @@ public class PassengerPhoneCRUD {
         pstmt.setInt(1, obj.getPassengerId());
         pstmt.setString(2, obj.getPhoneNumber());
         pstmt.setString(3, obj.getLineType());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static void deletePassengerPhone(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Passenger_Phone WHERE passenger_phone_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static void updatePassengerPhone(PassengerPhone obj) throws SQLException {
@@ -31,7 +35,9 @@ public class PassengerPhoneCRUD {
         pstmt.setString(2, obj.getPhoneNumber());
         pstmt.setString(3, obj.getLineType());
         pstmt.setInt(4, obj.getPassengerPhoneId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static PassengerPhone getPassengerPhoneById(int id) throws SQLException {
@@ -41,7 +47,9 @@ public class PassengerPhoneCRUD {
         ResultSet rs = pstmt.executeQuery();
         PassengerPhone obj = null;
         if (rs.next()) obj = mapPassengerPhone(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); 
+        pstmt.close(); 
+        conn.close();
         return obj;
     }
 
@@ -51,7 +59,9 @@ public class PassengerPhoneCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<PassengerPhone> list = new ArrayList<>();
         while (rs.next()) list.add(mapPassengerPhone(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); 
+        pstmt.close(); 
+        conn.close();
         return list;
     }
 

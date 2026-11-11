@@ -13,17 +13,21 @@ public class PaymentCRUD {
         PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Payment (invoice_id, payment_method_id, payment_date, amount, transaction_reference) VALUES (?, ?, ?, ?, ?)");
         pstmt.setInt(1, obj.getInvoiceId());
         pstmt.setInt(2, obj.getPaymentMethodId());
-        pstmt.setTimestamp(3, obj.getPaymentDate());
+        pstmt.setTimestamp(3, obj.getPaymentDate() != null ? java.sql.Timestamp.valueOf(obj.getPaymentDate()) : null);
         pstmt.setBigDecimal(4, obj.getAmount());
         pstmt.setString(5, obj.getTransactionReference());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static void deletePayment(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Payment WHERE payment_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static void updatePayment(Payment obj) throws SQLException {
@@ -31,11 +35,13 @@ public class PaymentCRUD {
         PreparedStatement pstmt = conn.prepareStatement("UPDATE Payment SET invoice_id = ?, payment_method_id = ?, payment_date = ?, amount = ?, transaction_reference = ? WHERE payment_id = ?");
         pstmt.setInt(1, obj.getInvoiceId());
         pstmt.setInt(2, obj.getPaymentMethodId());
-        pstmt.setTimestamp(3, obj.getPaymentDate());
+        pstmt.setTimestamp(3, obj.getPaymentDate() != null ? java.sql.Timestamp.valueOf(obj.getPaymentDate()) : null);
         pstmt.setBigDecimal(4, obj.getAmount());
         pstmt.setString(5, obj.getTransactionReference());
         pstmt.setInt(6, obj.getPaymentId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static Payment getPaymentById(int id) throws SQLException {
@@ -45,7 +51,9 @@ public class PaymentCRUD {
         ResultSet rs = pstmt.executeQuery();
         Payment obj = null;
         if (rs.next()) obj = mapPayment(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); 
+        pstmt.close(); 
+        conn.close();
         return obj;
     }
 
@@ -55,7 +63,9 @@ public class PaymentCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Payment> list = new ArrayList<>();
         while (rs.next()) list.add(mapPayment(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); 
+        pstmt.close(); 
+        conn.close();
         return list;
     }
 
@@ -64,7 +74,8 @@ public class PaymentCRUD {
         obj.setPaymentId(rs.getInt("payment_id"));
         obj.setInvoiceId(rs.getInt("invoice_id"));
         obj.setPaymentMethodId(rs.getInt("payment_method_id"));
-        obj.setPaymentDate(rs.getTimestamp("payment_date"));
+        java.sql.Timestamp paymentDate = rs.getTimestamp("payment_date");
+        obj.setPaymentDate(paymentDate != null ? paymentDate.toLocalDateTime() : null);
         obj.setAmount(rs.getBigDecimal("amount"));
         obj.setTransactionReference(rs.getString("transaction_reference"));
         return obj;

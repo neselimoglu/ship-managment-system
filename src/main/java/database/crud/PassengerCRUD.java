@@ -18,15 +18,19 @@ public class PassengerCRUD {
         pstmt.setString(5, obj.getFirstName());
         pstmt.setString(6, obj.getLastName());
         pstmt.setString(7, obj.getGender());
-        pstmt.setDate(8, obj.getBirthDate());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.setDate(8, obj.getBirthDate() != null ? java.sql.Date.valueOf(obj.getBirthDate()) : null);
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static void deletePassenger(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Passenger WHERE passenger_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static void updatePassenger(Passenger obj) throws SQLException {
@@ -39,9 +43,11 @@ public class PassengerCRUD {
         pstmt.setString(5, obj.getFirstName());
         pstmt.setString(6, obj.getLastName());
         pstmt.setString(7, obj.getGender());
-        pstmt.setDate(8, obj.getBirthDate());
+        pstmt.setDate(8, obj.getBirthDate() != null ? java.sql.Date.valueOf(obj.getBirthDate()) : null);
         pstmt.setInt(9, obj.getPassengerId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static Passenger getPassengerById(int id) throws SQLException {
@@ -51,7 +57,9 @@ public class PassengerCRUD {
         ResultSet rs = pstmt.executeQuery();
         Passenger obj = null;
         if (rs.next()) obj = mapPassenger(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); 
+        pstmt.close(); 
+        conn.close();
         return obj;
     }
 
@@ -61,7 +69,9 @@ public class PassengerCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Passenger> list = new ArrayList<>();
         while (rs.next()) list.add(mapPassenger(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); 
+        pstmt.close(); 
+        conn.close();
         return list;
     }
 
@@ -75,7 +85,8 @@ public class PassengerCRUD {
         obj.setFirstName(rs.getString("first_name"));
         obj.setLastName(rs.getString("last_name"));
         obj.setGender(rs.getString("gender"));
-        obj.setBirthDate(rs.getDate("birth_date"));
+        java.sql.Date birthDate = rs.getDate("birth_date");
+        obj.setBirthDate(birthDate != null ? birthDate.toLocalDate() : null);
         return obj;
     }
 }

@@ -17,17 +17,21 @@ public class TicketCRUD {
         pstmt.setInt(4, obj.getTicketTypeId());
         pstmt.setObject(5, obj.getAgencyId(), Types.INTEGER);
         pstmt.setString(6, obj.getPnrCode());
-        pstmt.setTimestamp(7, obj.getSaleDate());
+        pstmt.setTimestamp(7, obj.getSaleDate() != null ? java.sql.Timestamp.valueOf(obj.getSaleDate()) : null);
         pstmt.setBigDecimal(8, obj.getTicketPrice());
         pstmt.setString(9, obj.getStatus());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static void deleteTicket(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Ticket WHERE ticket_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static void updateTicket(Ticket obj) throws SQLException {
@@ -39,11 +43,13 @@ public class TicketCRUD {
         pstmt.setInt(4, obj.getTicketTypeId());
         pstmt.setObject(5, obj.getAgencyId(), Types.INTEGER);
         pstmt.setString(6, obj.getPnrCode());
-        pstmt.setTimestamp(7, obj.getSaleDate());
+        pstmt.setTimestamp(7, obj.getSaleDate() != null ? java.sql.Timestamp.valueOf(obj.getSaleDate()) : null);
         pstmt.setBigDecimal(8, obj.getTicketPrice());
         pstmt.setString(9, obj.getStatus());
         pstmt.setInt(10, obj.getTicketId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static Ticket getTicketById(int id) throws SQLException {
@@ -53,7 +59,9 @@ public class TicketCRUD {
         ResultSet rs = pstmt.executeQuery();
         Ticket obj = null;
         if (rs.next()) obj = mapTicket(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); 
+        pstmt.close(); 
+        conn.close();
         return obj;
     }
 
@@ -63,7 +71,9 @@ public class TicketCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Ticket> list = new ArrayList<>();
         while (rs.next()) list.add(mapTicket(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); 
+        pstmt.close(); 
+        conn.close();
         return list;
     }
 
@@ -76,7 +86,8 @@ public class TicketCRUD {
         obj.setTicketTypeId(rs.getInt("ticket_type_id"));
         obj.setAgencyId(rs.getObject("agency_id", Integer.class));
         obj.setPnrCode(rs.getString("pnr_code"));
-        obj.setSaleDate(rs.getTimestamp("sale_date"));
+        java.sql.Timestamp saleDate = rs.getTimestamp("sale_date");
+        obj.setSaleDate(saleDate != null ? saleDate.toLocalDateTime() : null);
         obj.setTicketPrice(rs.getBigDecimal("ticket_price"));
         obj.setStatus(rs.getString("status"));
         return obj;

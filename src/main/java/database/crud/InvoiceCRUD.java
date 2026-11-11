@@ -14,15 +14,19 @@ public class InvoiceCRUD {
         pstmt.setInt(1, obj.getTicketId());
         pstmt.setString(2, obj.getInvoiceNumber());
         pstmt.setBigDecimal(3, obj.getTotalAmount());
-        pstmt.setTimestamp(4, obj.getIssueDate());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.setTimestamp(4, obj.getIssueDate() != null ? java.sql.Timestamp.valueOf(obj.getIssueDate()) : null);
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static void deleteInvoice(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Invoice WHERE invoice_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static void updateInvoice(Invoice obj) throws SQLException {
@@ -31,9 +35,11 @@ public class InvoiceCRUD {
         pstmt.setInt(1, obj.getTicketId());
         pstmt.setString(2, obj.getInvoiceNumber());
         pstmt.setBigDecimal(3, obj.getTotalAmount());
-        pstmt.setTimestamp(4, obj.getIssueDate());
+        pstmt.setTimestamp(4, obj.getIssueDate() != null ? java.sql.Timestamp.valueOf(obj.getIssueDate()) : null);
         pstmt.setInt(5, obj.getInvoiceId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static Invoice getInvoiceById(int id) throws SQLException {
@@ -43,7 +49,9 @@ public class InvoiceCRUD {
         ResultSet rs = pstmt.executeQuery();
         Invoice obj = null;
         if (rs.next()) obj = mapInvoice(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); 
+        pstmt.close(); 
+        conn.close();
         return obj;
     }
 
@@ -53,7 +61,9 @@ public class InvoiceCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Invoice> list = new ArrayList<>();
         while (rs.next()) list.add(mapInvoice(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); 
+        pstmt.close(); 
+        conn.close();
         return list;
     }
 
@@ -63,7 +73,8 @@ public class InvoiceCRUD {
         obj.setTicketId(rs.getInt("ticket_id"));
         obj.setInvoiceNumber(rs.getString("invoice_number"));
         obj.setTotalAmount(rs.getBigDecimal("total_amount"));
-        obj.setIssueDate(rs.getTimestamp("issue_date"));
+        java.sql.Timestamp issueDate = rs.getTimestamp("issue_date");
+        obj.setIssueDate(issueDate != null ? issueDate.toLocalDateTime() : null);
         return obj;
     }
 }

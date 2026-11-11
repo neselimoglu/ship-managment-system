@@ -12,28 +12,34 @@ public class ShipMaintenanceCRUD {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Ship_Maintenance (ship_id, maintenance_date, description, cost) VALUES (?, ?, ?, ?)");
         pstmt.setInt(1, obj.getShipId());
-        pstmt.setDate(2, obj.getMaintenanceDate());
+        pstmt.setDate(2, obj.getMaintenanceDate() != null ? java.sql.Date.valueOf(obj.getMaintenanceDate()) : null);
         pstmt.setString(3, obj.getDescription());
         pstmt.setBigDecimal(4, obj.getCost());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static void deleteShipMaintenance(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Ship_Maintenance WHERE ship_maintenance_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static void updateShipMaintenance(ShipMaintenance obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("UPDATE Ship_Maintenance SET ship_id = ?, maintenance_date = ?, description = ?, cost = ? WHERE ship_maintenance_id = ?");
         pstmt.setInt(1, obj.getShipId());
-        pstmt.setDate(2, obj.getMaintenanceDate());
+        pstmt.setDate(2, obj.getMaintenanceDate() != null ? java.sql.Date.valueOf(obj.getMaintenanceDate()) : null);
         pstmt.setString(3, obj.getDescription());
         pstmt.setBigDecimal(4, obj.getCost());
         pstmt.setInt(5, obj.getShipMaintenanceId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); 
+        pstmt.close(); 
+        conn.close();
     }
 
     public static ShipMaintenance getShipMaintenanceById(int id) throws SQLException {
@@ -43,7 +49,9 @@ public class ShipMaintenanceCRUD {
         ResultSet rs = pstmt.executeQuery();
         ShipMaintenance obj = null;
         if (rs.next()) obj = mapShipMaintenance(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); 
+        pstmt.close(); 
+        conn.close();
         return obj;
     }
 
@@ -53,7 +61,9 @@ public class ShipMaintenanceCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<ShipMaintenance> list = new ArrayList<>();
         while (rs.next()) list.add(mapShipMaintenance(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); 
+        pstmt.close(); 
+        conn.close();
         return list;
     }
 
@@ -61,7 +71,8 @@ public class ShipMaintenanceCRUD {
         ShipMaintenance obj = new ShipMaintenance();
         obj.setShipMaintenanceId(rs.getInt("ship_maintenance_id"));
         obj.setShipId(rs.getInt("ship_id"));
-        obj.setMaintenanceDate(rs.getDate("maintenance_date"));
+        java.sql.Date maintenanceDate = rs.getDate("maintenance_date");
+        obj.setMaintenanceDate(maintenanceDate != null ? maintenanceDate.toLocalDate() : null);
         obj.setDescription(rs.getString("description"));
         obj.setCost(rs.getBigDecimal("cost"));
         return obj;
