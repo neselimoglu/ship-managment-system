@@ -1,8 +1,53 @@
 package functions;
 
-public class EmployeeFunctions {
+import classes.Employee;
+import database.crud.EmployeeCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
-    public EmployeeFunctions() {
+public class EmployeeFunctions {
+    public EmployeeFunctions() {}
+
+    public void addEmployee(Employee obj) {
+        try {
+            EmployeeCRUD.addEmployee(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
+    public void deleteEmployee(int id) {
+        try {
+            EmployeeCRUD.deleteEmployee(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void updateEmployee(Employee obj) {
+        try {
+            EmployeeCRUD.updateEmployee(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public Employee getEmployeeById(int id) {
+        try {
+            return EmployeeCRUD.getEmployeeById(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public List<Employee> getAllEmployee() {
+        try {
+            return EmployeeCRUD.getAllEmployee();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }

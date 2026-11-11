@@ -1,8 +1,53 @@
 package functions;
 
-public class RoleFunctions {
+import classes.Role;
+import database.crud.RoleCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
-    public RoleFunctions() {
+public class RoleFunctions {
+    public RoleFunctions() {}
+
+    public void addRole(Role obj) {
+        try {
+            RoleCRUD.addRole(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
+    public void deleteRole(int id) {
+        try {
+            RoleCRUD.deleteRole(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void updateRole(Role obj) {
+        try {
+            RoleCRUD.updateRole(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public Role getRoleById(int id) {
+        try {
+            return RoleCRUD.getRoleById(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public List<Role> getAllRole() {
+        try {
+            return RoleCRUD.getAllRole();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }

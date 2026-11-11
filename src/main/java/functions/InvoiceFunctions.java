@@ -1,8 +1,53 @@
 package functions;
 
-public class InvoiceFunctions {
+import classes.Invoice;
+import database.crud.InvoiceCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
-    public InvoiceFunctions() {
+public class InvoiceFunctions {
+    public InvoiceFunctions() {}
+
+    public void addInvoice(Invoice obj) {
+        try {
+            InvoiceCRUD.addInvoice(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
+    public void deleteInvoice(int id) {
+        try {
+            InvoiceCRUD.deleteInvoice(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void updateInvoice(Invoice obj) {
+        try {
+            InvoiceCRUD.updateInvoice(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public Invoice getInvoiceById(int id) {
+        try {
+            return InvoiceCRUD.getInvoiceById(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public List<Invoice> getAllInvoice() {
+        try {
+            return InvoiceCRUD.getAllInvoice();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }

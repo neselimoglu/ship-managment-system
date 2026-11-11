@@ -1,8 +1,53 @@
 package functions;
 
-public class VoyageStopFunctions {
+import classes.VoyageStop;
+import database.crud.VoyageStopCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
-    public VoyageStopFunctions() {
+public class VoyageStopFunctions {
+    public VoyageStopFunctions() {}
+
+    public void addVoyageStop(VoyageStop obj) {
+        try {
+            VoyageStopCRUD.addVoyageStop(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
+    public void deleteVoyageStop(int id) {
+        try {
+            VoyageStopCRUD.deleteVoyageStop(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void updateVoyageStop(VoyageStop obj) {
+        try {
+            VoyageStopCRUD.updateVoyageStop(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public VoyageStop getVoyageStopById(int id) {
+        try {
+            return VoyageStopCRUD.getVoyageStopById(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public List<VoyageStop> getAllVoyageStop() {
+        try {
+            return VoyageStopCRUD.getAllVoyageStop();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }

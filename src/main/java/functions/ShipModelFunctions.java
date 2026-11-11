@@ -1,8 +1,53 @@
 package functions;
 
-public class ShipModelFunctions {
+import classes.ShipModel;
+import database.crud.ShipModelCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
-    public ShipModelFunctions() {
+public class ShipModelFunctions {
+    public ShipModelFunctions() {}
+
+    public void addShipModel(ShipModel obj) {
+        try {
+            ShipModelCRUD.addShipModel(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
+    public void deleteShipModel(int id) {
+        try {
+            ShipModelCRUD.deleteShipModel(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void updateShipModel(ShipModel obj) {
+        try {
+            ShipModelCRUD.updateShipModel(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public ShipModel getShipModelById(int id) {
+        try {
+            return ShipModelCRUD.getShipModelById(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public List<ShipModel> getAllShipModel() {
+        try {
+            return ShipModelCRUD.getAllShipModel();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }

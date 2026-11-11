@@ -1,8 +1,53 @@
 package functions;
 
-public class ShipMaintenanceFunctions {
+import classes.ShipMaintenance;
+import database.crud.ShipMaintenanceCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
-    public ShipMaintenanceFunctions() {
+public class ShipMaintenanceFunctions {
+    public ShipMaintenanceFunctions() {}
+
+    public void addShipMaintenance(ShipMaintenance obj) {
+        try {
+            ShipMaintenanceCRUD.addShipMaintenance(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
+    public void deleteShipMaintenance(int id) {
+        try {
+            ShipMaintenanceCRUD.deleteShipMaintenance(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void updateShipMaintenance(ShipMaintenance obj) {
+        try {
+            ShipMaintenanceCRUD.updateShipMaintenance(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public ShipMaintenance getShipMaintenanceById(int id) {
+        try {
+            return ShipMaintenanceCRUD.getShipMaintenanceById(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public List<ShipMaintenance> getAllShipMaintenance() {
+        try {
+            return ShipMaintenanceCRUD.getAllShipMaintenance();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }

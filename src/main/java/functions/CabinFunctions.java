@@ -1,8 +1,53 @@
 package functions;
 
-public class CabinFunctions {
+import classes.Cabin;
+import database.crud.CabinCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
-    public CabinFunctions() {
+public class CabinFunctions {
+    public CabinFunctions() {}
+
+    public void addCabin(Cabin obj) {
+        try {
+            CabinCRUD.addCabin(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
+    public void deleteCabin(int id) {
+        try {
+            CabinCRUD.deleteCabin(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void updateCabin(Cabin obj) {
+        try {
+            CabinCRUD.updateCabin(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public Cabin getCabinById(int id) {
+        try {
+            return CabinCRUD.getCabinById(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public List<Cabin> getAllCabin() {
+        try {
+            return CabinCRUD.getAllCabin();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }

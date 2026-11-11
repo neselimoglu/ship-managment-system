@@ -1,8 +1,53 @@
 package functions;
 
-public class PortTypeFunctions {
+import classes.PortType;
+import database.crud.PortTypeCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
-    public PortTypeFunctions() {
+public class PortTypeFunctions {
+    public PortTypeFunctions() {}
+
+    public void addPortType(PortType obj) {
+        try {
+            PortTypeCRUD.addPortType(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
+    public void deletePortType(int id) {
+        try {
+            PortTypeCRUD.deletePortType(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void updatePortType(PortType obj) {
+        try {
+            PortTypeCRUD.updatePortType(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public PortType getPortTypeById(int id) {
+        try {
+            return PortTypeCRUD.getPortTypeById(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public List<PortType> getAllPortType() {
+        try {
+            return PortTypeCRUD.getAllPortType();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }

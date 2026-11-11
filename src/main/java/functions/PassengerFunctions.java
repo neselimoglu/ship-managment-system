@@ -1,8 +1,53 @@
 package functions;
 
-public class PassengerFunctions {
+import classes.Passenger;
+import database.crud.PassengerCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
-    public PassengerFunctions() {
+public class PassengerFunctions {
+    public PassengerFunctions() {}
+
+    public void addPassenger(Passenger obj) {
+        try {
+            PassengerCRUD.addPassenger(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
+    public void deletePassenger(int id) {
+        try {
+            PassengerCRUD.deletePassenger(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void updatePassenger(Passenger obj) {
+        try {
+            PassengerCRUD.updatePassenger(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public Passenger getPassengerById(int id) {
+        try {
+            return PassengerCRUD.getPassengerById(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public List<Passenger> getAllPassenger() {
+        try {
+            return PassengerCRUD.getAllPassenger();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }

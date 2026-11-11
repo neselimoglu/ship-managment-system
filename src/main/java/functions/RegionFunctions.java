@@ -1,8 +1,53 @@
 package functions;
 
-public class RegionFunctions {
+import classes.Region;
+import database.crud.RegionCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
-    public RegionFunctions() {
+public class RegionFunctions {
+    public RegionFunctions() {}
+
+    public void addRegion(Region obj) {
+        try {
+            RegionCRUD.addRegion(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
+    public void deleteRegion(int id) {
+        try {
+            RegionCRUD.deleteRegion(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void updateRegion(Region obj) {
+        try {
+            RegionCRUD.updateRegion(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public Region getRegionById(int id) {
+        try {
+            return RegionCRUD.getRegionById(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public List<Region> getAllRegion() {
+        try {
+            return RegionCRUD.getAllRegion();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }

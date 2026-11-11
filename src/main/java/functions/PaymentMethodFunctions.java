@@ -1,8 +1,53 @@
 package functions;
 
-public class PaymentMethodFunctions {
+import classes.PaymentMethod;
+import database.crud.PaymentMethodCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
-    public PaymentMethodFunctions() {
+public class PaymentMethodFunctions {
+    public PaymentMethodFunctions() {}
+
+    public void addPaymentMethod(PaymentMethod obj) {
+        try {
+            PaymentMethodCRUD.addPaymentMethod(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
     }
 
+    public void deletePaymentMethod(int id) {
+        try {
+            PaymentMethodCRUD.deletePaymentMethod(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void updatePaymentMethod(PaymentMethod obj) {
+        try {
+            PaymentMethodCRUD.updatePaymentMethod(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public PaymentMethod getPaymentMethodById(int id) {
+        try {
+            return PaymentMethodCRUD.getPaymentMethodById(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public List<PaymentMethod> getAllPaymentMethod() {
+        try {
+            return PaymentMethodCRUD.getAllPaymentMethod();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }
