@@ -50,4 +50,19 @@ public class PassengerTypeFunctions {
             return new ArrayList<>();
         }
     }
+    // Yolcu tipine gore bilet fiyati uzerinden yapilacak indirimi hesaplar.
+    public double calculateDiscount(PassengerType pType, double baseTicketPrice) {
+        if (pType == null || baseTicketPrice <= 0) {
+            System.out.println("Error: Invalid passenger type or base price.");
+            return baseTicketPrice;
+        }
+        if (pType.getDiscountRate() == null || pType.getDiscountRate().doubleValue() < 0) {
+            System.out.println("Warning: Invalid discount rate, defaulting to no discount.");
+            return baseTicketPrice;
+        }
+        double discountAmount = baseTicketPrice * (pType.getDiscountRate().doubleValue() / 100);
+        double finalPrice = baseTicketPrice - discountAmount;
+        System.out.println("Success: Discount applied. Final price: " + finalPrice);
+        return finalPrice;
+    }
 }

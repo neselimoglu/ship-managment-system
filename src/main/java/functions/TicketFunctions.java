@@ -50,4 +50,21 @@ public class TicketFunctions {
             return new ArrayList<>();
         }
     }
+    // Bilet satisi gerceklesmeden once girilen bilgilerin dogru ve eksiksiz oldugunu denetler.
+    public boolean validateTicketForSale(Ticket ticket) {
+        if (ticket == null) {
+            System.out.println("Error: Ticket data is missing.");
+            return false;
+        }
+        if (ticket.getPassengerId() <= 0 || ticket.getVoyageId() <= 0 || ticket.getCabinId() <= 0) {
+            System.out.println("Error: Ticket must have a valid passenger, voyage, and cabin ID.");
+            return false;
+        }
+        if (ticket.getTicketPrice() == null || ticket.getTicketPrice().doubleValue() <= 0) {
+            System.out.println("Error: Ticket price must be strictly greater than zero.");
+            return false;
+        }
+        System.out.println("Success: Ticket is valid and ready for sale.");
+        return true;
+    }
 }

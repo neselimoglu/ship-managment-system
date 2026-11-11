@@ -50,4 +50,18 @@ public class PaymentFunctions {
             return new ArrayList<>();
         }
     }
+    // Yapilan odemenin beklenen fatura tutarini tam olarak karsilayip karsilamadigini dogrular.
+    public boolean verifyPaymentAmount(Payment payment, double expectedAmount) {
+        if (payment == null || payment.getAmount() == null) {
+            System.out.println("Error: Payment record is missing.");
+            return false;
+        }
+        double actualAmount = payment.getAmount().doubleValue();
+        if (actualAmount < expectedAmount) {
+            System.out.println("Error: Incomplete payment! Expected: " + expectedAmount + ", Received: " + actualAmount);
+            return false;
+        }
+        System.out.println("Success: Payment fully matches the expected amount.");
+        return true;
+    }
 }

@@ -50,4 +50,17 @@ public class ShipFunctions {
             return new ArrayList<>();
         }
     }
+    // Geminin aktif, arizasiz ve yeni bir sefere atanmaya uygun olup olmadigini kontrol eder.
+    public boolean isShipAvailableForVoyage(Ship ship) {
+        if (ship == null) {
+            System.out.println("Error: Ship data is missing.");
+            return false;
+        }
+        if (!ship.getIsActive()) {
+            System.out.println("Warning: Ship is inactive or under maintenance. Cannot assign.");
+            return false;
+        }
+        System.out.println("Success: Ship is active and ready.");
+        return true;
+    }
 }

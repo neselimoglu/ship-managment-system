@@ -50,4 +50,17 @@ public class VoyageCrewFunctions {
             return new ArrayList<>();
         }
     }
+    // Sefere atanan murettebat sayisinin, geminin guvenli kalkisi icin gereken asgari sayiyi karsilayip karsilamadigini denetler.
+    public boolean validateCrewSufficiency(int assignedCrewCount, int minimumRequiredCrew) {
+        if (minimumRequiredCrew <= 0) {
+            System.out.println("Error: Minimum required crew must be greater than zero.");
+            return false;
+        }
+        if (assignedCrewCount < minimumRequiredCrew) {
+            System.out.println("Error: Insufficient crew! Assigned: " + assignedCrewCount + ", Required: " + minimumRequiredCrew);
+            return false;
+        }
+        System.out.println("Success: Crew count is sufficient for the voyage.");
+        return true;
+    }
 }

@@ -50,4 +50,28 @@ public class VoyageFunctions {
             return new ArrayList<>();
         }
     }
+    // Guncel bilet satislarina gore seferin baslatilmaya hazir olup olmadigini tahmin eder.
+    public boolean checkVoyageReadiness(Voyage voyage, int totalSoldTickets, int minRequiredCapacity) {
+        if (voyage == null || !"Scheduled".equalsIgnoreCase(voyage.getStatus())) {
+            System.out.println("Error: Voyage is not in 'Scheduled' status or missing.");
+            return false;
+        }
+        if (totalSoldTickets < minRequiredCapacity) {
+            System.out.println("Warning: Not enough tickets sold. Sold: " + totalSoldTickets + ", Min: " + minRequiredCapacity);
+            return false;
+        }
+        System.out.println("Success: Voyage is ready to depart.");
+        return true;
+    }
+
+    // Beklenen yeni satislarin geminin maksimum kapasitesini asip asmayacagini tahmin eder.
+    public boolean predictOverbooking(int predictedNewSales, int currentSoldTickets, int maxCapacity) {
+        int totalExpected = currentSoldTickets + predictedNewSales;
+        if (totalExpected > maxCapacity) {
+            System.out.println("Warning: Overbooking predicted! Expected: " + totalExpected + ", Max: " + maxCapacity);
+            return true;
+        }
+        System.out.println("Success: Capacity is sufficient for expected sales.");
+        return false;
+    }
 }

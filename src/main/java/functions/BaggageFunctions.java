@@ -50,4 +50,16 @@ public class BaggageFunctions {
             return new ArrayList<>();
         }
     }
+    // Yolcuya ait bagajin gemi kurallarindaki agirlik limitini asip asmadigini kontrol eder.
+    public boolean isBaggageOverweight(Baggage baggage, double weightLimit) {
+        if (baggage == null || baggage.getWeightKg() == null) {
+            System.out.println("Error: Baggage data is missing.");
+            return false;
+        }
+        if (baggage.getWeightKg().doubleValue() > weightLimit) {
+            System.out.println("Warning: Baggage is overweight. Current: " + baggage.getWeightKg() + ", Limit: " + weightLimit);
+            return true;
+        }
+        return false;
+    }
 }

@@ -50,4 +50,20 @@ public class AgencyFunctions {
             return new ArrayList<>();
         }
     }
+    // Acentenin sattigi bilet uzerinden yuzdelik oranla ne kadar komisyon kazanacagini hesaplar.
+    public double calculateAgencyCommission(Agency agency, double ticketPrice) {
+        if (agency == null || agency.getCommissionRate() == null) {
+            System.out.println("Error: Agency or commission rate data is missing.");
+            return 0.0;
+        }
+        if (ticketPrice <= 0) {
+            System.out.println("Error: Invalid ticket price.");
+            return 0.0;
+        }
+        double commissionPercentage = agency.getCommissionRate().doubleValue();
+        double earnedCommission = ticketPrice * (commissionPercentage / 100);
+        
+        System.out.println("Success: Agency commission calculated: " + earnedCommission);
+        return earnedCommission;
+    }
 }

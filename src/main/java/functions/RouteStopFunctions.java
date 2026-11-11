@@ -50,4 +50,21 @@ public class RouteStopFunctions {
             return new ArrayList<>();
         }
     }
+    // Rotaya eklenen yeni duragin sirasinin (stop_order) mevcut duraklarla cakisip cakismadigini dogrular.
+    public boolean validateStopOrder(RouteStop newStop, List<RouteStop> existingStops) {
+        if (newStop == null || newStop.getStopOrder() == null || newStop.getStopOrder() <= 0) {
+            System.out.println("Error: Invalid or missing stop order for the new route stop.");
+            return false;
+        }
+        if (existingStops != null) {
+            for (RouteStop stop : existingStops) {
+                if (stop.getStopOrder().equals(newStop.getStopOrder())) {
+                    System.out.println("Error: Stop order collision! Order " + newStop.getStopOrder() + " is already taken.");
+                    return false;
+                }
+            }
+        }
+        System.out.println("Success: Stop order is valid and available.");
+        return true;
+    }
 }
