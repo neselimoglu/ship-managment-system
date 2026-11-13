@@ -50,17 +50,6 @@ public class EmployeeFunctions {
             return new ArrayList<>();
         }
     }
-    // Calisanin gerceklestirilmek istenen islem icin dogru yetkiye (role) sahip olup olmadigini kontrol eder.
-    public boolean hasAuthority(Employee employee, int expectedRoleId) {
-        if (employee == null) {
-            System.out.println("Error: Employee data is missing for authorization.");
-            return false;
-        }
-        if (employee.getRoleId() != expectedRoleId) {
-            System.out.println("Error: Employee does not have the required authority.");
-            return false;
-        }
-        System.out.println("Success: Employee is authorized.");
-        return true;
-    }
+    
+    // TODO: Add specific business logic and prediction functions below
 }

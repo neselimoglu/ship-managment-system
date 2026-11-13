@@ -1,0 +1,61 @@
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.Admin;
+
+public class AdminCRUD {
+
+    public static void addAdmin(Admin obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Admin (person_id, admin_level) VALUES (?, ?)");
+        pstmt.setInt(1, obj.getPersonId());
+        pstmt.setString(2, obj.getAdminLevel());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void deleteAdmin(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Admin WHERE person_id = ?");
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void updateAdmin(Admin obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Admin SET admin_level = ? WHERE person_id = ?");
+        pstmt.setString(1, obj.getAdminLevel());
+        pstmt.setInt(2, obj.getPersonId());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static Admin getAdminById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Admin WHERE person_id = ?");
+        pstmt.setInt(1, id);
+        ResultSet rs = pstmt.executeQuery();
+        Admin obj = null;
+        if (rs.next()) obj = mapAdmin(rs);
+        rs.close(); pstmt.close(); conn.close();
+        return obj;
+    }
+
+    public static List<Admin> getAllAdmin() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Admin");
+        ResultSet rs = pstmt.executeQuery();
+        List<Admin> list = new ArrayList<>();
+        while (rs.next()) list.add(mapAdmin(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    private static Admin mapAdmin(ResultSet rs) throws SQLException {
+        Admin obj = new Admin();
+        obj.setPersonId(rs.getInt("person_id"));
+        obj.setAdminLevel(rs.getString("admin_level"));
+        return obj;
+    }
+}

@@ -5,6 +5,7 @@
 package back;
 import classes.Region;
 import functions.RegionFunctions;
+import database.DataSeeder;
 
 /**
  *
@@ -13,7 +14,8 @@ import functions.RegionFunctions;
 public class master {
     
     public static void main(String[] args) {
-        
+        //Verileri ön yüklemek isterseniz alttakini açın;
+       // DataSeeder.main(args);
     }
     
     

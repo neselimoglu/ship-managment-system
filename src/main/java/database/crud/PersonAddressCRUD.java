@@ -1,0 +1,70 @@
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.PersonAddress;
+
+
+public class PersonAddressCRUD {
+
+    public static void addPersonAddress(PersonAddress obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Person_Address (person_id, country_id, full_address, postal_code) VALUES (?, ?, ?, ?)");
+        pstmt.setInt(1, obj.getPersonId());
+        pstmt.setInt(2, obj.getCountryId());
+        pstmt.setString(3, obj.getFullAddress());
+        pstmt.setString(4, obj.getPostalCode());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void deletePersonAddress(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Person_Address WHERE person_address_id = ?");
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void updatePersonAddress(PersonAddress obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Person_Address SET person_id = ?, country_id = ?, full_address = ?, postal_code = ? WHERE person_address_id = ?");
+        pstmt.setInt(1, obj.getPersonId());
+        pstmt.setInt(2, obj.getCountryId());
+        pstmt.setString(3, obj.getFullAddress());
+        pstmt.setString(4, obj.getPostalCode());
+        pstmt.setInt(5, obj.getPersonAddressId());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static PersonAddress getPersonAddressById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Address WHERE person_address_id = ?");
+        pstmt.setInt(1, id);
+        ResultSet rs = pstmt.executeQuery();
+        PersonAddress obj = null;
+        if (rs.next()) obj = mapPersonAddress(rs);
+        rs.close(); pstmt.close(); conn.close();
+        return obj;
+    }
+
+    public static List<PersonAddress> getAllPersonAddress() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Address");
+        ResultSet rs = pstmt.executeQuery();
+        List<PersonAddress> list = new ArrayList<>();
+        while (rs.next()) list.add(mapPersonAddress(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    private static PersonAddress mapPersonAddress(ResultSet rs) throws SQLException {
+        PersonAddress obj = new PersonAddress();
+        obj.setPersonAddressId(rs.getInt("person_address_id"));
+        obj.setPersonId(rs.getInt("person_id"));
+        obj.setCountryId(rs.getInt("country_id"));
+        obj.setFullAddress(rs.getString("full_address"));
+        obj.setPostalCode(rs.getString("postal_code"));
+        return obj;
+    }
+}
