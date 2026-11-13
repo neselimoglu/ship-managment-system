@@ -1,0 +1,279 @@
+DROP DATABASE IF EXISTS CruiseManagement;
+CREATE DATABASE CruiseManagement;
+USE CruiseManagement;
+
+CREATE TABLE Region (
+    region_id INT AUTO_INCREMENT PRIMARY KEY,
+    region_name VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE Country (
+    country_id INT AUTO_INCREMENT PRIMARY KEY,
+    region_id INT NOT NULL,
+    country_name VARCHAR(100) NOT NULL UNIQUE,
+    FOREIGN KEY (region_id) REFERENCES Region(region_id)
+);
+
+CREATE TABLE Port_Type (
+    port_type_id INT AUTO_INCREMENT PRIMARY KEY,
+    type_name VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE Port (
+    port_id INT AUTO_INCREMENT PRIMARY KEY,
+    country_id INT NOT NULL,
+    port_type_id INT NOT NULL,
+    port_name VARCHAR(255) NOT NULL,
+    capacity INT NOT NULL,
+    FOREIGN KEY (country_id) REFERENCES Country(country_id),
+    FOREIGN KEY (port_type_id) REFERENCES Port_Type(port_type_id)
+);
+
+CREATE TABLE Ship_Model (
+    ship_model_id INT AUTO_INCREMENT PRIMARY KEY,
+    model_name VARCHAR(255) NOT NULL UNIQUE,
+    production_year INT NOT NULL,
+    max_passenger INT NOT NULL,
+    max_crew INT NOT NULL
+);
+
+CREATE TABLE Cabin_Type (
+    cabin_type_id INT AUTO_INCREMENT PRIMARY KEY,
+    type_name VARCHAR(100) NOT NULL UNIQUE,
+    base_price DECIMAL(10,2) NOT NULL
+);
+
+CREATE TABLE Ship (
+    ship_id INT AUTO_INCREMENT PRIMARY KEY,
+    ship_model_id INT NOT NULL,
+    ship_name VARCHAR(255) NOT NULL,
+    registry_number VARCHAR(100) NOT NULL UNIQUE,
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    FOREIGN KEY (ship_model_id) REFERENCES Ship_Model(ship_model_id)
+);
+
+CREATE TABLE Ship_Maintenance (
+    ship_maintenance_id INT AUTO_INCREMENT PRIMARY KEY,
+    ship_id INT NOT NULL,
+    maintenance_date DATE NOT NULL,
+    description TEXT NOT NULL,
+    cost DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (ship_id) REFERENCES Ship(ship_id)
+);
+
+CREATE TABLE Cabin (
+    cabin_id INT AUTO_INCREMENT PRIMARY KEY,
+    ship_id INT NOT NULL,
+    cabin_type_id INT NOT NULL,
+    door_number VARCHAR(50) NOT NULL,
+    floor INT NOT NULL,
+    bed_count INT NOT NULL,
+    FOREIGN KEY (ship_id) REFERENCES Ship(ship_id),
+    FOREIGN KEY (cabin_type_id) REFERENCES Cabin_Type(cabin_type_id),
+    UNIQUE (ship_id, door_number)
+);
+
+CREATE TABLE Role (
+    role_id INT AUTO_INCREMENT PRIMARY KEY,
+    role_name VARCHAR(100) NOT NULL UNIQUE,
+    department VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE Person (
+    person_id INT AUTO_INCREMENT PRIMARY KEY,
+    nationality_id INT NOT NULL,
+    national_id VARCHAR(50) UNIQUE,
+    passport_number VARCHAR(50) UNIQUE,
+    first_name VARCHAR(100) NOT NULL,
+    last_name VARCHAR(100) NOT NULL,
+    gender VARCHAR(20) NOT NULL,
+    birth_date DATE NOT NULL,
+    FOREIGN KEY (nationality_id) REFERENCES Country(country_id)
+);
+
+CREATE TABLE Person_Phone (
+    person_phone_id INT AUTO_INCREMENT PRIMARY KEY,
+    person_id INT NOT NULL,
+    phone_number VARCHAR(20) NOT NULL UNIQUE,
+    line_type VARCHAR(50) NOT NULL,
+    FOREIGN KEY (person_id) REFERENCES Person(person_id) ON DELETE CASCADE
+);
+
+CREATE TABLE Person_Address (
+    person_address_id INT AUTO_INCREMENT PRIMARY KEY,
+    person_id INT NOT NULL,
+    country_id INT NOT NULL,
+    full_address TEXT NOT NULL,
+    postal_code VARCHAR(20),
+    FOREIGN KEY (person_id) REFERENCES Person(person_id) ON DELETE CASCADE,
+    FOREIGN KEY (country_id) REFERENCES Country(country_id)
+);
+
+-- Alt tablolar (1:1): person_id hem PRIMARY KEY hem FOREIGN KEY
+CREATE TABLE Employee (
+    person_id INT PRIMARY KEY,
+    role_id INT NOT NULL,
+    hire_date DATE NOT NULL,
+    salary DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (person_id) REFERENCES Person(person_id) ON DELETE CASCADE,
+    FOREIGN KEY (role_id) REFERENCES Role(role_id)
+);
+
+CREATE TABLE Passenger_Type (
+    passenger_type_id INT AUTO_INCREMENT PRIMARY KEY,
+    type_name VARCHAR(100) NOT NULL UNIQUE,
+    discount_rate DECIMAL(5,2) NOT NULL
+);
+
+CREATE TABLE Passenger (
+    person_id INT PRIMARY KEY,
+    passenger_type_id INT NOT NULL,
+    FOREIGN KEY (person_id) REFERENCES Person(person_id) ON DELETE CASCADE,
+    FOREIGN KEY (passenger_type_id) REFERENCES Passenger_Type(passenger_type_id)
+);
+
+CREATE TABLE Admin (
+    person_id INT PRIMARY KEY,
+    admin_level VARCHAR(50) NOT NULL DEFAULT 'Standard',
+    FOREIGN KEY (person_id) REFERENCES Person(person_id) ON DELETE CASCADE
+);
+
+CREATE TABLE Voyage_Type (
+    voyage_type_id INT AUTO_INCREMENT PRIMARY KEY,
+    type_name VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE Route (
+    route_id INT AUTO_INCREMENT PRIMARY KEY,
+    route_name VARCHAR(255) NOT NULL UNIQUE
+);
+
+CREATE TABLE Route_Stop (
+    route_stop_id INT AUTO_INCREMENT PRIMARY KEY,
+    route_id INT NOT NULL,
+    port_id INT NOT NULL,
+    stop_order INT NOT NULL,
+    FOREIGN KEY (route_id) REFERENCES Route(route_id),
+    FOREIGN KEY (port_id) REFERENCES Port(port_id),
+    UNIQUE (route_id, stop_order)
+);
+
+CREATE TABLE Voyage (
+    voyage_id INT AUTO_INCREMENT PRIMARY KEY,
+    voyage_type_id INT NOT NULL,
+    route_id INT NOT NULL,
+    ship_id INT NOT NULL,
+    departure_time DATETIME NOT NULL,
+    estimated_arrival DATETIME NOT NULL,
+    status VARCHAR(20) DEFAULT 'Scheduled',
+    FOREIGN KEY (voyage_type_id) REFERENCES Voyage_Type(voyage_type_id),
+    FOREIGN KEY (route_id) REFERENCES Route(route_id),
+    FOREIGN KEY (ship_id) REFERENCES Ship(ship_id)
+);
+
+CREATE TABLE Voyage_Stop (
+    voyage_stop_id INT AUTO_INCREMENT PRIMARY KEY,
+    voyage_id INT NOT NULL,
+    route_stop_id INT NOT NULL,
+    arrival_time DATETIME NOT NULL,
+    departure_time DATETIME NOT NULL,
+    FOREIGN KEY (voyage_id) REFERENCES Voyage(voyage_id),
+    FOREIGN KEY (route_stop_id) REFERENCES Route_Stop(route_stop_id),
+    UNIQUE (voyage_id, route_stop_id)
+);
+
+CREATE TABLE Voyage_Crew (
+    voyage_crew_id INT AUTO_INCREMENT PRIMARY KEY,
+    voyage_id INT NOT NULL,
+    employee_id INT NOT NULL,
+    task_details VARCHAR(255) NOT NULL,
+    FOREIGN KEY (voyage_id) REFERENCES Voyage(voyage_id),
+    FOREIGN KEY (employee_id) REFERENCES Employee(person_id),
+    UNIQUE (voyage_id, employee_id)
+);
+
+CREATE TABLE Ticket_Type (
+    ticket_type_id INT AUTO_INCREMENT PRIMARY KEY,
+    type_name VARCHAR(100) NOT NULL UNIQUE,
+    price_multiplier DECIMAL(5,2) NOT NULL
+);
+
+CREATE TABLE Agency (
+    agency_id INT AUTO_INCREMENT PRIMARY KEY,
+    agency_name VARCHAR(255) NOT NULL UNIQUE,
+    contact_person VARCHAR(255) NOT NULL,
+    commission_rate DECIMAL(5,2) NOT NULL
+);
+
+CREATE TABLE Ticket (
+    ticket_id INT AUTO_INCREMENT PRIMARY KEY,
+    voyage_id INT NOT NULL,
+    passenger_id INT NOT NULL,
+    cabin_id INT NOT NULL,
+    ticket_type_id INT NOT NULL,
+    agency_id INT,
+    pnr_code VARCHAR(20) NOT NULL UNIQUE,
+    sale_date DATETIME NOT NULL,
+    ticket_price DECIMAL(10,2) NOT NULL,
+    status VARCHAR(20) DEFAULT 'Active',
+    FOREIGN KEY (voyage_id) REFERENCES Voyage(voyage_id),
+    FOREIGN KEY (passenger_id) REFERENCES Passenger(person_id),
+    FOREIGN KEY (cabin_id) REFERENCES Cabin(cabin_id),
+    FOREIGN KEY (ticket_type_id) REFERENCES Ticket_Type(ticket_type_id),
+    FOREIGN KEY (agency_id) REFERENCES Agency(agency_id)
+);
+
+CREATE TABLE Baggage (
+    baggage_id INT AUTO_INCREMENT PRIMARY KEY,
+    ticket_id INT NOT NULL,
+    weight_kg DECIMAL(5,2) NOT NULL,
+    is_delivered BOOLEAN NOT NULL DEFAULT FALSE,
+    FOREIGN KEY (ticket_id) REFERENCES Ticket(ticket_id)
+);
+
+CREATE TABLE Payment_Method (
+    payment_method_id INT AUTO_INCREMENT PRIMARY KEY,
+    method_name VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE Invoice (
+    invoice_id INT AUTO_INCREMENT PRIMARY KEY,
+    ticket_id INT NOT NULL UNIQUE,
+    invoice_number VARCHAR(50) NOT NULL UNIQUE,
+    total_amount DECIMAL(10,2) NOT NULL,
+    issue_date DATETIME NOT NULL,
+    FOREIGN KEY (ticket_id) REFERENCES Ticket(ticket_id)
+);
+
+CREATE TABLE Payment (
+    payment_id INT AUTO_INCREMENT PRIMARY KEY,
+    invoice_id INT NOT NULL,
+    payment_method_id INT NOT NULL,
+    payment_date DATETIME NOT NULL,
+    amount DECIMAL(10,2) NOT NULL,
+    transaction_reference VARCHAR(100),
+    FOREIGN KEY (invoice_id) REFERENCES Invoice(invoice_id),
+    FOREIGN KEY (payment_method_id) REFERENCES Payment_Method(payment_method_id)
+);
+
+-- ===================== Sepet (Cart) =====================
+CREATE TABLE Cart (
+    cart_id INT AUTO_INCREMENT PRIMARY KEY,
+    passenger_id INT NOT NULL,
+    created_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    status VARCHAR(20) NOT NULL DEFAULT 'Active',  -- Active, Completed, Abandoned
+    FOREIGN KEY (passenger_id) REFERENCES Passenger(person_id)
+);
+
+CREATE TABLE Cart_Item (
+    cart_item_id INT AUTO_INCREMENT PRIMARY KEY,
+    cart_id INT NOT NULL,
+    voyage_id INT NOT NULL,
+    cabin_id INT NOT NULL,
+    ticket_type_id INT NOT NULL,
+    unit_price DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (cart_id) REFERENCES Cart(cart_id) ON DELETE CASCADE,
+    FOREIGN KEY (voyage_id) REFERENCES Voyage(voyage_id),
+    FOREIGN KEY (cabin_id) REFERENCES Cabin(cabin_id),
+    FOREIGN KEY (ticket_type_id) REFERENCES Ticket_Type(ticket_type_id)
+);
