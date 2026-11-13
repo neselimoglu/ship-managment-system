@@ -1,0 +1,82 @@
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.Person;
+
+public class PersonCRUD {
+
+    public static int addPerson(Person obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Person (nationality_id, national_id, passport_number, first_name, last_name, gender, birth_date) VALUES (?, ?, ?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
+        pstmt.setInt(1, obj.getNationalityId());
+        pstmt.setString(2, obj.getNationalId());
+        pstmt.setString(3, obj.getPassportNumber());
+        pstmt.setString(4, obj.getFirstName());
+        pstmt.setString(5, obj.getLastName());
+        pstmt.setString(6, obj.getGender());
+        pstmt.setDate(7, obj.getBirthDate());
+        pstmt.executeUpdate();
+        ResultSet keys = pstmt.getGeneratedKeys();
+        int newId = keys.next() ? keys.getInt(1) : -1;
+        keys.close(); pstmt.close(); conn.close();
+        return newId;
+    }
+
+    public static void deletePerson(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Person WHERE person_id = ?");
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void updatePerson(Person obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Person SET nationality_id = ?, national_id = ?, passport_number = ?, first_name = ?, last_name = ?, gender = ?, birth_date = ? WHERE person_id = ?");
+        pstmt.setInt(1, obj.getNationalityId());
+        pstmt.setString(2, obj.getNationalId());
+        pstmt.setString(3, obj.getPassportNumber());
+        pstmt.setString(4, obj.getFirstName());
+        pstmt.setString(5, obj.getLastName());
+        pstmt.setString(6, obj.getGender());
+        pstmt.setDate(7, obj.getBirthDate());
+        pstmt.setInt(8, obj.getPersonId());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static Person getPersonById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person WHERE person_id = ?");
+        pstmt.setInt(1, id);
+        ResultSet rs = pstmt.executeQuery();
+        Person obj = null;
+        if (rs.next()) obj = mapPerson(rs);
+        rs.close(); pstmt.close(); conn.close();
+        return obj;
+    }
+
+    public static List<Person> getAllPerson() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person");
+        ResultSet rs = pstmt.executeQuery();
+        List<Person> list = new ArrayList<>();
+        while (rs.next()) list.add(mapPerson(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    private static Person mapPerson(ResultSet rs) throws SQLException {
+        Person obj = new Person();
+        obj.setPersonId(rs.getInt("person_id"));
+        obj.setNationalityId(rs.getInt("nationality_id"));
+        obj.setNationalId(rs.getString("national_id"));
+        obj.setPassportNumber(rs.getString("passport_number"));
+        obj.setFirstName(rs.getString("first_name"));
+        obj.setLastName(rs.getString("last_name"));
+        obj.setGender(rs.getString("gender"));
+        obj.setBirthDate(rs.getDate("birth_date"));
+        return obj;
+    }
+}

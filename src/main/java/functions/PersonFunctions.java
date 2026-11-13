@@ -1,0 +1,55 @@
+package functions;
+
+import classes.Person;
+import database.crud.PersonCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class PersonFunctions {
+    public PersonFunctions() {}
+
+    public void addPerson(Person obj) {
+        try {
+            PersonCRUD.addPerson(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void deletePerson(int id) {
+        try {
+            PersonCRUD.deletePerson(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void updatePerson(Person obj) {
+        try {
+            PersonCRUD.updatePerson(obj);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public Person getPersonById(int id) {
+        try {
+            return PersonCRUD.getPersonById(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public List<Person> getAllPerson() {
+        try {
+            return PersonCRUD.getAllPerson();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+    
+    // TODO: Add specific business logic and prediction functions below
+}

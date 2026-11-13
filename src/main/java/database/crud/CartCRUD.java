@@ -1,0 +1,90 @@
+package database.crud;
+
+import database.DatabaseConnection;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.Cart;
+
+public class CartCRUD {
+
+    public static int addCart(Cart obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Cart (passenger_id, status) VALUES (?, ?)", Statement.RETURN_GENERATED_KEYS);
+        pstmt.setInt(1, obj.getPassengerId());
+        pstmt.setString(2, obj.getStatus());
+        pstmt.executeUpdate();
+        ResultSet keys = pstmt.getGeneratedKeys();
+        int newId = keys.next() ? keys.getInt(1) : -1;
+        keys.close(); pstmt.close(); conn.close();
+        return newId;
+    }
+
+    public static void deleteCart(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Cart WHERE cart_id = ?");
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void updateCart(Cart obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Cart SET passenger_id = ?, status = ? WHERE cart_id = ?");
+        pstmt.setInt(1, obj.getPassengerId());
+        pstmt.setString(2, obj.getStatus());
+        pstmt.setInt(3, obj.getCartId());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static Cart getCartById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart WHERE cart_id = ?");
+        pstmt.setInt(1, id);
+        ResultSet rs = pstmt.executeQuery();
+        Cart obj = null;
+        if (rs.next()) obj = mapCart(rs);
+        rs.close(); pstmt.close(); conn.close();
+        return obj;
+    }
+
+    public static List<Cart> getAllCart() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart");
+        ResultSet rs = pstmt.executeQuery();
+        List<Cart> list = new ArrayList<>();
+        while (rs.next()) list.add(mapCart(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    // Yolcunun aktif sepetini getirir (yoksa null)
+    public static Cart getActiveCartByPassenger(int passengerId) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart WHERE passenger_id = ? AND status = 'Active' ORDER BY cart_id DESC LIMIT 1");
+        pstmt.setInt(1, passengerId);
+        ResultSet rs = pstmt.executeQuery();
+        Cart obj = null;
+        if (rs.next()) obj = mapCart(rs);
+        rs.close(); pstmt.close(); conn.close();
+        return obj;
+    }
+
+    // Sepet durumunu gunceller: 'Active', 'Completed', 'Abandoned'
+    public static void updateCartStatus(int cartId, String status) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Cart SET status = ? WHERE cart_id = ?");
+        pstmt.setString(1, status);
+        pstmt.setInt(2, cartId);
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    private static Cart mapCart(ResultSet rs) throws SQLException {
+        Cart obj = new Cart();
+        obj.setCartId(rs.getInt("cart_id"));
+        obj.setPassengerId(rs.getInt("passenger_id"));
+        obj.setCreatedDate(rs.getTimestamp("created_date"));
+        obj.setStatus(rs.getString("status"));
+        return obj;
+    }
+}

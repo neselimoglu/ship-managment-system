@@ -10,52 +10,39 @@ public class EmployeeCRUD {
 
     public static void addEmployee(Employee obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Employee (role_id, national_id, first_name, last_name, hire_date, salary) VALUES (?, ?, ?, ?, ?, ?)");
-        pstmt.setInt(1, obj.getRoleId());
-        pstmt.setString(2, obj.getNationalId());
-        pstmt.setString(3, obj.getFirstName());
-        pstmt.setString(4, obj.getLastName());
-        pstmt.setDate(5, obj.getHireDate() != null ? java.sql.Date.valueOf(obj.getHireDate()) : null);
-        pstmt.setBigDecimal(6, obj.getSalary());
-        pstmt.executeUpdate(); 
-        pstmt.close(); 
-        conn.close();
+        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Employee (person_id, role_id, hire_date, salary) VALUES (?, ?, ?, ?)");
+        pstmt.setInt(1, obj.getPersonId());
+        pstmt.setInt(2, obj.getRoleId());
+        pstmt.setDate(3, obj.getHireDate());
+        pstmt.setBigDecimal(4, obj.getSalary());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
     public static void deleteEmployee(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Employee WHERE employee_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Employee WHERE person_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); 
-        pstmt.close(); 
-        conn.close();
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
     public static void updateEmployee(Employee obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Employee SET role_id = ?, national_id = ?, first_name = ?, last_name = ?, hire_date = ?, salary = ? WHERE employee_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Employee SET role_id = ?, hire_date = ?, salary = ? WHERE person_id = ?");
         pstmt.setInt(1, obj.getRoleId());
-        pstmt.setString(2, obj.getNationalId());
-        pstmt.setString(3, obj.getFirstName());
-        pstmt.setString(4, obj.getLastName());
-        pstmt.setDate(5, obj.getHireDate() != null ? java.sql.Date.valueOf(obj.getHireDate()) : null);
-        pstmt.setBigDecimal(6, obj.getSalary());
-        pstmt.setInt(7, obj.getEmployeeId());
-        pstmt.executeUpdate(); 
-        pstmt.close(); 
-        conn.close();
+        pstmt.setDate(2, obj.getHireDate());
+        pstmt.setBigDecimal(3, obj.getSalary());
+        pstmt.setInt(4, obj.getPersonId());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
     public static Employee getEmployeeById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Employee WHERE employee_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Employee WHERE person_id = ?");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         Employee obj = null;
         if (rs.next()) obj = mapEmployee(rs);
-        rs.close(); 
-        pstmt.close(); 
-        conn.close();
+        rs.close(); pstmt.close(); conn.close();
         return obj;
     }
 
@@ -65,21 +52,15 @@ public class EmployeeCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Employee> list = new ArrayList<>();
         while (rs.next()) list.add(mapEmployee(rs));
-        rs.close(); 
-        pstmt.close(); 
-        conn.close();
+        rs.close(); pstmt.close(); conn.close();
         return list;
     }
 
     private static Employee mapEmployee(ResultSet rs) throws SQLException {
         Employee obj = new Employee();
-        obj.setEmployeeId(rs.getInt("employee_id"));
+        obj.setPersonId(rs.getInt("person_id"));
         obj.setRoleId(rs.getInt("role_id"));
-        obj.setNationalId(rs.getString("national_id"));
-        obj.setFirstName(rs.getString("first_name"));
-        obj.setLastName(rs.getString("last_name"));
-        java.sql.Date hireDate = rs.getDate("hire_date");
-        obj.setHireDate(hireDate != null ? hireDate.toLocalDate() : null);
+        obj.setHireDate(rs.getDate("hire_date"));
         obj.setSalary(rs.getBigDecimal("salary"));
         return obj;
     }

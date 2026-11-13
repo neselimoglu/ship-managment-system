@@ -1,0 +1,66 @@
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.PersonPhone;
+
+public class PersonPhoneCRUD {
+
+    public static void addPersonPhone(PersonPhone obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Person_Phone (person_id, phone_number, line_type) VALUES (?, ?, ?)");
+        pstmt.setInt(1, obj.getPersonId());
+        pstmt.setString(2, obj.getPhoneNumber());
+        pstmt.setString(3, obj.getLineType());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void deletePersonPhone(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Person_Phone WHERE person_phone_id = ?");
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static void updatePersonPhone(PersonPhone obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Person_Phone SET person_id = ?, phone_number = ?, line_type = ? WHERE person_phone_id = ?");
+        pstmt.setInt(1, obj.getPersonId());
+        pstmt.setString(2, obj.getPhoneNumber());
+        pstmt.setString(3, obj.getLineType());
+        pstmt.setInt(4, obj.getPersonPhoneId());
+        pstmt.executeUpdate(); pstmt.close(); conn.close();
+    }
+
+    public static PersonPhone getPersonPhoneById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Phone WHERE person_phone_id = ?");
+        pstmt.setInt(1, id);
+        ResultSet rs = pstmt.executeQuery();
+        PersonPhone obj = null;
+        if (rs.next()) obj = mapPersonPhone(rs);
+        rs.close(); pstmt.close(); conn.close();
+        return obj;
+    }
+
+    public static List<PersonPhone> getAllPersonPhone() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Phone");
+        ResultSet rs = pstmt.executeQuery();
+        List<PersonPhone> list = new ArrayList<>();
+        while (rs.next()) list.add(mapPersonPhone(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    private static PersonPhone mapPersonPhone(ResultSet rs) throws SQLException {
+        PersonPhone obj = new PersonPhone();
+        obj.setPersonPhoneId(rs.getInt("person_phone_id"));
+        obj.setPersonId(rs.getInt("person_id"));
+        obj.setPhoneNumber(rs.getString("phone_number"));
+        obj.setLineType(rs.getString("line_type"));
+        return obj;
+    }
+}

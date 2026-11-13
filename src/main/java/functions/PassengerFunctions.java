@@ -50,41 +50,6 @@ public class PassengerFunctions {
             return new ArrayList<>();
         }
     }
-    // Yolcu verilerinin kayit islemi oncesi eksiksiz olup olmadigini dogrular.
-    public boolean validatePassengerData(Passenger passenger) {
-        if (passenger == null) {
-            System.out.println("Error: Passenger data is missing.");
-            return false;
-        }
-        if (passenger.getFirstName() == null || passenger.getFirstName().trim().isEmpty()) {
-            System.out.println("Error: Passenger first name is required.");
-            return false;
-        }
-        if (passenger.getNationalId() == null && passenger.getPassportNumber() == null) {
-            System.out.println("Error: A valid National ID or Passport Number must be provided.");
-            return false;
-        }
-        System.out.println("Success: Passenger data is valid.");
-        return true;
-    }
-
-    // TCKN kullanarak sisteme yolcu girisi (login) yapilmasini simule eder.
-    public boolean loginPassenger(String inputNationalId, List<Passenger> allPassengers) {
-        if (inputNationalId == null || inputNationalId.trim().isEmpty()) {
-            System.out.println("Error: Login requires a valid National ID.");
-            return false;
-        }
-        if (allPassengers == null || allPassengers.isEmpty()) {
-            System.out.println("Warning: System has no registered passengers.");
-            return false;
-        }
-        for (Passenger p : allPassengers) {
-            if (inputNationalId.equals(p.getNationalId())) {
-                System.out.println("Success: Logged in successfully. Welcome, " + p.getFirstName());
-                return true;
-            }
-        }
-        System.out.println("Error: Invalid National ID. Passenger not found.");
-        return false;
-    }
+    
+    // TODO: Add specific business logic and prediction functions below
 }
