@@ -1,10 +1,14 @@
 package database.crud;
 
-import database.DatabaseConnection;
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+
 import classes.VoyageCrew;
+import database.DatabaseConnection;
 
 public class VoyageCrewCRUD {
 
@@ -24,13 +28,36 @@ public class VoyageCrewCRUD {
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
+    public static void unactivateVoyageCrew(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Voyage_Crew SET is_active = FALSE WHERE voyage_crew_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activateVoyageCrew(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Voyage_Crew SET is_active = TRUE WHERE voyage_crew_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updateVoyageCrew(VoyageCrew obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Voyage_Crew SET voyage_id = ?, employee_id = ?, task_details = ? WHERE voyage_crew_id = ?");
-        pstmt.setInt(1, obj.getVoyageId());
-        pstmt.setInt(2, obj.getEmployeeId());
-        pstmt.setString(3, obj.getTaskDetails());
-        pstmt.setInt(4, obj.getVoyageCrewId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Voyage_Crew SET is_active = ?, voyage_id = ?, employee_id = ?, task_details = ? WHERE voyage_crew_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setInt(2, obj.getVoyageId());
+        pstmt.setInt(3, obj.getEmployeeId());
+        pstmt.setString(4, obj.getTaskDetails());
+        pstmt.setInt(5, obj.getVoyageCrewId());
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 

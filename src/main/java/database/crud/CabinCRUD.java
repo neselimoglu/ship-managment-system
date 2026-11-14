@@ -1,10 +1,14 @@
 package database.crud;
 
-import database.DatabaseConnection;
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+
 import classes.Cabin;
+import database.DatabaseConnection;
 
 public class CabinCRUD {
 
@@ -26,14 +30,37 @@ public class CabinCRUD {
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
+    public static void unactivateCabin(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Cabin SET is_active = FALSE WHERE cabin_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activateCabin(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Cabin SET is_active = TRUE WHERE cabin_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updateCabin(Cabin obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Cabin SET ship_id = ?, cabin_type_id = ?, door_number = ?, floor = ?, bed_count = ? WHERE cabin_id = ?");
-        pstmt.setInt(1, obj.getShipId());
-        pstmt.setInt(2, obj.getCabinTypeId());
-        pstmt.setString(3, obj.getDoorNumber());
-        pstmt.setInt(4, obj.getFloor());
-        pstmt.setInt(5, obj.getBedCount());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Cabin SET is_active = ?, ship_id = ?, cabin_type_id = ?, door_number = ?, floor = ?, bed_count = ? WHERE cabin_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setInt(2, obj.getShipId());
+        pstmt.setInt(3, obj.getCabinTypeId());
+        pstmt.setString(4, obj.getDoorNumber());
+        pstmt.setInt(5, obj.getFloor());
+        pstmt.setInt(6, obj.getBedCount());
         pstmt.setInt(6, obj.getCabinId());
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }

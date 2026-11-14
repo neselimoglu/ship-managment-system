@@ -23,11 +23,34 @@ public class VoyageTypeCRUD {
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
+    public static void unactivateVoyageType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Voyage_Type SET is_active = FALSE WHERE voyage_type_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activateVoyageType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Voyage_Type SET is_active = TRUE WHERE voyage_type_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updateVoyageType(VoyageType obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Voyage_Type SET type_name = ? WHERE voyage_type_id = ?");
-        pstmt.setString(1, obj.getTypeName());
-        pstmt.setInt(2, obj.getVoyageTypeId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Voyage_Type SET is_active = ?, type_name = ? WHERE voyage_type_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setString(2, obj.getTypeName());
+        pstmt.setInt(3, obj.getVoyageTypeId());
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 

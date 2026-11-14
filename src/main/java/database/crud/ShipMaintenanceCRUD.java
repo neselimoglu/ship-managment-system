@@ -29,14 +29,37 @@ public class ShipMaintenanceCRUD {
         conn.close();
     }
 
+    public static void unactivateShipMaintenance(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Ship_Maintenance SET is_active = FALSE WHERE ship_maintenance_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activateShipMaintenance(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Ship_Maintenance SET is_active = TRUE WHERE ship_maintenance_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updateShipMaintenance(ShipMaintenance obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Ship_Maintenance SET ship_id = ?, maintenance_date = ?, description = ?, cost = ? WHERE ship_maintenance_id = ?");
-        pstmt.setInt(1, obj.getShipId());
-        pstmt.setDate(2, obj.getMaintenanceDate() != null ? java.sql.Date.valueOf(obj.getMaintenanceDate()) : null);
-        pstmt.setString(3, obj.getDescription());
-        pstmt.setBigDecimal(4, obj.getCost());
-        pstmt.setInt(5, obj.getShipMaintenanceId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Ship_Maintenance SET is_active = ?, ship_id = ?, maintenance_date = ?, description = ?, cost = ? WHERE ship_maintenance_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setInt(2, obj.getShipId());
+        pstmt.setDate(3, obj.getMaintenanceDate() != null ? java.sql.Date.valueOf(obj.getMaintenanceDate()) : null);
+        pstmt.setString(4, obj.getDescription());
+        pstmt.setBigDecimal(5, obj.getCost());
+        pstmt.setInt(6, obj.getShipMaintenanceId());
         pstmt.executeUpdate(); 
         pstmt.close(); 
         conn.close();

@@ -23,12 +23,35 @@ public class TicketTypeCRUD {
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
+    public static void unactivateTicketType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Ticket_Type SET is_active = FALSE WHERE ticket_type_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activateTicketType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Ticket_Type SET is_active = TRUE WHERE ticket_type_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updateTicketType(TicketType obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Ticket_Type SET type_name = ?, price_multiplier = ? WHERE ticket_type_id = ?");
-        pstmt.setString(1, obj.getTypeName());
-        pstmt.setBigDecimal(2, obj.getPriceMultiplier());
-        pstmt.setInt(3, obj.getTicketTypeId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Ticket_Type SET is_active = ?, type_name = ?, price_multiplier = ? WHERE ticket_type_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setString(2, obj.getTypeName());
+        pstmt.setBigDecimal(3, obj.getPriceMultiplier());
+        pstmt.setInt(4, obj.getTicketTypeId());
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 

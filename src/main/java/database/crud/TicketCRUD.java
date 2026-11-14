@@ -34,19 +34,42 @@ public class TicketCRUD {
         conn.close();
     }
 
+    public static void unactivateTicket(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Ticket SET is_active = FALSE WHERE ticket_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activateTicket(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Ticket SET is_active = TRUE WHERE ticket_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updateTicket(Ticket obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Ticket SET voyage_id = ?, passenger_id = ?, cabin_id = ?, ticket_type_id = ?, agency_id = ?, pnr_code = ?, sale_date = ?, ticket_price = ?, status = ? WHERE ticket_id = ?");
-        pstmt.setInt(1, obj.getVoyageId());
-        pstmt.setInt(2, obj.getPassengerId());
-        pstmt.setInt(3, obj.getCabinId());
-        pstmt.setInt(4, obj.getTicketTypeId());
-        pstmt.setObject(5, obj.getAgencyId(), Types.INTEGER);
-        pstmt.setString(6, obj.getPnrCode());
-        pstmt.setTimestamp(7, obj.getSaleDate() != null ? java.sql.Timestamp.valueOf(obj.getSaleDate()) : null);
-        pstmt.setBigDecimal(8, obj.getTicketPrice());
-        pstmt.setString(9, obj.getStatus());
-        pstmt.setInt(10, obj.getTicketId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Ticket SET is_active = ?, voyage_id = ?, passenger_id = ?, cabin_id = ?, ticket_type_id = ?, agency_id = ?, pnr_code = ?, sale_date = ?, ticket_price = ?, status = ? WHERE ticket_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setInt(2, obj.getVoyageId());
+        pstmt.setInt(3, obj.getPassengerId());
+        pstmt.setInt(4, obj.getCabinId());
+        pstmt.setInt(5, obj.getTicketTypeId());
+        pstmt.setObject(6, obj.getAgencyId(), Types.INTEGER);
+        pstmt.setString(7, obj.getPnrCode());
+        pstmt.setTimestamp(8, obj.getSaleDate() != null ? java.sql.Timestamp.valueOf(obj.getSaleDate()) : null);
+        pstmt.setBigDecimal(9, obj.getTicketPrice());
+        pstmt.setString(10, obj.getStatus());
+        pstmt.setInt(11, obj.getTicketId());
         pstmt.executeUpdate(); 
         pstmt.close(); 
         conn.close();

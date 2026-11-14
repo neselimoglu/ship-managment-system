@@ -1,10 +1,14 @@
 package database.crud;
 
-import database.DatabaseConnection;
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+
 import classes.Ship;
+import database.DatabaseConnection;
 
 public class ShipCRUD {
 
@@ -29,13 +33,36 @@ public class ShipCRUD {
         conn.close();
     }
 
+    public static void unactivateShip(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Ship SET is_active = FALSE WHERE ship_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activateShip(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Ship SET is_active = TRUE WHERE ship_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updateShip(Ship obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Ship SET ship_model_id = ?, ship_name = ?, registry_number = ?, is_active = ? WHERE ship_id = ?");
-        pstmt.setInt(1, obj.getShipModelId());
-        pstmt.setString(2, obj.getShipName());
-        pstmt.setString(3, obj.getRegistryNumber());
-        pstmt.setBoolean(4, obj.getIsActive());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Ship SET is_active = ?, ship_model_id = ?, ship_name = ?, registry_number = ? WHERE ship_id = ?");
+        
+        pstmt.setBoolean(1, obj.getIsActive());
+        pstmt.setInt(2, obj.getShipModelId());
+        pstmt.setString(3, obj.getShipName());
+        pstmt.setString(4, obj.getRegistryNumber());
         pstmt.setInt(5, obj.getShipId());
         pstmt.executeUpdate(); 
         pstmt.close(); 

@@ -23,12 +23,35 @@ public class RoleCRUD {
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
+    public static void unactivateRole(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Role SET is_active = FALSE WHERE role_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activateRole(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Role SET is_active = TRUE WHERE role_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updateRole(Role obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Role SET role_name = ?, department = ? WHERE role_id = ?");
-        pstmt.setString(1, obj.getRoleName());
-        pstmt.setString(2, obj.getDepartment());
-        pstmt.setInt(3, obj.getRoleId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Role SET is_active = ?, role_name = ?, department = ? WHERE role_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setString(2, obj.getRoleName());
+        pstmt.setString(3, obj.getDepartment());
+        pstmt.setInt(4, obj.getRoleId());
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 

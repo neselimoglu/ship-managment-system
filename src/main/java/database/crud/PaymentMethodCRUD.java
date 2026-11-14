@@ -26,11 +26,34 @@ public class PaymentMethodCRUD {
         conn.close();
     }
 
+        public static void unactivatePaymentMethod(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Payment_Method SET is_active = FALSE WHERE payment_method_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activatePaymentMethod(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Payment_Method SET is_active = TRUE WHERE payment_method_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updatePaymentMethod(PaymentMethod obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Payment_Method SET method_name = ? WHERE payment_method_id = ?");
-        pstmt.setString(1, obj.getMethodName());
-        pstmt.setInt(2, obj.getPaymentMethodId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Payment_Method SET is_active = ?, method_name = ? WHERE payment_method_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setString(2, obj.getMethodName());
+        pstmt.setInt(3, obj.getPaymentMethodId());
         pstmt.executeUpdate(); 
         pstmt.close(); 
         conn.close();
