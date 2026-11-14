@@ -8,12 +8,15 @@ public class TicketType {
     private String typeName;
     private BigDecimal priceMultiplier;
 
+    private boolean isActive = true;
+
     public TicketType() {}
 
-    public TicketType(Integer ticketTypeId, String typeName, BigDecimal priceMultiplier) {
+    public TicketType(Integer ticketTypeId, String typeName, BigDecimal priceMultiplier, boolean isActive) {
         this.ticketTypeId = ticketTypeId;
         this.typeName = typeName;
         this.priceMultiplier = priceMultiplier;
+        this.isActive = isActive;
     }
 
     public Integer getTicketTypeId() {
@@ -38,6 +41,15 @@ public class TicketType {
 
     public void setPriceMultiplier(BigDecimal priceMultiplier) {
         this.priceMultiplier = priceMultiplier;
+    }
+
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
     }
 
 }

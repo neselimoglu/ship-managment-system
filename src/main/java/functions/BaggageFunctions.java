@@ -25,6 +25,22 @@ public class BaggageFunctions {
         }
     }
 
+    public void unactivateBaggage(int id) {
+        try {
+            BaggageCRUD.unactivateBaggage(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activateBaggage(int id) {
+        try {
+            BaggageCRUD.activateBaggage(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updateBaggage(Baggage obj) {
         try {
             BaggageCRUD.updateBaggage(obj);

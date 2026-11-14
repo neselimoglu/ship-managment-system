@@ -7,6 +7,8 @@ public class Employee {
     private java.sql.Date hireDate;
     private java.math.BigDecimal salary;
 
+    private boolean isActive = true;
+
     public Employee() {
     }
 
@@ -41,4 +43,13 @@ public class Employee {
     public void setSalary(java.math.BigDecimal v) {
         this.salary = v;
     }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
 }

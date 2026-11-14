@@ -8,6 +8,8 @@ public class PersonAddress {
     private String fullAddress;
     private String postalCode;
 
+    private boolean isActive = true;
+
     public PersonAddress() {
     }
 
@@ -50,4 +52,13 @@ public class PersonAddress {
     public void setPostalCode(String v) {
         this.postalCode = v;
     }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
 }

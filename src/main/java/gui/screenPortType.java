@@ -321,7 +321,6 @@ public class screenPortType extends javax.swing.JFrame {
         return;
     }
 
-    // Kapasite metni boşsa varsayılan olarak 0 al, doluysa sayıya çevir
     int capacity = 0;
     if (!capText.isEmpty()) {
         capacity = Integer.parseInt(capText);
@@ -414,14 +413,14 @@ public class screenPortType extends javax.swing.JFrame {
             newPort.setPortName(portText);
             newPort.setPortTypeId(targetType.getPortTypeId());
             newPort.setCountryId(countryId);
-            newPort.setCapacity(capacity); // Kapasite Eklendi
+            newPort.setCapacity(capacity); 
             
             portF.addPort(newPort);
             
             loadPortAndPortTypeTables();
             txtPortType.setText("");
             txtPort.setText("");
-            txtCapacity.setText(""); // Kapasiteyi temizle
+            txtCapacity.setText(""); 
             comboCountry.setSelectedIndex(-1);
             javax.swing.JOptionPane.showMessageDialog(this, "Port added successfully!");
         }
@@ -505,13 +504,13 @@ public class screenPortType extends javax.swing.JFrame {
             updatedPort.setPortName(newPortName);
             updatedPort.setPortTypeId(targetType.getPortTypeId());
             updatedPort.setCountryId(countryId);
-            updatedPort.setCapacity(capacity); // Kapasite Eklendi
+            updatedPort.setCapacity(capacity); 
 
             portF.updatePort(updatedPort);
             loadPortAndPortTypeTables();
             txtPort.setText("");
             txtPortType.setText("");
-            txtCapacity.setText(""); // Kapasite temizleme
+            txtCapacity.setText(""); 
             comboCountry.setSelectedIndex(-1);
             lastSelectedTable = null;
             tablePortType.clearSelection();
@@ -739,7 +738,7 @@ public class screenPortType extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        /* Ekranın görünümünü (Look and Feel) işletim sistemine uydurur */
+        
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {
@@ -751,7 +750,6 @@ public class screenPortType extends javax.swing.JFrame {
             java.util.logging.Logger.getLogger(screenPortType.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
 
-        /* Ekranı oluşturur ve görünür yapar */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
                 new screenPortType().setVisible(true);

@@ -24,13 +24,36 @@ public class PersonPhoneCRUD {
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
+    public static void unactivatePersonPhone(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Person_Phone SET is_active = FALSE WHERE person_phone_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activatePersonPhone(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Person_Phone SET is_active = TRUE WHERE person_phone_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updatePersonPhone(PersonPhone obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Person_Phone SET person_id = ?, phone_number = ?, line_type = ? WHERE person_phone_id = ?");
-        pstmt.setInt(1, obj.getPersonId());
-        pstmt.setString(2, obj.getPhoneNumber());
-        pstmt.setString(3, obj.getLineType());
-        pstmt.setInt(4, obj.getPersonPhoneId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Person_Phone SET is_active = ?, person_id = ?, phone_number = ?, line_type = ? WHERE person_phone_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setInt(2, obj.getPersonId());
+        pstmt.setString(3, obj.getPhoneNumber());
+        pstmt.setString(4, obj.getLineType());
+        pstmt.setInt(5, obj.getPersonPhoneId());
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
@@ -61,6 +84,7 @@ public class PersonPhoneCRUD {
         obj.setPersonId(rs.getInt("person_id"));
         obj.setPhoneNumber(rs.getString("phone_number"));
         obj.setLineType(rs.getString("line_type"));
+        obj.setIsActive(rs.getBoolean("is_active"));
         return obj;
     }
 }

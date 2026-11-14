@@ -22,11 +22,34 @@ public class PortTypeCRUD {
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
+    public static void unactivatePortType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Port_Type SET is_active = FALSE WHERE port_type_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activatePortType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Port_Type SET is_active = TRUE WHERE port_type_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updatePortType(PortType obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Port_Type SET type_name = ? WHERE port_type_id = ?");
-        pstmt.setString(1, obj.getTypeName());
-        pstmt.setInt(2, obj.getPortTypeId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Port_Type SET is_active = ?, type_name = ? WHERE port_type_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setString(2, obj.getTypeName());
+        pstmt.setInt(3, obj.getPortTypeId());
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
@@ -55,6 +78,7 @@ public class PortTypeCRUD {
         PortType obj = new PortType();
         obj.setPortTypeId(rs.getInt("port_type_id"));
         obj.setTypeName(rs.getString("type_name"));
+        obj.setIsActive(rs.getBoolean("is_active"));
         return obj;
     }
 }

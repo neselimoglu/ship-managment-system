@@ -9,15 +9,18 @@ public class Cabin {
     private Integer floor;
     private Integer bedCount;
 
+    private boolean isActive = true;
+
     public Cabin() {}
 
-    public Cabin(Integer cabinId, Integer shipId, Integer cabinTypeId, String doorNumber, Integer floor, Integer bedCount) {
+    public Cabin(Integer cabinId, Integer shipId, Integer cabinTypeId, String doorNumber, Integer floor, Integer bedCount, boolean isActive) {
         this.cabinId = cabinId;
         this.shipId = shipId;
         this.cabinTypeId = cabinTypeId;
         this.doorNumber = doorNumber;
         this.floor = floor;
         this.bedCount = bedCount;
+        this.isActive = isActive;
     }
 
     public Integer getCabinId() {
@@ -66,6 +69,15 @@ public class Cabin {
 
     public void setBedCount(Integer bedCount) {
         this.bedCount = bedCount;
+    }
+
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
     }
 
 }

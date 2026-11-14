@@ -28,13 +28,36 @@ public class BaggageCRUD {
         conn.close();
     }
 
+        public static void unactivateBaggage(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Baggage SET is_active = FALSE WHERE baggage_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activateBaggage(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Baggage SET is_active = TRUE WHERE baggage_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updateBaggage(Baggage obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Baggage SET ticket_id = ?, weight_kg = ?, is_delivered = ? WHERE baggage_id = ?");
-        pstmt.setInt(1, obj.getTicketId());
-        pstmt.setBigDecimal(2, obj.getWeightKg());
-        pstmt.setBoolean(3, obj.getIsDelivered()); 
-        pstmt.setInt(4, obj.getBaggageId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Baggage SET is_active = ?, ticket_id = ?, weight_kg = ?, is_delivered = ? WHERE baggage_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setInt(2, obj.getTicketId());
+        pstmt.setBigDecimal(3, obj.getWeightKg());
+        pstmt.setBoolean(4, obj.getIsDelivered());
+        pstmt.setInt(5, obj.getBaggageId());
         pstmt.executeUpdate(); 
         pstmt.close(); 
         conn.close();
@@ -71,6 +94,7 @@ public class BaggageCRUD {
         obj.setTicketId(rs.getInt("ticket_id"));
         obj.setWeightKg(rs.getBigDecimal("weight_kg"));
         obj.setIsDelivered(rs.getBoolean("is_delivered"));
+        obj.setIsActive(rs.getBoolean("is_active"));
         return obj;
     }
 }

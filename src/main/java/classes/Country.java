@@ -6,12 +6,15 @@ public class Country {
     private Integer regionId;
     private String countryName;
 
+    private boolean isActive = true;
+
     public Country() {}
 
-    public Country(Integer countryId, Integer regionId, String countryName) {
+    public Country(Integer countryId, Integer regionId, String countryName, boolean isActive) {
         this.countryId = countryId;
         this.regionId = regionId;
         this.countryName = countryName;
+        this.isActive = isActive;
     }
 
     public Integer getCountryId() {
@@ -36,6 +39,15 @@ public class Country {
 
     public void setCountryName(String countryName) {
         this.countryName = countryName;
+    }
+
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
     }
 
 }

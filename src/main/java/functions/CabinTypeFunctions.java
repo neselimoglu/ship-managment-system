@@ -25,6 +25,22 @@ public class CabinTypeFunctions {
         }
     }
 
+    public void unactivateCabinType(int id) {
+        try {
+            CabinTypeCRUD.unactivateCabinType(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activateCabinType(int id) {
+        try {
+            CabinTypeCRUD.activateCabinType(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updateCabinType(CabinType obj) {
         try {
             CabinTypeCRUD.updateCabinType(obj);

@@ -25,6 +25,22 @@ public class AgencyFunctions {
         }
     }
 
+    public void unactivateAgency(int id) {
+        try {
+            AgencyCRUD.unactivateAgency(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activateAgency(int id) {
+        try {
+            AgencyCRUD.activateAgency(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updateAgency(Agency obj) {
         try {
             AgencyCRUD.updateAgency(obj);

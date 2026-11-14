@@ -31,18 +31,41 @@ public class PersonCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
+    
+    public static void unactivatePerson(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Person SET is_active = FALSE WHERE person_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activatePerson(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Person SET is_active = TRUE WHERE person_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
 
     public static void updatePerson(Person obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Person SET nationality_id = ?, national_id = ?, passport_number = ?, first_name = ?, last_name = ?, gender = ?, birth_date = ? WHERE person_id = ?");
-        pstmt.setInt(1, obj.getNationalityId());
-        pstmt.setString(2, obj.getNationalId());
-        pstmt.setString(3, obj.getPassportNumber());
-        pstmt.setString(4, obj.getFirstName());
-        pstmt.setString(5, obj.getLastName());
-        pstmt.setString(6, obj.getGender());
-        pstmt.setDate(7, obj.getBirthDate());
-        pstmt.setInt(8, obj.getPersonId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Person SET is_active = ?, nationality_id = ?, national_id = ?, passport_number = ?, first_name = ?, last_name = ?, gender = ?, birth_date = ? WHERE person_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setInt(2, obj.getNationalityId());
+        pstmt.setString(3, obj.getNationalId());
+        pstmt.setString(4, obj.getPassportNumber());
+        pstmt.setString(5, obj.getFirstName());
+        pstmt.setString(6, obj.getLastName());
+        pstmt.setString(7, obj.getGender());
+        pstmt.setDate(8, obj.getBirthDate());
+        pstmt.setInt(9, obj.getPersonId());
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
@@ -77,6 +100,7 @@ public class PersonCRUD {
         obj.setLastName(rs.getString("last_name"));
         obj.setGender(rs.getString("gender"));
         obj.setBirthDate(rs.getDate("birth_date"));
+        obj.setIsActive(rs.getBoolean("is_active"));
         return obj;
     }
 }

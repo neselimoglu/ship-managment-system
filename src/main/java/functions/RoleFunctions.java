@@ -25,6 +25,22 @@ public class RoleFunctions {
         }
     }
 
+    public void unactivateRole(int id) {
+        try {
+            RoleCRUD.unactivateRole(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activateRole(int id) {
+        try {
+            RoleCRUD.activateRole(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updateRole(Role obj) {
         try {
             RoleCRUD.updateRole(obj);

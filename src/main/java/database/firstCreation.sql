@@ -3,11 +3,13 @@ CREATE DATABASE CruiseManagement;
 USE CruiseManagement;
 
 CREATE TABLE Region (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     region_id INT AUTO_INCREMENT PRIMARY KEY,
     region_name VARCHAR(100) NOT NULL UNIQUE
 );
 
 CREATE TABLE Country (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     country_id INT AUTO_INCREMENT PRIMARY KEY,
     region_id INT NOT NULL,
     country_name VARCHAR(100) NOT NULL UNIQUE,
@@ -15,11 +17,13 @@ CREATE TABLE Country (
 );
 
 CREATE TABLE Port_Type (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     port_type_id INT AUTO_INCREMENT PRIMARY KEY,
     type_name VARCHAR(100) NOT NULL UNIQUE
 );
 
 CREATE TABLE Port (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     port_id INT AUTO_INCREMENT PRIMARY KEY,
     country_id INT NOT NULL,
     port_type_id INT NOT NULL,
@@ -30,6 +34,7 @@ CREATE TABLE Port (
 );
 
 CREATE TABLE Ship_Model (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     ship_model_id INT AUTO_INCREMENT PRIMARY KEY,
     model_name VARCHAR(255) NOT NULL UNIQUE,
     production_year INT NOT NULL,
@@ -38,21 +43,23 @@ CREATE TABLE Ship_Model (
 );
 
 CREATE TABLE Cabin_Type (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     cabin_type_id INT AUTO_INCREMENT PRIMARY KEY,
     type_name VARCHAR(100) NOT NULL UNIQUE,
     base_price DECIMAL(10,2) NOT NULL
 );
 
 CREATE TABLE Ship (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     ship_id INT AUTO_INCREMENT PRIMARY KEY,
     ship_model_id INT NOT NULL,
     ship_name VARCHAR(255) NOT NULL,
     registry_number VARCHAR(100) NOT NULL UNIQUE,
-    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     FOREIGN KEY (ship_model_id) REFERENCES Ship_Model(ship_model_id)
 );
 
 CREATE TABLE Ship_Maintenance (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     ship_maintenance_id INT AUTO_INCREMENT PRIMARY KEY,
     ship_id INT NOT NULL,
     maintenance_date DATE NOT NULL,
@@ -62,6 +69,7 @@ CREATE TABLE Ship_Maintenance (
 );
 
 CREATE TABLE Cabin (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     cabin_id INT AUTO_INCREMENT PRIMARY KEY,
     ship_id INT NOT NULL,
     cabin_type_id INT NOT NULL,
@@ -74,12 +82,14 @@ CREATE TABLE Cabin (
 );
 
 CREATE TABLE Role (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     role_id INT AUTO_INCREMENT PRIMARY KEY,
     role_name VARCHAR(100) NOT NULL UNIQUE,
     department VARCHAR(100) NOT NULL
 );
 
 CREATE TABLE Person (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     person_id INT AUTO_INCREMENT PRIMARY KEY,
     nationality_id INT NOT NULL,
     national_id VARCHAR(50) UNIQUE,
@@ -92,6 +102,7 @@ CREATE TABLE Person (
 );
 
 CREATE TABLE Person_Phone (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     person_phone_id INT AUTO_INCREMENT PRIMARY KEY,
     person_id INT NOT NULL,
     phone_number VARCHAR(20) NOT NULL UNIQUE,
@@ -100,6 +111,7 @@ CREATE TABLE Person_Phone (
 );
 
 CREATE TABLE Person_Address (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     person_address_id INT AUTO_INCREMENT PRIMARY KEY,
     person_id INT NOT NULL,
     country_id INT NOT NULL,
@@ -111,6 +123,7 @@ CREATE TABLE Person_Address (
 
 -- Alt tablolar (1:1): person_id hem PRIMARY KEY hem FOREIGN KEY
 CREATE TABLE Employee (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     person_id INT PRIMARY KEY,
     role_id INT NOT NULL,
     hire_date DATE NOT NULL,
@@ -120,12 +133,14 @@ CREATE TABLE Employee (
 );
 
 CREATE TABLE Passenger_Type (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     passenger_type_id INT AUTO_INCREMENT PRIMARY KEY,
     type_name VARCHAR(100) NOT NULL UNIQUE,
     discount_rate DECIMAL(5,2) NOT NULL
 );
 
 CREATE TABLE Passenger (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     person_id INT PRIMARY KEY,
     passenger_type_id INT NOT NULL,
     FOREIGN KEY (person_id) REFERENCES Person(person_id) ON DELETE CASCADE,
@@ -133,22 +148,26 @@ CREATE TABLE Passenger (
 );
 
 CREATE TABLE Admin (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     person_id INT PRIMARY KEY,
     admin_level VARCHAR(50) NOT NULL DEFAULT 'Standard',
     FOREIGN KEY (person_id) REFERENCES Person(person_id) ON DELETE CASCADE
 );
 
 CREATE TABLE Voyage_Type (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     voyage_type_id INT AUTO_INCREMENT PRIMARY KEY,
     type_name VARCHAR(100) NOT NULL UNIQUE
 );
 
 CREATE TABLE Route (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     route_id INT AUTO_INCREMENT PRIMARY KEY,
     route_name VARCHAR(255) NOT NULL UNIQUE
 );
 
 CREATE TABLE Route_Stop (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     route_stop_id INT AUTO_INCREMENT PRIMARY KEY,
     route_id INT NOT NULL,
     port_id INT NOT NULL,
@@ -159,6 +178,7 @@ CREATE TABLE Route_Stop (
 );
 
 CREATE TABLE Voyage (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     voyage_id INT AUTO_INCREMENT PRIMARY KEY,
     voyage_type_id INT NOT NULL,
     route_id INT NOT NULL,
@@ -172,6 +192,7 @@ CREATE TABLE Voyage (
 );
 
 CREATE TABLE Voyage_Stop (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     voyage_stop_id INT AUTO_INCREMENT PRIMARY KEY,
     voyage_id INT NOT NULL,
     route_stop_id INT NOT NULL,
@@ -183,6 +204,7 @@ CREATE TABLE Voyage_Stop (
 );
 
 CREATE TABLE Voyage_Crew (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     voyage_crew_id INT AUTO_INCREMENT PRIMARY KEY,
     voyage_id INT NOT NULL,
     employee_id INT NOT NULL,
@@ -193,12 +215,14 @@ CREATE TABLE Voyage_Crew (
 );
 
 CREATE TABLE Ticket_Type (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     ticket_type_id INT AUTO_INCREMENT PRIMARY KEY,
     type_name VARCHAR(100) NOT NULL UNIQUE,
     price_multiplier DECIMAL(5,2) NOT NULL
 );
 
 CREATE TABLE Agency (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     agency_id INT AUTO_INCREMENT PRIMARY KEY,
     agency_name VARCHAR(255) NOT NULL UNIQUE,
     contact_person VARCHAR(255) NOT NULL,
@@ -206,6 +230,7 @@ CREATE TABLE Agency (
 );
 
 CREATE TABLE Ticket (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     ticket_id INT AUTO_INCREMENT PRIMARY KEY,
     voyage_id INT NOT NULL,
     passenger_id INT NOT NULL,
@@ -224,6 +249,7 @@ CREATE TABLE Ticket (
 );
 
 CREATE TABLE Baggage (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     baggage_id INT AUTO_INCREMENT PRIMARY KEY,
     ticket_id INT NOT NULL,
     weight_kg DECIMAL(5,2) NOT NULL,
@@ -232,11 +258,13 @@ CREATE TABLE Baggage (
 );
 
 CREATE TABLE Payment_Method (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     payment_method_id INT AUTO_INCREMENT PRIMARY KEY,
     method_name VARCHAR(100) NOT NULL UNIQUE
 );
 
 CREATE TABLE Invoice (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     invoice_id INT AUTO_INCREMENT PRIMARY KEY,
     ticket_id INT NOT NULL UNIQUE,
     invoice_number VARCHAR(50) NOT NULL UNIQUE,
@@ -246,6 +274,7 @@ CREATE TABLE Invoice (
 );
 
 CREATE TABLE Payment (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     payment_id INT AUTO_INCREMENT PRIMARY KEY,
     invoice_id INT NOT NULL,
     payment_method_id INT NOT NULL,
@@ -258,6 +287,7 @@ CREATE TABLE Payment (
 
 -- ===================== Sepet (Cart) =====================
 CREATE TABLE Cart (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     cart_id INT AUTO_INCREMENT PRIMARY KEY,
     passenger_id INT NOT NULL,
     created_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -266,6 +296,7 @@ CREATE TABLE Cart (
 );
 
 CREATE TABLE Cart_Item (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
     cart_item_id INT AUTO_INCREMENT PRIMARY KEY,
     cart_id INT NOT NULL,
     voyage_id INT NOT NULL,

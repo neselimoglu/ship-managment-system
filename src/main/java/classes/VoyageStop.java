@@ -10,14 +10,17 @@ public class VoyageStop {
     private LocalDateTime arrivalTime;
     private LocalDateTime departureTime;
 
+    private boolean isActive = true;
+
     public VoyageStop() {}
 
-    public VoyageStop(Integer voyageStopId, Integer voyageId, Integer routeStopId, LocalDateTime arrivalTime, LocalDateTime departureTime) {
+    public VoyageStop(Integer voyageStopId, Integer voyageId, Integer routeStopId, LocalDateTime arrivalTime, LocalDateTime departureTime, boolean isActive) {
         this.voyageStopId = voyageStopId;
         this.voyageId = voyageId;
         this.routeStopId = routeStopId;
         this.arrivalTime = arrivalTime;
         this.departureTime = departureTime;
+        this.isActive = isActive;
     }
 
     public Integer getVoyageStopId() {
@@ -58,6 +61,15 @@ public class VoyageStop {
 
     public void setDepartureTime(LocalDateTime departureTime) {
         this.departureTime = departureTime;
+    }
+
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
     }
 
 }

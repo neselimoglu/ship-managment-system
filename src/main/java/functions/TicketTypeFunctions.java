@@ -25,6 +25,22 @@ public class TicketTypeFunctions {
         }
     }
 
+    public void unactivateTicketType(int id) {
+        try {
+            TicketTypeCRUD.unactivateTicketType(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activateTicketType(int id) {
+        try {
+            TicketTypeCRUD.activateTicketType(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updateTicketType(TicketType obj) {
         try {
             TicketTypeCRUD.updateTicketType(obj);

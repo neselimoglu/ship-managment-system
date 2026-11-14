@@ -25,6 +25,22 @@ public class RouteFunctions {
         }
     }
 
+    public void unactivateRoute(int id) {
+        try {
+            RouteCRUD.unactivateRoute(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activateRoute(int id) {
+        try {
+            RouteCRUD.activateRoute(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updateRoute(Route obj) {
         try {
             RouteCRUD.updateRoute(obj);

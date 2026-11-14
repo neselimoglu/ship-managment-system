@@ -25,13 +25,36 @@ public class RouteStopCRUD {
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
+    public static void unactivateRouteStop(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Route_Stop SET is_active = FALSE WHERE route_stop_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activateRouteStop(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Route_Stop SET is_active = TRUE WHERE route_stop_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updateRouteStop(RouteStop obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Route_Stop SET route_id = ?, port_id = ?, stop_order = ? WHERE route_stop_id = ?");
-        pstmt.setInt(1, obj.getRouteId());
-        pstmt.setInt(2, obj.getPortId());
-        pstmt.setInt(3, obj.getStopOrder());
-        pstmt.setInt(4, obj.getRouteStopId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Route_Stop SET is_active = ?, route_id = ?, port_id = ?, stop_order = ? WHERE route_stop_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setInt(2, obj.getRouteId());
+        pstmt.setInt(3, obj.getPortId());
+        pstmt.setInt(4, obj.getStopOrder());
+        pstmt.setInt(5, obj.getRouteStopId());
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
@@ -62,6 +85,7 @@ public class RouteStopCRUD {
         obj.setRouteId(rs.getInt("route_id"));
         obj.setPortId(rs.getInt("port_id"));
         obj.setStopOrder(rs.getInt("stop_order"));
+        obj.setIsActive(rs.getBoolean("is_active"));
         return obj;
     }
 }

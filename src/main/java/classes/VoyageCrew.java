@@ -7,13 +7,16 @@ public class VoyageCrew {
     private Integer employeeId;
     private String taskDetails;
 
+    private boolean isActive = true;
+
     public VoyageCrew() {}
 
-    public VoyageCrew(Integer voyageCrewId, Integer voyageId, Integer employeeId, String taskDetails) {
+    public VoyageCrew(Integer voyageCrewId, Integer voyageId, Integer employeeId, String taskDetails, boolean isActive) {
         this.voyageCrewId = voyageCrewId;
         this.voyageId = voyageId;
         this.employeeId = employeeId;
         this.taskDetails = taskDetails;
+        this.isActive = isActive;
     }
 
     public Integer getVoyageCrewId() {
@@ -46,6 +49,15 @@ public class VoyageCrew {
 
     public void setTaskDetails(String taskDetails) {
         this.taskDetails = taskDetails;
+    }
+
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
     }
 
 }

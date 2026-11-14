@@ -26,14 +26,37 @@ public class ShipModelCRUD {
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
+    public static void unactivateShipModel(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Ship_Model SET is_active = FALSE WHERE ship_model_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activateShipModel(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Ship_Model SET is_active = TRUE WHERE ship_model_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updateShipModel(ShipModel obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Ship_Model SET model_name = ?, production_year = ?, max_passenger = ?, max_crew = ? WHERE ship_model_id = ?");
-        pstmt.setString(1, obj.getModelName());
-        pstmt.setInt(2, obj.getProductionYear());
-        pstmt.setInt(3, obj.getMaxPassenger());
-        pstmt.setInt(4, obj.getMaxCrew());
-        pstmt.setInt(5, obj.getShipModelId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Ship_Model SET is_active = ?, model_name = ?, production_year = ?, max_passenger = ?, max_crew = ? WHERE ship_model_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setString(2, obj.getModelName());
+        pstmt.setInt(3, obj.getProductionYear());
+        pstmt.setInt(4, obj.getMaxPassenger());
+        pstmt.setInt(5, obj.getMaxCrew());
+        pstmt.setInt(6, obj.getShipModelId());
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
@@ -65,6 +88,7 @@ public class ShipModelCRUD {
         obj.setProductionYear(rs.getInt("production_year"));
         obj.setMaxPassenger(rs.getInt("max_passenger"));
         obj.setMaxCrew(rs.getInt("max_crew"));
+        obj.setIsActive(rs.getBoolean("is_active"));
         return obj;
     }
 }

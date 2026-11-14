@@ -25,6 +25,22 @@ public class InvoiceFunctions {
         }
     }
 
+    public void unactivateInvoice(int id) {
+        try {
+            InvoiceCRUD.unactivateInvoice(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activateInvoice(int id) {
+        try {
+            InvoiceCRUD.activateInvoice(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updateInvoice(Invoice obj) {
         try {
             InvoiceCRUD.updateInvoice(obj);

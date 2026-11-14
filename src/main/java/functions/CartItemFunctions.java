@@ -25,6 +25,22 @@ public class CartItemFunctions {
         }
     }
 
+    public void unactivateCartItem(int id) {
+        try {
+            CartItemCRUD.unactivateCartItem(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activateCartItem(int id) {
+        try {
+            CartItemCRUD.activateCartItem(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updateCartItem(CartItem obj) {
         try {
             CartItemCRUD.updateCartItem(obj);

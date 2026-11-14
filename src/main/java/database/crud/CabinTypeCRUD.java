@@ -23,12 +23,35 @@ public class CabinTypeCRUD {
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
+    public static void unactivateCabinType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Cabin_Type SET is_active = FALSE WHERE cabin_type_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activateCabinType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Cabin_Type SET is_active = TRUE WHERE cabin_type_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updateCabinType(CabinType obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Cabin_Type SET type_name = ?, base_price = ? WHERE cabin_type_id = ?");
-        pstmt.setString(1, obj.getTypeName());
-        pstmt.setBigDecimal(2, obj.getBasePrice());
-        pstmt.setInt(3, obj.getCabinTypeId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Cabin_Type SET is_active = ?, type_name = ?, base_price = ? WHERE cabin_type_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setString(2, obj.getTypeName());
+        pstmt.setBigDecimal(3, obj.getBasePrice());
+        pstmt.setInt(4, obj.getCabinTypeId());
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
@@ -58,6 +81,7 @@ public class CabinTypeCRUD {
         obj.setCabinTypeId(rs.getInt("cabin_type_id"));
         obj.setTypeName(rs.getString("type_name"));
         obj.setBasePrice(rs.getBigDecimal("base_price"));
+        obj.setIsActive(rs.getBoolean("is_active"));
         return obj;
     }
 }

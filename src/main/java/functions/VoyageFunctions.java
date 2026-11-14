@@ -25,6 +25,22 @@ public class VoyageFunctions {
         }
     }
 
+    public void unactivateVoyage(int id) {
+        try {
+            VoyageCRUD.unactivateVoyage(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activateVoyage(int id) {
+        try {
+            VoyageCRUD.activateVoyage(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updateVoyage(Voyage obj) {
         try {
             VoyageCRUD.updateVoyage(obj);

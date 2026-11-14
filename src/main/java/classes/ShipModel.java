@@ -8,14 +8,17 @@ public class ShipModel {
     private Integer maxPassenger;
     private Integer maxCrew;
 
+    private boolean isActive = true;
+
     public ShipModel() {}
 
-    public ShipModel(Integer shipModelId, String modelName, Integer productionYear, Integer maxPassenger, Integer maxCrew) {
+    public ShipModel(Integer shipModelId, String modelName, Integer productionYear, Integer maxPassenger, Integer maxCrew, boolean isActive) {
         this.shipModelId = shipModelId;
         this.modelName = modelName;
         this.productionYear = productionYear;
         this.maxPassenger = maxPassenger;
         this.maxCrew = maxCrew;
+        this.isActive = isActive;
     }
 
     public Integer getShipModelId() {
@@ -56,6 +59,15 @@ public class ShipModel {
 
     public void setMaxCrew(Integer maxCrew) {
         this.maxCrew = maxCrew;
+    }
+
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
     }
 
 }

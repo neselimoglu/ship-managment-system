@@ -25,6 +25,22 @@ public class PassengerFunctions {
         }
     }
 
+    public void unactivatePassenger(int id) {
+        try {
+            PassengerCRUD.unactivatePassenger(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activatePassenger(int id) {
+        try {
+            PassengerCRUD.activatePassenger(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updatePassenger(Passenger obj) {
         try {
             PassengerCRUD.updatePassenger(obj);

@@ -25,6 +25,22 @@ public class EmployeeFunctions {
         }
     }
 
+    public void unactivateEmployee(int id) {
+        try {
+            EmployeeCRUD.unactivateEmployee(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activateEmployee(int id) {
+        try {
+            EmployeeCRUD.activateEmployee(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updateEmployee(Employee obj) {
         try {
             EmployeeCRUD.updateEmployee(obj);

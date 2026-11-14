@@ -7,6 +7,8 @@ public class Cart {
     private java.sql.Timestamp createdDate;
     private String status = "Active";
 
+    private boolean isActive = true;
+
     public Cart() {
     }
 
@@ -41,4 +43,13 @@ public class Cart {
     public void setStatus(String v) {
         this.status = v;
     }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
 }

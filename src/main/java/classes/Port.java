@@ -8,14 +8,17 @@ public class Port {
     private String portName;
     private Integer capacity;
 
+    private boolean isActive = true;
+
     public Port() {}
 
-    public Port(Integer portId, Integer countryId, Integer portTypeId, String portName, Integer capacity) {
+    public Port(Integer portId, Integer countryId, Integer portTypeId, String portName, Integer capacity, boolean isActive) {
         this.portId = portId;
         this.countryId = countryId;
         this.portTypeId = portTypeId;
         this.portName = portName;
         this.capacity = capacity;
+        this.isActive = isActive;
     }
 
     public Integer getPortId() {
@@ -56,6 +59,15 @@ public class Port {
 
     public void setCapacity(Integer capacity) {
         this.capacity = capacity;
+    }
+
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
     }
 
 }

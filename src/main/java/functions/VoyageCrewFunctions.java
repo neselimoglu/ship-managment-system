@@ -25,6 +25,22 @@ public class VoyageCrewFunctions {
         }
     }
 
+    public void unactivateVoyageCrew(int id) {
+        try {
+            VoyageCrewCRUD.unactivateVoyageCrew(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activateVoyageCrew(int id) {
+        try {
+            VoyageCrewCRUD.activateVoyageCrew(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updateVoyageCrew(VoyageCrew obj) {
         try {
             VoyageCrewCRUD.updateVoyageCrew(obj);

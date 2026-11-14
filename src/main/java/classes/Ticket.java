@@ -16,9 +16,11 @@ public class Ticket {
     private BigDecimal ticketPrice;
     private String status;
 
+    private boolean isActive = true;
+
     public Ticket() {}
 
-    public Ticket(Integer ticketId, Integer voyageId, Integer passengerId, Integer cabinId, Integer ticketTypeId, Integer agencyId, String pnrCode, LocalDateTime saleDate, BigDecimal ticketPrice, String status) {
+    public Ticket(Integer ticketId, Integer voyageId, Integer passengerId, Integer cabinId, Integer ticketTypeId, Integer agencyId, String pnrCode, LocalDateTime saleDate, BigDecimal ticketPrice, String status, boolean isActive) {
         this.ticketId = ticketId;
         this.voyageId = voyageId;
         this.passengerId = passengerId;
@@ -29,6 +31,7 @@ public class Ticket {
         this.saleDate = saleDate;
         this.ticketPrice = ticketPrice;
         this.status = status;
+        this.isActive = isActive;
     }
 
     public Integer getTicketId() {
@@ -109,6 +112,15 @@ public class Ticket {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
     }
 
 }
