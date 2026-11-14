@@ -30,15 +30,38 @@ public class PaymentCRUD {
         conn.close();
     }
 
+    public static void unactivatePayment(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Payment SET is_active = FALSE WHERE payment_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activatePayment(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Payment SET is_active = TRUE WHERE payment_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updatePayment(Payment obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Payment SET invoice_id = ?, payment_method_id = ?, payment_date = ?, amount = ?, transaction_reference = ? WHERE payment_id = ?");
-        pstmt.setInt(1, obj.getInvoiceId());
-        pstmt.setInt(2, obj.getPaymentMethodId());
-        pstmt.setTimestamp(3, obj.getPaymentDate() != null ? java.sql.Timestamp.valueOf(obj.getPaymentDate()) : null);
-        pstmt.setBigDecimal(4, obj.getAmount());
-        pstmt.setString(5, obj.getTransactionReference());
-        pstmt.setInt(6, obj.getPaymentId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Payment SET is_active = ?, invoice_id = ?, payment_method_id = ?, payment_date = ?, amount = ?, transaction_reference = ? WHERE payment_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setInt(2, obj.getInvoiceId());
+        pstmt.setInt(3, obj.getPaymentMethodId());
+        pstmt.setTimestamp(4, obj.getPaymentDate() != null ? java.sql.Timestamp.valueOf(obj.getPaymentDate()) : null);
+        pstmt.setBigDecimal(5, obj.getAmount());
+        pstmt.setString(6, obj.getTransactionReference());
+        pstmt.setInt(7, obj.getPaymentId());
         pstmt.executeUpdate(); 
         pstmt.close(); 
         conn.close();

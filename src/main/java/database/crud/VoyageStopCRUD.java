@@ -29,14 +29,37 @@ public class VoyageStopCRUD {
         conn.close();
     }
 
+    public static void unactivateVoyageStop(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Voyage_Stop SET is_active = FALSE WHERE voyage_stop_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activateVoyageStop(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Voyage_Stop SET is_active = TRUE WHERE voyage_stop_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updateVoyageStop(VoyageStop obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Voyage_Stop SET voyage_id = ?, route_stop_id = ?, arrival_time = ?, departure_time = ? WHERE voyage_stop_id = ?");
-        pstmt.setInt(1, obj.getVoyageId());
-        pstmt.setInt(2, obj.getRouteStopId());
-        pstmt.setTimestamp(3, obj.getArrivalTime() != null ? java.sql.Timestamp.valueOf(obj.getArrivalTime()) : null);
-        pstmt.setTimestamp(4, obj.getDepartureTime() != null ? java.sql.Timestamp.valueOf(obj.getDepartureTime()) : null);
-        pstmt.setInt(5, obj.getVoyageStopId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Voyage_Stop SET is_active = ?, voyage_id = ?, route_stop_id = ?, arrival_time = ?, departure_time = ? WHERE voyage_stop_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setInt(2, obj.getVoyageId());
+        pstmt.setInt(3, obj.getRouteStopId());
+        pstmt.setTimestamp(4, obj.getArrivalTime() != null ? java.sql.Timestamp.valueOf(obj.getArrivalTime()) : null);
+        pstmt.setTimestamp(5, obj.getDepartureTime() != null ? java.sql.Timestamp.valueOf(obj.getDepartureTime()) : null);
+        pstmt.setInt(6, obj.getVoyageStopId());
         pstmt.executeUpdate(); 
         pstmt.close(); 
         conn.close();

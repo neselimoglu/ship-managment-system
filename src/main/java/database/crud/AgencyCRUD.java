@@ -27,14 +27,37 @@ public class AgencyCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
+    
+    public static void unactivateAgency(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Agency SET is_active = FALSE WHERE agency_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activateAgency(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Agency SET is_active = TRUE WHERE agency_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
 
     public static void updateAgency(Agency obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Agency SET agency_name = ?, contact_person = ?, commission_rate = ? WHERE agency_id = ?");
-        pstmt.setString(1, obj.getAgencyName());
-        pstmt.setString(2, obj.getContactPerson());
-        pstmt.setBigDecimal(3, obj.getCommissionRate());
-        pstmt.setInt(4, obj.getAgencyId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Agency SET is_active = ?, agency_name = ?, contact_person = ?, commission_rate = ? WHERE agency_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setString(2, obj.getAgencyName());
+        pstmt.setString(3, obj.getContactPerson());
+        pstmt.setBigDecimal(4, obj.getCommissionRate());
+        pstmt.setInt(5, obj.getAgencyId());
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 

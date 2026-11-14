@@ -26,14 +26,37 @@ public class CartItemCRUD {
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
+    public static void unactivateCartItem(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Cart_Item SET is_active = FALSE WHERE cart_item_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activateCartItem(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Cart_Item SET is_active = TRUE WHERE cart_item_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updateCartItem(CartItem obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Cart_Item SET cart_id = ?, voyage_id = ?, cabin_id = ?, ticket_type_id = ?, unit_price = ? WHERE cart_item_id = ?");
-        pstmt.setInt(1, obj.getCartId());
-        pstmt.setInt(2, obj.getVoyageId());
-        pstmt.setInt(3, obj.getCabinId());
-        pstmt.setInt(4, obj.getTicketTypeId());
-        pstmt.setBigDecimal(5, obj.getUnitPrice());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Cart_Item SET is_active = ?, cart_id = ?, voyage_id = ?, cabin_id = ?, ticket_type_id = ?, unit_price = ? WHERE cart_item_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setInt(2, obj.getCartId());
+        pstmt.setInt(3, obj.getVoyageId());
+        pstmt.setInt(4, obj.getCabinId());
+        pstmt.setInt(5, obj.getTicketTypeId());
+        pstmt.setBigDecimal(6, obj.getUnitPrice());
         pstmt.setInt(6, obj.getCartItemId());
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }

@@ -27,11 +27,34 @@ public class AdminCRUD {
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
+    public static void unactivateAdmin(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Admin SET is_active = FALSE WHERE person_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activateAdmin(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Admin SET is_active = TRUE WHERE person_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updateAdmin(Admin obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Admin SET admin_level = ? WHERE person_id = ?");
-        pstmt.setString(1, obj.getAdminLevel());
-        pstmt.setInt(2, obj.getPersonId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Admin SET is_active = ?, admin_level = ? WHERE person_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setString(2, obj.getAdminLevel());
+        pstmt.setInt(3, obj.getPersonId());
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 

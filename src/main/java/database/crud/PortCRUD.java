@@ -25,13 +25,36 @@ public class PortCRUD {
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
+    public static void unactivatePort(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Port SET is_active = FALSE WHERE port_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activatePort(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Port SET is_active = TRUE WHERE port_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updatePort(Port obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Port SET country_id = ?, port_type_id = ?, port_name = ?, capacity = ? WHERE port_id = ?");
-        pstmt.setInt(1, obj.getCountryId());
-        pstmt.setInt(2, obj.getPortTypeId());
-        pstmt.setString(3, obj.getPortName());
-        pstmt.setInt(4, obj.getCapacity());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Port SET is_active = ?, country_id = ?, port_type_id = ?, port_name = ?, capacity = ? WHERE port_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setInt(2, obj.getCountryId());
+        pstmt.setInt(3, obj.getPortTypeId());
+        pstmt.setString(4, obj.getPortName());
+        pstmt.setInt(5, obj.getCapacity());
         pstmt.setInt(5, obj.getPortId());
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
