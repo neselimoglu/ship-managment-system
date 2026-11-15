@@ -442,9 +442,8 @@ public class screenRegionCountry extends javax.swing.JFrame {
     }//GEN-LAST:event_txtCountryKeyReleased
 
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
-
-        if (lastSelectedTable == null) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Please select a region or country to delete!");
+if (lastSelectedTable == null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please select a region or country to deactivate!");
             return;
         }
 
@@ -455,22 +454,22 @@ public class screenRegionCountry extends javax.swing.JFrame {
             if (lastSelectedTable == tableCountry) {
                 int selectedRow = tableCountry.getSelectedRow();
                 if (selectedRow == -1) {
-                    javax.swing.JOptionPane.showMessageDialog(this, "Please select a country to delete!");
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please select a country to deactivate!");
                     return;
                 }
 
                 int countryId = Integer.parseInt(tableCountry.getValueAt(selectedRow, 0).toString());
-                countryF.deleteCountry(countryId);
+                countryF.unactivateCountry(countryId);
                 loadRegionAndCountryTables();
                 txtCountry.setText("");
                 txtRegion.setText("");
                 lastSelectedTable = null;
-                javax.swing.JOptionPane.showMessageDialog(this, "Country deleted successfully!");
+                javax.swing.JOptionPane.showMessageDialog(this, "Country deactivated successfully!");
 
             } else if (lastSelectedTable == tableRegion) {
                 int selectedRow = tableRegion.getSelectedRow();
                 if (selectedRow == -1) {
-                    javax.swing.JOptionPane.showMessageDialog(this, "Please select a region to delete!");
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please select a region to deactivate!");
                     return;
                 }
 
@@ -479,16 +478,16 @@ public class screenRegionCountry extends javax.swing.JFrame {
                 countries = countryF.getAllCountry();
                 for (Country c : countries) {
                     if (c.getRegionId() == regionId) {
-                        countryF.deleteCountry(c.getCountryId());
+                        countryF.unactivateCountry(c.getCountryId());
                     }
                 }
 
-                regionF.deleteRegion(regionId);
+                regionF.unactivateRegion(regionId);
                 loadRegionAndCountryTables();
                 txtRegion.setText("");
                 txtCountry.setText("");
                 lastSelectedTable = null;
-                javax.swing.JOptionPane.showMessageDialog(this, "Region and its countries deleted successfully!");
+                javax.swing.JOptionPane.showMessageDialog(this, "Region and its countries deactivated successfully!");
             }
 
         } catch (Exception e) {

@@ -22,6 +22,7 @@ public class screenAdmin extends javax.swing.JFrame {
         comboGeneral.addItem("Voyage & Route Planning");
         comboGeneral.addItem("Human Resources");
         comboGeneral.addItem("Finance & Rules");
+        comboGeneral.addItem("Ticketing & Operations");
     }
 
     /**
@@ -157,12 +158,18 @@ public class screenAdmin extends javax.swing.JFrame {
 
             case "Human Resources":
                 comboDetail.addItem("Role");
-                comboDetail.addItem("Personnel Management (Person, Employee, Contacts, Crew)");
+                comboDetail.addItem("Personnel Management");
                 break;
 
             case "Finance & Rules":
                 comboDetail.addItem("PassengerType & TicketType");
                 comboDetail.addItem("Agency & PaymentMethod");
+                break;
+                
+            case "Ticketing & Operations": 
+                comboDetail.addItem("Passenger Management");
+                comboDetail.addItem("Ticket & Baggage");
+                comboDetail.addItem("Invoice & Payment");
                 break;
 
             default:

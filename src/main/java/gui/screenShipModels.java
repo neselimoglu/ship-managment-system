@@ -730,9 +730,8 @@ public class screenShipModels extends javax.swing.JFrame {
     }//GEN-LAST:event_btnUpdateActionPerformed
 
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
-
-        if (lastSelectedTable == null) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Please select a model or ship to delete!");
+if (lastSelectedTable == null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please select a model or ship to deactivate!");
             return;
         }
 
@@ -743,7 +742,7 @@ public class screenShipModels extends javax.swing.JFrame {
             if (lastSelectedTable == jTable1) {
                 int selectedRow = jTable1.getSelectedRow();
                 if (selectedRow == -1) {
-                    javax.swing.JOptionPane.showMessageDialog(this, "Please select a model to delete!");
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please select a model to deactivate!");
                     return;
                 }
 
@@ -752,11 +751,11 @@ public class screenShipModels extends javax.swing.JFrame {
                 ships = shipF.getAllShip();
                 for (Ship s : ships) {
                     if (s.getShipModelId() == modelId) {
-                        shipF.deleteShip(s.getShipId());
+                        shipF.unactivateShip(s.getShipId());
                     }
                 }
 
-                modelF.deleteShipModel(modelId);
+                modelF.unactivateShipModel(modelId);
                 loadTables();
 
                 txtModelName.setText("");
@@ -765,24 +764,24 @@ public class screenShipModels extends javax.swing.JFrame {
                 txtMaxCrew.setText("");
                 comboShipModel.setSelectedIndex(-1);
                 lastSelectedTable = null;
-                javax.swing.JOptionPane.showMessageDialog(this, "Ship model and related ships deleted successfully!");
+                javax.swing.JOptionPane.showMessageDialog(this, "Ship model and related ships deactivated successfully!");
 
             } else if (lastSelectedTable == jTable2) {
                 int selectedRow = jTable2.getSelectedRow();
                 if (selectedRow == -1) {
-                    javax.swing.JOptionPane.showMessageDialog(this, "Please select a ship to delete!");
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please select a ship to deactivate!");
                     return;
                 }
 
                 int shipId = Integer.parseInt(jTable2.getValueAt(selectedRow, 0).toString());
-                shipF.deleteShip(shipId);
+                shipF.unactivateShip(shipId);
                 loadTables();
 
                 txtShipName.setText("");
                 txtRegisteryNumber.setText("");
                 comboShipModel.setSelectedIndex(-1);
                 lastSelectedTable = null;
-                javax.swing.JOptionPane.showMessageDialog(this, "Ship deleted successfully!");
+                javax.swing.JOptionPane.showMessageDialog(this, "Ship deactivated successfully!");
             }
 
         } catch (Exception e) {

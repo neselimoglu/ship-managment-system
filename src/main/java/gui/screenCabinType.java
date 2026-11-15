@@ -705,7 +705,6 @@ public class screenCabinType extends javax.swing.JFrame {
 
                 int cabinId = Integer.parseInt(tableCabin.getValueAt(selectedRow, 0).toString());
 
-                // Odayı Pasife Çek
                 cabinF.unactivateCabin(cabinId);
 
                 loadTables();

@@ -306,259 +306,258 @@ public class screenPortType extends javax.swing.JFrame {
 
     private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
 
-    String typeText = txtPortType.getText().trim();
-    String portText = txtPort.getText().trim();
-    String capText = txtCapacity.getText().trim();
-    String selectedCountry = comboCountry.getSelectedItem() != null ? comboCountry.getSelectedItem().toString() : "";
+        String typeText = txtPortType.getText().trim();
+        String portText = txtPort.getText().trim();
+        String capText = txtCapacity.getText().trim();
+        String selectedCountry = comboCountry.getSelectedItem() != null ? comboCountry.getSelectedItem().toString() : "";
 
-    if (typeText.isEmpty() && portText.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Please enter a port type or port name!");
-        return;
-    }
+        if (typeText.isEmpty() && portText.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please enter a port type or port name!");
+            return;
+        }
 
-    if (typeText.isEmpty() && !portText.isEmpty()) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Port cannot be added alone! Please select or enter a port type.");
-        return;
-    }
+        if (typeText.isEmpty() && !portText.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Port cannot be added alone! Please select or enter a port type.");
+            return;
+        }
 
-    int capacity = 0;
-    if (!capText.isEmpty()) {
-        capacity = Integer.parseInt(capText);
-    }
+        int capacity = 0;
+        if (!capText.isEmpty()) {
+            capacity = Integer.parseInt(capText);
+        }
 
-    try {
-        PortTypeFunctions portTypeF = new PortTypeFunctions();
-        PortFunctions portF = new PortFunctions();
-        CountryFunctions countryF = new CountryFunctions();
+        try {
+            PortTypeFunctions portTypeF = new PortTypeFunctions();
+            PortFunctions portF = new PortFunctions();
+            CountryFunctions countryF = new CountryFunctions();
 
-        if (!typeText.isEmpty() && portText.isEmpty()) {
-            portTypes = portTypeF.getAllPortType();
-            boolean typeExists = false;
-            for (PortType pt : portTypes) {
-                if (pt.getTypeName().equalsIgnoreCase(typeText)) {
-                    typeExists = true;
-                    break;
-                }
-            }
-
-            if (typeExists) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Port type already exists!");
-                return;
-            }
-
-            PortType newType = new PortType();
-            newType.setTypeName(typeText);
-            portTypeF.addPortType(newType);
-            loadPortAndPortTypeTables();
-            txtPortType.setText("");
-            javax.swing.JOptionPane.showMessageDialog(this, "Port type added successfully!");
-            
-        } else if (!typeText.isEmpty() && !portText.isEmpty()) {
-            if (selectedCountry.isEmpty()) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Please select a country for the port!");
-                return;
-            }
-
-            ports = portF.getAllPort();
-            boolean portExists = false;
-            for (Port p : ports) {
-                if (p.getPortName().equalsIgnoreCase(portText)) {
-                    portExists = true;
-                    break;
-                }
-            }
-
-            if (portExists) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Port already exists!");
-                return;
-            }
-
-            portTypes = portTypeF.getAllPortType();
-            PortType targetType = null;
-            for (PortType pt : portTypes) {
-                if (pt.getTypeName().equalsIgnoreCase(typeText)) {
-                    targetType = pt;
-                    break;
-                }
-            }
-
-            if (targetType == null) {
-                targetType = new PortType();
-                targetType.setTypeName(typeText);
-                portTypeF.addPortType(targetType);
+            if (!typeText.isEmpty() && portText.isEmpty()) {
                 portTypes = portTypeF.getAllPortType();
+                boolean typeExists = false;
+                for (PortType pt : portTypes) {
+                    if (pt.getTypeName().equalsIgnoreCase(typeText)) {
+                        typeExists = true;
+                        break;
+                    }
+                }
+
+                if (typeExists) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Port type already exists!");
+                    return;
+                }
+
+                PortType newType = new PortType();
+                newType.setTypeName(typeText);
+                portTypeF.addPortType(newType);
+                loadPortAndPortTypeTables();
+                txtPortType.setText("");
+                javax.swing.JOptionPane.showMessageDialog(this, "Port type added successfully!");
+
+            } else if (!typeText.isEmpty() && !portText.isEmpty()) {
+                if (selectedCountry.isEmpty()) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please select a country for the port!");
+                    return;
+                }
+
+                ports = portF.getAllPort();
+                boolean portExists = false;
+                for (Port p : ports) {
+                    if (p.getPortName().equalsIgnoreCase(portText)) {
+                        portExists = true;
+                        break;
+                    }
+                }
+
+                if (portExists) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Port already exists!");
+                    return;
+                }
+
+                portTypes = portTypeF.getAllPortType();
+                PortType targetType = null;
                 for (PortType pt : portTypes) {
                     if (pt.getTypeName().equalsIgnoreCase(typeText)) {
                         targetType = pt;
                         break;
                     }
                 }
-            }
 
-            List<Country> allCountries = countryF.getAllCountry();
-            int countryId = -1;
-            for (Country c : allCountries) {
-                if (c.getCountryName().equalsIgnoreCase(selectedCountry)) {
-                    countryId = c.getCountryId();
-                    break;
+                if (targetType == null) {
+                    targetType = new PortType();
+                    targetType.setTypeName(typeText);
+                    portTypeF.addPortType(targetType);
+                    portTypes = portTypeF.getAllPortType();
+                    for (PortType pt : portTypes) {
+                        if (pt.getTypeName().equalsIgnoreCase(typeText)) {
+                            targetType = pt;
+                            break;
+                        }
+                    }
                 }
-            }
 
-            if (countryId == -1) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Invalid country selected!");
-                return;
-            }
+                List<Country> allCountries = countryF.getAllCountry();
+                int countryId = -1;
+                for (Country c : allCountries) {
+                    if (c.getCountryName().equalsIgnoreCase(selectedCountry)) {
+                        countryId = c.getCountryId();
+                        break;
+                    }
+                }
 
-            Port newPort = new Port();
-            newPort.setPortName(portText);
-            newPort.setPortTypeId(targetType.getPortTypeId());
-            newPort.setCountryId(countryId);
-            newPort.setCapacity(capacity); 
-            
-            portF.addPort(newPort);
-            
-            loadPortAndPortTypeTables();
-            txtPortType.setText("");
-            txtPort.setText("");
-            txtCapacity.setText(""); 
-            comboCountry.setSelectedIndex(-1);
-            javax.swing.JOptionPane.showMessageDialog(this, "Port added successfully!");
+                if (countryId == -1) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Invalid country selected!");
+                    return;
+                }
+
+                Port newPort = new Port();
+                newPort.setPortName(portText);
+                newPort.setPortTypeId(targetType.getPortTypeId());
+                newPort.setCountryId(countryId);
+                newPort.setCapacity(capacity);
+
+                portF.addPort(newPort);
+
+                loadPortAndPortTypeTables();
+                txtPortType.setText("");
+                txtPort.setText("");
+                txtCapacity.setText("");
+                comboCountry.setSelectedIndex(-1);
+                javax.swing.JOptionPane.showMessageDialog(this, "Port added successfully!");
+            }
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
+            e.printStackTrace();
         }
-    } catch (Exception e) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-        e.printStackTrace();
-    }
 
 
     }//GEN-LAST:event_btnAddActionPerformed
 
     private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
 
-    if (lastSelectedTable == null) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Please select a port type or port to update!");
-        return;
-    }
-
-    try {
-        PortTypeFunctions portTypeF = new PortTypeFunctions();
-        PortFunctions portF = new PortFunctions();
-        CountryFunctions countryF = new CountryFunctions();
-
-        if (lastSelectedTable == tablePort) {
-            int selectedRow = tablePort.getSelectedRow();
-            if (selectedRow == -1) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Please select a port to update!");
-                return;
-            }
-
-            String newPortName = txtPort.getText().trim();
-            String typeNameText = txtPortType.getText().trim();
-            String capText = txtCapacity.getText().trim();
-            String selectedCountry = comboCountry.getSelectedItem() != null ? comboCountry.getSelectedItem().toString() : "";
-
-            if (newPortName.isEmpty()) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Port name cannot be empty!");
-                return;
-            }
-            if (selectedCountry.isEmpty()) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Please select a country!");
-                return;
-            }
-
-            int capacity = 0;
-            if (!capText.isEmpty()) {
-                capacity = Integer.parseInt(capText);
-            }
-
-            int portId = Integer.parseInt(tablePort.getValueAt(selectedRow, 0).toString());
-
-            portTypes = portTypeF.getAllPortType();
-            PortType targetType = null;
-            for (PortType pt : portTypes) {
-                if (pt.getTypeName().equalsIgnoreCase(typeNameText)) {
-                    targetType = pt;
-                    break;
-                }
-            }
-
-            if (targetType == null) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Please select or enter a valid port type!");
-                return;
-            }
-
-            List<Country> allCountries = countryF.getAllCountry();
-            int countryId = -1;
-            for (Country c : allCountries) {
-                if (c.getCountryName().equalsIgnoreCase(selectedCountry)) {
-                    countryId = c.getCountryId();
-                    break;
-                }
-            }
-
-            Port updatedPort = portF.getPortById(portId);
-            if (updatedPort == null) {
-                updatedPort = new Port();
-                updatedPort.setPortId(portId);
-            }
-            
-            updatedPort.setPortName(newPortName);
-            updatedPort.setPortTypeId(targetType.getPortTypeId());
-            updatedPort.setCountryId(countryId);
-            updatedPort.setCapacity(capacity); 
-
-            portF.updatePort(updatedPort);
-            loadPortAndPortTypeTables();
-            txtPort.setText("");
-            txtPortType.setText("");
-            txtCapacity.setText(""); 
-            comboCountry.setSelectedIndex(-1);
-            lastSelectedTable = null;
-            tablePortType.clearSelection();
-            tablePort.clearSelection();
-            javax.swing.JOptionPane.showMessageDialog(this, "Port updated successfully!");
-
-        } else if (lastSelectedTable == tablePortType) {
-            int selectedRow = tablePortType.getSelectedRow();
-            if (selectedRow == -1) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Please select a port type to update!");
-                return;
-            }
-
-            String newTypeName = txtPortType.getText().trim();
-            if (newTypeName.isEmpty()) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Port type name cannot be empty!");
-                return;
-            }
-
-            int portTypeId = Integer.parseInt(tablePortType.getValueAt(selectedRow, 0).toString());
-
-            PortType updatedType = new PortType();
-            updatedType.setPortTypeId(portTypeId);
-            updatedType.setTypeName(newTypeName);
-
-            portTypeF.updatePortType(updatedType);
-            loadPortAndPortTypeTables();
-            txtPortType.setText("");
-            txtPort.setText("");
-            txtCapacity.setText("");
-            comboCountry.setSelectedIndex(-1);
-            lastSelectedTable = null;
-            tablePortType.clearSelection();
-            tablePort.clearSelection();
-            javax.swing.JOptionPane.showMessageDialog(this, "Port type updated successfully!");
+        if (lastSelectedTable == null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please select a port type or port to update!");
+            return;
         }
 
-    } catch (Exception e) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-        e.printStackTrace();
-    }
+        try {
+            PortTypeFunctions portTypeF = new PortTypeFunctions();
+            PortFunctions portF = new PortFunctions();
+            CountryFunctions countryF = new CountryFunctions();
+
+            if (lastSelectedTable == tablePort) {
+                int selectedRow = tablePort.getSelectedRow();
+                if (selectedRow == -1) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please select a port to update!");
+                    return;
+                }
+
+                String newPortName = txtPort.getText().trim();
+                String typeNameText = txtPortType.getText().trim();
+                String capText = txtCapacity.getText().trim();
+                String selectedCountry = comboCountry.getSelectedItem() != null ? comboCountry.getSelectedItem().toString() : "";
+
+                if (newPortName.isEmpty()) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Port name cannot be empty!");
+                    return;
+                }
+                if (selectedCountry.isEmpty()) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please select a country!");
+                    return;
+                }
+
+                int capacity = 0;
+                if (!capText.isEmpty()) {
+                    capacity = Integer.parseInt(capText);
+                }
+
+                int portId = Integer.parseInt(tablePort.getValueAt(selectedRow, 0).toString());
+
+                portTypes = portTypeF.getAllPortType();
+                PortType targetType = null;
+                for (PortType pt : portTypes) {
+                    if (pt.getTypeName().equalsIgnoreCase(typeNameText)) {
+                        targetType = pt;
+                        break;
+                    }
+                }
+
+                if (targetType == null) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please select or enter a valid port type!");
+                    return;
+                }
+
+                List<Country> allCountries = countryF.getAllCountry();
+                int countryId = -1;
+                for (Country c : allCountries) {
+                    if (c.getCountryName().equalsIgnoreCase(selectedCountry)) {
+                        countryId = c.getCountryId();
+                        break;
+                    }
+                }
+
+                Port updatedPort = portF.getPortById(portId);
+                if (updatedPort == null) {
+                    updatedPort = new Port();
+                    updatedPort.setPortId(portId);
+                }
+
+                updatedPort.setPortName(newPortName);
+                updatedPort.setPortTypeId(targetType.getPortTypeId());
+                updatedPort.setCountryId(countryId);
+                updatedPort.setCapacity(capacity);
+
+                portF.updatePort(updatedPort);
+                loadPortAndPortTypeTables();
+                txtPort.setText("");
+                txtPortType.setText("");
+                txtCapacity.setText("");
+                comboCountry.setSelectedIndex(-1);
+                lastSelectedTable = null;
+                tablePortType.clearSelection();
+                tablePort.clearSelection();
+                javax.swing.JOptionPane.showMessageDialog(this, "Port updated successfully!");
+
+            } else if (lastSelectedTable == tablePortType) {
+                int selectedRow = tablePortType.getSelectedRow();
+                if (selectedRow == -1) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please select a port type to update!");
+                    return;
+                }
+
+                String newTypeName = txtPortType.getText().trim();
+                if (newTypeName.isEmpty()) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Port type name cannot be empty!");
+                    return;
+                }
+
+                int portTypeId = Integer.parseInt(tablePortType.getValueAt(selectedRow, 0).toString());
+
+                PortType updatedType = new PortType();
+                updatedType.setPortTypeId(portTypeId);
+                updatedType.setTypeName(newTypeName);
+
+                portTypeF.updatePortType(updatedType);
+                loadPortAndPortTypeTables();
+                txtPortType.setText("");
+                txtPort.setText("");
+                txtCapacity.setText("");
+                comboCountry.setSelectedIndex(-1);
+                lastSelectedTable = null;
+                tablePortType.clearSelection();
+                tablePort.clearSelection();
+                javax.swing.JOptionPane.showMessageDialog(this, "Port type updated successfully!");
+            }
+
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
+            e.printStackTrace();
+        }
 
     }//GEN-LAST:event_btnUpdateActionPerformed
 
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
-
         if (lastSelectedTable == null) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Please select a port type or port to delete!");
+            javax.swing.JOptionPane.showMessageDialog(this, "Please select a port type or port to deactivate!");
             return;
         }
 
@@ -569,23 +568,23 @@ public class screenPortType extends javax.swing.JFrame {
             if (lastSelectedTable == tablePort) {
                 int selectedRow = tablePort.getSelectedRow();
                 if (selectedRow == -1) {
-                    javax.swing.JOptionPane.showMessageDialog(this, "Please select a port to delete!");
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please select a port to deactivate!");
                     return;
                 }
 
                 int portId = Integer.parseInt(tablePort.getValueAt(selectedRow, 0).toString());
-                portF.deletePort(portId);
+                portF.unactivatePort(portId);
                 loadPortAndPortTypeTables();
                 txtPort.setText("");
                 txtPortType.setText("");
                 comboCountry.setSelectedIndex(-1);
                 lastSelectedTable = null;
-                javax.swing.JOptionPane.showMessageDialog(this, "Port deleted successfully!");
+                javax.swing.JOptionPane.showMessageDialog(this, "Port deactivated successfully!");
 
             } else if (lastSelectedTable == tablePortType) {
                 int selectedRow = tablePortType.getSelectedRow();
                 if (selectedRow == -1) {
-                    javax.swing.JOptionPane.showMessageDialog(this, "Please select a port type to delete!");
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please select a port type to deactivate!");
                     return;
                 }
 
@@ -594,136 +593,135 @@ public class screenPortType extends javax.swing.JFrame {
                 ports = portF.getAllPort();
                 for (Port p : ports) {
                     if (p.getPortTypeId() == portTypeId) {
-                        portF.deletePort(p.getPortId());
+                        portF.unactivatePort(p.getPortId());
                     }
                 }
 
-                portTypeF.deletePortType(portTypeId);
+                portTypeF.unactivatePortType(portTypeId);
                 loadPortAndPortTypeTables();
                 txtPortType.setText("");
                 txtPort.setText("");
                 comboCountry.setSelectedIndex(-1);
                 lastSelectedTable = null;
-                javax.swing.JOptionPane.showMessageDialog(this, "Port type and its ports deleted successfully!");
+                javax.swing.JOptionPane.showMessageDialog(this, "Port type and its ports deactivated successfully!");
             }
 
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
             e.printStackTrace();
         }
-
     }//GEN-LAST:event_btnDeleteActionPerformed
 
     private void txtPortTypeKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtPortTypeKeyReleased
 
-    String text = txtPortType.getText().trim().toLowerCase();
+        String text = txtPortType.getText().trim().toLowerCase();
 
-    if (text.isEmpty()) {
-        tablePortType.clearSelection();
-        tablePort.clearSelection();
-        txtPort.setText("");
-        txtCapacity.setText("");
-        comboCountry.setSelectedIndex(-1);
-        lastSelectedTable = null;
-        return;
-    }
-
-    boolean found = false;
-    for (int i = 0; i < tablePortType.getRowCount(); i++) {
-        Object value = tablePortType.getValueAt(i, 1);
-
-        if (value != null && value.toString().toLowerCase().startsWith(text)) {
-            tablePortType.setRowSelectionInterval(i, i);
-            tablePortType.scrollRectToVisible(tablePortType.getCellRect(i, 0, true));
-            lastSelectedTable = tablePortType;
-            
+        if (text.isEmpty()) {
+            tablePortType.clearSelection();
+            tablePort.clearSelection();
             txtPort.setText("");
             txtCapacity.setText("");
             comboCountry.setSelectedIndex(-1);
-            tablePort.clearSelection();
+            lastSelectedTable = null;
+            return;
+        }
 
-            String portTypeName = value.toString();
-            for (int j = 0; j < tablePort.getRowCount(); j++) {
-                Object ptVal = tablePort.getValueAt(j, 3);
-                if (ptVal != null && ptVal.toString().equalsIgnoreCase(portTypeName)) {
-                    if (tablePort.getSelectionModel().isSelectionEmpty()) {
-                        tablePort.setRowSelectionInterval(j, j);
-                    } else {
-                        tablePort.addRowSelectionInterval(j, j);
+        boolean found = false;
+        for (int i = 0; i < tablePortType.getRowCount(); i++) {
+            Object value = tablePortType.getValueAt(i, 1);
+
+            if (value != null && value.toString().toLowerCase().startsWith(text)) {
+                tablePortType.setRowSelectionInterval(i, i);
+                tablePortType.scrollRectToVisible(tablePortType.getCellRect(i, 0, true));
+                lastSelectedTable = tablePortType;
+
+                txtPort.setText("");
+                txtCapacity.setText("");
+                comboCountry.setSelectedIndex(-1);
+                tablePort.clearSelection();
+
+                String portTypeName = value.toString();
+                for (int j = 0; j < tablePort.getRowCount(); j++) {
+                    Object ptVal = tablePort.getValueAt(j, 3);
+                    if (ptVal != null && ptVal.toString().equalsIgnoreCase(portTypeName)) {
+                        if (tablePort.getSelectionModel().isSelectionEmpty()) {
+                            tablePort.setRowSelectionInterval(j, j);
+                        } else {
+                            tablePort.addRowSelectionInterval(j, j);
+                        }
                     }
                 }
-            }
-            
-            found = true;
-            break;
-        }
-    }
 
-    if (!found) {
-        tablePortType.clearSelection();
-        tablePort.clearSelection();
-        txtPort.setText("");
-        txtCapacity.setText("");
-        comboCountry.setSelectedIndex(-1);
-        lastSelectedTable = null;
-    }
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+            tablePortType.clearSelection();
+            tablePort.clearSelection();
+            txtPort.setText("");
+            txtCapacity.setText("");
+            comboCountry.setSelectedIndex(-1);
+            lastSelectedTable = null;
+        }
 
 
     }//GEN-LAST:event_txtPortTypeKeyReleased
 
     private void txtPortKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtPortKeyReleased
-    String text = txtPort.getText().trim().toLowerCase();
+        String text = txtPort.getText().trim().toLowerCase();
 
-    if (text.isEmpty()) {
-        tablePort.clearSelection();
-        tablePortType.clearSelection();
-        comboCountry.setSelectedIndex(-1);
-        txtCapacity.setText("");
-        txtPortType.setText("");
-        lastSelectedTable = null;
-        return;
-    }
-
-    boolean found = false;
-    for (int i = 0; i < tablePort.getRowCount(); i++) {
-        Object value = tablePort.getValueAt(i, 1);
-
-        if (value != null && value.toString().toLowerCase().startsWith(text)) {
-            tablePort.setRowSelectionInterval(i, i);
-            tablePort.scrollRectToVisible(tablePort.getCellRect(i, 0, true));
-            lastSelectedTable = tablePort;
-            
-            String countryName = tablePort.getValueAt(i, 2).toString();
-            String portTypeName = tablePort.getValueAt(i, 3).toString();
-            String capacityVal = tablePort.getValueAt(i, 4).toString();
-            
-            comboCountry.setSelectedItem(countryName);
-            txtCapacity.setText(capacityVal);
-            txtPortType.setText(portTypeName);
-
-            for (int j = 0; j < tablePortType.getRowCount(); j++) {
-                Object typeVal = tablePortType.getValueAt(j, 1);
-                if (typeVal != null && typeVal.toString().equalsIgnoreCase(portTypeName)) {
-                    tablePortType.setRowSelectionInterval(j, j);
-                    tablePortType.scrollRectToVisible(tablePortType.getCellRect(j, 0, true));
-                    break;
-                }
-            }
-            
-            found = true;
-            break;
+        if (text.isEmpty()) {
+            tablePort.clearSelection();
+            tablePortType.clearSelection();
+            comboCountry.setSelectedIndex(-1);
+            txtCapacity.setText("");
+            txtPortType.setText("");
+            lastSelectedTable = null;
+            return;
         }
-    }
 
-    if (!found) {
-        tablePort.clearSelection();
-        tablePortType.clearSelection();
-        comboCountry.setSelectedIndex(-1);
-        txtCapacity.setText("");
-        lastSelectedTable = null;
-    }
+        boolean found = false;
+        for (int i = 0; i < tablePort.getRowCount(); i++) {
+            Object value = tablePort.getValueAt(i, 1);
 
-    
+            if (value != null && value.toString().toLowerCase().startsWith(text)) {
+                tablePort.setRowSelectionInterval(i, i);
+                tablePort.scrollRectToVisible(tablePort.getCellRect(i, 0, true));
+                lastSelectedTable = tablePort;
+
+                String countryName = tablePort.getValueAt(i, 2).toString();
+                String portTypeName = tablePort.getValueAt(i, 3).toString();
+                String capacityVal = tablePort.getValueAt(i, 4).toString();
+
+                comboCountry.setSelectedItem(countryName);
+                txtCapacity.setText(capacityVal);
+                txtPortType.setText(portTypeName);
+
+                for (int j = 0; j < tablePortType.getRowCount(); j++) {
+                    Object typeVal = tablePortType.getValueAt(j, 1);
+                    if (typeVal != null && typeVal.toString().equalsIgnoreCase(portTypeName)) {
+                        tablePortType.setRowSelectionInterval(j, j);
+                        tablePortType.scrollRectToVisible(tablePortType.getCellRect(j, 0, true));
+                        break;
+                    }
+                }
+
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+            tablePort.clearSelection();
+            tablePortType.clearSelection();
+            comboCountry.setSelectedIndex(-1);
+            txtCapacity.setText("");
+            lastSelectedTable = null;
+        }
+
+
     }//GEN-LAST:event_txtPortKeyReleased
 
     private void txtCapacityKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtCapacityKeyTyped
@@ -738,7 +736,7 @@ public class screenPortType extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
-        
+
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {

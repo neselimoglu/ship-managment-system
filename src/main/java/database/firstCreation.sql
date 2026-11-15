@@ -308,3 +308,13 @@ CREATE TABLE Cart_Item (
     FOREIGN KEY (cabin_id) REFERENCES Cabin(cabin_id),
     FOREIGN KEY (ticket_type_id) REFERENCES Ticket_Type(ticket_type_id)
 );
+
+CREATE TABLE Voyage_Ticket_Quota (
+    voyage_ticket_quota_id INT AUTO_INCREMENT PRIMARY KEY,
+    voyage_id INT NOT NULL,
+    ticket_type_id INT NOT NULL,
+    max_quantity INT NOT NULL, 
+    FOREIGN KEY (voyage_id) REFERENCES Voyage(voyage_id),
+    FOREIGN KEY (ticket_type_id) REFERENCES Ticket_Type(ticket_type_id),
+    UNIQUE (voyage_id, ticket_type_id)
+);
