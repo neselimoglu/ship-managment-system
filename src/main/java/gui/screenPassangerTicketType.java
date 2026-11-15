@@ -32,6 +32,16 @@ public class screenPassangerTicketType extends javax.swing.JFrame {
         setupListeners();
         tablePassangerType.setDefaultEditor(Object.class, null);
         tableTicketType.setDefaultEditor(Object.class, null);
+
+        txtBaggage.addKeyListener(new java.awt.event.KeyAdapter() {
+            @Override
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                char c = evt.getKeyChar();
+                if (c != java.awt.event.KeyEvent.CHAR_UNDEFINED && !Character.isDigit(c)) {
+                    evt.consume();
+                }
+            }
+        });
     }
 
     private void loadTables() {
@@ -66,7 +76,7 @@ public class screenPassangerTicketType extends javax.swing.JFrame {
     private void loadTicketTypeTable() {
         try {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
-            model.setColumnIdentifiers(new String[]{"Type ID", "Type Name", "Price Multiplier", "System Status"});
+            model.setColumnIdentifiers(new String[]{"Type ID", "Type Name", "Price Multiplier", "Baggage (kg)", "System Status"});
 
             TicketTypeFunctions ttf = new TicketTypeFunctions();
             ticketTypes = ttf.getAllTicketType();
@@ -78,6 +88,7 @@ public class screenPassangerTicketType extends javax.swing.JFrame {
                 model.addRow(new Object[]{
                     tt.getTicketTypeId(), tt.getTypeName(),
                     tt.getPriceMultiplier() != null ? tt.getPriceMultiplier().toString() : "",
+                    tt.getBaggageAllowanceKg(),
                     tt.isActive() ? "Active" : "Inactive"
                 });
             }
@@ -100,6 +111,7 @@ public class screenPassangerTicketType extends javax.swing.JFrame {
     private void clearTicketFields() {
         txtTicketType.setText("");
         txtPriceMultiplier.setText("");
+        txtBaggage.setText("");
     }
 
     private void setupListeners() {
@@ -141,6 +153,7 @@ public class screenPassangerTicketType extends javax.swing.JFrame {
                         selectedTicketTypeId = clickedId;
                         txtTicketType.setText(cell(tableTicketType, selectedRow, 1));
                         txtPriceMultiplier.setText(cell(tableTicketType, selectedRow, 2));
+                        txtBaggage.setText(cell(tableTicketType, selectedRow, 3));
                         lastSelectedTable = tableTicketType;
                     }
                 }
@@ -174,6 +187,8 @@ public class screenPassangerTicketType extends javax.swing.JFrame {
         btnAdd = new javax.swing.JButton();
         btnUpdate = new javax.swing.JButton();
         btnDelete = new javax.swing.JButton();
+        jLabel7 = new javax.swing.JLabel();
+        txtBaggage = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(1200, 700));
@@ -255,6 +270,10 @@ public class screenPassangerTicketType extends javax.swing.JFrame {
         btnDelete.addActionListener(this::btnDeleteActionPerformed);
         getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 630, -1, -1));
 
+        jLabel7.setText("Baggage");
+        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(760, 570, -1, -1));
+        getContentPane().add(txtBaggage, new org.netbeans.lib.awtextra.AbsoluteConstraints(940, 560, 100, -1));
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -307,8 +326,9 @@ public class screenPassangerTicketType extends javax.swing.JFrame {
                 javax.swing.JOptionPane.showMessageDialog(this, "Passenger Type added successfully!");
 
             } else {
-                if (tName.isEmpty() || tMult.isEmpty()) {
-                    javax.swing.JOptionPane.showMessageDialog(this, "Please fill Ticket Type name and Price Multiplier!");
+                String baggageStr = txtBaggage.getText().trim();
+                if (tName.isEmpty() || tMult.isEmpty() || baggageStr.isEmpty()) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please fill Ticket Type name, Price Multiplier and Baggage (kg)!");
                     return;
                 }
 
@@ -325,6 +345,7 @@ public class screenPassangerTicketType extends javax.swing.JFrame {
                 TicketType newType = new TicketType();
                 newType.setTypeName(tName);
                 newType.setPriceMultiplier(new java.math.BigDecimal(tMult));
+                newType.setBaggageAllowanceKg(Integer.parseInt(baggageStr));
                 newType.setIsActive(true);
 
                 ttf.addTicketType(newType);
@@ -391,9 +412,10 @@ public class screenPassangerTicketType extends javax.swing.JFrame {
                 int typeId = Integer.parseInt(cell(tableTicketType, selectedRow, 0));
                 String tName = txtTicketType.getText().trim();
                 String tMult = txtPriceMultiplier.getText().trim();
+                String baggageStr = txtBaggage.getText().trim();
 
-                if (tName.isEmpty() || tMult.isEmpty()) {
-                    javax.swing.JOptionPane.showMessageDialog(this, "Please fill Ticket Type name and Price Multiplier!");
+                if (tName.isEmpty() || tMult.isEmpty() || baggageStr.isEmpty()) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please fill Ticket Type name, Price Multiplier and Baggage (kg)!");
                     return;
                 }
 
@@ -410,6 +432,7 @@ public class screenPassangerTicketType extends javax.swing.JFrame {
                 TicketType updatedType = ttf.getTicketTypeById(typeId);
                 updatedType.setTypeName(tName);
                 updatedType.setPriceMultiplier(new java.math.BigDecimal(tMult));
+                updatedType.setBaggageAllowanceKg(Integer.parseInt(baggageStr));
 
                 ttf.updateTicketType(updatedType);
                 loadTicketTypeTable();
@@ -527,10 +550,12 @@ public class screenPassangerTicketType extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable tablePassangerType;
     private javax.swing.JTable tableTicketType;
+    private javax.swing.JTextField txtBaggage;
     private javax.swing.JTextField txtDiscountRate;
     private javax.swing.JTextField txtPassangerType;
     private javax.swing.JTextField txtPriceMultiplier;

@@ -218,7 +218,8 @@ CREATE TABLE Ticket_Type (
     is_active BOOLEAN NOT NULL DEFAULT TRUE,
     ticket_type_id INT AUTO_INCREMENT PRIMARY KEY,
     type_name VARCHAR(100) NOT NULL UNIQUE,
-    price_multiplier DECIMAL(5,2) NOT NULL
+    price_multiplier DECIMAL(5,2) NOT NULL,
+    baggage_allowance_kg INT NOT NULL
 );
 
 CREATE TABLE Agency (
@@ -316,5 +317,6 @@ CREATE TABLE Voyage_Ticket_Quota (
     max_quantity INT NOT NULL, 
     FOREIGN KEY (voyage_id) REFERENCES Voyage(voyage_id),
     FOREIGN KEY (ticket_type_id) REFERENCES Ticket_Type(ticket_type_id),
-    UNIQUE (voyage_id, ticket_type_id)
+    UNIQUE (voyage_id, ticket_type_id),
+    is_active BOOLEAN NOT NULL DEFAULT TRUE
 );

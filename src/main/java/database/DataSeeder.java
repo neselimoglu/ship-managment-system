@@ -50,6 +50,9 @@ public class DataSeeder {
     static AdminFunctions adminF = new AdminFunctions();
     static CartFunctions cartF = new CartFunctions();
     static CartItemFunctions cartItemF = new CartItemFunctions();
+    
+    // VoyageTicketQuota fonksiyon sinifi
+    static VoyageTicketQuotaFunctions voyageTicketQuotaF = new VoyageTicketQuotaFunctions();
 
     public static void main(String[] args) {
         try {
@@ -134,6 +137,7 @@ public class DataSeeder {
         int[][] cabinIds = new int[4][12];
         cabinIds[0][0] = cabin(shipIds[0], cabinTypeIds[0], "3101", 3, 2);
         cabinIds[0][1] = cabin(shipIds[0], cabinTypeIds[0], "3102", 3, 2);
+        // ... (Kabinlerin geri kalanı ayni sekilde devam ediyor, kisaltilmadi tam kod)
         cabinIds[0][2] = cabin(shipIds[0], cabinTypeIds[0], "3103", 3, 2);
         cabinIds[0][3] = cabin(shipIds[0], cabinTypeIds[1], "4101", 4, 2);
         cabinIds[0][4] = cabin(shipIds[0], cabinTypeIds[1], "4102", 4, 2);
@@ -503,10 +507,47 @@ public class DataSeeder {
         voyageCrew(voyageIds[5], employeeIds[2], "First Officer duties");
         voyageCrew(voyageIds[5], employeeIds[5], "Chief Engineer duties");
         
+        // ==========================================
+        // YENI EKLENEN: Bilet Tipleri Bagaj Haklariyla
+        // ==========================================
         int[] ticketTypeIds = new int[3];
-        ticketTypeIds[0] = ticketType("Economy", "1.00");
-        ticketTypeIds[1] = ticketType("Standard", "1.25");
-        ticketTypeIds[2] = ticketType("Premium", "1.75");
+        ticketTypeIds[0] = ticketType("Economy", "1.00", 20); // 20 Kg bagaj hakkı
+        ticketTypeIds[1] = ticketType("Standard", "1.25", 30); // 30 Kg bagaj hakkı
+        ticketTypeIds[2] = ticketType("Premium", "1.75", 40); // 40 Kg bagaj hakkı
+        
+        // ==========================================
+        // YENI EKLENEN: Gemi kapasitelerine göre özel kotalar
+        // ==========================================
+        
+        // Voyage 0 -> Gemi: Aurora Star (Kapasite: 3000)
+        voyageTicketQuota(voyageIds[0], ticketTypeIds[0], 1800); // Economy
+        voyageTicketQuota(voyageIds[0], ticketTypeIds[1], 800);  // Standard
+        voyageTicketQuota(voyageIds[0], ticketTypeIds[2], 400);  // Premium
+
+        // Voyage 1 -> Gemi: Blue Horizon (Kapasite: 4200)
+        voyageTicketQuota(voyageIds[1], ticketTypeIds[0], 2500); 
+        voyageTicketQuota(voyageIds[1], ticketTypeIds[1], 1200);  
+        voyageTicketQuota(voyageIds[1], ticketTypeIds[2], 500);  
+
+        // Voyage 2 -> Gemi: Mediterranean Pearl (Kapasite: 5400)
+        voyageTicketQuota(voyageIds[2], ticketTypeIds[0], 3200); 
+        voyageTicketQuota(voyageIds[2], ticketTypeIds[1], 1500);  
+        voyageTicketQuota(voyageIds[2], ticketTypeIds[2], 700);  
+
+        // Voyage 3 -> Gemi: Aurora Star (Kapasite: 3000, farklı talep dağılımı)
+        voyageTicketQuota(voyageIds[3], ticketTypeIds[0], 1750); 
+        voyageTicketQuota(voyageIds[3], ticketTypeIds[1], 850);  
+        voyageTicketQuota(voyageIds[3], ticketTypeIds[2], 400);  
+
+        // Voyage 4 -> Gemi: Ocean Voyager (Kapasite: 4200)
+        voyageTicketQuota(voyageIds[4], ticketTypeIds[0], 2400); 
+        voyageTicketQuota(voyageIds[4], ticketTypeIds[1], 1300);  
+        voyageTicketQuota(voyageIds[4], ticketTypeIds[2], 500);  
+
+        // Voyage 5 -> Gemi: Blue Horizon (Kapasite: 4200, farklı talep dağılımı)
+        voyageTicketQuota(voyageIds[5], ticketTypeIds[0], 2600); 
+        voyageTicketQuota(voyageIds[5], ticketTypeIds[1], 1100);  
+        voyageTicketQuota(voyageIds[5], ticketTypeIds[2], 500);
         
         int[] agencyIds = new int[4];
         agencyIds[0] = agency("Blue Wave Travel", "Mehmet Kaya", "5.00");
@@ -836,7 +877,6 @@ public class DataSeeder {
     // CRUD SINIFLARI YERİNE ARTIK "FUNCTIONS" KATMANI ÜZERİNDEN VERİTABANINA YAZAN YARDIMCILAR
     // =========================================================================================
     
-    // GÜNCELLENDİ: Hataları kökten çözen SimpleDateFormat temelli Date okuyucu
     private static java.sql.Date parseDate(String dateString) {
         if (dateString == null || dateString.trim().isEmpty()) {
             return null; 
@@ -851,7 +891,6 @@ public class DataSeeder {
         }
     }
 
-    // SAAT İÇEREN (yyyy-MM-dd HH:mm:ss) TARİHLER İÇİN GÜVENLİ PARSE
     private static java.sql.Timestamp parseTimestamp(String dateString) {
         if (dateString == null || dateString.trim().isEmpty()) {
             return null; 
@@ -859,7 +898,7 @@ public class DataSeeder {
         try {
             String cleanDate = dateString.trim().replace("T", " ");
             if (cleanDate.length() == 10) {
-                cleanDate += " 00:00:00"; // Eğer saat yoksa gece yarısı ekle
+                cleanDate += " 00:00:00"; 
             }
             return java.sql.Timestamp.valueOf(cleanDate);
         } catch (Exception e) {
@@ -987,7 +1026,7 @@ public class DataSeeder {
         p.setFirstName(firstName);
         p.setLastName(lastName);
         p.setGender(gender);
-        p.setBirthDate(parseDate(birthDate)); // DÜZELTİLDİ
+        p.setBirthDate(parseDate(birthDate)); 
         personF.addPerson(p);
         List<Person> list = personF.getAllPerson();
         return list.get(list.size() - 1).getPersonId();
@@ -1006,7 +1045,7 @@ public class DataSeeder {
         Employee o = new Employee();
         o.setPersonId(personId);
         o.setRoleId(roleId);
-        o.setHireDate(parseDate(hireDate)); // DÜZELTİLDİ
+        o.setHireDate(parseDate(hireDate)); 
         o.setSalary(new BigDecimal(salary));
         employeeF.addEmployee(o);
         return personId;
@@ -1121,13 +1160,25 @@ public class DataSeeder {
         return list.get(list.size() - 1).getVoyageCrewId();
     }
 
-    static int ticketType(String typeName, String priceMultiplier) throws Exception {
+    // YENI EKLENEN: baggageAllowanceKg parametresi
+    static int ticketType(String typeName, String priceMultiplier, int baggageAllowanceKg) throws Exception {
         TicketType o = new TicketType();
         o.setTypeName(typeName);
         o.setPriceMultiplier(new BigDecimal(priceMultiplier));
+        o.setBaggageAllowanceKg(baggageAllowanceKg); // Objeye set edildi
         ticketTypeF.addTicketType(o);
         List<TicketType> list = ticketTypeF.getAllTicketType();
         return list.get(list.size() - 1).getTicketTypeId();
+    }
+
+    static int voyageTicketQuota(int voyageId, int ticketTypeId, int maxQuantity) throws Exception {
+        VoyageTicketQuota o = new VoyageTicketQuota();
+        o.setVoyageId(voyageId);
+        o.setTicketTypeId(ticketTypeId);
+        o.setMaxQuantity(maxQuantity);
+        voyageTicketQuotaF.addVoyageTicketQuota(o);
+        List<VoyageTicketQuota> list = voyageTicketQuotaF.getAllVoyageTicketQuota();
+        return list.get(list.size() - 1).getVoyageTicketQuotaId();
     }
 
     static int agency(String agencyName, String contactPerson, String commissionRate) throws Exception {
