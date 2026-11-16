@@ -23,12 +23,35 @@ public class PassengerTypeCRUD {
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
+    public static void unactivatePassengerType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Passenger_Type SET is_active = FALSE WHERE passenger_type_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activatePassengerType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Passenger_Type SET is_active = TRUE WHERE passenger_type_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updatePassengerType(PassengerType obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Passenger_Type SET type_name = ?, discount_rate = ? WHERE passenger_type_id = ?");
-        pstmt.setString(1, obj.getTypeName());
-        pstmt.setBigDecimal(2, obj.getDiscountRate());
-        pstmt.setInt(3, obj.getPassengerTypeId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Passenger_Type SET is_active = ?, type_name = ?, discount_rate = ? WHERE passenger_type_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setString(2, obj.getTypeName());
+        pstmt.setBigDecimal(3, obj.getDiscountRate());
+        pstmt.setInt(4, obj.getPassengerTypeId());
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
@@ -58,6 +81,7 @@ public class PassengerTypeCRUD {
         obj.setPassengerTypeId(rs.getInt("passenger_type_id"));
         obj.setTypeName(rs.getString("type_name"));
         obj.setDiscountRate(rs.getBigDecimal("discount_rate"));
+        obj.setIsActive(rs.getBoolean("is_active"));
         return obj;
     }
 }

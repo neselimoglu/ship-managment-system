@@ -11,14 +11,17 @@ public class ShipMaintenance {
     private String description;
     private BigDecimal cost;
 
+    private boolean isActive = true;
+
     public ShipMaintenance() {}
 
-    public ShipMaintenance(Integer shipMaintenanceId, Integer shipId, LocalDate maintenanceDate, String description, BigDecimal cost) {
+    public ShipMaintenance(Integer shipMaintenanceId, Integer shipId, LocalDate maintenanceDate, String description, BigDecimal cost, boolean isActive) {
         this.shipMaintenanceId = shipMaintenanceId;
         this.shipId = shipId;
         this.maintenanceDate = maintenanceDate;
         this.description = description;
         this.cost = cost;
+        this.isActive = isActive;
     }
 
     public Integer getShipMaintenanceId() {
@@ -59,6 +62,15 @@ public class ShipMaintenance {
 
     public void setCost(BigDecimal cost) {
         this.cost = cost;
+    }
+
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
     }
 
 }

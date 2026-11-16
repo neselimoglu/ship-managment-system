@@ -24,11 +24,34 @@ public class PassengerCRUD {
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
+    public static void unactivatePassenger(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Passenger SET is_active = FALSE WHERE person_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activatePassenger(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Passenger SET is_active = TRUE WHERE person_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updatePassenger(Passenger obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Passenger SET passenger_type_id = ? WHERE person_id = ?");
-        pstmt.setInt(1, obj.getPassengerTypeId());
-        pstmt.setInt(2, obj.getPersonId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Passenger SET is_active = ?, passenger_type_id = ? WHERE person_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setInt(2, obj.getPassengerTypeId());
+        pstmt.setInt(3, obj.getPersonId());
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
@@ -57,6 +80,7 @@ public class PassengerCRUD {
         Passenger obj = new Passenger();
         obj.setPersonId(rs.getInt("person_id"));
         obj.setPassengerTypeId(rs.getInt("passenger_type_id"));
+        obj.setIsActive(rs.getBoolean("is_active"));
         return obj;
     }
 }

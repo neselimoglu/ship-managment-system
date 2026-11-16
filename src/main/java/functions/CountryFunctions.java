@@ -25,6 +25,22 @@ public class CountryFunctions {
         }
     }
 
+    public void unactivateCountry(int id) {
+        try {
+            CountryCRUD.unactivateCountry(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activateCountry(int id) {
+        try {
+            CountryCRUD.activateCountry(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updateCountry(Country obj) {
         try {
             CountryCRUD.updateCountry(obj);

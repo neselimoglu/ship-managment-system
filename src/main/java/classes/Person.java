@@ -11,6 +11,8 @@ public class Person {
     private String gender;
     private java.sql.Date birthDate;
 
+    private boolean isActive = true;
+
     public Person() {
     }
 
@@ -77,4 +79,13 @@ public class Person {
     public void setBirthDate(java.sql.Date v) {
         this.birthDate = v;
     }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
 }

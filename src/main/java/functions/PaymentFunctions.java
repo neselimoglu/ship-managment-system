@@ -25,6 +25,22 @@ public class PaymentFunctions {
         }
     }
 
+    public void unactivatePayment(int id) {
+        try {
+            PaymentCRUD.unactivatePayment(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activatePayment(int id) {
+        try {
+            PaymentCRUD.activatePayment(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updatePayment(Payment obj) {
         try {
             PaymentCRUD.updatePayment(obj);

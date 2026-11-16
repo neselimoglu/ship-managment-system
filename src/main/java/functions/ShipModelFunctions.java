@@ -25,6 +25,22 @@ public class ShipModelFunctions {
         }
     }
 
+    public void unactivateShipModel(int id) {
+        try {
+            ShipModelCRUD.unactivateShipModel(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activateShipModel(int id) {
+        try {
+            ShipModelCRUD.activateShipModel(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updateShipModel(ShipModel obj) {
         try {
             ShipModelCRUD.updateShipModel(obj);

@@ -22,11 +22,34 @@ public class RouteCRUD {
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
+    public static void unactivateRoute(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Route SET is_active = FALSE WHERE route_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activateRoute(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Route SET is_active = TRUE WHERE route_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updateRoute(Route obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Route SET route_name = ? WHERE route_id = ?");
-        pstmt.setString(1, obj.getRouteName());
-        pstmt.setInt(2, obj.getRouteId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Route SET is_active = ?, route_name = ? WHERE route_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setString(2, obj.getRouteName());
+        pstmt.setInt(3, obj.getRouteId());
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
@@ -55,6 +78,7 @@ public class RouteCRUD {
         Route obj = new Route();
         obj.setRouteId(rs.getInt("route_id"));
         obj.setRouteName(rs.getString("route_name"));
+        obj.setIsActive(rs.getBoolean("is_active"));
         return obj;
     }
 }

@@ -25,6 +25,22 @@ public class PersonFunctions {
         }
     }
 
+    public void unactivatePerson(int id) {
+        try {
+            PersonCRUD.unactivatePerson(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activatePerson(int id) {
+        try {
+            PersonCRUD.activatePerson(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updatePerson(Person obj) {
         try {
             PersonCRUD.updatePerson(obj);

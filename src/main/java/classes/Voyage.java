@@ -11,9 +11,11 @@ public class Voyage {
     private LocalDateTime estimatedArrival;
     private String status;
 
+    private boolean isActive = true;
+
     public Voyage() {}
 
-    public Voyage(Integer voyageId, Integer voyageTypeId, Integer routeId, Integer shipId, LocalDateTime departureTime, LocalDateTime estimatedArrival, String status) {
+    public Voyage(Integer voyageId, Integer voyageTypeId, Integer routeId, Integer shipId, LocalDateTime departureTime, LocalDateTime estimatedArrival, String status, boolean isActive) {
         this.voyageId = voyageId;
         this.voyageTypeId = voyageTypeId;
         this.routeId = routeId;
@@ -21,6 +23,7 @@ public class Voyage {
         this.departureTime = departureTime;
         this.estimatedArrival = estimatedArrival;
         this.status = status;
+        this.isActive = isActive;
     }
 
     public Integer getVoyageId() {
@@ -77,6 +80,15 @@ public class Voyage {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
     }
 
 }

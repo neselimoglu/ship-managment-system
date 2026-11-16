@@ -25,6 +25,22 @@ public class VoyageStopFunctions {
         }
     }
 
+    public void unactivateVoyageStop(int id) {
+        try {
+            VoyageStopCRUD.unactivateVoyageStop(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activateVoyageStop(int id) {
+        try {
+            VoyageStopCRUD.activateVoyageStop(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updateVoyageStop(VoyageStop obj) {
         try {
             VoyageStopCRUD.updateVoyageStop(obj);

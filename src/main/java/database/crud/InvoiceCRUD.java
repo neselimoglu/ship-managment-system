@@ -29,14 +29,37 @@ public class InvoiceCRUD {
         conn.close();
     }
 
+    public static void unactivateInvoice(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Invoice SET is_active = FALSE WHERE invoice_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activateInvoice(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Invoice SET is_active = TRUE WHERE invoice_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updateInvoice(Invoice obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Invoice SET ticket_id = ?, invoice_number = ?, total_amount = ?, issue_date = ? WHERE invoice_id = ?");
-        pstmt.setInt(1, obj.getTicketId());
-        pstmt.setString(2, obj.getInvoiceNumber());
-        pstmt.setBigDecimal(3, obj.getTotalAmount());
-        pstmt.setTimestamp(4, obj.getIssueDate() != null ? java.sql.Timestamp.valueOf(obj.getIssueDate()) : null);
-        pstmt.setInt(5, obj.getInvoiceId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Invoice SET is_active = ?, ticket_id = ?, invoice_number = ?, total_amount = ?, issue_date = ? WHERE invoice_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setInt(2, obj.getTicketId());
+        pstmt.setString(3, obj.getInvoiceNumber());
+        pstmt.setBigDecimal(4, obj.getTotalAmount());
+        pstmt.setTimestamp(5, obj.getIssueDate() != null ? java.sql.Timestamp.valueOf(obj.getIssueDate()) : null);
+        pstmt.setInt(6, obj.getInvoiceId());
         pstmt.executeUpdate(); 
         pstmt.close(); 
         conn.close();
@@ -75,6 +98,7 @@ public class InvoiceCRUD {
         obj.setTotalAmount(rs.getBigDecimal("total_amount"));
         java.sql.Timestamp issueDate = rs.getTimestamp("issue_date");
         obj.setIssueDate(issueDate != null ? issueDate.toLocalDateTime() : null);
+        obj.setIsActive(rs.getBoolean("is_active"));
         return obj;
     }
 }

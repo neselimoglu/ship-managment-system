@@ -25,6 +25,22 @@ public class PortFunctions {
         }
     }
 
+    public void unactivatePort(int id) {
+        try {
+            PortCRUD.unactivatePort(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activatePort(int id) {
+        try {
+            PortCRUD.activatePort(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updatePort(Port obj) {
         try {
             PortCRUD.updatePort(obj);

@@ -23,12 +23,35 @@ public class CountryCRUD {
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
+    public static void unactivateCountry(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Country SET is_active = FALSE WHERE country_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activateCountry(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Country SET is_active = TRUE WHERE country_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updateCountry(Country obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Country SET region_id = ?, country_name = ? WHERE country_id = ?");
-        pstmt.setInt(1, obj.getRegionId());
-        pstmt.setString(2, obj.getCountryName());
-        pstmt.setInt(3, obj.getCountryId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Country SET is_active = ?, region_id = ?, country_name = ? WHERE country_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setInt(2, obj.getRegionId());
+        pstmt.setString(3, obj.getCountryName());
+        pstmt.setInt(4, obj.getCountryId());
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
@@ -58,6 +81,7 @@ public class CountryCRUD {
         obj.setCountryId(rs.getInt("country_id"));
         obj.setRegionId(rs.getInt("region_id"));
         obj.setCountryName(rs.getString("country_name"));
+        obj.setIsActive(rs.getBoolean("is_active"));
         return obj;
     }
 }

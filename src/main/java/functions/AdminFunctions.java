@@ -25,6 +25,22 @@ public class AdminFunctions {
         }
     }
 
+    public void unactivateAdmin(int id) {
+        try {
+            AdminCRUD.unactivateAdmin(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activateAdmin(int id) {
+        try {
+            AdminCRUD.activateAdmin(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updateAdmin(Admin obj) {
         try {
             AdminCRUD.updateAdmin(obj);

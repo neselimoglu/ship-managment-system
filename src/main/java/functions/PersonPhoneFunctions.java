@@ -25,6 +25,22 @@ public class PersonPhoneFunctions {
         }
     }
 
+    public void unactivatePersonPhone(int id) {
+        try {
+            PersonPhoneCRUD.unactivatePersonPhone(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activatePersonPhone(int id) {
+        try {
+            PersonPhoneCRUD.activatePersonPhone(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updatePersonPhone(PersonPhone obj) {
         try {
             PersonPhoneCRUD.updatePersonPhone(obj);

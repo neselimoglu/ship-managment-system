@@ -25,6 +25,22 @@ public class RouteStopFunctions {
         }
     }
 
+    public void unactivateRouteStop(int id) {
+        try {
+            RouteStopCRUD.unactivateRouteStop(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activateRouteStop(int id) {
+        try {
+            RouteStopCRUD.activateRouteStop(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updateRouteStop(RouteStop obj) {
         try {
             RouteStopCRUD.updateRouteStop(obj);

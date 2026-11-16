@@ -12,15 +12,18 @@ public class Payment {
     private BigDecimal amount;
     private String transactionReference;
 
+    private boolean isActive = true;
+
     public Payment() {}
 
-    public Payment(Integer paymentId, Integer invoiceId, Integer paymentMethodId, LocalDateTime paymentDate, BigDecimal amount, String transactionReference) {
+    public Payment(Integer paymentId, Integer invoiceId, Integer paymentMethodId, LocalDateTime paymentDate, BigDecimal amount, String transactionReference, boolean isActive) {
         this.paymentId = paymentId;
         this.invoiceId = invoiceId;
         this.paymentMethodId = paymentMethodId;
         this.paymentDate = paymentDate;
         this.amount = amount;
         this.transactionReference = transactionReference;
+        this.isActive = isActive;
     }
 
     public Integer getPaymentId() {
@@ -69,6 +72,15 @@ public class Payment {
 
     public void setTransactionReference(String transactionReference) {
         this.transactionReference = transactionReference;
+    }
+
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
     }
 
 }

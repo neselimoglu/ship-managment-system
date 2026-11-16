@@ -6,12 +6,15 @@ public class Role {
     private String roleName;
     private String department;
 
+    private boolean isActive = true;
+
     public Role() {}
 
-    public Role(Integer roleId, String roleName, String department) {
+    public Role(Integer roleId, String roleName, String department, boolean isActive) {
         this.roleId = roleId;
         this.roleName = roleName;
         this.department = department;
+        this.isActive = isActive;
     }
 
     public Integer getRoleId() {
@@ -36,6 +39,15 @@ public class Role {
 
     public void setDepartment(String department) {
         this.department = department;
+    }
+
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
     }
 
 }

@@ -25,6 +25,22 @@ public class ShipMaintenanceFunctions {
         }
     }
 
+    public void unactivateShipMaintenance(int id) {
+        try {
+            ShipMaintenanceCRUD.unactivateShipMaintenance(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activateShipMaintenance(int id) {
+        try {
+            ShipMaintenanceCRUD.activateShipMaintenance(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updateShipMaintenance(ShipMaintenance obj) {
         try {
             ShipMaintenanceCRUD.updateShipMaintenance(obj);

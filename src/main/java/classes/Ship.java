@@ -6,11 +6,11 @@ public class Ship {
     private Integer shipModelId;
     private String shipName;
     private String registryNumber;
-    private Boolean isActive;
+    private boolean isActive = true;
 
     public Ship() {}
 
-    public Ship(Integer shipId, Integer shipModelId, String shipName, String registryNumber, Boolean isActive) {
+    public Ship(Integer shipId, Integer shipModelId, String shipName, String registryNumber, boolean isActive) {
         this.shipId = shipId;
         this.shipModelId = shipModelId;
         this.shipName = shipName;
@@ -50,11 +50,15 @@ public class Ship {
         this.registryNumber = registryNumber;
     }
 
-    public Boolean getIsActive() {
+    public boolean isActive() {
         return isActive;
     }
 
-    public void setIsActive(Boolean isActive) {
+    public boolean getIsActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
         this.isActive = isActive;
     }
 

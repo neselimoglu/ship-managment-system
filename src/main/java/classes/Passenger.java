@@ -5,6 +5,8 @@ public class Passenger {
     private int personId;
     private int passengerTypeId;
 
+    private boolean isActive = true;
+
     public Passenger() {
     }
 
@@ -23,4 +25,13 @@ public class Passenger {
     public void setPassengerTypeId(int v) {
         this.passengerTypeId = v;
     }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
 }

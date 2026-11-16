@@ -5,11 +5,14 @@ public class PaymentMethod {
     private Integer paymentMethodId;
     private String methodName;
 
+    private boolean isActive = true;
+
     public PaymentMethod() {}
 
-    public PaymentMethod(Integer paymentMethodId, String methodName) {
+    public PaymentMethod(Integer paymentMethodId, String methodName, boolean isActive) {
         this.paymentMethodId = paymentMethodId;
         this.methodName = methodName;
+        this.isActive = isActive;
     }
 
     public Integer getPaymentMethodId() {
@@ -26,6 +29,15 @@ public class PaymentMethod {
 
     public void setMethodName(String methodName) {
         this.methodName = methodName;
+    }
+
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
     }
 
 }

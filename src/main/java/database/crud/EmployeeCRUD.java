@@ -25,13 +25,36 @@ public class EmployeeCRUD {
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
+    public static void unactivateEmployee(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Employee SET is_active = FALSE WHERE person_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activateEmployee(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Employee SET is_active = TRUE WHERE person_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updateEmployee(Employee obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Employee SET role_id = ?, hire_date = ?, salary = ? WHERE person_id = ?");
-        pstmt.setInt(1, obj.getRoleId());
-        pstmt.setDate(2, obj.getHireDate());
-        pstmt.setBigDecimal(3, obj.getSalary());
-        pstmt.setInt(4, obj.getPersonId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Employee SET is_active = ?, role_id = ?, hire_date = ?, salary = ? WHERE person_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setInt(2, obj.getRoleId());
+        pstmt.setDate(3, obj.getHireDate());
+        pstmt.setBigDecimal(4, obj.getSalary());
+        pstmt.setInt(5, obj.getPersonId());
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
@@ -62,6 +85,7 @@ public class EmployeeCRUD {
         obj.setRoleId(rs.getInt("role_id"));
         obj.setHireDate(rs.getDate("hire_date"));
         obj.setSalary(rs.getBigDecimal("salary"));
+        obj.setIsActive(rs.getBoolean("is_active"));
         return obj;
     }
 }

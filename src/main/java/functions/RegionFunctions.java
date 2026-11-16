@@ -25,6 +25,22 @@ public class RegionFunctions {
         }
     }
 
+    public void unactivateRegion(int id) {
+        try {
+            RegionCRUD.unactivateRegion(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activateRegion(int id) {
+        try {
+            RegionCRUD.activateRegion(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updateRegion(Region obj) {
         try {
             RegionCRUD.updateRegion(obj);

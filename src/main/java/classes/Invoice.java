@@ -11,14 +11,17 @@ public class Invoice {
     private BigDecimal totalAmount;
     private LocalDateTime issueDate;
 
+    private boolean isActive = true;
+
     public Invoice() {}
 
-    public Invoice(Integer invoiceId, Integer ticketId, String invoiceNumber, BigDecimal totalAmount, LocalDateTime issueDate) {
+    public Invoice(Integer invoiceId, Integer ticketId, String invoiceNumber, BigDecimal totalAmount, LocalDateTime issueDate, boolean isActive) {
         this.invoiceId = invoiceId;
         this.ticketId = ticketId;
         this.invoiceNumber = invoiceNumber;
         this.totalAmount = totalAmount;
         this.issueDate = issueDate;
+        this.isActive = isActive;
     }
 
     public Integer getInvoiceId() {
@@ -59,6 +62,15 @@ public class Invoice {
 
     public void setIssueDate(LocalDateTime issueDate) {
         this.issueDate = issueDate;
+    }
+
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
     }
 
 }

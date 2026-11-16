@@ -7,6 +7,8 @@ public class PersonPhone {
     private String phoneNumber;
     private String lineType;
 
+    private boolean isActive = true;
+
     public PersonPhone() {
     }
 
@@ -41,4 +43,13 @@ public class PersonPhone {
     public void setLineType(String v) {
         this.lineType = v;
     }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
 }

@@ -26,14 +26,37 @@ public class PersonAddressCRUD {
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
+    public static void unactivatePersonAddress(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Person_Address SET is_active = FALSE WHERE person_address_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activatePersonAddress(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Person_Address SET is_active = TRUE WHERE person_address_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updatePersonAddress(PersonAddress obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Person_Address SET person_id = ?, country_id = ?, full_address = ?, postal_code = ? WHERE person_address_id = ?");
-        pstmt.setInt(1, obj.getPersonId());
-        pstmt.setInt(2, obj.getCountryId());
-        pstmt.setString(3, obj.getFullAddress());
-        pstmt.setString(4, obj.getPostalCode());
-        pstmt.setInt(5, obj.getPersonAddressId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Person_Address SET is_active = ?, person_id = ?, country_id = ?, full_address = ?, postal_code = ? WHERE person_address_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setInt(2, obj.getPersonId());
+        pstmt.setInt(3, obj.getCountryId());
+        pstmt.setString(4, obj.getFullAddress());
+        pstmt.setString(5, obj.getPostalCode());
+        pstmt.setInt(6, obj.getPersonAddressId());
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
@@ -65,6 +88,7 @@ public class PersonAddressCRUD {
         obj.setCountryId(rs.getInt("country_id"));
         obj.setFullAddress(rs.getString("full_address"));
         obj.setPostalCode(rs.getString("postal_code"));
+        obj.setIsActive(rs.getBoolean("is_active"));
         return obj;
     }
 }

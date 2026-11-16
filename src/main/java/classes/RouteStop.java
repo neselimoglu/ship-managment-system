@@ -7,13 +7,16 @@ public class RouteStop {
     private Integer portId;
     private Integer stopOrder;
 
+    private boolean isActive = true;
+
     public RouteStop() {}
 
-    public RouteStop(Integer routeStopId, Integer routeId, Integer portId, Integer stopOrder) {
+    public RouteStop(Integer routeStopId, Integer routeId, Integer portId, Integer stopOrder, boolean isActive) {
         this.routeStopId = routeStopId;
         this.routeId = routeId;
         this.portId = portId;
         this.stopOrder = stopOrder;
+        this.isActive = isActive;
     }
 
     public Integer getRouteStopId() {
@@ -46,6 +49,15 @@ public class RouteStop {
 
     public void setStopOrder(Integer stopOrder) {
         this.stopOrder = stopOrder;
+    }
+
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
     }
 
 }

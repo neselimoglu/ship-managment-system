@@ -1,11 +1,15 @@
 package database.crud;
 
-import database.DatabaseConnection;
-
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+
 import classes.Cart;
+import database.DatabaseConnection;
 
 public class CartCRUD {
 
@@ -28,12 +32,35 @@ public class CartCRUD {
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
+    public static void unactivateCart(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Cart SET is_active = FALSE WHERE cart_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
+    public static void activateCart(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "UPDATE Cart SET is_active = TRUE WHERE cart_id = ?";
+        PreparedStatement pstmt = conn.prepareStatement(sql);            
+        pstmt.setInt(1, id);
+        pstmt.executeUpdate();
+        pstmt.close();
+        conn.close();
+    }
+
     public static void updateCart(Cart obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Cart SET passenger_id = ?, status = ? WHERE cart_id = ?");
-        pstmt.setInt(1, obj.getPassengerId());
-        pstmt.setString(2, obj.getStatus());
-        pstmt.setInt(3, obj.getCartId());
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Cart SET is_active = ?, passenger_id = ?, status = ? WHERE cart_id = ?");
+        pstmt.setBoolean(1, obj.isActive());
+        pstmt.setInt(2, obj.getPassengerId());
+        pstmt.setString(3, obj.getStatus());
+        pstmt.setInt(4, obj.getCartId());
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
@@ -85,6 +112,7 @@ public class CartCRUD {
         obj.setPassengerId(rs.getInt("passenger_id"));
         obj.setCreatedDate(rs.getTimestamp("created_date"));
         obj.setStatus(rs.getString("status"));
+        obj.setIsActive(rs.getBoolean("is_active"));
         return obj;
     }
 }

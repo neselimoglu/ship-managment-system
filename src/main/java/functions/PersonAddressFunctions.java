@@ -25,6 +25,22 @@ public class PersonAddressFunctions {
         }
     }
 
+    public void unactivatePersonAddress(int id) {
+        try {
+            PersonAddressCRUD.unactivatePersonAddress(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activatePersonAddress(int id) {
+        try {
+            PersonAddressCRUD.activatePersonAddress(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updatePersonAddress(PersonAddress obj) {
         try {
             PersonAddressCRUD.updatePersonAddress(obj);

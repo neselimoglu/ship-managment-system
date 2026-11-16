@@ -8,12 +8,15 @@ public class PassengerType {
     private String typeName;
     private BigDecimal discountRate;
 
+    private boolean isActive = true;
+
     public PassengerType() {}
 
-    public PassengerType(Integer passengerTypeId, String typeName, BigDecimal discountRate) {
+    public PassengerType(Integer passengerTypeId, String typeName, BigDecimal discountRate, boolean isActive) {
         this.passengerTypeId = passengerTypeId;
         this.typeName = typeName;
         this.discountRate = discountRate;
+        this.isActive = isActive;
     }
 
     public Integer getPassengerTypeId() {
@@ -38,6 +41,15 @@ public class PassengerType {
 
     public void setDiscountRate(BigDecimal discountRate) {
         this.discountRate = discountRate;
+    }
+
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
     }
 
 }

@@ -9,6 +9,8 @@ public class CartItem {
     private int ticketTypeId;
     private java.math.BigDecimal unitPrice;
 
+    private boolean isActive = true;
+
     public CartItem() {
     }
 
@@ -59,4 +61,13 @@ public class CartItem {
     public void setUnitPrice(java.math.BigDecimal v) {
         this.unitPrice = v;
     }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
 }

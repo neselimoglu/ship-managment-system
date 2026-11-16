@@ -25,6 +25,22 @@ public class VoyageTypeFunctions {
         }
     }
 
+    public void unactivateVoyageType(int id) {
+        try {
+            VoyageTypeCRUD.unactivateVoyageType(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void activateVoyageType(int id) {
+        try {
+            VoyageTypeCRUD.activateVoyageType(id);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void updateVoyageType(VoyageType obj) {
         try {
             VoyageTypeCRUD.updateVoyageType(obj);

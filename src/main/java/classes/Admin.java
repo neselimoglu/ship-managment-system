@@ -5,6 +5,8 @@ public class Admin {
     private int personId;
     private String adminLevel;
 
+    private boolean isActive = true;
+
     public Admin() {
     }
 
@@ -23,4 +25,13 @@ public class Admin {
     public void setAdminLevel(String v) {
         this.adminLevel = v;
     }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
 }

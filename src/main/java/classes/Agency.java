@@ -9,13 +9,16 @@ public class Agency {
     private String contactPerson;
     private BigDecimal commissionRate;
 
+    private boolean isActive = true;
+
     public Agency() {}
 
-    public Agency(Integer agencyId, String agencyName, String contactPerson, BigDecimal commissionRate) {
+    public Agency(Integer agencyId, String agencyName, String contactPerson, BigDecimal commissionRate, boolean isActive) {
         this.agencyId = agencyId;
         this.agencyName = agencyName;
         this.contactPerson = contactPerson;
         this.commissionRate = commissionRate;
+        this.isActive = isActive;
     }
 
     public Integer getAgencyId() {
@@ -48,6 +51,15 @@ public class Agency {
 
     public void setCommissionRate(BigDecimal commissionRate) {
         this.commissionRate = commissionRate;
+    }
+
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
     }
 
 }
