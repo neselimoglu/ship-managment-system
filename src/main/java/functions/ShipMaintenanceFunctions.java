@@ -66,4 +66,22 @@ public class ShipMaintenanceFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<ShipMaintenance> getAllActiveShipMaintenance() {
+        try {
+            return ShipMaintenanceCRUD.getAllActiveShipMaintenance();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<ShipMaintenance> getAllInactiveShipMaintenance() {
+        try {
+            return ShipMaintenanceCRUD.getAllInactiveShipMaintenance();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }

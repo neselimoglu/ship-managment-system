@@ -66,4 +66,22 @@ public class CabinTypeFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<CabinType> getAllActiveCabinType() {
+        try {
+            return CabinTypeCRUD.getAllActiveCabinType();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<CabinType> getAllInactiveCabinType() {
+        try {
+            return CabinTypeCRUD.getAllInactiveCabinType();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }

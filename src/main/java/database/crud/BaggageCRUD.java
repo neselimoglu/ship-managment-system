@@ -88,6 +88,26 @@ public class BaggageCRUD {
         return list;
     }
 
+    public static List<Baggage> getAllActiveBaggage() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Baggage WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Baggage> list = new ArrayList<>();
+        while (rs.next()) list.add(mapBaggage(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<Baggage> getAllInactiveBaggage() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Baggage WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Baggage> list = new ArrayList<>();
+        while (rs.next()) list.add(mapBaggage(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static Baggage mapBaggage(ResultSet rs) throws SQLException {
         Baggage obj = new Baggage();
         obj.setBaggageId(rs.getInt("baggage_id"));

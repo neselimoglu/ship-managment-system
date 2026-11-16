@@ -76,6 +76,26 @@ public class CountryCRUD {
         return list;
     }
 
+    public static List<Country> getAllActiveCountry() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Country WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Country> list = new ArrayList<>();
+        while (rs.next()) list.add(mapCountry(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<Country> getAllInactiveCountry() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Country WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Country> list = new ArrayList<>();
+        while (rs.next()) list.add(mapCountry(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static Country mapCountry(ResultSet rs) throws SQLException {
         Country obj = new Country();
         obj.setCountryId(rs.getInt("country_id"));

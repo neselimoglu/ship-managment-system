@@ -76,6 +76,26 @@ public class RoleCRUD {
         return list;
     }
 
+    public static List<Role> getAllActiveRole() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Role WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Role> list = new ArrayList<>();
+        while (rs.next()) list.add(mapRole(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<Role> getAllInactiveRole() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Role WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Role> list = new ArrayList<>();
+        while (rs.next()) list.add(mapRole(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static Role mapRole(ResultSet rs) throws SQLException {
         Role obj = new Role();
         obj.setRoleId(rs.getInt("role_id"));

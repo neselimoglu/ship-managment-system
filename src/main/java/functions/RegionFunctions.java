@@ -66,4 +66,22 @@ public class RegionFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<Region> getAllActiveRegion() {
+        try {
+            return RegionCRUD.getAllActiveRegion();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<Region> getAllInactiveRegion() {
+        try {
+            return RegionCRUD.getAllInactiveRegion();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }

@@ -82,6 +82,26 @@ public class VoyageCrewCRUD {
         return list;
     }
 
+    public static List<VoyageCrew> getAllActiveVoyageCrew() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Crew WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<VoyageCrew> list = new ArrayList<>();
+        while (rs.next()) list.add(mapVoyageCrew(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<VoyageCrew> getAllInactiveVoyageCrew() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Crew WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<VoyageCrew> list = new ArrayList<>();
+        while (rs.next()) list.add(mapVoyageCrew(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static VoyageCrew mapVoyageCrew(ResultSet rs) throws SQLException {
         VoyageCrew obj = new VoyageCrew();
         obj.setVoyageCrewId(rs.getInt("voyage_crew_id"));

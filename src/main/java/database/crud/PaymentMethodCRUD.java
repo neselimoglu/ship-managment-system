@@ -84,6 +84,26 @@ public class PaymentMethodCRUD {
         return list;
     }
 
+    public static List<PaymentMethod> getAllActivePaymentMethod() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Payment_Method WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<PaymentMethod> list = new ArrayList<>();
+        while (rs.next()) list.add(mapPaymentMethod(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<PaymentMethod> getAllInactivePaymentMethod() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Payment_Method WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<PaymentMethod> list = new ArrayList<>();
+        while (rs.next()) list.add(mapPaymentMethod(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static PaymentMethod mapPaymentMethod(ResultSet rs) throws SQLException {
         PaymentMethod obj = new PaymentMethod();
         obj.setPaymentMethodId(rs.getInt("payment_method_id"));

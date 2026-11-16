@@ -66,6 +66,24 @@ public class CartItemFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<CartItem> getAllActiveCartItem() {
+        try {
+            return CartItemCRUD.getAllActiveCartItem();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<CartItem> getAllInactiveCartItem() {
+        try {
+            return CartItemCRUD.getAllInactiveCartItem();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
     
     // TODO: Add specific business logic and prediction functions below
 }

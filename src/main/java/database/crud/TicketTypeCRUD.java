@@ -78,6 +78,26 @@ public class TicketTypeCRUD {
         return list;
     }
 
+    public static List<TicketType> getAllActiveTicketType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ticket_Type WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<TicketType> list = new ArrayList<>();
+        while (rs.next()) list.add(mapTicketType(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<TicketType> getAllInactiveTicketType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ticket_Type WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<TicketType> list = new ArrayList<>();
+        while (rs.next()) list.add(mapTicketType(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static TicketType mapTicketType(ResultSet rs) throws SQLException {
         TicketType obj = new TicketType();
         obj.setTicketTypeId(rs.getInt("ticket_type_id"));

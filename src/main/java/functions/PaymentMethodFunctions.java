@@ -66,4 +66,22 @@ public class PaymentMethodFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<PaymentMethod> getAllActivePaymentMethod() {
+        try {
+            return PaymentMethodCRUD.getAllActivePaymentMethod();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<PaymentMethod> getAllInactivePaymentMethod() {
+        try {
+            return PaymentMethodCRUD.getAllInactivePaymentMethod();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }

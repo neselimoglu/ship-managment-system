@@ -81,6 +81,26 @@ public class PersonAddressCRUD {
         return list;
     }
 
+    public static List<PersonAddress> getAllActivePersonAddress() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Address WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<PersonAddress> list = new ArrayList<>();
+        while (rs.next()) list.add(mapPersonAddress(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<PersonAddress> getAllInactivePersonAddress() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Address WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<PersonAddress> list = new ArrayList<>();
+        while (rs.next()) list.add(mapPersonAddress(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static PersonAddress mapPersonAddress(ResultSet rs) throws SQLException {
         PersonAddress obj = new PersonAddress();
         obj.setPersonAddressId(rs.getInt("person_address_id"));

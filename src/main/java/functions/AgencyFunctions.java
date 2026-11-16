@@ -66,6 +66,24 @@ public class AgencyFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<Agency> getAllActiveAgency() {
+        try {
+            return AgencyCRUD.getAllActiveAgency();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<Agency> getAllInactiveAgency() {
+        try {
+            return AgencyCRUD.getAllInactiveAgency();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
     // Acentenin sattigi bilet uzerinden yuzdelik oranla ne kadar komisyon kazanacagini hesaplar.
     public double calculateAgencyCommission(Agency agency, double ticketPrice) {
         if (agency == null || agency.getCommissionRate() == null) {

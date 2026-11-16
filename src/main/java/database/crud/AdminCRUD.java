@@ -79,6 +79,26 @@ public class AdminCRUD {
         return list;
     }
 
+    public static List<Admin> getAllActiveAdmin() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Admin WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Admin> list = new ArrayList<>();
+        while (rs.next()) list.add(mapAdmin(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<Admin> getAllInactiveAdmin() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Admin WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Admin> list = new ArrayList<>();
+        while (rs.next()) list.add(mapAdmin(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static Admin mapAdmin(ResultSet rs) throws SQLException {
         Admin obj = new Admin();
         obj.setPersonId(rs.getInt("person_id"));

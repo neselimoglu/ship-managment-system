@@ -66,6 +66,24 @@ public class RouteStopFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<RouteStop> getAllActiveRouteStop() {
+        try {
+            return RouteStopCRUD.getAllActiveRouteStop();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<RouteStop> getAllInactiveRouteStop() {
+        try {
+            return RouteStopCRUD.getAllInactiveRouteStop();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
     // Rotaya eklenen yeni duragin sirasinin (stop_order) mevcut duraklarla cakisip cakismadigini dogrular.
     public boolean validateStopOrder(RouteStop newStop, List<RouteStop> existingStops) {
         if (newStop == null || newStop.getStopOrder() == null || newStop.getStopOrder() <= 0) {

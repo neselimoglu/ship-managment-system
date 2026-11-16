@@ -66,6 +66,24 @@ public class PersonAddressFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<PersonAddress> getAllActivePersonAddress() {
+        try {
+            return PersonAddressCRUD.getAllActivePersonAddress();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<PersonAddress> getAllInactivePersonAddress() {
+        try {
+            return PersonAddressCRUD.getAllInactivePersonAddress();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
     
     // TODO: Add specific business logic and prediction functions below
 }

@@ -76,6 +76,26 @@ public class CabinTypeCRUD {
         return list;
     }
 
+    public static List<CabinType> getAllActiveCabinType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cabin_Type WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<CabinType> list = new ArrayList<>();
+        while (rs.next()) list.add(mapCabinType(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<CabinType> getAllInactiveCabinType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cabin_Type WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<CabinType> list = new ArrayList<>();
+        while (rs.next()) list.add(mapCabinType(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static CabinType mapCabinType(ResultSet rs) throws SQLException {
         CabinType obj = new CabinType();
         obj.setCabinTypeId(rs.getInt("cabin_type_id"));

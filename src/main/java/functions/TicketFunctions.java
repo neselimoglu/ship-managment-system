@@ -66,6 +66,24 @@ public class TicketFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<Ticket> getAllActiveTicket() {
+        try {
+            return TicketCRUD.getAllActiveTicket();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<Ticket> getAllInactiveTicket() {
+        try {
+            return TicketCRUD.getAllInactiveTicket();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
     // Bilet satisi gerceklesmeden once girilen bilgilerin dogru ve eksiksiz oldugunu denetler.
     public boolean validateTicketForSale(Ticket ticket) {
         if (ticket == null) {

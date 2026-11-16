@@ -90,6 +90,26 @@ public class PersonCRUD {
         return list;
     }
 
+    public static List<Person> getAllActivePerson() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Person> list = new ArrayList<>();
+        while (rs.next()) list.add(mapPerson(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<Person> getAllInactivePerson() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Person> list = new ArrayList<>();
+        while (rs.next()) list.add(mapPerson(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static Person mapPerson(ResultSet rs) throws SQLException {
         Person obj = new Person();
         obj.setPersonId(rs.getInt("person_id"));

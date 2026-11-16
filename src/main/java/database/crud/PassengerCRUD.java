@@ -76,6 +76,26 @@ public class PassengerCRUD {
         return list;
     }
 
+    public static List<Passenger> getAllActivePassenger() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Passenger WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Passenger> list = new ArrayList<>();
+        while (rs.next()) list.add(mapPassenger(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<Passenger> getAllInactivePassenger() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Passenger WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Passenger> list = new ArrayList<>();
+        while (rs.next()) list.add(mapPassenger(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static Passenger mapPassenger(ResultSet rs) throws SQLException {
         Passenger obj = new Passenger();
         obj.setPersonId(rs.getInt("person_id"));

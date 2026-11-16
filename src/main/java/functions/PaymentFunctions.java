@@ -66,6 +66,24 @@ public class PaymentFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<Payment> getAllActivePayment() {
+        try {
+            return PaymentCRUD.getAllActivePayment();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<Payment> getAllInactivePayment() {
+        try {
+            return PaymentCRUD.getAllInactivePayment();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
     // Yapilan odemenin beklenen fatura tutarini tam olarak karsilayip karsilamadigini dogrular.
     public boolean verifyPaymentAmount(Payment payment, double expectedAmount) {
         if (payment == null || payment.getAmount() == null) {

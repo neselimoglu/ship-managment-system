@@ -66,4 +66,22 @@ public class VoyageStopFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<VoyageStop> getAllActiveVoyageStop() {
+        try {
+            return VoyageStopCRUD.getAllActiveVoyageStop();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<VoyageStop> getAllInactiveVoyageStop() {
+        try {
+            return VoyageStopCRUD.getAllInactiveVoyageStop();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }

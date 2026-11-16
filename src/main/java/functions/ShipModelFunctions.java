@@ -66,4 +66,22 @@ public class ShipModelFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<ShipModel> getAllActiveShipModel() {
+        try {
+            return ShipModelCRUD.getAllActiveShipModel();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<ShipModel> getAllInactiveShipModel() {
+        try {
+            return ShipModelCRUD.getAllInactiveShipModel();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }

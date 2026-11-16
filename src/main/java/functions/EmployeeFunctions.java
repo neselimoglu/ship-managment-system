@@ -66,6 +66,24 @@ public class EmployeeFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<Employee> getAllActiveEmployee() {
+        try {
+            return EmployeeCRUD.getAllActiveEmployee();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<Employee> getAllInactiveEmployee() {
+        try {
+            return EmployeeCRUD.getAllInactiveEmployee();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
     
     // TODO: Add specific business logic and prediction functions below
 }

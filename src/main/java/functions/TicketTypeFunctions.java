@@ -66,4 +66,22 @@ public class TicketTypeFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<TicketType> getAllActiveTicketType() {
+        try {
+            return TicketTypeCRUD.getAllActiveTicketType();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<TicketType> getAllInactiveTicketType() {
+        try {
+            return TicketTypeCRUD.getAllInactiveTicketType();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }

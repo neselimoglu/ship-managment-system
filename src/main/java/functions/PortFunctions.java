@@ -66,4 +66,22 @@ public class PortFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<Port> getAllActivePort() {
+        try {
+            return PortCRUD.getAllActivePort();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<Port> getAllInactivePort() {
+        try {
+            return PortCRUD.getAllInactivePort();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }

@@ -66,6 +66,24 @@ public class ShipFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<Ship> getAllActiveShip() {
+        try {
+            return ShipCRUD.getAllActiveShip();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<Ship> getAllInactiveShip() {
+        try {
+            return ShipCRUD.getAllInactiveShip();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
     // Geminin aktif, arizasiz ve yeni bir sefere atanmaya uygun olup olmadigini kontrol eder.
     public boolean isShipAvailableForVoyage(Ship ship) {
         if (ship == null) {

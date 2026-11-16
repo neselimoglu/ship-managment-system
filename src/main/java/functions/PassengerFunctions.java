@@ -66,6 +66,24 @@ public class PassengerFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<Passenger> getAllActivePassenger() {
+        try {
+            return PassengerCRUD.getAllActivePassenger();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<Passenger> getAllInactivePassenger() {
+        try {
+            return PassengerCRUD.getAllInactivePassenger();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
     
     // TODO: Add specific business logic and prediction functions below
 }

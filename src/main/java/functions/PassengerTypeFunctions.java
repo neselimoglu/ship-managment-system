@@ -66,6 +66,24 @@ public class PassengerTypeFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<PassengerType> getAllActivePassengerType() {
+        try {
+            return PassengerTypeCRUD.getAllActivePassengerType();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<PassengerType> getAllInactivePassengerType() {
+        try {
+            return PassengerTypeCRUD.getAllInactivePassengerType();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
     // Yolcu tipine gore bilet fiyati uzerinden yapilacak indirimi hesaplar.
     public double calculateDiscount(PassengerType pType, double baseTicketPrice) {
         if (pType == null || baseTicketPrice <= 0) {
