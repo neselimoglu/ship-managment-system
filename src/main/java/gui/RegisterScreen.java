@@ -18,13 +18,17 @@ public class RegisterScreen extends javax.swing.JFrame {
     /**
      * Creates new form RegisterScreen
      */
-    public RegisterScreen() {
+    
+    private String previousScreen;
+    
+    public RegisterScreen(String screenMode, String previousScreen) {
         initComponents();
         
         this.setLocationRelativeTo(null);
         
+        this.previousScreen = previousScreen;
         // Ekranın hangi moda göre davranıcağını belirler
-        if (true)
+        if (screenMode.equals("Register"))
         {
             lblTitle.setText("Register");
             btnRegister.setText("Register");
@@ -400,7 +404,7 @@ public class RegisterScreen extends javax.swing.JFrame {
         // TODO add your handling code here:
         
         // Geri tuşunun hangi ekrandan geldiğine göre davranışı
-        if (true)
+        if (previousScreen.equals("Login"))
         {
             LoginScreen screen = new LoginScreen();
             screen.setVisible(true);
@@ -436,7 +440,7 @@ public class RegisterScreen extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new RegisterScreen().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new RegisterScreen("Register", "Login").setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -459,7 +463,6 @@ public class RegisterScreen extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JLabel lblTitle;
     private javax.swing.JTextArea txtAreaAddress;
