@@ -4,6 +4,21 @@
  */
 package gui;
 
+import classes.Person;
+import classes.Passenger;
+import classes.PassengerType;
+import classes.PersonPhone;
+import classes.PersonAddress;
+import classes.Country;
+import functions.PersonFunctions;
+import functions.PassengerFunctions;
+import functions.PassengerTypeFunctions;
+import functions.PersonPhoneFunctions;
+import functions.PersonAddressFunctions;
+import functions.CountryFunctions;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.text.JTextComponent;
 
@@ -20,9 +35,11 @@ public class RegisterScreen extends javax.swing.JFrame {
      */
     
     private String previousScreen;
+    private boolean profileMode;
     
     public RegisterScreen(String screenMode, String previousScreen) {
         initComponents();
+        profileMode = !"Register".equals(screenMode);
         
         this.setLocationRelativeTo(null);
         
@@ -33,7 +50,7 @@ public class RegisterScreen extends javax.swing.JFrame {
             lblTitle.setText("Register");
             btnRegister.setText("Register");
             
-            JTextComponent[] texts = {txtName, txtSurname, txtBirthDate, txtPassaportNumber, txtEmail, txtPassword, txtPhoneNumber, txtPostalCode, txtCountry, txtAreaAddress};
+            JTextComponent[] texts = {txtName, txtSurname, txtBirthDate, txtPassaportNumber, txtEmail, txtPassword, txtPhoneNumber, txtPostalCode, txtCountry, txtAreaAddress, txtNationalityID};
             
             for (JTextComponent text : texts)
             {
@@ -63,6 +80,15 @@ public class RegisterScreen extends javax.swing.JFrame {
             txtPostalCode.setText("");
             txtCountry.setText("");
             txtAreaAddress.setText("");
+            txtNationalityID.setText("");
+        }
+
+        loadNationalityCombo();
+        loadLineTypeCombo();
+        attachInputFilters();
+
+        if (profileMode) {
+            loadProfileData();
         }
     }
 
@@ -107,6 +133,7 @@ public class RegisterScreen extends javax.swing.JFrame {
         btnBack = new javax.swing.JButton();
         jLabel13 = new javax.swing.JLabel();
         txtCountry = new javax.swing.JTextField();
+        txtNationalityID = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(1200, 730));
@@ -249,6 +276,8 @@ public class RegisterScreen extends javax.swing.JFrame {
         txtCountry.setForeground(new java.awt.Color(255, 255, 255));
         txtCountry.setText("jTextField1");
 
+        txtNationalityID.setText("jTextField1");
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -262,7 +291,7 @@ public class RegisterScreen extends javax.swing.JFrame {
                         .addComponent(lblTitle)
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                        .addGap(0, 53, Short.MAX_VALUE)
+                        .addGap(0, 35, Short.MAX_VALUE)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addGroup(jPanel2Layout.createSequentialGroup()
                                 .addComponent(jLabel13)
@@ -321,6 +350,10 @@ public class RegisterScreen extends javax.swing.JFrame {
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                         .addComponent(txtPostalCode, javax.swing.GroupLayout.PREFERRED_SIZE, 288, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                         .addGap(48, 48, 48))))
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(185, 185, 185)
+                .addComponent(txtNationalityID, javax.swing.GroupLayout.PREFERRED_SIZE, 283, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -377,7 +410,9 @@ public class RegisterScreen extends javax.swing.JFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel13)
                     .addComponent(txtCountry, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 11, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 21, Short.MAX_VALUE)
+                .addComponent(txtNationalityID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel12)
                     .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -403,23 +438,355 @@ public class RegisterScreen extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnRegisterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegisterActionPerformed
-        // TODO add your handling code here:
-        String name = txtName.getText();
-        String surname = txtSurname.getText();
-        String gender = cBoxGender.getSelectedItem().toString();
-        String birthDate = txtBirthDate.getText();
-        String nationality = cBoxNationality.getSelectedItem().toString();
-        String passaportNumber = txtPassaportNumber.getText();
-        String email = txtEmail.getText();
-        String password = txtPassword.getText();
-        String lineType = cBoxLineType.getSelectedItem().toString();
-        String phoneNumber = txtPhoneNumber.getText();
-        String postalCode = txtPostalCode.getText();
-        String country = txtCountry.getText();
-        String address = txtAreaAddress.getText();
-        
-        JOptionPane.showMessageDialog(this, "Successful");
+
+        String name = txtName.getText().trim();
+        String surname = txtSurname.getText().trim();
+        String gender = cBoxGender.getSelectedItem() != null ? cBoxGender.getSelectedItem().toString() : "";
+        String birthDate = txtBirthDate.getText().trim();
+        String nationality = cBoxNationality.getSelectedItem() != null ? cBoxNationality.getSelectedItem().toString() : "";
+        String passportNumber = txtPassaportNumber.getText().trim();
+        String nationalityId = txtNationalityID.getText().trim();
+        String email = txtEmail.getText().trim();
+        String password = txtPassword.getText().trim();
+        String lineType = cBoxLineType.getSelectedItem() != null ? cBoxLineType.getSelectedItem().toString() : "";
+        String phoneNumber = txtPhoneNumber.getText().trim();
+        String postalCode = txtPostalCode.getText().trim();
+        String country = txtCountry.getText().trim();
+        String address = txtAreaAddress.getText().trim();
+
+        if (name.isEmpty() || surname.isEmpty() || gender.isEmpty() || birthDate.isEmpty()
+                || nationality.isEmpty() || passportNumber.isEmpty() || nationalityId.isEmpty()
+                || email.isEmpty() || password.isEmpty() || lineType.isEmpty()
+                || phoneNumber.isEmpty() || postalCode.isEmpty() || country.isEmpty() || address.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Please fill in all fields!");
+            return;
+        }
+
+        if (!email.contains("@")) {
+            JOptionPane.showMessageDialog(this, "Please enter a valid email address!");
+            return;
+        }
+
+        try {
+            LocalDate.parse(birthDate);
+        } catch (DateTimeParseException e) {
+            JOptionPane.showMessageDialog(this, "Birth date must be in yyyy-MM-dd format!");
+            return;
+        }
+
+        if (digitCount(password) <= 4) {
+            JOptionPane.showMessageDialog(this, "Password must contain more than 4 digits!");
+            return;
+        }
+
+        if (phoneNumber.length() != 11 || digitCount(phoneNumber) != 11) {
+            JOptionPane.showMessageDialog(this, "Phone number must contain exactly 11 digits!");
+            return;
+        }
+
+        if (digitCount(passportNumber) <= 10) {
+            JOptionPane.showMessageDialog(this, "Passport number must contain more than 10 digits!");
+            return;
+        }
+
+        if (digitCount(nationalityId) <= 10) {
+            JOptionPane.showMessageDialog(this, "Nationality ID must contain more than 10 digits!");
+            return;
+        }
+
+        try {
+            PersonFunctions pf = new PersonFunctions();
+
+            Person emailOwner = pf.getPersonByEmail(email);
+            if (emailOwner != null && (!profileMode || emailOwner.getPersonId() != MainScreen.currentUserId)) {
+                JOptionPane.showMessageDialog(this, "This email is already registered!");
+                return;
+            }
+
+            for (Person existing : pf.getAllPerson()) {
+                if (profileMode && existing.getPersonId() == MainScreen.currentUserId) continue;
+                if (nationalityId.equals(existing.getNationalId()) || passportNumber.equals(existing.getPassportNumber())) {
+                    JOptionPane.showMessageDialog(this, "This person is already registered!");
+                    return;
+                }
+            }
+
+            Integer nationalityCountryId = findCountryId(nationality);
+            Integer addressCountryId = findCountryId(country);
+            if (nationalityCountryId == null || addressCountryId == null) {
+                JOptionPane.showMessageDialog(this, "Please select a valid nationality and enter a valid country!");
+                return;
+            }
+
+            int personId;
+            if (profileMode) {
+                Person person = pf.getPersonById(MainScreen.currentUserId);
+                if (person == null) {
+                    JOptionPane.showMessageDialog(this, "Profile not found!");
+                    return;
+                }
+                person.setFirstName(name);
+                person.setLastName(surname);
+                person.setGender(gender);
+                person.setBirthDate(java.sql.Date.valueOf(birthDate));
+                person.setNationalityId(nationalityCountryId);
+                person.setNationalId(nationalityId);
+                person.setPassportNumber(passportNumber);
+                person.setEmail(email);
+                person.setPassword(password);
+                person.setIsActive(true);
+                pf.updatePerson(person);
+                personId = person.getPersonId();
+
+                updateOrCreatePhone(personId, phoneNumber, lineType);
+                updateOrCreateAddress(personId, addressCountryId, address, postalCode);
+
+                JOptionPane.showMessageDialog(this, "Profile updated!");
+                MainScreen screen = new MainScreen();
+                screen.setVisible(true);
+                this.dispose();
+                return;
+            }
+
+            Person person = new Person();
+            person.setFirstName(name);
+            person.setLastName(surname);
+            person.setGender(gender);
+            person.setBirthDate(java.sql.Date.valueOf(birthDate));
+            person.setNationalityId(nationalityCountryId);
+            person.setNationalId(nationalityId);
+            person.setPassportNumber(passportNumber);
+            person.setEmail(email);
+            person.setPassword(password);
+            person.setIsActive(true);
+
+            personId = pf.addPerson(person);
+
+            Passenger passenger = new Passenger();
+            passenger.setPersonId(personId);
+            passenger.setPassengerTypeId(findDefaultPassengerTypeId());
+            passenger.setIsActive(true);
+            new PassengerFunctions().addPassenger(passenger);
+
+            PersonPhone phone = new PersonPhone();
+            phone.setPersonId(personId);
+            phone.setPhoneNumber(phoneNumber);
+            phone.setLineType(lineType);
+            phone.setIsActive(true);
+            new PersonPhoneFunctions().addPersonPhone(phone);
+
+            PersonAddress personAddress = new PersonAddress();
+            personAddress.setPersonId(personId);
+            personAddress.setCountryId(addressCountryId);
+            personAddress.setFullAddress(address);
+            personAddress.setPostalCode(postalCode);
+            personAddress.setIsActive(true);
+            new PersonAddressFunctions().addPersonAddress(personAddress);
+
+            JOptionPane.showMessageDialog(this, "Registration successful!");
+
+            LoginScreen screen = new LoginScreen();
+            screen.setVisible(true);
+            this.dispose();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Registration failed: " + e.getMessage());
+            logger.log(java.util.logging.Level.SEVERE, null, e);
+        }
     }//GEN-LAST:event_btnRegisterActionPerformed
+
+    private void loadNationalityCombo() {
+        try {
+            for (Country country : new CountryFunctions().getAllCountry()) {
+                if (country.isActive()) {
+                    cBoxNationality.addItem(country.getCountryName());
+                }
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error loading nationalities: " + e.getMessage());
+        }
+    }
+
+    private void loadLineTypeCombo() {
+        cBoxLineType.addItem("Mobile");
+        cBoxLineType.addItem("Home");
+        cBoxLineType.addItem("Work");
+    }
+
+    private void attachInputFilters() {
+        attachDigitFilter(txtPassaportNumber);
+        attachDigitFilter(txtNationalityID);
+        attachDigitFilter(txtPhoneNumber);
+        attachDigitFilter(txtPostalCode);
+        attachDateFilter(txtBirthDate);
+    }
+
+    private void attachDigitFilter(javax.swing.text.JTextComponent component) {
+        component.addKeyListener(new java.awt.event.KeyAdapter() {
+            @Override
+            public void keyTyped(java.awt.event.KeyEvent e) {
+                if (!Character.isDigit(e.getKeyChar()) && !Character.isISOControl(e.getKeyChar())) {
+                    e.consume();
+                }
+            }
+        });
+    }
+
+    private void attachDateFilter(javax.swing.text.JTextComponent component) {
+        component.addKeyListener(new java.awt.event.KeyAdapter() {
+            @Override
+            public void keyTyped(java.awt.event.KeyEvent e) {
+                char c = e.getKeyChar();
+                if (!Character.isDigit(c) && c != '-' && !Character.isISOControl(c)) {
+                    e.consume();
+                }
+            }
+        });
+    }
+
+    private int digitCount(String s) {
+        int count = 0;
+        for (char c : s.toCharArray()) {
+            if (Character.isDigit(c)) count++;
+        }
+        return count;
+    }
+
+    private void loadProfileData() {
+        try {
+            Person person = new PersonFunctions().getPersonById(MainScreen.currentUserId);
+            if (person == null) {
+                JOptionPane.showMessageDialog(this, "Profile not found!");
+                return;
+            }
+
+            txtName.setText(person.getFirstName() != null ? person.getFirstName() : "");
+            txtSurname.setText(person.getLastName() != null ? person.getLastName() : "");
+            if (person.getGender() != null) cBoxGender.setSelectedItem(person.getGender());
+            if (person.getBirthDate() != null) txtBirthDate.setText(person.getBirthDate().toString());
+            if (person.getNationalId() != null) txtNationalityID.setText(person.getNationalId());
+            if (person.getPassportNumber() != null) txtPassaportNumber.setText(person.getPassportNumber());
+            if (person.getEmail() != null) txtEmail.setText(person.getEmail());
+            if (person.getPassword() != null) txtPassword.setText(person.getPassword());
+
+            Country nationality = new CountryFunctions().getCountryById(person.getNationalityId());
+            if (nationality != null) cBoxNationality.setSelectedItem(nationality.getCountryName());
+
+            PersonPhone phone = findPersonPhone(MainScreen.currentUserId);
+            if (phone != null) {
+                txtPhoneNumber.setText(phone.getPhoneNumber() != null ? phone.getPhoneNumber() : "");
+                if (phone.getLineType() != null) cBoxLineType.setSelectedItem(phone.getLineType());
+            }
+
+            PersonAddress addr = findPersonAddress(MainScreen.currentUserId);
+            if (addr != null) {
+                Country addrCountry = new CountryFunctions().getCountryById(addr.getCountryId());
+                if (addrCountry != null) txtCountry.setText(addrCountry.getCountryName());
+                txtAreaAddress.setText(addr.getFullAddress() != null ? addr.getFullAddress() : "");
+                txtPostalCode.setText(addr.getPostalCode() != null ? addr.getPostalCode() : "");
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error loading profile: " + e.getMessage());
+            logger.log(java.util.logging.Level.SEVERE, null, e);
+        }
+    }
+
+    private PersonPhone findPersonPhone(int personId) {
+        try {
+            for (PersonPhone phone : new PersonPhoneFunctions().getAllPersonPhone()) {
+                if (phone.getPersonId() == personId) return phone;
+            }
+        } catch (Exception e) {
+            logger.log(java.util.logging.Level.SEVERE, null, e);
+        }
+        return null;
+    }
+
+    private PersonAddress findPersonAddress(int personId) {
+        try {
+            for (PersonAddress addr : new PersonAddressFunctions().getAllPersonAddress()) {
+                if (addr.getPersonId() == personId) return addr;
+            }
+        } catch (Exception e) {
+            logger.log(java.util.logging.Level.SEVERE, null, e);
+        }
+        return null;
+    }
+
+    private void updateOrCreatePhone(int personId, String phoneNumber, String lineType) {
+        try {
+            PersonPhone phone = findPersonPhone(personId);
+            if (phone != null) {
+                phone.setPhoneNumber(phoneNumber);
+                phone.setLineType(lineType);
+                phone.setIsActive(true);
+                new PersonPhoneFunctions().updatePersonPhone(phone);
+            } else {
+                phone = new PersonPhone();
+                phone.setPersonId(personId);
+                phone.setPhoneNumber(phoneNumber);
+                phone.setLineType(lineType);
+                phone.setIsActive(true);
+                new PersonPhoneFunctions().addPersonPhone(phone);
+            }
+        } catch (Exception e) {
+            logger.log(java.util.logging.Level.SEVERE, null, e);
+        }
+    }
+
+    private void updateOrCreateAddress(int personId, int countryId, String fullAddress, String postalCode) {
+        try {
+            PersonAddress addr = findPersonAddress(personId);
+            if (addr != null) {
+                addr.setCountryId(countryId);
+                addr.setFullAddress(fullAddress);
+                addr.setPostalCode(postalCode);
+                addr.setIsActive(true);
+                new PersonAddressFunctions().updatePersonAddress(addr);
+            } else {
+                addr = new PersonAddress();
+                addr.setPersonId(personId);
+                addr.setCountryId(countryId);
+                addr.setFullAddress(fullAddress);
+                addr.setPostalCode(postalCode);
+                addr.setIsActive(true);
+                new PersonAddressFunctions().addPersonAddress(addr);
+            }
+        } catch (Exception e) {
+            logger.log(java.util.logging.Level.SEVERE, null, e);
+        }
+    }
+
+    private Integer findCountryId(String countryName) {
+        try {
+            for (Country country : new CountryFunctions().getAllCountry()) {
+                if (country.getCountryName() != null && country.getCountryName().equalsIgnoreCase(countryName)) {
+                    return country.getCountryId();
+                }
+            }
+        } catch (Exception e) {
+            logger.log(java.util.logging.Level.SEVERE, null, e);
+        }
+        return null;
+    }
+
+    private int findDefaultPassengerTypeId() {
+        try {
+            List<PassengerType> types = new PassengerTypeFunctions().getAllPassengerType();
+            for (PassengerType type : types) {
+                if (type.isActive() && "Adult".equalsIgnoreCase(type.getTypeName())) {
+                    return type.getPassengerTypeId();
+                }
+            }
+            for (PassengerType type : types) {
+                if (type.isActive()) {
+                    return type.getPassengerTypeId();
+                }
+            }
+        } catch (Exception e) {
+            logger.log(java.util.logging.Level.SEVERE, null, e);
+        }
+        return 1;
+    }
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
         // TODO add your handling code here:
@@ -492,6 +859,7 @@ public class RegisterScreen extends javax.swing.JFrame {
     private javax.swing.JTextField txtCountry;
     private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtName;
+    private javax.swing.JTextField txtNationalityID;
     private javax.swing.JTextField txtPassaportNumber;
     private javax.swing.JTextField txtPassword;
     private javax.swing.JTextField txtPhoneNumber;

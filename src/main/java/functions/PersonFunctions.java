@@ -9,11 +9,12 @@ import java.util.List;
 public class PersonFunctions {
     public PersonFunctions() {}
 
-    public void addPerson(Person obj) {
+    public int addPerson(Person obj) {
         try {
-            PersonCRUD.addPerson(obj);
+            return PersonCRUD.addPerson(obj);
         } catch (SQLException e) {
             e.printStackTrace();
+            return -1;
         }
     }
 
@@ -46,6 +47,15 @@ public class PersonFunctions {
             PersonCRUD.updatePerson(obj);
         } catch (SQLException e) {
             e.printStackTrace();
+        }
+    }
+
+    public Person getPersonByEmail(String email) {
+        try {
+            return PersonCRUD.getPersonByEmail(email);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
         }
     }
 

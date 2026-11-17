@@ -10,6 +10,8 @@ public class Person {
     private String lastName;
     private String gender;
     private java.sql.Date birthDate;
+    private String email;
+    private String password;
 
     private boolean isActive = true;
 
@@ -78,6 +80,22 @@ public class Person {
 
     public void setBirthDate(java.sql.Date v) {
         this.birthDate = v;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String v) {
+        this.email = v;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String v) {
+        this.password = v;
     }
 
     public boolean isActive() {

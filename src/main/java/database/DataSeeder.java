@@ -247,45 +247,45 @@ public class DataSeeder {
         passengerTypeIds[3] = passengerType("Student", "10.00");
         
         int[] passengerIds = new int[40];
-        passengerIds[0] = passenger(passengerTypeIds[0], countryIds[3], null, "P1000000", "John", "Smith", "M", "1974-02-27");
-        passengerIds[1] = passenger(passengerTypeIds[0], countryIds[6], null, "P1000037", "Maria", "Garcia", "F", "1971-09-07");
+        passengerIds[0] = passenger(passengerTypeIds[0], countryIds[3], "P1000000", null, "John", "Smith", "M", "1974-02-27");
+        passengerIds[1] = passenger(passengerTypeIds[0], countryIds[6], "P1000037", null, "Maria", "Garcia", "F", "1971-09-07");
         passengerIds[2] = passenger(passengerTypeIds[0], countryIds[0], "20000209458", "P1000074", "Mustafa", "Koc", "M", "1970-04-03");
-        passengerIds[3] = passenger(passengerTypeIds[0], countryIds[6], null, "P1000111", "Sofia", "Wilson", "F", "1992-02-08");
-        passengerIds[4] = passenger(passengerTypeIds[1], countryIds[9], null, "P1000148", "Luca", "Weber", "M", "2018-01-18");
-        passengerIds[5] = passenger(passengerTypeIds[2], countryIds[8], null, "P1000185", "Emma", "Sato", "F", "1951-09-04");
-        passengerIds[6] = passenger(passengerTypeIds[3], countryIds[7], null, "P1000222", "Pierre", "Rossi", "M", "2003-02-19");
-        passengerIds[7] = passenger(passengerTypeIds[0], countryIds[7], null, "P1000259", "Anna", "Schmidt", "F", "1977-12-03");
-        passengerIds[8] = passenger(passengerTypeIds[2], countryIds[7], null, "P1000296", "Carlos", "Brown", "M", "1952-07-25");
-        passengerIds[9] = passenger(passengerTypeIds[0], countryIds[3], null, "P1000333", "Yuki", "Lopez", "F", "1994-04-26");
+        passengerIds[3] = passenger(passengerTypeIds[0], countryIds[6], "P1000111", null, "Sofia", "Wilson", "F", "1992-02-08");
+        passengerIds[4] = passenger(passengerTypeIds[1], countryIds[9], "P1000148", null, "Luca", "Weber", "M", "2018-01-18");
+        passengerIds[5] = passenger(passengerTypeIds[2], countryIds[8], "P1000185", null, "Emma", "Sato", "F", "1951-09-04");
+        passengerIds[6] = passenger(passengerTypeIds[3], countryIds[7], "P1000222", null, "Pierre", "Rossi", "M", "2003-02-19");
+        passengerIds[7] = passenger(passengerTypeIds[0], countryIds[7], "P1000259", null, "Anna", "Schmidt", "F", "1977-12-03");
+        passengerIds[8] = passenger(passengerTypeIds[2], countryIds[7], "P1000296", null, "Carlos", "Brown", "M", "1952-07-25");
+        passengerIds[9] = passenger(passengerTypeIds[0], countryIds[3], "P1000333", null, "Yuki", "Lopez", "F", "1994-04-26");
         passengerIds[10] = passenger(passengerTypeIds[0], countryIds[0], "20001047290", "P1000370", "Can", "Bulut", "M", "1980-09-16");
-        passengerIds[11] = passenger(passengerTypeIds[0], countryIds[3], null, "P1000407", "Olga", "Muller", "F", "1993-02-17");
-        passengerIds[12] = passenger(passengerTypeIds[0], countryIds[4], null, "P1000444", "James", "Dubois", "M", "1975-07-02");
-        passengerIds[13] = passenger(passengerTypeIds[0], countryIds[9], null, "P1000481", "Laura", "Tanaka", "F", "1969-06-23");
-        passengerIds[14] = passenger(passengerTypeIds[1], countryIds[3], null, "P1000518", "Marco", "Ferrari", "M", "2019-05-16");
-        passengerIds[15] = passenger(passengerTypeIds[2], countryIds[10], null, "P1000555", "Julia", "Martin", "F", "1956-11-19");
-        passengerIds[16] = passenger(passengerTypeIds[3], countryIds[9], null, "P1000592", "John", "Smith", "M", "2005-11-12");
+        passengerIds[11] = passenger(passengerTypeIds[0], countryIds[3], "P1000407", null, "Olga", "Muller", "F", "1993-02-17");
+        passengerIds[12] = passenger(passengerTypeIds[0], countryIds[4], "P1000444", null, "James", "Dubois", "M", "1975-07-02");
+        passengerIds[13] = passenger(passengerTypeIds[0], countryIds[9], "P1000481", null, "Laura", "Tanaka", "F", "1969-06-23");
+        passengerIds[14] = passenger(passengerTypeIds[1], countryIds[3], "P1000518", null, "Marco", "Ferrari", "M", "2019-05-16");
+        passengerIds[15] = passenger(passengerTypeIds[2], countryIds[10], "P1000555", null, "Julia", "Martin", "F", "1956-11-19");
+        passengerIds[16] = passenger(passengerTypeIds[3], countryIds[9], "P1000592", null, "John", "Smith", "M", "2005-11-12");
         passengerIds[17] = passenger(passengerTypeIds[0], countryIds[0], "20001780393", "P1000629", "Derya", "Yavuz", "F", "1994-02-16");
         passengerIds[18] = passenger(passengerTypeIds[2], countryIds[0], "20001885122", "P1000666", "Baris", "Aydin", "M", "1947-07-13");
-        passengerIds[19] = passenger(passengerTypeIds[0], countryIds[8], null, "P1000703", "Sofia", "Wilson", "F", "1996-07-18");
-        passengerIds[20] = passenger(passengerTypeIds[0], countryIds[2], null, "P1000740", "Luca", "Weber", "M", "1973-05-23");
-        passengerIds[21] = passenger(passengerTypeIds[0], countryIds[4], null, "P1000777", "Emma", "Sato", "F", "1987-02-06");
+        passengerIds[19] = passenger(passengerTypeIds[0], countryIds[8], "P1000703", null, "Sofia", "Wilson", "F", "1996-07-18");
+        passengerIds[20] = passenger(passengerTypeIds[0], countryIds[2], "P1000740", null, "Luca", "Weber", "M", "1973-05-23");
+        passengerIds[21] = passenger(passengerTypeIds[0], countryIds[4], "P1000777", null, "Emma", "Sato", "F", "1987-02-06");
         passengerIds[22] = passenger(passengerTypeIds[0], countryIds[0], "20002304038", "P1000814", "Onur", "Kilic", "M", "1979-10-06");
-        passengerIds[23] = passenger(passengerTypeIds[0], countryIds[2], null, "P1000851", "Anna", "Schmidt", "F", "1983-09-12");
-        passengerIds[24] = passenger(passengerTypeIds[1], countryIds[7], null, "P1000888", "Carlos", "Brown", "M", "2014-10-21");
-        passengerIds[25] = passenger(passengerTypeIds[2], countryIds[9], null, "P1000925", "Yuki", "Lopez", "F", "1958-07-13");
-        passengerIds[26] = passenger(passengerTypeIds[3], countryIds[4], null, "P1000962", "Ahmed", "Costa", "M", "2005-01-07");
+        passengerIds[23] = passenger(passengerTypeIds[0], countryIds[2], "P1000851", null, "Anna", "Schmidt", "F", "1983-09-12");
+        passengerIds[24] = passenger(passengerTypeIds[1], countryIds[7], "P1000888", null, "Carlos", "Brown", "M", "2014-10-21");
+        passengerIds[25] = passenger(passengerTypeIds[2], countryIds[9], "P1000925", null, "Yuki", "Lopez", "F", "1958-07-13");
+        passengerIds[26] = passenger(passengerTypeIds[3], countryIds[4], "P1000962", null, "Ahmed", "Costa", "M", "2005-01-07");
         passengerIds[27] = passenger(passengerTypeIds[0], countryIds[0], "20002827683", "P1000999", "Ayse", "Gunes", "F", "1978-06-20");
         passengerIds[28] = passenger(passengerTypeIds[2], countryIds[0], "20002932412", "P1001036", "Fatma", "Sahin", "F", "1954-09-04");
-        passengerIds[29] = passenger(passengerTypeIds[0], countryIds[3], null, "P1001073", "Laura", "Tanaka", "F", "1966-10-13");
+        passengerIds[29] = passenger(passengerTypeIds[0], countryIds[3], "P1001073", null, "Laura", "Tanaka", "F", "1966-10-13");
         passengerIds[30] = passenger(passengerTypeIds[0], countryIds[0], "20003141870", "P1001110", "Emre", "Tas", "M", "1981-08-04");
         passengerIds[31] = passenger(passengerTypeIds[0], countryIds[0], "20003246599", "P1001147", "Burak", "Kaya", "M", "1996-05-03");
         passengerIds[32] = passenger(passengerTypeIds[0], countryIds[0], "20003351328", "P1001184", "Elif", "Arslan", "F", "1971-08-27");
-        passengerIds[33] = passenger(passengerTypeIds[0], countryIds[10], null, "P1001221", "Maria", "Garcia", "F", "1975-09-12");
+        passengerIds[33] = passenger(passengerTypeIds[0], countryIds[10], "P1001221", null, "Maria", "Garcia", "F", "1975-09-12");
         passengerIds[34] = passenger(passengerTypeIds[1], countryIds[0], "20003560786", "P1001258", "Can", "Bulut", "M", "2012-05-21");
-        passengerIds[35] = passenger(passengerTypeIds[2], countryIds[8], null, "P1001295", "Sofia", "Wilson", "F", "1953-03-12");
-        passengerIds[36] = passenger(passengerTypeIds[3], countryIds[11], null, "P1001332", "Luca", "Weber", "M", "2006-06-21");
-        passengerIds[37] = passenger(passengerTypeIds[0], countryIds[1], null, "P1001369", "Emma", "Sato", "F", "1977-12-26");
-        passengerIds[38] = passenger(passengerTypeIds[2], countryIds[1], null, "P1001406", "Pierre", "Rossi", "M", "1952-12-01");
+        passengerIds[35] = passenger(passengerTypeIds[2], countryIds[8], "P1001295", null, "Sofia", "Wilson", "F", "1953-03-12");
+        passengerIds[36] = passenger(passengerTypeIds[3], countryIds[11], "P1001332", null, "Luca", "Weber", "M", "2006-06-21");
+        passengerIds[37] = passenger(passengerTypeIds[0], countryIds[1], "P1001369", null, "Emma", "Sato", "F", "1977-12-26");
+        passengerIds[38] = passenger(passengerTypeIds[2], countryIds[1], "P1001406", null, "Pierre", "Rossi", "M", "1952-12-01");
         passengerIds[39] = passenger(passengerTypeIds[0], countryIds[0], "20004084431", "P1001443", "Hakan", "Dogan", "M", "1982-12-20");
         
         passengerPhone(passengerIds[0], "+905412000000", "Mobile");
@@ -822,7 +822,8 @@ public class DataSeeder {
         captainAsPassenger.setPassengerTypeId(passengerTypeIds[0]);
         PassengerCRUD.addPassenger(captainAsPassenger);
 
-        int adminPersonId = person(countryIds[0], "30000000000", null, "Admin", "User", "M", "1985-05-05");
+        // YENİ EKLENEN: Admin için Email ve Şifre (person metoduna parametre eklendi)
+        int adminPersonId = person(countryIds[0], "30000000000", null, "admin@cruise.com", "admin123", "Admin", "User", "M", "1985-05-05");
         Admin admin = new Admin();
         admin.setPersonId(adminPersonId);
         admin.setAdminLevel("Super");
@@ -983,27 +984,36 @@ public class DataSeeder {
         return list.get(list.size() - 1).getRoleId();
     }
 
-    static int person(int nationalityId, String nationalId, String passportNumber, String firstName, String lastName, String gender, String birthDate) throws Exception {
+    // YENİ EKLENEN: email ve password parametreleri eklendi, Entity set edildi.
+    static int person(int nationalityId, String nationalId, String passportNumber, String email, String password, String firstName, String lastName, String gender, String birthDate) throws Exception {
         Person p = new Person();
         p.setNationalityId(nationalityId);
         p.setNationalId(nationalId);
         p.setPassportNumber(passportNumber);
+        p.setEmail(email);
+        p.setPassword(password);
         p.setFirstName(firstName);
         p.setLastName(lastName);
         p.setGender(gender);
         p.setBirthDate(parseDate(birthDate));
-        return PersonCRUD.addPerson(p);   // addPerson yeni person_id'yi dondurur
+        return PersonCRUD.addPerson(p);   
     }
 
     static final java.util.Set<String> FEMALE_NAMES = new java.util.HashSet<>(
             java.util.Arrays.asList("Ayse", "Fatma", "Zeynep", "Elif", "Selin", "Ozge", "Derya", "Gizem", "Merve", "Seda"));
 
+    // YENİ EKLENEN: Çalışan için otomatik benzersiz email ve şifre oluşturma
     static int employee(int roleId, String nationalId, String firstName, String lastName, String hireDate, String salary) throws Exception {
         String gender = FEMALE_NAMES.contains(firstName) ? "F" : "M";
         String cleanHireDate = hireDate.trim();
         if(cleanHireDate.length() > 10) cleanHireDate = cleanHireDate.substring(0, 10);
         String birthDate = java.time.LocalDate.parse(cleanHireDate).minusYears(25 + (nationalId.hashCode() & 0x7fffffff) % 15).toString();
-        int personId = person(defaultCountryId, nationalId, null, firstName, lastName, gender, birthDate);
+        
+        // Benzersiz email oluşturmak için nationalId'nin son 4 hanesi eklendi. Örn: mehmet.yilmaz_0000@cruise.com
+        String email = firstName.toLowerCase() + "." + lastName.toLowerCase() + "_" + nationalId.substring(nationalId.length()-4) + "@cruise.com";
+        String password = "emp" + nationalId.substring(nationalId.length()-4); // Örnek şifre: emp0000
+        
+        int personId = person(defaultCountryId, nationalId, null, email, password, firstName, lastName, gender, birthDate);
         
         Employee o = new Employee();
         o.setPersonId(personId);
@@ -1049,8 +1059,14 @@ public class DataSeeder {
         return list.get(list.size() - 1).getPassengerTypeId();
     }
 
+    // YENİ EKLENEN: Yolcular için otomatik benzersiz email ve şifre oluşturma
     static int passenger(int passengerTypeId, int nationalityId, String nationalId, String passportNumber, String firstName, String lastName, String gender, String birthDate) throws Exception {
-        int personId = person(nationalityId, nationalId, passportNumber, firstName, lastName, gender, birthDate);
+        // P1000000 formatında gelen ID'leri kullanarak benzersiz mail
+        String email = firstName.toLowerCase() + "." + lastName.toLowerCase() + "_" + nationalId + "@passenger.com";
+        String password = "pass12345"; // Her yolcuya standart test şifresi
+        
+        int personId = person(nationalityId, nationalId, passportNumber, email, password, firstName, lastName, gender, birthDate);
+        
         Passenger o = new Passenger();
         o.setPersonId(personId);
         o.setPassengerTypeId(passengerTypeId);
@@ -1123,12 +1139,11 @@ public class DataSeeder {
         return list.get(list.size() - 1).getVoyageCrewId();
     }
 
-    // YENI EKLENEN: baggageAllowanceKg parametresi
     static int ticketType(String typeName, String priceMultiplier, int baggageAllowanceKg) throws Exception {
         TicketType o = new TicketType();
         o.setTypeName(typeName);
         o.setPriceMultiplier(new BigDecimal(priceMultiplier));
-        o.setBaggageAllowanceKg(baggageAllowanceKg); // Objeye set edildi
+        o.setBaggageAllowanceKg(baggageAllowanceKg); 
         TicketTypeCRUD.addTicketType(o);
         List<TicketType> list = TicketTypeCRUD.getAllTicketType();
         return list.get(list.size() - 1).getTicketTypeId();

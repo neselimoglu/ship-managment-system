@@ -94,6 +94,8 @@ CREATE TABLE Person (
     nationality_id INT NOT NULL,
     national_id VARCHAR(50) UNIQUE,
     passport_number VARCHAR(50) UNIQUE,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
     first_name VARCHAR(100) NOT NULL,
     last_name VARCHAR(100) NOT NULL,
     gender VARCHAR(20) NOT NULL,

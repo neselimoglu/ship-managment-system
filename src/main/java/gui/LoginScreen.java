@@ -155,21 +155,47 @@ public class LoginScreen extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
-        // TODO add your handling code here:
-        
-        // bilgiler doğruysa main ekranına gider yanlışsa hatayı yazar
-        if (true)
-        {
-            MainScreen screen = new MainScreen();
-            screen.setVisible(true);
-            this.dispose();
+        String email = txtEmail.getText().trim();
+        String password = txtEmail1.getText().trim();
+
+        if (email.isEmpty() || password.isEmpty()) {
+            txtErrorEmail.setText("Email and password are required!");
+            txtErrorPassword.setText(" ");
+            return;
         }
-        else
-        {
-            txtErrorEmail.setText("Error");
-            txtErrorPassword.setText("Error");
+
+        try {
+            classes.Person person = new functions.PersonFunctions().getPersonByEmail(email);
+
+            if (person == null || !person.isActive() || !password.equals(person.getPassword())) {
+                txtErrorEmail.setText("Invalid email or password!");
+                txtErrorPassword.setText(" ");
+                return;
+            }
+
+            classes.Admin admin = new functions.AdminFunctions().getAdminById(person.getPersonId());
+            if (admin != null && admin.isActive()) {
+                screenAdmin screen = new screenAdmin();
+                screen.setVisible(true);
+                this.dispose();
+                return;
+            }
+
+            classes.Passenger passenger = new functions.PassengerFunctions().getPassengerById(person.getPersonId());
+            if (passenger != null && passenger.isActive()) {
+                MainScreen.currentUserId = person.getPersonId();
+                MainScreen screen = new MainScreen();
+                screen.setVisible(true);
+                this.dispose();
+                return;
+            }
+
+            txtErrorEmail.setText("This account does not have access!");
+            txtErrorPassword.setText(" ");
+        } catch (Exception e) {
+            txtErrorEmail.setText("Login error: " + e.getMessage());
+            txtErrorPassword.setText(" ");
         }
-        
     }//GEN-LAST:event_btnLoginActionPerformed
 
     private void btnRegisterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegisterActionPerformed

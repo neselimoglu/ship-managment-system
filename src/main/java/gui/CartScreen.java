@@ -4,6 +4,29 @@
  */
 package gui;
 
+import classes.Cart;
+import classes.CartItem;
+import classes.Voyage;
+import classes.Route;
+import classes.Cabin;
+import classes.TicketType;
+import classes.PaymentMethod;
+import functions.CartFunctions;
+import functions.CartItemFunctions;
+import functions.VoyageFunctions;
+import functions.RouteFunctions;
+import functions.CabinFunctions;
+import functions.TicketTypeFunctions;
+import functions.PaymentMethodFunctions;
+import functions.TicketFunctions;
+import classes.Ticket;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -23,7 +46,12 @@ public class CartScreen extends javax.swing.JFrame {
         
         this.setLocationRelativeTo(null);
         
-        DefaultTableModel tableModel = new DefaultTableModel();
+        DefaultTableModel tableModel = new DefaultTableModel() {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
         tableTicket.setModel(tableModel);
         String[] column = {"Id","Route","Date","Type","Cabin","Price"};
         tableModel.setColumnIdentifiers(column);
@@ -32,6 +60,88 @@ public class CartScreen extends javax.swing.JFrame {
         
         lblTotalPrice.setText("$$$");
         cBoxPaymentMethod.addItem("");
+
+        loadPaymentMethods();
+        loadCart();
+    }
+
+    private void loadPaymentMethods() {
+        try {
+            for (PaymentMethod pm : new PaymentMethodFunctions().getAllPaymentMethod()) {
+                if (pm.isActive()) {
+                    cBoxPaymentMethod.addItem(pm.getMethodName());
+                }
+            }
+        } catch (Exception e) {
+            logger.log(java.util.logging.Level.SEVERE, null, e);
+        }
+    }
+
+    private void loadCart() {
+        DefaultTableModel model = (DefaultTableModel) tableTicket.getModel();
+        model.setRowCount(0);
+        lblTotalPrice.setText("0.00");
+
+        if (MainScreen.currentUserId <= 0) {
+            JOptionPane.showMessageDialog(this, "No user logged in!");
+            return;
+        }
+
+        try {
+            Set<Integer> cartIds = new HashSet<>();
+            for (Cart cart : new CartFunctions().getAllCart()) {
+                if (cart.isActive() && "Active".equalsIgnoreCase(cart.getStatus())
+                        && cart.getPassengerId() == MainScreen.currentUserId) {
+                    cartIds.add(cart.getCartId());
+                }
+            }
+            if (cartIds.isEmpty()) return;
+
+            List<CartItem> items = new ArrayList<>();
+            for (CartItem item : new CartItemFunctions().getAllCartItem()) {
+                if (item.isActive() && cartIds.contains(item.getCartId())) {
+                    items.add(item);
+                }
+            }
+
+            items.sort(Comparator.comparing((CartItem i) -> voyageDate(i), Comparator.nullsLast(Comparator.reverseOrder()))
+                    .thenComparing(i -> i.getCartItemId(), Comparator.reverseOrder()));
+
+            BigDecimal total = BigDecimal.ZERO;
+            for (CartItem item : items) {
+                Voyage voyage = new VoyageFunctions().getVoyageById(item.getVoyageId());
+                Route route = voyage != null && voyage.getRouteId() != null ? new RouteFunctions().getRouteById(voyage.getRouteId()) : null;
+                TicketType ticketType = new TicketTypeFunctions().getTicketTypeById(item.getTicketTypeId());
+                Cabin cabin = new CabinFunctions().getCabinById(item.getCabinId());
+                LocalDateTime date = voyage != null ? voyage.getDepartureTime() : null;
+
+                if (item.getUnitPrice() != null) {
+                    total = total.add(item.getUnitPrice());
+                }
+
+                model.addRow(new Object[]{
+                    item.getCartItemId(),
+                    route != null ? route.getRouteName() : "-",
+                    date != null ? date.toString().replace('T', ' ') : "-",
+                    ticketType != null ? ticketType.getTypeName() : "-",
+                    cabin != null ? cabin.getDoorNumber() : "-",
+                    item.getUnitPrice() != null ? item.getUnitPrice().toPlainString() : "-"
+                });
+            }
+            lblTotalPrice.setText(total.setScale(2, java.math.RoundingMode.HALF_UP).toPlainString());
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error loading cart: " + e.getMessage());
+            logger.log(java.util.logging.Level.SEVERE, null, e);
+        }
+    }
+
+    private LocalDateTime voyageDate(CartItem item) {
+        try {
+            Voyage voyage = new VoyageFunctions().getVoyageById(item.getVoyageId());
+            return voyage != null ? voyage.getDepartureTime() : null;
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     /**
@@ -55,7 +165,8 @@ public class CartScreen extends javax.swing.JFrame {
         lblTotalPrice = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         cBoxPaymentMethod = new javax.swing.JComboBox<>();
-        btnPayment = new javax.swing.JButton();
+        btnDecline = new javax.swing.JButton();
+        btnPayment1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(1200, 730));
@@ -156,14 +267,21 @@ public class CartScreen extends javax.swing.JFrame {
 
         cBoxPaymentMethod.setBackground(new java.awt.Color(51, 51, 51));
         cBoxPaymentMethod.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jPanel1.add(cBoxPaymentMethod, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 560, 160, -1));
+        jPanel1.add(cBoxPaymentMethod, new org.netbeans.lib.awtextra.AbsoluteConstraints(760, 560, 160, -1));
 
-        btnPayment.setBackground(new java.awt.Color(0, 204, 0));
-        btnPayment.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnPayment.setForeground(new java.awt.Color(51, 51, 51));
-        btnPayment.setText("Confirm Payment");
-        btnPayment.addActionListener(this::btnPaymentActionPerformed);
-        jPanel1.add(btnPayment, new org.netbeans.lib.awtextra.AbsoluteConstraints(970, 560, -1, -1));
+        btnDecline.setBackground(new java.awt.Color(255, 0, 0));
+        btnDecline.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btnDecline.setForeground(new java.awt.Color(51, 51, 51));
+        btnDecline.setText("Decline");
+        btnDecline.addActionListener(this::btnDeclineActionPerformed);
+        jPanel1.add(btnDecline, new org.netbeans.lib.awtextra.AbsoluteConstraints(970, 490, 180, -1));
+
+        btnPayment1.setBackground(new java.awt.Color(0, 204, 0));
+        btnPayment1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        btnPayment1.setForeground(new java.awt.Color(51, 51, 51));
+        btnPayment1.setText("Confirm Payment");
+        btnPayment1.addActionListener(this::btnPayment1ActionPerformed);
+        jPanel1.add(btnPayment1, new org.netbeans.lib.awtextra.AbsoluteConstraints(970, 560, -1, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -207,10 +325,92 @@ public class CartScreen extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_btnLogoutActionPerformed
 
-    private void btnPaymentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPaymentActionPerformed
-        // TODO add your handling code here:
-        JOptionPane.showMessageDialog(this, "Successful");
-    }//GEN-LAST:event_btnPaymentActionPerformed
+    private void btnDeclineActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeclineActionPerformed
+        int row = tableTicket.getSelectedRow();
+        if (row < 0) {
+            JOptionPane.showMessageDialog(this, "Please select a ticket from the table!");
+            return;
+        }
+        int cartItemId = (int) tableTicket.getValueAt(row, 0);
+        int confirm = JOptionPane.showConfirmDialog(this,
+                "Are you sure you want to remove this ticket from the cart?",
+                "Confirm", JOptionPane.YES_NO_OPTION);
+        if (confirm != JOptionPane.YES_OPTION) return;
+        try {
+            new CartItemFunctions().deleteCartItem(cartItemId);
+            loadCart();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Could not remove ticket: " + e.getMessage());
+            logger.log(java.util.logging.Level.SEVERE, null, e);
+        }
+    }//GEN-LAST:event_btnDeclineActionPerformed
+
+    private void btnPayment1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPayment1ActionPerformed
+        String method = cBoxPaymentMethod.getSelectedItem() != null ? cBoxPaymentMethod.getSelectedItem().toString() : "";
+        if (method.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Please select a payment method!");
+            return;
+        }
+        if (MainScreen.currentUserId <= 0) {
+            JOptionPane.showMessageDialog(this, "No user logged in!");
+            return;
+        }
+        try {
+            java.util.Set<String> existingPnrs = new java.util.HashSet<>();
+            for (Ticket t : new TicketFunctions().getAllTicket()) {
+                if (t.getPnrCode() != null) existingPnrs.add(t.getPnrCode());
+            }
+
+            boolean found = false;
+            int ticketCount = 0;
+            for (Cart cart : new CartFunctions().getAllCart()) {
+                if (cart.isActive() && "Active".equalsIgnoreCase(cart.getStatus())
+                        && cart.getPassengerId() == MainScreen.currentUserId) {
+
+                    for (CartItem item : new CartItemFunctions().getAllCartItem()) {
+                        if (!item.isActive() || item.getCartId() != cart.getCartId()) continue;
+
+                        Ticket ticket = new Ticket();
+                        ticket.setVoyageId(item.getVoyageId());
+                        ticket.setPassengerId(cart.getPassengerId());
+                        ticket.setCabinId(item.getCabinId());
+                        ticket.setTicketTypeId(item.getTicketTypeId());
+                        ticket.setAgencyId(null);
+                        ticket.setPnrCode(generateUniquePnr(existingPnrs));
+                        ticket.setSaleDate(java.time.LocalDateTime.now());
+                        ticket.setTicketPrice(item.getUnitPrice());
+                        ticket.setStatus("Active");
+                        ticket.setIsActive(true);
+                        new TicketFunctions().addTicket(ticket);
+                        ticketCount++;
+                    }
+
+                    cart.setStatus("Completed");
+                    new CartFunctions().updateCart(cart);
+                    found = true;
+                }
+            }
+            if (!found) {
+                JOptionPane.showMessageDialog(this, "Your cart is empty!");
+                return;
+            }
+            JOptionPane.showMessageDialog(this, "Payment successful! " + ticketCount + " ticket(s) created.");
+            loadCart();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Payment failed: " + e.getMessage());
+            logger.log(java.util.logging.Level.SEVERE, null, e);
+        }
+    }//GEN-LAST:event_btnPayment1ActionPerformed
+
+    private String generateUniquePnr(java.util.Set<String> existing) {
+        java.util.Random random = new java.util.Random();
+        String pnr;
+        do {
+            pnr = "PNR" + String.format("%06d", random.nextInt(1000000));
+        } while (existing.contains(pnr));
+        existing.add(pnr);
+        return pnr;
+    }
 
     /**
      * @param args the command line arguments
@@ -238,9 +438,10 @@ public class CartScreen extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnDecline;
     private javax.swing.JButton btnHome;
     private javax.swing.JButton btnLogout;
-    private javax.swing.JButton btnPayment;
+    private javax.swing.JButton btnPayment1;
     private javax.swing.JButton btnProfile;
     private javax.swing.JButton btnTicket;
     private javax.swing.JComboBox<String> cBoxPaymentMethod;

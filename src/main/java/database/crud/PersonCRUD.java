@@ -10,7 +10,7 @@ public class PersonCRUD {
 
     public static int addPerson(Person obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Person (nationality_id, national_id, passport_number, first_name, last_name, gender, birth_date) VALUES (?, ?, ?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
+        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Person (nationality_id, national_id, passport_number, first_name, last_name, gender, birth_date, email, password) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
         pstmt.setInt(1, obj.getNationalityId());
         pstmt.setString(2, obj.getNationalId());
         pstmt.setString(3, obj.getPassportNumber());
@@ -18,6 +18,8 @@ public class PersonCRUD {
         pstmt.setString(5, obj.getLastName());
         pstmt.setString(6, obj.getGender());
         pstmt.setDate(7, obj.getBirthDate());
+        pstmt.setString(8, obj.getEmail());
+        pstmt.setString(9, obj.getPassword());
         pstmt.executeUpdate();
         ResultSet keys = pstmt.getGeneratedKeys();
         int newId = keys.next() ? keys.getInt(1) : -1;
@@ -56,7 +58,7 @@ public class PersonCRUD {
 
     public static void updatePerson(Person obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("UPDATE Person SET is_active = ?, nationality_id = ?, national_id = ?, passport_number = ?, first_name = ?, last_name = ?, gender = ?, birth_date = ? WHERE person_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("UPDATE Person SET is_active = ?, nationality_id = ?, national_id = ?, passport_number = ?, first_name = ?, last_name = ?, gender = ?, birth_date = ?, email = ?, password = ? WHERE person_id = ?");
         pstmt.setBoolean(1, obj.isActive());
         pstmt.setInt(2, obj.getNationalityId());
         pstmt.setString(3, obj.getNationalId());
@@ -65,7 +67,9 @@ public class PersonCRUD {
         pstmt.setString(6, obj.getLastName());
         pstmt.setString(7, obj.getGender());
         pstmt.setDate(8, obj.getBirthDate());
-        pstmt.setInt(9, obj.getPersonId());
+        pstmt.setString(9, obj.getEmail());
+        pstmt.setString(10, obj.getPassword());
+        pstmt.setInt(11, obj.getPersonId());
         pstmt.executeUpdate(); pstmt.close(); conn.close();
     }
 
@@ -73,6 +77,17 @@ public class PersonCRUD {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person WHERE person_id = ?");
         pstmt.setInt(1, id);
+        ResultSet rs = pstmt.executeQuery();
+        Person obj = null;
+        if (rs.next()) obj = mapPerson(rs);
+        rs.close(); pstmt.close(); conn.close();
+        return obj;
+    }
+
+    public static Person getPersonByEmail(String email) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person WHERE email = ?");
+        pstmt.setString(1, email);
         ResultSet rs = pstmt.executeQuery();
         Person obj = null;
         if (rs.next()) obj = mapPerson(rs);
@@ -120,6 +135,8 @@ public class PersonCRUD {
         obj.setLastName(rs.getString("last_name"));
         obj.setGender(rs.getString("gender"));
         obj.setBirthDate(rs.getDate("birth_date"));
+        obj.setEmail(rs.getString("email"));
+        obj.setPassword(rs.getString("password"));
         obj.setIsActive(rs.getBoolean("is_active"));
         return obj;
     }

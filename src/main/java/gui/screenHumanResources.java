@@ -449,6 +449,8 @@ public class screenHumanResources extends javax.swing.JFrame {
         txtNationalId1.setText("");
         txtPassportNumber1.setText("");
         txtBirthDate1.setText("");
+        txtEmail.setText("");
+        txtPassword.setText("");
         comboGender1.setSelectedIndex(-1);
         comboNationality1.setSelectedIndex(-1);
     }
@@ -513,6 +515,11 @@ public class screenHumanResources extends javax.swing.JFrame {
                         txtBirthDate1.setText(datePart(cell(tablePerson, selectedRow, 5)));
                         comboGender1.setSelectedItem(cell(tablePerson, selectedRow, 6));
                         comboNationality1.setSelectedItem(cell(tablePerson, selectedRow, 7));
+                        Person clickedPerson = new PersonFunctions().getPersonById(clickedPersonId);
+                        if (clickedPerson != null) {
+                            txtEmail.setText(clickedPerson.getEmail() != null ? clickedPerson.getEmail() : "");
+                            txtPassword.setText(clickedPerson.getPassword() != null ? clickedPerson.getPassword() : "");
+                        }
                         loadPhoneTable(selectedPersonFilterId);
                         loadAddressTable(selectedPersonFilterId);
                         tablePhone.clearSelection();
@@ -751,6 +758,10 @@ public class screenHumanResources extends javax.swing.JFrame {
         checkInactive1 = new javax.swing.JCheckBox();
         jLabel22 = new javax.swing.JLabel();
         checkActive1 = new javax.swing.JCheckBox();
+        jLabel26 = new javax.swing.JLabel();
+        txtPassword = new javax.swing.JPasswordField();
+        jLabel27 = new javax.swing.JLabel();
+        txtEmail = new javax.swing.JTextField();
         jPanel3 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         tableAdress = new javax.swing.JTable();
@@ -876,17 +887,17 @@ public class screenHumanResources extends javax.swing.JFrame {
         jPanel4.add(txtLastName1, new org.netbeans.lib.awtextra.AbsoluteConstraints(1030, 150, 120, -1));
 
         jLabel12.setText("National ID");
-        jPanel4.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(880, 210, -1, -1));
+        jPanel4.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(880, 220, -1, -1));
 
-        jLabel13.setText("Passaport ID");
-        jPanel4.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(880, 260, -1, -1));
+        jLabel13.setText("Password");
+        jPanel4.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(870, 290, -1, -1));
 
         txtNationalId1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtNationalId1KeyReleased(evt);
             }
         });
-        jPanel4.add(txtNationalId1, new org.netbeans.lib.awtextra.AbsoluteConstraints(1030, 210, 120, -1));
+        jPanel4.add(txtNationalId1, new org.netbeans.lib.awtextra.AbsoluteConstraints(1030, 220, 120, -1));
 
         txtPassportNumber1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -929,6 +940,14 @@ public class screenHumanResources extends javax.swing.JFrame {
         checkActive1.setText("ACTIVE");
         checkActive1.addActionListener(this::checkActive1ActionPerformed);
         jPanel4.add(checkActive1, new org.netbeans.lib.awtextra.AbsoluteConstraints(960, 100, -1, 20));
+
+        jLabel26.setText("Passaport ID");
+        jPanel4.add(jLabel26, new org.netbeans.lib.awtextra.AbsoluteConstraints(880, 260, -1, -1));
+        jPanel4.add(txtPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(1020, 290, -1, -1));
+
+        jLabel27.setText("Email");
+        jPanel4.add(jLabel27, new org.netbeans.lib.awtextra.AbsoluteConstraints(880, 190, -1, -1));
+        jPanel4.add(txtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(1030, 190, 120, -1));
 
         jPanel2.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1200, -1));
 
@@ -1202,9 +1221,16 @@ public class screenHumanResources extends javax.swing.JFrame {
                 String birthStr = txtBirthDate1.getText().trim();
                 String gender = comboGender1.getSelectedItem() != null ? comboGender1.getSelectedItem().toString() : "";
                 String nationality = comboNationality1.getSelectedItem() != null ? comboNationality1.getSelectedItem().toString() : "";
+                String email = txtEmail.getText().trim();
+                String password = new String(txtPassword.getPassword()).trim();
 
-                if (firstName.isEmpty() || lastName.isEmpty() || birthStr.isEmpty() || gender.isEmpty() || nationality.isEmpty()) {
+                if (firstName.isEmpty() || lastName.isEmpty() || birthStr.isEmpty() || gender.isEmpty() || nationality.isEmpty()
+                        || email.isEmpty() || password.isEmpty()) {
                     javax.swing.JOptionPane.showMessageDialog(this, "Please fill all Person fields!");
+                    return;
+                }
+                if (!email.contains("@")) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please enter a valid email address!");
                     return;
                 }
 
@@ -1213,10 +1239,11 @@ public class screenHumanResources extends javax.swing.JFrame {
                 for (Person p : persons) {
                     boolean sameNationalId = !nationalId.isEmpty() && nationalId.equals(p.getNationalId());
                     boolean samePassport = !passportNo.isEmpty() && passportNo.equals(p.getPassportNumber());
+                    boolean sameEmail = email.equalsIgnoreCase(p.getEmail());
                     boolean sameIdentity = firstName.equalsIgnoreCase(p.getFirstName())
                             && lastName.equalsIgnoreCase(p.getLastName())
                             && birthStr.equals(p.getBirthDate() != null ? p.getBirthDate().toString() : "");
-                    if (sameNationalId || samePassport || sameIdentity) {
+                    if (sameNationalId || samePassport || sameEmail || sameIdentity) {
                         javax.swing.JOptionPane.showMessageDialog(this, "This person already exists in the database!");
                         return;
                     }
@@ -1240,10 +1267,13 @@ public class screenHumanResources extends javax.swing.JFrame {
                 newPerson.setBirthDate(java.sql.Date.valueOf(birthStr));
                 newPerson.setGender(gender);
                 newPerson.setNationalityId(nationalityId);
+                newPerson.setEmail(email);
+                newPerson.setPassword(password);
                 newPerson.setIsActive(true);
 
                 pf.addPerson(newPerson);
                 loadPersonTable();
+                clearPersonFields();
                 javax.swing.JOptionPane.showMessageDialog(this, "Person added successfully!");
 
             } else if (tabIndex == 2) {
@@ -1492,9 +1522,16 @@ public class screenHumanResources extends javax.swing.JFrame {
                 String birthStr = txtBirthDate1.getText().trim();
                 String gender = comboGender1.getSelectedItem() != null ? comboGender1.getSelectedItem().toString() : "";
                 String nationality = comboNationality1.getSelectedItem() != null ? comboNationality1.getSelectedItem().toString() : "";
+                String email = txtEmail.getText().trim();
+                String password = new String(txtPassword.getPassword()).trim();
 
-                if (firstName.isEmpty() || lastName.isEmpty() || birthStr.isEmpty() || gender.isEmpty() || nationality.isEmpty()) {
+                if (firstName.isEmpty() || lastName.isEmpty() || birthStr.isEmpty() || gender.isEmpty() || nationality.isEmpty()
+                        || email.isEmpty() || password.isEmpty()) {
                     javax.swing.JOptionPane.showMessageDialog(this, "Please fill all Person fields!");
+                    return;
+                }
+                if (!email.contains("@")) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please enter a valid email address!");
                     return;
                 }
 
@@ -1504,10 +1541,11 @@ public class screenHumanResources extends javax.swing.JFrame {
                         if (p.getPersonId() == personId) continue;
                         boolean sameNationalId = !nationalId.isEmpty() && nationalId.equals(p.getNationalId());
                         boolean samePassport = !passportNo.isEmpty() && passportNo.equals(p.getPassportNumber());
+                        boolean sameEmail = email.equalsIgnoreCase(p.getEmail());
                         boolean sameIdentity = firstName.equalsIgnoreCase(p.getFirstName())
                                 && lastName.equalsIgnoreCase(p.getLastName())
                                 && birthStr.equals(p.getBirthDate() != null ? p.getBirthDate().toString() : "");
-                        if (sameNationalId || samePassport || sameIdentity) {
+                        if (sameNationalId || samePassport || sameEmail || sameIdentity) {
                             javax.swing.JOptionPane.showMessageDialog(this, "This person already exists in the database!");
                             return;
                         }
@@ -1532,6 +1570,8 @@ public class screenHumanResources extends javax.swing.JFrame {
                 updatedPerson.setBirthDate(java.sql.Date.valueOf(birthStr));
                 updatedPerson.setGender(gender);
                 updatedPerson.setNationalityId(nationalityId);
+                updatedPerson.setEmail(email);
+                updatedPerson.setPassword(password);
 
                 pf.updatePerson(updatedPerson);
                 loadPersonTable();
@@ -2293,6 +2333,8 @@ public class screenHumanResources extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel23;
     private javax.swing.JLabel jLabel24;
     private javax.swing.JLabel jLabel25;
+    private javax.swing.JLabel jLabel26;
+    private javax.swing.JLabel jLabel27;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
@@ -2325,6 +2367,7 @@ public class screenHumanResources extends javax.swing.JFrame {
     private javax.swing.JTable tableVoyage;
     private javax.swing.JFormattedTextField txtBirthDate1;
     private javax.swing.JTextField txtDepartment;
+    private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtFirstName1;
     private javax.swing.JTextArea txtFullAddress;
     private javax.swing.JFormattedTextField txtHireDate;
@@ -2332,6 +2375,7 @@ public class screenHumanResources extends javax.swing.JFrame {
     private javax.swing.JTextField txtNationalId1;
     private javax.swing.JTextField txtPassportNumber;
     private javax.swing.JTextField txtPassportNumber1;
+    private javax.swing.JPasswordField txtPassword;
     private javax.swing.JTextField txtPhoneNumber;
     private javax.swing.JTextField txtRoleName;
     private javax.swing.JTextField txtSalary;

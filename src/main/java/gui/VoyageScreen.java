@@ -4,6 +4,50 @@
  */
 package gui;
 
+import classes.Voyage;
+import classes.VoyageType;
+import classes.Ship;
+import classes.ShipModel;
+import classes.Route;
+import classes.RouteStop;
+import classes.Port;
+import classes.PortType;
+import classes.Region;
+import classes.Country;
+import classes.Cabin;
+import classes.CabinType;
+import classes.Agency;
+import classes.PassengerType;
+import classes.TicketType;
+import classes.VoyageTicketQuota;
+import classes.Ticket;
+import classes.Cart;
+import classes.CartItem;
+import functions.VoyageFunctions;
+import functions.VoyageTypeFunctions;
+import functions.ShipFunctions;
+import functions.ShipModelFunctions;
+import functions.RouteFunctions;
+import functions.RouteStopFunctions;
+import functions.PortFunctions;
+import functions.PortTypeFunctions;
+import functions.RegionFunctions;
+import functions.CountryFunctions;
+import functions.CabinFunctions;
+import functions.CabinTypeFunctions;
+import functions.AgencyFunctions;
+import functions.PassengerTypeFunctions;
+import functions.TicketTypeFunctions;
+import functions.VoyageTicketQuotaFunctions;
+import functions.TicketFunctions;
+import functions.CartFunctions;
+import functions.CartItemFunctions;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import javax.swing.JOptionPane;
 
 /**
@@ -11,6 +55,9 @@ import javax.swing.JOptionPane;
  * @author memin
  */
 public class VoyageScreen extends javax.swing.JFrame {
+
+    private int currentVoyageId = -1;
+    private int currentShipId = -1;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VoyageScreen.class.getName());
 
@@ -18,9 +65,15 @@ public class VoyageScreen extends javax.swing.JFrame {
      * Creates new form VoyageScreen
      */
     public VoyageScreen() {
+        this(-1);
+    }
+
+    public VoyageScreen(int voyageId) {
         initComponents();
         
         this.setLocationRelativeTo(null);
+        
+        txtAreaDescription.setEditable(false);
         
         cBoxCabinType.setSelectedIndex(-1);
         cBoxAgency.setSelectedIndex(-1);
@@ -59,6 +112,225 @@ public class VoyageScreen extends javax.swing.JFrame {
         cBoxCabinType.addItem("");
         cBoxPassangerType.addItem("");
         cBoxTicketType.addItem("");
+
+        loadBookingCombos();
+        cBoxCabinType.addActionListener(e -> updatePrice());
+        cBoxAgency.addActionListener(e -> updatePrice());
+        cBoxPassangerType.addActionListener(e -> updatePrice());
+        cBoxTicketType.addActionListener(e -> updatePrice());
+
+        if (voyageId > 0) {
+            loadVoyageDetails(voyageId);
+        }
+    }
+
+    private void loadVoyageDetails(int voyageId) {
+        try {
+            Voyage voyage = new VoyageFunctions().getVoyageById(voyageId);
+            if (voyage == null) {
+                JOptionPane.showMessageDialog(this, "Voyage not found!");
+                return;
+            }
+            currentVoyageId = voyageId;
+            currentShipId = voyage.getShipId() != null ? voyage.getShipId() : -1;
+
+            lblVoyageId.setText(String.valueOf(voyage.getVoyageId()));
+            lblVoyageStatus.setText(voyage.getStatus() != null ? voyage.getStatus() : "-");
+
+            VoyageType voyageType = voyage.getVoyageTypeId() != null
+                    ? new VoyageTypeFunctions().getVoyageTypeById(voyage.getVoyageTypeId()) : null;
+            lblVoyageType.setText(voyageType != null ? voyageType.getTypeName() : "-");
+
+            if (voyage.getDepartureTime() != null) {
+                lblDepartureDate.setText(voyage.getDepartureTime().toString().replace('T', ' '));
+            }
+            if (voyage.getEstimatedArrival() != null) {
+                lblEstimatedArrival.setText(voyage.getEstimatedArrival().toString().replace('T', ' '));
+                if (voyage.getDepartureTime() != null) {
+                    lblDurationHour.setText(ChronoUnit.HOURS.between(voyage.getDepartureTime(), voyage.getEstimatedArrival()) + " h");
+                }
+            }
+
+            Route route = voyage.getRouteId() != null ? new RouteFunctions().getRouteById(voyage.getRouteId()) : null;
+            if (route != null) {
+                lblRouteName.setText(route.getRouteName());
+                loadRouteStops(route.getRouteId());
+            }
+
+            Ship ship = voyage.getShipId() != null ? new ShipFunctions().getShipById(voyage.getShipId()) : null;
+            if (ship != null) {
+                lblShipName.setText(ship.getShipName());
+                ShipModel model = ship.getShipModelId() != null ? new ShipModelFunctions().getShipModelById(ship.getShipModelId()) : null;
+                if (model != null) {
+                    lblShipModel.setText(model.getModelName());
+                    lblProductionYear.setText(model.getProductionYear() != null ? model.getProductionYear().toString() : "-");
+                    lblPassangerCapacity.setText(model.getMaxPassenger() != null ? model.getMaxPassenger().toString() : "-");
+                }
+                loadCabinAndPriceInfo(ship.getShipId(), voyageId);
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error loading voyage details: " + e.getMessage());
+            logger.log(java.util.logging.Level.SEVERE, null, e);
+        }
+    }
+
+    private void loadRouteStops(int routeId) {
+        List<RouteStop> stops = new ArrayList<>();
+        for (RouteStop rs : new RouteStopFunctions().getAllRouteStop()) {
+            if (rs.isActive() && rs.getRouteId() != null && rs.getRouteId() == routeId) {
+                stops.add(rs);
+            }
+        }
+        stops.sort(Comparator.comparing(rs -> rs.getStopOrder() != null ? rs.getStopOrder() : 0));
+
+        lblTotalStops.setText(String.valueOf(stops.size()));
+
+        StringBuilder itinerary = new StringBuilder();
+        int order = 1;
+        for (RouteStop rs : stops) {
+            Port port = rs.getPortId() != null ? new PortFunctions().getPortById(rs.getPortId()) : null;
+            String portName = port != null ? port.getPortName() : "Unknown Port";
+            itinerary.append(order++).append(". ").append(portName).append("\n");
+
+            if (order == 2) {
+                fillPortLabels(port, true);
+            }
+            if (order == stops.size() + 1) {
+                fillPortLabels(port, false);
+            }
+        }
+        txtAreaDescription.setText(itinerary.length() > 0 ? itinerary.toString() : "No stops defined for this route.");
+    }
+
+    private void fillPortLabels(Port port, boolean departure) {
+        if (port == null) return;
+        javax.swing.JLabel loc = departure ? lblDepartureLocation : lblDestinationLocation;
+        javax.swing.JLabel type = departure ? lblDeparturePortType : lblDestinationPortType;
+        javax.swing.JLabel region = departure ? lblDepartureRegion : lblDestinationRegion;
+
+        loc.setText(port.getPortName());
+
+        PortType portType = port.getPortTypeId() != null ? new PortTypeFunctions().getPortTypeById(port.getPortTypeId()) : null;
+        type.setText(portType != null ? portType.getTypeName() : "-");
+
+        Country country = port.getCountryId() != null ? new CountryFunctions().getCountryById(port.getCountryId()) : null;
+        String countryName = country != null ? country.getCountryName() : "-";
+        Region regionObj = country != null && country.getRegionId() != null ? new RegionFunctions().getRegionById(country.getRegionId()) : null;
+        region.setText(regionObj != null ? regionObj.getRegionName() : countryName);
+    }
+
+    private void loadCabinAndPriceInfo(int shipId, int voyageId) {
+        int cabinCount = 0;
+        List<Integer> cabinTypeIds = new ArrayList<>();
+        for (Cabin cabin : new CabinFunctions().getAllCabin()) {
+            if (cabin.isActive() && cabin.getShipId() != null && cabin.getShipId() == shipId) {
+                cabinCount++;
+                if (cabin.getCabinTypeId() != null) cabinTypeIds.add(cabin.getCabinTypeId());
+            }
+        }
+        lblAvailableCabins.setText(String.valueOf(cabinCount));
+
+        List<VoyageTicketQuota> quotas = new ArrayList<>();
+        for (VoyageTicketQuota q : new VoyageTicketQuotaFunctions().getAllVoyageTicketQuota()) {
+            if (q.isActive() && q.getVoyageId() == voyageId) {
+                quotas.add(q);
+            }
+        }
+
+        List<TicketType> quotaTicketTypes = new ArrayList<>();
+        BigDecimal minMultiplier = null, maxMultiplier = null, minBaggage = null;
+        for (VoyageTicketQuota q : quotas) {
+            TicketType tt = new TicketTypeFunctions().getTicketTypeById(q.getTicketTypeId());
+            if (tt == null || !tt.isActive()) continue;
+            quotaTicketTypes.add(tt);
+            if (tt.getPriceMultiplier() != null) {
+                if (minMultiplier == null || tt.getPriceMultiplier().compareTo(minMultiplier) < 0) minMultiplier = tt.getPriceMultiplier();
+                if (maxMultiplier == null || tt.getPriceMultiplier().compareTo(maxMultiplier) > 0) maxMultiplier = tt.getPriceMultiplier();
+            }
+            if (tt.getBaggageAllowanceKg() > 0) {
+                BigDecimal bag = BigDecimal.valueOf(tt.getBaggageAllowanceKg());
+                if (minBaggage == null || bag.compareTo(minBaggage) < 0) minBaggage = bag;
+            }
+        }
+
+        List<BigDecimal> cabinPrices = new ArrayList<>();
+        for (int ctId : cabinTypeIds) {
+            CabinType ct = new CabinTypeFunctions().getCabinTypeById(ctId);
+            if (ct != null && ct.isActive() && ct.getBasePrice() != null) {
+                cabinPrices.add(ct.getBasePrice());
+            }
+        }
+
+        if (!cabinPrices.isEmpty() && minMultiplier != null && maxMultiplier != null) {
+            BigDecimal minCabin = cabinPrices.stream().min(BigDecimal::compareTo).get();
+            BigDecimal maxCabin = cabinPrices.stream().max(BigDecimal::compareTo).get();
+            lblStartingPrice.setText(minCabin.multiply(minMultiplier).setScale(2, RoundingMode.HALF_UP).toString());
+            lblMaxPrice.setText(maxCabin.multiply(maxMultiplier).setScale(2, RoundingMode.HALF_UP).toString());
+        } else {
+            lblStartingPrice.setText("-");
+            lblMaxPrice.setText("-");
+        }
+        lblMinBaggagekg.setText(minBaggage != null ? minBaggage.toPlainString() : "-");
+
+        cBoxTicketType.removeAllItems();
+        cBoxTicketType.addItem("");
+        if (quotaTicketTypes.isEmpty()) {
+            for (TicketType tt : new TicketTypeFunctions().getAllTicketType()) {
+                if (tt.isActive()) cBoxTicketType.addItem(tt.getTypeName());
+            }
+        } else {
+            for (TicketType tt : quotaTicketTypes) {
+                cBoxTicketType.addItem(tt.getTypeName());
+            }
+        }
+    }
+
+    private void loadBookingCombos() {
+        try {
+            for (CabinType ct : new CabinTypeFunctions().getAllCabinType()) {
+                if (ct.isActive()) cBoxCabinType.addItem(ct.getTypeName());
+            }
+            for (Agency a : new AgencyFunctions().getAllAgency()) {
+                if (a.isActive()) cBoxAgency.addItem(a.getAgencyName());
+            }
+            for (PassengerType pt : new PassengerTypeFunctions().getAllPassengerType()) {
+                if (pt.isActive()) cBoxPassangerType.addItem(pt.getTypeName());
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error loading booking options: " + e.getMessage());
+        }
+    }
+
+    private void updatePrice() {
+        try {
+            String cabinName = cBoxCabinType.getSelectedItem() != null ? cBoxCabinType.getSelectedItem().toString() : null;
+            String ticketName = cBoxTicketType.getSelectedItem() != null ? cBoxTicketType.getSelectedItem().toString() : null;
+            String paxName = cBoxPassangerType.getSelectedItem() != null ? cBoxPassangerType.getSelectedItem().toString() : null;
+
+            CabinType cabin = findByName(new CabinTypeFunctions().getAllCabinType(), cabinName, CabinType::getTypeName);
+            TicketType ticket = findByName(new TicketTypeFunctions().getAllTicketType(), ticketName, TicketType::getTypeName);
+            PassengerType pax = findByName(new PassengerTypeFunctions().getAllPassengerType(), paxName, PassengerType::getTypeName);
+
+            if (cabin == null || ticket == null || pax == null
+                    || cabin.getBasePrice() == null || ticket.getPriceMultiplier() == null || pax.getDiscountRate() == null) {
+                lblPrice.setText("");
+                return;
+            }
+
+            BigDecimal price = computePrice(cabin, ticket, pax);
+            lblPrice.setText(price != null ? price.toPlainString() : "");
+        } catch (Exception e) {
+            lblPrice.setText("");
+        }
+    }
+
+    private <T> T findByName(List<T> list, String name, java.util.function.Function<T, String> getter) {
+        if (name == null || name.isEmpty()) return null;
+        for (T item : list) {
+            String v = getter.apply(item);
+            if (v != null && v.equalsIgnoreCase(name)) return item;
+        }
+        return null;
     }
 
     /**
@@ -571,7 +843,7 @@ public class VoyageScreen extends javax.swing.JFrame {
                                         .addComponent(jLabel30)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                         .addComponent(lblMinBaggagekg, javax.swing.GroupLayout.PREFERRED_SIZE, 561, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                        .addGap(0, 237, Short.MAX_VALUE))))
+                        .addGap(0, 0, Short.MAX_VALUE))))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -746,9 +1018,144 @@ public class VoyageScreen extends javax.swing.JFrame {
     }//GEN-LAST:event_btnLogoutActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-        JOptionPane.showMessageDialog(this, "Successful");
+        try {
+            if (MainScreen.currentUserId <= 0) {
+                JOptionPane.showMessageDialog(this, "Please log in first!");
+                return;
+            }
+            if (currentVoyageId <= 0) {
+                JOptionPane.showMessageDialog(this, "No voyage selected!");
+                return;
+            }
+
+            String cabinName = cBoxCabinType.getSelectedItem() != null ? cBoxCabinType.getSelectedItem().toString() : null;
+            String agencyName = cBoxAgency.getSelectedItem() != null ? cBoxAgency.getSelectedItem().toString() : null;
+            String paxName = cBoxPassangerType.getSelectedItem() != null ? cBoxPassangerType.getSelectedItem().toString() : null;
+            String ticketName = cBoxTicketType.getSelectedItem() != null ? cBoxTicketType.getSelectedItem().toString() : null;
+
+            if (cabinName == null || cabinName.isEmpty() || agencyName == null || agencyName.isEmpty()
+                    || paxName == null || paxName.isEmpty() || ticketName == null || ticketName.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Please select cabin type, agency, passenger type and ticket type!");
+                return;
+            }
+
+            CabinType cabinType = findByName(new CabinTypeFunctions().getAllCabinType(), cabinName, CabinType::getTypeName);
+            TicketType ticketType = findByName(new TicketTypeFunctions().getAllTicketType(), ticketName, TicketType::getTypeName);
+            PassengerType paxType = findByName(new PassengerTypeFunctions().getAllPassengerType(), paxName, PassengerType::getTypeName);
+            Agency agency = findByName(new AgencyFunctions().getAllAgency(), agencyName, Agency::getAgencyName);
+
+            if (cabinType == null || ticketType == null || paxType == null || agency == null) {
+                JOptionPane.showMessageDialog(this, "Invalid selection!");
+                return;
+            }
+
+            java.util.Set<Integer> occupiedCabins = new java.util.HashSet<>();
+            try {
+                for (Ticket t : new TicketFunctions().getAllTicket()) {
+                    if (t.isActive() && t.getVoyageId() != null && t.getVoyageId() == currentVoyageId
+                            && t.getCabinId() != null) {
+                        occupiedCabins.add(t.getCabinId());
+                    }
+                }
+                for (CartItem item : new CartItemFunctions().getAllCartItem()) {
+                    if (item.isActive() && item.getVoyageId() == currentVoyageId) {
+                        occupiedCabins.add(item.getCabinId());
+                    }
+                }
+            } catch (Exception ex) {
+                logger.log(java.util.logging.Level.WARNING, null, ex);
+            }
+
+            Cabin cabin = null;
+            for (Cabin c : new CabinFunctions().getAllCabin()) {
+                if (c.isActive() && c.getShipId() != null && c.getShipId() == currentShipId
+                        && c.getCabinTypeId() != null && c.getCabinTypeId() == cabinType.getCabinTypeId()
+                        && !occupiedCabins.contains(c.getCabinId())) {
+                    cabin = c;
+                    break;
+                }
+            }
+            if (cabin == null) {
+                JOptionPane.showMessageDialog(this, "No available cabin of this type on this ship!");
+                return;
+            }
+
+            java.math.BigDecimal unitPrice = computePrice(cabinType, ticketType, paxType);
+            if (unitPrice == null) {
+                JOptionPane.showMessageDialog(this, "Could not calculate price!");
+                return;
+            }
+
+            classes.Cart cart = findActiveCart(MainScreen.currentUserId);
+            if (cart == null) {
+                cart = new classes.Cart();
+                cart.setPassengerId(MainScreen.currentUserId);
+                cart.setStatus("Active");
+                cart.setIsActive(true);
+                new functions.CartFunctions().addCart(cart);
+                cart = findActiveCart(MainScreen.currentUserId);
+                if (cart == null) {
+                    JOptionPane.showMessageDialog(this, "Could not create cart!");
+                    return;
+                }
+            }
+
+            int cartId = cart.getCartId();
+            for (classes.CartItem item : new functions.CartItemFunctions().getAllCartItem()) {
+                if (item.isActive() && item.getCartId() == cartId
+                        && item.getVoyageId() == currentVoyageId && item.getCabinId() == cabin.getCabinId()
+                        && item.getTicketTypeId() == ticketType.getTicketTypeId()) {
+                    JOptionPane.showMessageDialog(this, "This ticket is already in your cart!");
+                    return;
+                }
+            }
+
+            classes.CartItem cartItem = new classes.CartItem();
+            cartItem.setCartId(cartId);
+            cartItem.setVoyageId(currentVoyageId);
+            cartItem.setCabinId(cabin.getCabinId());
+            cartItem.setTicketTypeId(ticketType.getTicketTypeId());
+            cartItem.setUnitPrice(unitPrice);
+            cartItem.setIsActive(true);
+            new functions.CartItemFunctions().addCartItem(cartItem);
+
+            JOptionPane.showMessageDialog(this, "Added to cart! Price: " + unitPrice.toPlainString());
+
+            cBoxCabinType.setSelectedIndex(0);
+            cBoxAgency.setSelectedIndex(0);
+            cBoxPassangerType.setSelectedIndex(0);
+            cBoxTicketType.setSelectedIndex(0);
+            lblPrice.setText("");
+            loadVoyageDetails(currentVoyageId);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Could not add to cart: " + e.getMessage());
+            logger.log(java.util.logging.Level.SEVERE, null, e);
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    private classes.Cart findActiveCart(int passengerId) {
+        try {
+            for (classes.Cart cart : new functions.CartFunctions().getAllCart()) {
+                if (cart.isActive() && "Active".equalsIgnoreCase(cart.getStatus())
+                        && cart.getPassengerId() == passengerId) {
+                    return cart;
+                }
+            }
+        } catch (Exception e) {
+            logger.log(java.util.logging.Level.SEVERE, null, e);
+        }
+        return null;
+    }
+
+    private java.math.BigDecimal computePrice(CabinType cabin, TicketType ticket, PassengerType pax) {
+        if (cabin.getBasePrice() == null || ticket.getPriceMultiplier() == null || pax.getDiscountRate() == null) {
+            return null;
+        }
+        return cabin.getBasePrice()
+                .multiply(ticket.getPriceMultiplier())
+                .multiply(BigDecimal.ONE.subtract(pax.getDiscountRate().divide(BigDecimal.valueOf(100))))
+                .setScale(2, RoundingMode.HALF_UP);
+    }
 
     /**
      * @param args the command line arguments
