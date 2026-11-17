@@ -86,6 +86,26 @@
             return list;
         }
 
+        public static List<Cabin> getAllActiveCabin() throws SQLException {
+            Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cabin WHERE is_active = TRUE");
+            ResultSet rs = pstmt.executeQuery();
+            List<Cabin> list = new ArrayList<>();
+            while (rs.next()) list.add(mapCabin(rs));
+            rs.close(); pstmt.close(); conn.close();
+            return list;
+        }
+
+        public static List<Cabin> getAllInactiveCabin() throws SQLException {
+            Connection conn = DatabaseConnection.getConnection();
+            PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cabin WHERE is_active = FALSE");
+            ResultSet rs = pstmt.executeQuery();
+            List<Cabin> list = new ArrayList<>();
+            while (rs.next()) list.add(mapCabin(rs));
+            rs.close(); pstmt.close(); conn.close();
+            return list;
+        }
+
         private static Cabin mapCabin(ResultSet rs) throws SQLException {
             Cabin obj = new Cabin();
             obj.setCabinId(rs.getInt("cabin_id"));

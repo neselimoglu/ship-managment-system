@@ -66,4 +66,22 @@ public class RoleFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<Role> getAllActiveRole() {
+        try {
+            return RoleCRUD.getAllActiveRole();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<Role> getAllInactiveRole() {
+        try {
+            return RoleCRUD.getAllInactiveRole();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }

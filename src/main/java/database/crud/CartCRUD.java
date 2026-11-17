@@ -85,6 +85,26 @@ public class CartCRUD {
         return list;
     }
 
+    public static List<Cart> getAllActiveCart() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Cart> list = new ArrayList<>();
+        while (rs.next()) list.add(mapCart(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<Cart> getAllInactiveCart() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Cart> list = new ArrayList<>();
+        while (rs.next()) list.add(mapCart(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     // Yolcunun aktif sepetini getirir (yoksa null)
     public static Cart getActiveCartByPassenger(int passengerId) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();

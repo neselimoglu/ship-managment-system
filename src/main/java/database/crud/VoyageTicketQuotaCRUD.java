@@ -82,6 +82,26 @@ public class VoyageTicketQuotaCRUD {
         return list;
     }
 
+    public static List<VoyageTicketQuota> getAllActiveVoyageTicketQuota() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Ticket_Quota WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<VoyageTicketQuota> list = new ArrayList<>();
+        while (rs.next()) list.add(mapVoyageTicketQuota(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<VoyageTicketQuota> getAllInactiveVoyageTicketQuota() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Ticket_Quota WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<VoyageTicketQuota> list = new ArrayList<>();
+        while (rs.next()) list.add(mapVoyageTicketQuota(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     // İş kuralı kontrolü için gerekli olan ekstra metodu da senin formatına göre düzenledim
     public static VoyageTicketQuota getQuotaByVoyageAndTicketType(int voyageId, int ticketTypeId) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();

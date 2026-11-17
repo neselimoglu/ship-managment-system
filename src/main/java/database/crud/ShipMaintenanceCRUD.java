@@ -90,6 +90,26 @@ public class ShipMaintenanceCRUD {
         return list;
     }
 
+    public static List<ShipMaintenance> getAllActiveShipMaintenance() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship_Maintenance WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<ShipMaintenance> list = new ArrayList<>();
+        while (rs.next()) list.add(mapShipMaintenance(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<ShipMaintenance> getAllInactiveShipMaintenance() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship_Maintenance WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<ShipMaintenance> list = new ArrayList<>();
+        while (rs.next()) list.add(mapShipMaintenance(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static ShipMaintenance mapShipMaintenance(ResultSet rs) throws SQLException {
         ShipMaintenance obj = new ShipMaintenance();
         obj.setShipMaintenanceId(rs.getInt("ship_maintenance_id"));

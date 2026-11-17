@@ -94,6 +94,26 @@ public class VoyageCRUD {
         return list;
     }
 
+    public static List<Voyage> getAllActiveVoyage() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Voyage> list = new ArrayList<>();
+        while (rs.next()) list.add(mapVoyage(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<Voyage> getAllInactiveVoyage() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Voyage> list = new ArrayList<>();
+        while (rs.next()) list.add(mapVoyage(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static Voyage mapVoyage(ResultSet rs) throws SQLException {
         Voyage obj = new Voyage();
         obj.setVoyageId(rs.getInt("voyage_id"));

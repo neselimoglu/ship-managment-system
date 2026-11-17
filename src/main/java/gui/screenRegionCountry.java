@@ -9,6 +9,7 @@ import functions.RegionFunctions;
 import java.util.List;
 import classes.Region;
 import classes.Country;
+import database.selectAllMethodsCRUD;
 
 /**
  *
@@ -116,21 +117,12 @@ public class screenRegionCountry extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel countryModel = new javax.swing.table.DefaultTableModel();
             countryModel.setColumnIdentifiers(new String[]{"Country ID", "Country Name", "Region"});
 
-            CountryFunctions countryF = new CountryFunctions();
-            countries = countryF.getAllCountry();
-
-            for (Country c : countries) {
-
-                String regionName = regions.stream()
-                        .filter(r -> r.getRegionId() == c.getRegionId())
-                        .map(classes.Region::getRegionName)
-                        .findFirst()
-                        .orElse("Unknown");
-
+            List<Object[]> countryRows = selectAllMethodsCRUD.screenRegionCountry(null);
+            for (Object[] row : countryRows) {
                 countryModel.addRow(new Object[]{
-                    c.getCountryId(),
-                    c.getCountryName(),
-                    regionName
+                    row[0],
+                    row[1],
+                    row[3]
                 });
             }
 

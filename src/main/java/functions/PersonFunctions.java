@@ -66,6 +66,24 @@ public class PersonFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<Person> getAllActivePerson() {
+        try {
+            return PersonCRUD.getAllActivePerson();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<Person> getAllInactivePerson() {
+        try {
+            return PersonCRUD.getAllInactivePerson();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
     
     // TODO: Add specific business logic and prediction functions below
 }

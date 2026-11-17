@@ -66,6 +66,24 @@ public class VoyageFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<Voyage> getAllActiveVoyage() {
+        try {
+            return VoyageCRUD.getAllActiveVoyage();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<Voyage> getAllInactiveVoyage() {
+        try {
+            return VoyageCRUD.getAllInactiveVoyage();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
     // Guncel bilet satislarina gore seferin baslatilmaya hazir olup olmadigini tahmin eder.
     public boolean checkVoyageReadiness(Voyage voyage, int totalSoldTickets, int minRequiredCapacity) {
         if (voyage == null || !"Scheduled".equalsIgnoreCase(voyage.getStatus())) {

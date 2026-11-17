@@ -66,6 +66,24 @@ public class PersonPhoneFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<PersonPhone> getAllActivePersonPhone() {
+        try {
+            return PersonPhoneCRUD.getAllActivePersonPhone();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<PersonPhone> getAllInactivePersonPhone() {
+        try {
+            return PersonPhoneCRUD.getAllInactivePersonPhone();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
     
     // TODO: Add specific business logic and prediction functions below
 }

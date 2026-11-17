@@ -82,6 +82,26 @@ public class CartItemCRUD {
         return list;
     }
 
+    public static List<CartItem> getAllActiveCartItem() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart_Item WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<CartItem> list = new ArrayList<>();
+        while (rs.next()) list.add(mapCartItem(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<CartItem> getAllInactiveCartItem() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart_Item WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<CartItem> list = new ArrayList<>();
+        while (rs.next()) list.add(mapCartItem(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     // Checkout ekraninda toplam tutari hesaplamak icin: bir sepetin tum kalemleri
     public static List<CartItem> getCartItemsByCartId(int cartId) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();

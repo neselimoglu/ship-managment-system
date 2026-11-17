@@ -76,6 +76,26 @@ public class RegionCRUD {
         return list;
     }
 
+    public static List<Region> getAllActiveRegion() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Region WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Region> list = new ArrayList<>();
+        while (rs.next()) list.add(mapRegion(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<Region> getAllInactiveRegion() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Region WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Region> list = new ArrayList<>();
+        while (rs.next()) list.add(mapRegion(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static Region mapRegion(ResultSet rs) throws SQLException {
         Region obj = new Region();
         obj.setRegionId(rs.getInt("region_id"));

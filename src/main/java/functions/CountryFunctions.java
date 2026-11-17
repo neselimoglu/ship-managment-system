@@ -66,4 +66,22 @@ public class CountryFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<Country> getAllActiveCountry() {
+        try {
+            return CountryCRUD.getAllActiveCountry();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<Country> getAllInactiveCountry() {
+        try {
+            return CountryCRUD.getAllInactiveCountry();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }

@@ -90,6 +90,26 @@ public class InvoiceCRUD {
         return list;
     }
 
+    public static List<Invoice> getAllActiveInvoice() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Invoice WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Invoice> list = new ArrayList<>();
+        while (rs.next()) list.add(mapInvoice(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<Invoice> getAllInactiveInvoice() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Invoice WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Invoice> list = new ArrayList<>();
+        while (rs.next()) list.add(mapInvoice(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static Invoice mapInvoice(ResultSet rs) throws SQLException {
         Invoice obj = new Invoice();
         obj.setInvoiceId(rs.getInt("invoice_id"));

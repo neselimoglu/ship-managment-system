@@ -66,4 +66,22 @@ public class RouteFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<Route> getAllActiveRoute() {
+        try {
+            return RouteCRUD.getAllActiveRoute();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<Route> getAllInactiveRoute() {
+        try {
+            return RouteCRUD.getAllInactiveRoute();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }

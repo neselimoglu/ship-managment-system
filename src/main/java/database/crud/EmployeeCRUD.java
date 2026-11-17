@@ -79,6 +79,26 @@ public class EmployeeCRUD {
         return list;
     }
 
+    public static List<Employee> getAllActiveEmployee() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Employee WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Employee> list = new ArrayList<>();
+        while (rs.next()) list.add(mapEmployee(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<Employee> getAllInactiveEmployee() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Employee WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Employee> list = new ArrayList<>();
+        while (rs.next()) list.add(mapEmployee(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static Employee mapEmployee(ResultSet rs) throws SQLException {
         Employee obj = new Employee();
         obj.setPersonId(rs.getInt("person_id"));

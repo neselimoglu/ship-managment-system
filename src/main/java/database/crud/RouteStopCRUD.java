@@ -79,6 +79,26 @@ public class RouteStopCRUD {
         return list;
     }
 
+    public static List<RouteStop> getAllActiveRouteStop() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route_Stop WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<RouteStop> list = new ArrayList<>();
+        while (rs.next()) list.add(mapRouteStop(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<RouteStop> getAllInactiveRouteStop() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route_Stop WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<RouteStop> list = new ArrayList<>();
+        while (rs.next()) list.add(mapRouteStop(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static RouteStop mapRouteStop(ResultSet rs) throws SQLException {
         RouteStop obj = new RouteStop();
         obj.setRouteStopId(rs.getInt("route_stop_id"));

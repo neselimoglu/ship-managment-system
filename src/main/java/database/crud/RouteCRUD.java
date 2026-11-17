@@ -74,6 +74,26 @@ public class RouteCRUD {
         return list;
     }
 
+    public static List<Route> getAllActiveRoute() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Route> list = new ArrayList<>();
+        while (rs.next()) list.add(mapRoute(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<Route> getAllInactiveRoute() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Route> list = new ArrayList<>();
+        while (rs.next()) list.add(mapRoute(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static Route mapRoute(ResultSet rs) throws SQLException {
         Route obj = new Route();
         obj.setRouteId(rs.getInt("route_id"));

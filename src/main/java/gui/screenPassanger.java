@@ -109,27 +109,36 @@ public class screenPassanger extends javax.swing.JFrame {
         return value == null ? "" : value.toString();
     }
 
+    private String fmtTs(Object o) {
+        if (o == null) return "";
+        if (o instanceof java.sql.Timestamp ts) return ts.toLocalDateTime().toString();
+        if (o instanceof java.time.LocalDateTime ldt) return ldt.toString();
+        return o.toString();
+    }
+
     private void loadPassengerTable() {
         try {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"Person ID", "First Name", "Last Name", "Passenger Type", "Discount Rate", "Total Spent", "System Status"});
 
-            if (passengers != null) {
-                for (Passenger p : passengers) {
-                    Person person = findPerson(p.getPersonId());
-                    String firstName = person != null && person.getFirstName() != null ? person.getFirstName() : "";
-                    String lastName = person != null && person.getLastName() != null ? person.getLastName() : "";
+            java.util.Map<Integer, Object> spentMap = new java.util.HashMap<>();
+            List<Object[]> spentRows = database.selectAllMethodsCRUD.screenPassangerTotalSpent(null);
+            for (Object[] row : spentRows) {
+                spentMap.put(((Number) row[0]).intValue(), row[1]);
+            }
 
-                    model.addRow(new Object[]{
-                        p.getPersonId(),
-                        firstName,
-                        lastName,
-                        passengerTypeName(p.getPassengerTypeId()),
-                        discountRate(p.getPassengerTypeId()),
-                        totalSpent(p.getPersonId()).toString(),
-                        p.isActive() ? "Active" : "Passive"
-                    });
-                }
+            List<Object[]> passengerRows = database.selectAllMethodsCRUD.screenPassanger(null);
+            for (Object[] row : passengerRows) {
+                int personId = ((Number) row[0]).intValue();
+                model.addRow(new Object[]{
+                    row[0],
+                    row[1],
+                    row[2],
+                    row[4],
+                    row[5],
+                    spentMap.getOrDefault(personId, "0"),
+                    Boolean.TRUE.equals(row[3]) ? "Active" : "Passive"
+                });
             }
             tablePassanger.setModel(model);
             jLabel1.setText("Passanger");
@@ -138,50 +147,25 @@ public class screenPassanger extends javax.swing.JFrame {
         }
     }
 
-    private String voyageRouteName(Voyage v) {
-        if (routes == null || v.getRouteId() == null) return "Unknown";
-        for (Route r : routes) {
-            if (r.getRouteId() == v.getRouteId()) return r.getRouteName();
-        }
-        return "Unknown";
-    }
-
-    private String voyageShipName(Voyage v) {
-        if (ships == null || v.getShipId() == null) return "Unknown";
-        for (Ship s : ships) {
-            if (s.getShipId() == v.getShipId()) return s.getShipName();
-        }
-        return "Unknown";
-    }
-
     private void loadVoyageTable(int personId) {
         try {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"Ticket ID", "PNR", "Voyage ID", "Route", "Ship", "Departure", "Ticket Price", "Sale Date", "Status", "System Status"});
 
-            if (tickets != null) {
-                for (Ticket t : tickets) {
-                    if (t.getPassengerId() != personId) continue;
-                    Voyage v = null;
-                    if (voyages != null) {
-                        for (Voyage voyage : voyages) {
-                            if (voyage.getVoyageId() == t.getVoyageId()) { v = voyage; break; }
-                        }
-                    }
-
-                    model.addRow(new Object[]{
-                        t.getTicketId(),
-                        t.getPnrCode() != null ? t.getPnrCode() : "",
-                        t.getVoyageId() != null ? t.getVoyageId() : "",
-                        v != null ? voyageRouteName(v) : "Unknown",
-                        v != null ? voyageShipName(v) : "Unknown",
-                        v != null && v.getDepartureTime() != null ? v.getDepartureTime().toString() : "",
-                        t.getTicketPrice() != null ? t.getTicketPrice().toString() : "",
-                        t.getSaleDate() != null ? t.getSaleDate().toString() : "",
-                        t.getStatus() != null ? t.getStatus() : "",
-                        t.isActive() ? "Active" : "Passive"
-                    });
-                }
+            List<Object[]> voyageRows = database.selectAllMethodsCRUD.screenPassangerVoyageView(null, personId);
+            for (Object[] row : voyageRows) {
+                model.addRow(new Object[]{
+                    row[0],
+                    row[1],
+                    row[6],
+                    row[8],
+                    row[9],
+                    fmtTs(row[7]),
+                    row[2],
+                    fmtTs(row[3]),
+                    row[4],
+                    Boolean.TRUE.equals(row[5]) ? "Active" : "Passive"
+                });
             }
             tablePassanger.setModel(model);
 

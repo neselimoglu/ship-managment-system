@@ -74,6 +74,26 @@ public class PortTypeCRUD {
         return list;
     }
 
+    public static List<PortType> getAllActivePortType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port_Type WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<PortType> list = new ArrayList<>();
+        while (rs.next()) list.add(mapPortType(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<PortType> getAllInactivePortType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port_Type WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<PortType> list = new ArrayList<>();
+        while (rs.next()) list.add(mapPortType(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static PortType mapPortType(ResultSet rs) throws SQLException {
         PortType obj = new PortType();
         obj.setPortTypeId(rs.getInt("port_type_id"));

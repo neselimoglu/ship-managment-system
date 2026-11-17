@@ -66,4 +66,22 @@ public class InvoiceFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<Invoice> getAllActiveInvoice() {
+        try {
+            return InvoiceCRUD.getAllActiveInvoice();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<Invoice> getAllInactiveInvoice() {
+        try {
+            return InvoiceCRUD.getAllInactiveInvoice();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }

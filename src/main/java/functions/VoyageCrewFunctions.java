@@ -66,6 +66,24 @@ public class VoyageCrewFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<VoyageCrew> getAllActiveVoyageCrew() {
+        try {
+            return VoyageCrewCRUD.getAllActiveVoyageCrew();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<VoyageCrew> getAllInactiveVoyageCrew() {
+        try {
+            return VoyageCrewCRUD.getAllInactiveVoyageCrew();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
     // Sefere atanan murettebat sayisinin, geminin guvenli kalkisi icin gereken asgari sayiyi karsilayip karsilamadigini denetler.
     public boolean validateCrewSufficiency(int assignedCrewCount, int minimumRequiredCrew) {
         if (minimumRequiredCrew <= 0) {

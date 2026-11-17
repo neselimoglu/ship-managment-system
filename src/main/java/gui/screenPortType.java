@@ -147,35 +147,14 @@ public class screenPortType extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel portModel = new javax.swing.table.DefaultTableModel();
             portModel.setColumnIdentifiers(new String[]{"Port ID", "Port Name", "Country Name", "Port Type Name", "Capacity"});
 
-            PortFunctions portF = new PortFunctions();
-            ports = portF.getAllPort();
-
-            CountryFunctions countryF = new CountryFunctions();
-            List<Country> allCountries = countryF.getAllCountry();
-
-            for (Port p : ports) {
-                String countryName = "Unknown";
-                for (Country c : allCountries) {
-                    if (c.getCountryId() == p.getCountryId()) {
-                        countryName = c.getCountryName();
-                        break;
-                    }
-                }
-
-                String portTypeName = "Unknown";
-                for (PortType pt : portTypes) {
-                    if (pt.getPortTypeId() == p.getPortTypeId()) {
-                        portTypeName = pt.getTypeName();
-                        break;
-                    }
-                }
-
+            List<Object[]> portRows = database.selectAllMethodsCRUD.screenPortType(null);
+            for (Object[] row : portRows) {
                 portModel.addRow(new Object[]{
-                    p.getPortId(),
-                    p.getPortName(),
-                    countryName,
-                    portTypeName,
-                    p.getCapacity()
+                    row[0],
+                    row[1],
+                    row[4],
+                    row[5],
+                    row[2]
                 });
             }
 

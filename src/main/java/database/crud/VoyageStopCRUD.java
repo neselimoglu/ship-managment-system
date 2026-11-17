@@ -90,6 +90,26 @@ public class VoyageStopCRUD {
         return list;
     }
 
+    public static List<VoyageStop> getAllActiveVoyageStop() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Stop WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<VoyageStop> list = new ArrayList<>();
+        while (rs.next()) list.add(mapVoyageStop(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<VoyageStop> getAllInactiveVoyageStop() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Stop WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<VoyageStop> list = new ArrayList<>();
+        while (rs.next()) list.add(mapVoyageStop(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static VoyageStop mapVoyageStop(ResultSet rs) throws SQLException {
         VoyageStop obj = new VoyageStop();
         obj.setVoyageStopId(rs.getInt("voyage_stop_id"));

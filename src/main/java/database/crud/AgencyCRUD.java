@@ -82,6 +82,26 @@ public class AgencyCRUD {
         return list;
     }
 
+    public static List<Agency> getAllActiveAgency() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Agency WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Agency> list = new ArrayList<>();
+        while (rs.next()) list.add(mapAgency(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<Agency> getAllInactiveAgency() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Agency WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Agency> list = new ArrayList<>();
+        while (rs.next()) list.add(mapAgency(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static Agency mapAgency(ResultSet rs) throws SQLException {
         Agency obj = new Agency();
         obj.setAgencyId(rs.getInt("agency_id"));

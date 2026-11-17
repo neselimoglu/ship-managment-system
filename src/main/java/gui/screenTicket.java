@@ -73,45 +73,27 @@ public class screenTicket extends javax.swing.JFrame {
         loadQuotaTable(-1);
     }
 
+    private String fmtTs(Object o) {
+        if (o == null) return "";
+        if (o instanceof java.sql.Timestamp ts) return ts.toLocalDateTime().toString();
+        if (o instanceof java.time.LocalDateTime ldt) return ldt.toString();
+        return o.toString();
+    }
+
     private void loadVoyageTable() {
         try {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"Voyage ID", "Route", "Ship", "Departure", "Arrival", "Status", "System Status"});
 
-            VoyageFunctions vf = new VoyageFunctions();
-            voyages = vf.getAllVoyage();
-            if (voyages == null) {
-                voyages = new java.util.ArrayList<>();
-            }
-
-            for (Voyage v : voyages) {
-                if (!v.isActive()) {
+            List<Object[]> voyageRows = database.selectAllMethodsCRUD.screenTicketVoyageList(null);
+            for (Object[] row : voyageRows) {
+                if (!Boolean.TRUE.equals(row[4])) {
                     continue;
                 }
-
-                String routeName = "Unknown", shipName = "Unknown";
-                if (routes != null) {
-                    for (Route r : routes) {
-                        if (r.getRouteId() == v.getRouteId()) {
-                            routeName = r.getRouteName();
-                            break;
-                        }
-                    }
-                }
-                if (ships != null) {
-                    for (Ship s : ships) {
-                        if (s.getShipId() == v.getShipId()) {
-                            shipName = s.getShipName();
-                            break;
-                        }
-                    }
-                }
-
                 model.addRow(new Object[]{
-                    v.getVoyageId(), routeName, shipName,
-                    v.getDepartureTime() != null ? v.getDepartureTime().toString() : "",
-                    v.getEstimatedArrival() != null ? v.getEstimatedArrival().toString() : "",
-                    v.getStatus(), "Active"
+                    row[0], row[5], row[6],
+                    fmtTs(row[1]), fmtTs(row[2]),
+                    row[3], "Active"
                 });
             }
             jTable1.setModel(model);
@@ -125,30 +107,14 @@ public class screenTicket extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"Quota ID", "Ticket Type", "Max Quantity", "System Status"});
 
-            VoyageTicketQuotaFunctions vqf = new VoyageTicketQuotaFunctions();
-            quotas = vqf.getAllVoyageTicketQuota();
-            if (quotas == null) {
-                quotas = new java.util.ArrayList<>();
-            }
-
-            for (VoyageTicketQuota q : quotas) {
-                if (filterVoyageId != -1 && q.getVoyageId() != filterVoyageId) {
+            List<Object[]> quotaRows = database.selectAllMethodsCRUD.screenTicketQuota(null);
+            for (Object[] row : quotaRows) {
+                if (filterVoyageId != -1 && ((Number) row[4]).intValue() != filterVoyageId) {
                     continue;
                 }
-
-                String typeName = "Unknown";
-                if (ticketTypes != null) {
-                    for (TicketType tt : ticketTypes) {
-                        if (tt.getTicketTypeId() == q.getTicketTypeId()) {
-                            typeName = tt.getTypeName();
-                            break;
-                        }
-                    }
-                }
-
                 model.addRow(new Object[]{
-                    q.getVoyageTicketQuotaId(), typeName, q.getMaxQuantity(),
-                    q.isActive() ? "Active" : "Inactive"
+                    row[0], row[3], row[1],
+                    Boolean.TRUE.equals(row[2]) ? "Active" : "Inactive"
                 });
             }
             jTable2.setModel(model);

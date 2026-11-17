@@ -78,6 +78,26 @@ public class PersonPhoneCRUD {
         return list;
     }
 
+    public static List<PersonPhone> getAllActivePersonPhone() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Phone WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<PersonPhone> list = new ArrayList<>();
+        while (rs.next()) list.add(mapPersonPhone(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<PersonPhone> getAllInactivePersonPhone() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Phone WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<PersonPhone> list = new ArrayList<>();
+        while (rs.next()) list.add(mapPersonPhone(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static PersonPhone mapPersonPhone(ResultSet rs) throws SQLException {
         PersonPhone obj = new PersonPhone();
         obj.setPersonPhoneId(rs.getInt("person_phone_id"));

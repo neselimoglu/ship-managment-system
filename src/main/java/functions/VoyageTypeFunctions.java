@@ -66,4 +66,22 @@ public class VoyageTypeFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<VoyageType> getAllActiveVoyageType() {
+        try {
+            return VoyageTypeCRUD.getAllActiveVoyageType();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<VoyageType> getAllInactiveVoyageType() {
+        try {
+            return VoyageTypeCRUD.getAllInactiveVoyageType();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
 }

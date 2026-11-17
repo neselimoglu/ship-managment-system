@@ -81,6 +81,26 @@ public class ShipModelCRUD {
         return list;
     }
 
+    public static List<ShipModel> getAllActiveShipModel() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship_Model WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<ShipModel> list = new ArrayList<>();
+        while (rs.next()) list.add(mapShipModel(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<ShipModel> getAllInactiveShipModel() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship_Model WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<ShipModel> list = new ArrayList<>();
+        while (rs.next()) list.add(mapShipModel(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static ShipModel mapShipModel(ResultSet rs) throws SQLException {
         ShipModel obj = new ShipModel();
         obj.setShipModelId(rs.getInt("ship_model_id"));

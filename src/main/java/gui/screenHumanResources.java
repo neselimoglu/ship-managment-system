@@ -161,41 +161,40 @@ public class screenHumanResources extends javax.swing.JFrame {
         loadCrewTable(-1);
     }
 
+    private String fmtTs(Object o) {
+        if (o == null) return "";
+        if (o instanceof java.sql.Timestamp ts) return ts.toLocalDateTime().toString();
+        if (o instanceof java.time.LocalDateTime ldt) return ldt.toString();
+        return o.toString();
+    }
+
+    private java.util.Map<Integer, String> currentShipMap() {
+        java.util.Map<Integer, String> map = new java.util.HashMap<>();
+        try {
+            List<Object[]> rows = database.selectAllMethodsCRUD.screenHumanResourcesEmployeeCurrentShip(null);
+            for (Object[] row : rows) {
+                int empId = ((Number) row[0]).intValue();
+                map.putIfAbsent(empId, String.valueOf(row[1]));
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return map;
+    }
+
     private void loadCrewVoyageTable() {
         try {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"Voyage ID", "Ship", "Departure", "Arrival", "Status", "System Status"});
 
-            voyages = new VoyageFunctions().getAllVoyage();
-            if (voyages == null) {
-                voyages = new java.util.ArrayList<>();
-            }
-            ships = new ShipFunctions().getAllShip();
-
-            for (Voyage v : voyages) {
-                if (!v.isActive()) {
-                    continue;
-                }
-                String status = v.getStatus() != null ? v.getStatus() : "";
-                if (!("Scheduled".equals(status) || "Boarding".equals(status) || "In Transit".equals(status))) {
-                    continue;
-                }
-
-                String shipName = "Unknown";
-                if (ships != null) {
-                    for (Ship s : ships) {
-                        if (s.getShipId() == v.getShipId()) {
-                            shipName = s.getShipName();
-                            break;
-                        }
-                    }
-                }
+            List<Object[]> voyageRows = database.selectAllMethodsCRUD.screenVoyageList(null);
+            for (Object[] row : voyageRows) {
+                if (!Boolean.TRUE.equals(row[4])) continue;
+                String status = row[3] != null ? row[3].toString() : "";
+                if (!("Scheduled".equals(status) || "Boarding".equals(status) || "In Transit".equals(status))) continue;
 
                 model.addRow(new Object[]{
-                    v.getVoyageId(), shipName,
-                    v.getDepartureTime() != null ? v.getDepartureTime().toString() : "",
-                    v.getEstimatedArrival() != null ? v.getEstimatedArrival().toString() : "",
-                    v.getStatus(), "Active"
+                    row[0], row[6], fmtTs(row[1]), fmtTs(row[2]), row[3], "Active"
                 });
             }
             tableCrewVoyage.setModel(model);
@@ -209,34 +208,16 @@ public class screenHumanResources extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"Crew ID", "Voyage ID", "Person ID", "Name", "Task", "System Status"});
 
-            VoyageCrewFunctions vcf = new VoyageCrewFunctions();
-            voyageCrews = vcf.getAllVoyageCrew();
-            if (voyageCrews == null) {
-                voyageCrews = new java.util.ArrayList<>();
-            }
-            if (persons == null) {
-                persons = new PersonFunctions().getAllPerson();
-            }
-
-            for (VoyageCrew vc : voyageCrews) {
-                if (filterVoyageId != -1 && vc.getVoyageId() != filterVoyageId) {
-                    continue;
-                }
-
-                String name = "Unknown";
-                if (persons != null && vc.getEmployeeId() != null) {
-                    for (Person p : persons) {
-                        if (p.getPersonId() == vc.getEmployeeId()) {
-                            name = p.getFirstName() + " " + p.getLastName();
-                            break;
-                        }
-                    }
-                }
+            List<Object[]> crewRows = database.selectAllMethodsCRUD.screenHumanResourcesCrew(null);
+            for (Object[] row : crewRows) {
+                int voyageId = ((Number) row[1]).intValue();
+                if (filterVoyageId != -1 && voyageId != filterVoyageId) continue;
 
                 model.addRow(new Object[]{
-                    vc.getVoyageCrewId(), vc.getVoyageId(), vc.getEmployeeId(),
-                    name, vc.getTaskDetails(),
-                    vc.isActive() ? "Active" : "Inactive"
+                    row[0], row[1], row[2],
+                    row[5] + " " + row[6],
+                    row[3],
+                    Boolean.TRUE.equals(row[4]) ? "Active" : "Inactive"
                 });
             }
             tableVoyage.setModel(model);
@@ -250,49 +231,19 @@ public class screenHumanResources extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"Person ID", "First Name", "Last Name", "Birth Date", "Hire Date", "Role", "Current Ship", "Salary", "System Status"});
 
-            EmployeeFunctions ef = new EmployeeFunctions();
-            employees = ef.getAllEmployee();
-            if (employees == null) {
-                employees = new java.util.ArrayList<>();
-            }
-            if (persons == null) {
-                persons = new PersonFunctions().getAllPerson();
-            }
-            voyageCrews = new VoyageCrewFunctions().getAllVoyageCrew();
-            voyages = new VoyageFunctions().getAllVoyage();
-            ships = new ShipFunctions().getAllShip();
+            java.util.Map<Integer, String> shipMap = currentShipMap();
 
-            for (Employee emp : employees) {
-                Person person = null;
-                if (persons != null) {
-                    for (Person p : persons) {
-                        if (p.getPersonId() == emp.getPersonId()) {
-                            person = p;
-                            break;
-                        }
-                    }
-                }
-
-                String roleName = "Unknown";
-                if (roles != null) {
-                    for (Role r : roles) {
-                        if (r.getRoleId() == emp.getRoleId()) {
-                            roleName = r.getRoleName();
-                            break;
-                        }
-                    }
-                }
-
+            List<Object[]> empRows = database.selectAllMethodsCRUD.screenHumanResourcesEmployee(null);
+            for (Object[] row : empRows) {
+                int personId = ((Number) row[0]).intValue();
                 model.addRow(new Object[]{
-                    emp.getPersonId(),
-                    person != null ? person.getFirstName() : "Unknown",
-                    person != null ? person.getLastName() : "Unknown",
-                    person != null && person.getBirthDate() != null ? person.getBirthDate().toString() : "",
-                    emp.getHireDate() != null ? emp.getHireDate().toString() : "",
-                    roleName,
-                    currentShipName(emp.getPersonId()),
-                    emp.getSalary() != null ? emp.getSalary().toString() : "",
-                    emp.isActive() ? "Active" : "Inactive"
+                    row[0], row[1], row[2],
+                    fmtTs(row[3]),
+                    fmtTs(row[9]),
+                    row[7],
+                    shipMap.getOrDefault(personId, ""),
+                    row[10],
+                    Boolean.TRUE.equals(row[11]) ? "Active" : "Inactive"
                 });
             }
             tableEmployee.setModel(model);
@@ -300,6 +251,7 @@ public class screenHumanResources extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Error loading employees: " + e.getMessage());
         }
     }
+
 
     private String currentShipName(int personId) {
         Voyage best = null;
@@ -368,56 +320,15 @@ public class screenHumanResources extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"Person ID", "First Name", "Last Name", "National ID", "Passport No", "Birth Date", "Gender", "Nationality", "Phone IDs", "Address IDs", "System Status"});
 
-            PersonFunctions pf = new PersonFunctions();
-            persons = pf.getAllPerson();
-            if (persons == null) {
-                persons = new java.util.ArrayList<>();
-            }
-            if (personPhones == null) {
-                personPhones = new PersonPhoneFunctions().getAllPersonPhone();
-            }
-            if (personAddresses == null) {
-                personAddresses = new PersonAddressFunctions().getAllPersonAddress();
-            }
-
-            for (Person p : persons) {
-                String nationalityName = "Unknown";
-                if (countries != null) {
-                    for (Country c : countries) {
-                        if (c.getCountryId() == p.getNationalityId()) {
-                            nationalityName = c.getCountryName();
-                            break;
-                        }
-                    }
-                }
-
-                StringBuilder phoneIds = new StringBuilder();
-                if (personPhones != null) {
-                    for (PersonPhone pp : personPhones) {
-                        if (pp.getPersonId() == p.getPersonId()) {
-                            if (phoneIds.length() > 0) phoneIds.append(", ");
-                            phoneIds.append(pp.getPersonPhoneId());
-                        }
-                    }
-                }
-
-                StringBuilder addressIds = new StringBuilder();
-                if (personAddresses != null) {
-                    for (PersonAddress pa : personAddresses) {
-                        if (pa.getPersonId() == p.getPersonId()) {
-                            if (addressIds.length() > 0) addressIds.append(", ");
-                            addressIds.append(pa.getPersonAddressId());
-                        }
-                    }
-                }
-
+            List<Object[]> personRows = database.selectAllMethodsCRUD.screenHumanResourcesPersonDetails(null);
+            for (Object[] row : personRows) {
                 model.addRow(new Object[]{
-                    p.getPersonId(), p.getFirstName(), p.getLastName(), p.getNationalId(),
-                    p.getPassportNumber(),
-                    p.getBirthDate() != null ? p.getBirthDate().toString() : "",
-                    p.getGender(), nationalityName,
-                    phoneIds.toString(), addressIds.toString(),
-                    p.isActive() ? "Active" : "Inactive"
+                    row[0], row[1], row[2], row[3], row[4],
+                    fmtTs(row[5]),
+                    row[6], row[8],
+                    row[9] != null ? row[9] : "",
+                    row[10] != null ? row[10] : "",
+                    Boolean.TRUE.equals(row[7]) ? "Active" : "Inactive"
                 });
             }
             tablePerson.setModel(model);
@@ -426,25 +337,20 @@ public class screenHumanResources extends javax.swing.JFrame {
         }
     }
 
+
     private void loadPhoneTable(int filterPersonId) {
         try {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"Phone ID", "Person ID", "Phone Number", "Line Type", "System Status"});
 
-            PersonPhoneFunctions ppf = new PersonPhoneFunctions();
-            personPhones = ppf.getAllPersonPhone();
-            if (personPhones == null) {
-                personPhones = new java.util.ArrayList<>();
-            }
-
-            for (PersonPhone pp : personPhones) {
-                if (filterPersonId != -1 && pp.getPersonId() != filterPersonId) {
-                    continue;
-                }
+            List<Object[]> phoneRows = database.selectAllMethodsCRUD.screenHumanResourcesContactPhone(null);
+            for (Object[] row : phoneRows) {
+                int personId = ((Number) row[6]).intValue();
+                if (filterPersonId != -1 && personId != filterPersonId) continue;
 
                 model.addRow(new Object[]{
-                    pp.getPersonPhoneId(), pp.getPersonId(), pp.getPhoneNumber(),
-                    pp.getLineType(), pp.isActive() ? "Active" : "Inactive"
+                    row[0], row[6], row[1], row[2],
+                    Boolean.TRUE.equals(row[3]) ? "Active" : "Inactive"
                 });
             }
             tablePhone.setModel(model);
@@ -453,36 +359,20 @@ public class screenHumanResources extends javax.swing.JFrame {
         }
     }
 
+
     private void loadAddressTable(int filterPersonId) {
         try {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"Address ID", "Person ID", "Country", "Postal Code", "Full Address", "System Status"});
 
-            PersonAddressFunctions paf = new PersonAddressFunctions();
-            personAddresses = paf.getAllPersonAddress();
-            if (personAddresses == null) {
-                personAddresses = new java.util.ArrayList<>();
-            }
-
-            for (PersonAddress pa : personAddresses) {
-                if (filterPersonId != -1 && pa.getPersonId() != filterPersonId) {
-                    continue;
-                }
-
-                String countryName = "Unknown";
-                if (countries != null) {
-                    for (Country c : countries) {
-                        if (c.getCountryId() == pa.getCountryId()) {
-                            countryName = c.getCountryName();
-                            break;
-                        }
-                    }
-                }
+            List<Object[]> addressRows = database.selectAllMethodsCRUD.screenHumanResourcesContactAddress(null);
+            for (Object[] row : addressRows) {
+                int personId = ((Number) row[7]).intValue();
+                if (filterPersonId != -1 && personId != filterPersonId) continue;
 
                 model.addRow(new Object[]{
-                    pa.getPersonAddressId(), pa.getPersonId(), countryName,
-                    pa.getPostalCode(), pa.getFullAddress(),
-                    pa.isActive() ? "Active" : "Inactive"
+                    row[0], row[7], row[6], row[2], row[1],
+                    Boolean.TRUE.equals(row[3]) ? "Active" : "Inactive"
                 });
             }
             tableAdress.setModel(model);
@@ -490,6 +380,7 @@ public class screenHumanResources extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Error loading addresses: " + e.getMessage());
         }
     }
+
 
     private void setupInputFilters() {
         txtHireDate.addKeyListener(new java.awt.event.KeyAdapter() {

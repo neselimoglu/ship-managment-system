@@ -67,6 +67,24 @@ public class VoyageTicketQuotaFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<VoyageTicketQuota> getAllActiveVoyageTicketQuota() {
+        try {
+            return VoyageTicketQuotaCRUD.getAllActiveVoyageTicketQuota();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<VoyageTicketQuota> getAllInactiveVoyageTicketQuota() {
+        try {
+            return VoyageTicketQuotaCRUD.getAllInactiveVoyageTicketQuota();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
     
     public VoyageTicketQuota getQuotaByVoyageAndTicketType(int voyageId, int ticketTypeId) {
         try {

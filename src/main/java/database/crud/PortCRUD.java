@@ -80,6 +80,26 @@ public class PortCRUD {
         return list;
     }
 
+    public static List<Port> getAllActivePort() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Port> list = new ArrayList<>();
+        while (rs.next()) list.add(mapPort(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<Port> getAllInactivePort() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Port> list = new ArrayList<>();
+        while (rs.next()) list.add(mapPort(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static Port mapPort(ResultSet rs) throws SQLException {
         Port obj = new Port();
         obj.setPortId(rs.getInt("port_id"));

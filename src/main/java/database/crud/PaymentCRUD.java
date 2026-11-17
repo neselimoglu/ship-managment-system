@@ -92,6 +92,26 @@ public class PaymentCRUD {
         return list;
     }
 
+    public static List<Payment> getAllActivePayment() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Payment WHERE is_active = TRUE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Payment> list = new ArrayList<>();
+        while (rs.next()) list.add(mapPayment(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
+    public static List<Payment> getAllInactivePayment() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Payment WHERE is_active = FALSE");
+        ResultSet rs = pstmt.executeQuery();
+        List<Payment> list = new ArrayList<>();
+        while (rs.next()) list.add(mapPayment(rs));
+        rs.close(); pstmt.close(); conn.close();
+        return list;
+    }
+
     private static Payment mapPayment(ResultSet rs) throws SQLException {
         Payment obj = new Payment();
         obj.setPaymentId(rs.getInt("payment_id"));

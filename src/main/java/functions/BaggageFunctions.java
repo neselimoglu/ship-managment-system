@@ -66,6 +66,24 @@ public class BaggageFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<Baggage> getAllActiveBaggage() {
+        try {
+            return BaggageCRUD.getAllActiveBaggage();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<Baggage> getAllInactiveBaggage() {
+        try {
+            return BaggageCRUD.getAllInactiveBaggage();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
     // Yolcuya ait bagajin gemi kurallarindaki agirlik limitini asip asmadigini kontrol eder.
     public boolean isBaggageOverweight(Baggage baggage, double weightLimit) {
         if (baggage == null || baggage.getWeightKg() == null) {

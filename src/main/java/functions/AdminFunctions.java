@@ -66,6 +66,24 @@ public class AdminFunctions {
             return new ArrayList<>();
         }
     }
+
+    public List<Admin> getAllActiveAdmin() {
+        try {
+            return AdminCRUD.getAllActiveAdmin();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    public List<Admin> getAllInactiveAdmin() {
+        try {
+            return AdminCRUD.getAllInactiveAdmin();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
     
     // TODO: Add specific business logic and prediction functions below
 }

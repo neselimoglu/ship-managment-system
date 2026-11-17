@@ -74,30 +74,17 @@ public class screenShipMaintenance extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel maintenanceModel = new javax.swing.table.DefaultTableModel();
             maintenanceModel.setColumnIdentifiers(new String[]{"Maintenance ID", "Ship Name", "Date", "Description", "Cost"});
 
-            ShipMaintenanceFunctions mainF = new ShipMaintenanceFunctions();
-            maintenances = mainF.getAllShipMaintenance();
-
-            for (ShipMaintenance m : maintenances) {
-                if (filterShipId != -1 && m.getShipId() != filterShipId) {
+            List<Object[]> maintenanceRows = database.selectAllMethodsCRUD.screenShipMaintenance(null);
+            for (Object[] row : maintenanceRows) {
+                if (filterShipId != -1 && ((Number) row[6]).intValue() != filterShipId) {
                     continue;
                 }
-
-                String shipName = "Unknown";
-                if (ships != null) {
-                    for (Ship s : ships) {
-                        if (s.getShipId() == m.getShipId()) {
-                            shipName = s.getShipName();
-                            break;
-                        }
-                    }
-                }
-
                 maintenanceModel.addRow(new Object[]{
-                    m.getShipMaintenanceId(),
-                    shipName,
-                    m.getMaintenanceDate(),
-                    m.getDescription(),
-                    m.getCost()
+                    row[0],
+                    row[5],
+                    row[1],
+                    row[2],
+                    row[3]
                 });
             }
             tableMaintenance.setModel(maintenanceModel);
