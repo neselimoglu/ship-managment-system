@@ -58,9 +58,6 @@ public class screenCabinType extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel cabinModel = new javax.swing.table.DefaultTableModel();
             cabinModel.setColumnIdentifiers(new String[]{"Cabin ID", "Ship Name", "Type Name", "Door Number", "Floor", "Bed Count"});
 
-            CabinFunctions cabinF = new CabinFunctions();
-            cabins = cabinF.getAllCabin();
-
             ShipFunctions shipF = new ShipFunctions();
             ships = shipF.getAllShip();
 
@@ -69,30 +66,15 @@ public class screenCabinType extends javax.swing.JFrame {
                 comboShip.addItem(s.getShipName());
             }
 
-            for (Cabin c : cabins) {
-                String shipName = "Unknown";
-                for (Ship s : ships) {
-                    if (s.getShipId() == c.getShipId()) {
-                        shipName = s.getShipName();
-                        break;
-                    }
-                }
-
-                String typeName = "Unknown";
-                for (CabinType ct : cabinTypes) {
-                    if (ct.getCabinTypeId() == c.getCabinTypeId()) {
-                        typeName = ct.getTypeName();
-                        break;
-                    }
-                }
-
+            List<Object[]> cabinRows = database.selectAllMethodsCRUD.screenCabinType(null);
+            for (Object[] row : cabinRows) {
                 cabinModel.addRow(new Object[]{
-                    c.getCabinId(),
-                    shipName,
-                    typeName,
-                    c.getDoorNumber(),
-                    c.getFloor(),
-                    c.getBedCount()
+                    row[0],
+                    row[5],
+                    row[6],
+                    row[1],
+                    row[2],
+                    row[3]
                 });
             }
             tableCabin.setModel(cabinModel);

@@ -6,58 +6,26 @@ import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
 import java.util.List;
 
-// Modeller (Entity Sınıfları)
+// Modeller (Entity Siniflari)
 import classes.*;
 
-// İş Mantığı (Functions Sınıfları) - CRUD YERİNE ARTIK BUNLAR KULLANILIYOR
-import functions.*;
+// Veritabani erisim katmani (CRUD)
+import database.crud.*;
 
+/**
+ * Veritabanini ornek verilerle doldurur. SADECE BIR KEZ calistirin
+ * (UNIQUE alanlar yuzunden ikinci calistirmada hata verir; tekrar icin once firstCreation.sql'i calistirin).
+ * Foreign key id'lerini otomatik bulur, elle id yazmaniz gerekmez.
+ */
 public class DataSeeder {
 
-    // Calisanlarin uyruğu icin kullanilir (seed() icinde Turkey id'sine esitlenir)
+    // Calisanlarin uyrugu icin kullanilir (seed() icinde Turkey id'sine esitlenir)
     static int defaultCountryId;
-
-    // Functions Sınıflarının Örneklenmesi (Sisteme akıl katan sınıfların)
-    static RegionFunctions regionF = new RegionFunctions();
-    static CountryFunctions countryF = new CountryFunctions();
-    static PortTypeFunctions portTypeF = new PortTypeFunctions();
-    static PortFunctions portF = new PortFunctions();
-    static ShipModelFunctions shipModelF = new ShipModelFunctions();
-    static CabinTypeFunctions cabinTypeF = new CabinTypeFunctions();
-    static ShipFunctions shipF = new ShipFunctions();
-    static ShipMaintenanceFunctions shipMaintenanceF = new ShipMaintenanceFunctions();
-    static CabinFunctions cabinF = new CabinFunctions();
-    static RoleFunctions roleF = new RoleFunctions();
-    static PersonFunctions personF = new PersonFunctions();
-    static EmployeeFunctions employeeF = new EmployeeFunctions();
-    static PersonPhoneFunctions personPhoneF = new PersonPhoneFunctions();
-    static PersonAddressFunctions personAddressF = new PersonAddressFunctions();
-    static PassengerTypeFunctions passengerTypeF = new PassengerTypeFunctions();
-    static PassengerFunctions passengerF = new PassengerFunctions();
-    static VoyageTypeFunctions voyageTypeF = new VoyageTypeFunctions();
-    static RouteFunctions routeF = new RouteFunctions();
-    static RouteStopFunctions routeStopF = new RouteStopFunctions();
-    static VoyageFunctions voyageF = new VoyageFunctions();
-    static VoyageStopFunctions voyageStopF = new VoyageStopFunctions();
-    static VoyageCrewFunctions voyageCrewF = new VoyageCrewFunctions();
-    static TicketTypeFunctions ticketTypeF = new TicketTypeFunctions();
-    static AgencyFunctions agencyF = new AgencyFunctions();
-    static TicketFunctions ticketF = new TicketFunctions();
-    static BaggageFunctions baggageF = new BaggageFunctions();
-    static PaymentMethodFunctions paymentMethodF = new PaymentMethodFunctions();
-    static InvoiceFunctions invoiceF = new InvoiceFunctions();
-    static PaymentFunctions paymentF = new PaymentFunctions();
-    static AdminFunctions adminF = new AdminFunctions();
-    static CartFunctions cartF = new CartFunctions();
-    static CartItemFunctions cartItemF = new CartItemFunctions();
-    
-    // VoyageTicketQuota fonksiyon sinifi
-    static VoyageTicketQuotaFunctions voyageTicketQuotaF = new VoyageTicketQuotaFunctions();
 
     public static void main(String[] args) {
         try {
             seed();
-            System.out.println("ORNEK VERILER FUNCTIONS KATMANI UZERINDEN BASARIYLA EKLENDI.");
+            System.out.println("ORNEK VERILER BASARIYLA EKLENDI.");
         } catch (Exception e) {
             System.err.println("HATA: " + e.getMessage());
             e.printStackTrace();
@@ -137,7 +105,6 @@ public class DataSeeder {
         int[][] cabinIds = new int[4][12];
         cabinIds[0][0] = cabin(shipIds[0], cabinTypeIds[0], "3101", 3, 2);
         cabinIds[0][1] = cabin(shipIds[0], cabinTypeIds[0], "3102", 3, 2);
-        // ... (Kabinlerin geri kalanı ayni sekilde devam ediyor, kisaltilmadi tam kod)
         cabinIds[0][2] = cabin(shipIds[0], cabinTypeIds[0], "3103", 3, 2);
         cabinIds[0][3] = cabin(shipIds[0], cabinTypeIds[1], "4101", 4, 2);
         cabinIds[0][4] = cabin(shipIds[0], cabinTypeIds[1], "4102", 4, 2);
@@ -853,28 +820,26 @@ public class DataSeeder {
         Passenger captainAsPassenger = new Passenger();
         captainAsPassenger.setPersonId(employeeIds[0]);
         captainAsPassenger.setPassengerTypeId(passengerTypeIds[0]);
-        passengerF.addPassenger(captainAsPassenger);
+        PassengerCRUD.addPassenger(captainAsPassenger);
 
         int adminPersonId = person(countryIds[0], "30000000000", null, "Admin", "User", "M", "1985-05-05");
         Admin admin = new Admin();
         admin.setPersonId(adminPersonId);
         admin.setAdminLevel("Super");
-        adminF.addAdmin(admin);
+        AdminCRUD.addAdmin(admin);
         personPhone(adminPersonId, "+905330000000", "Mobile");
 
         Cart cart = new Cart();
         cart.setPassengerId(passengerIds[0]);
         cart.setStatus("Active");
-        cartF.addCart(cart);
-        List<Cart> cartList = cartF.getAllCart();
-        int cartId = cartList.get(cartList.size() - 1).getCartId();
+        int cartId = CartCRUD.addCart(cart);   // addCart yeni cart_id'yi dondurur
         
         cartItem(cartId, voyageIds[2], cabinIds[2][3], ticketTypeIds[1], "875.00");
         cartItem(cartId, voyageIds[2], cabinIds[2][6], ticketTypeIds[2], "1750.00");
     }
 
     // =========================================================================================
-    // CRUD SINIFLARI YERİNE ARTIK "FUNCTIONS" KATMANI ÜZERİNDEN VERİTABANINA YAZAN YARDIMCILAR
+    // YARDIMCI METOTLAR: kaydi CRUD katmani ile ekler ve yeni kaydin id'sini dondurur
     // =========================================================================================
     
     private static java.sql.Date parseDate(String dateString) {
@@ -914,16 +879,16 @@ public class DataSeeder {
         o.setCabinId(cabinId);
         o.setTicketTypeId(ticketTypeId);
         o.setUnitPrice(new BigDecimal(unitPrice));
-        cartItemF.addCartItem(o);
-        List<CartItem> list = cartItemF.getAllCartItem();
+        CartItemCRUD.addCartItem(o);
+        List<CartItem> list = CartItemCRUD.getAllCartItem();
         return list.get(list.size() - 1).getCartItemId();
     }
  
     static int region(String regionName) throws Exception {
         Region o = new Region();
         o.setRegionName(regionName);
-        regionF.addRegion(o); 
-        List<Region> list = regionF.getAllRegion();
+        RegionCRUD.addRegion(o); 
+        List<Region> list = RegionCRUD.getAllRegion();
         return list.get(list.size() - 1).getRegionId();
     }
 
@@ -931,16 +896,16 @@ public class DataSeeder {
         Country o = new Country();
         o.setRegionId(regionId);
         o.setCountryName(countryName);
-        countryF.addCountry(o);
-        List<Country> list = countryF.getAllCountry();
+        CountryCRUD.addCountry(o);
+        List<Country> list = CountryCRUD.getAllCountry();
         return list.get(list.size() - 1).getCountryId();
     }
 
     static int portType(String typeName) throws Exception {
         PortType o = new PortType();
         o.setTypeName(typeName);
-        portTypeF.addPortType(o);
-        List<PortType> list = portTypeF.getAllPortType();
+        PortTypeCRUD.addPortType(o);
+        List<PortType> list = PortTypeCRUD.getAllPortType();
         return list.get(list.size() - 1).getPortTypeId();
     }
 
@@ -950,8 +915,8 @@ public class DataSeeder {
         o.setPortTypeId(portTypeId);
         o.setPortName(portName);
         o.setCapacity(capacity);
-        portF.addPort(o);
-        List<Port> list = portF.getAllPort();
+        PortCRUD.addPort(o);
+        List<Port> list = PortCRUD.getAllPort();
         return list.get(list.size() - 1).getPortId();
     }
 
@@ -961,8 +926,8 @@ public class DataSeeder {
         o.setProductionYear(productionYear);
         o.setMaxPassenger(maxPassenger);
         o.setMaxCrew(maxCrew);
-        shipModelF.addShipModel(o);
-        List<ShipModel> list = shipModelF.getAllShipModel();
+        ShipModelCRUD.addShipModel(o);
+        List<ShipModel> list = ShipModelCRUD.getAllShipModel();
         return list.get(list.size() - 1).getShipModelId();
     }
 
@@ -970,8 +935,8 @@ public class DataSeeder {
         CabinType o = new CabinType();
         o.setTypeName(typeName);
         o.setBasePrice(new BigDecimal(basePrice));
-        cabinTypeF.addCabinType(o);
-        List<CabinType> list = cabinTypeF.getAllCabinType();
+        CabinTypeCRUD.addCabinType(o);
+        List<CabinType> list = CabinTypeCRUD.getAllCabinType();
         return list.get(list.size() - 1).getCabinTypeId();
     }
 
@@ -981,8 +946,8 @@ public class DataSeeder {
         o.setShipName(shipName);
         o.setRegistryNumber(registryNumber);
         o.setIsActive(isActive);
-        shipF.addShip(o);
-        List<Ship> list = shipF.getAllShip();
+        ShipCRUD.addShip(o);
+        List<Ship> list = ShipCRUD.getAllShip();
         return list.get(list.size() - 1).getShipId();
     }
 
@@ -992,8 +957,8 @@ public class DataSeeder {
         o.setMaintenanceDate(parseDate(maintenanceDate).toLocalDate());
         o.setDescription(description);
         o.setCost(new BigDecimal(cost));
-        shipMaintenanceF.addShipMaintenance(o);
-        List<ShipMaintenance> list = shipMaintenanceF.getAllShipMaintenance();
+        ShipMaintenanceCRUD.addShipMaintenance(o);
+        List<ShipMaintenance> list = ShipMaintenanceCRUD.getAllShipMaintenance();
         return list.get(list.size() - 1).getShipMaintenanceId();
     }
 
@@ -1004,8 +969,8 @@ public class DataSeeder {
         o.setDoorNumber(doorNumber);
         o.setFloor(floor);
         o.setBedCount(bedCount);
-        cabinF.addCabin(o);
-        List<Cabin> list = cabinF.getAllCabin();
+        CabinCRUD.addCabin(o);
+        List<Cabin> list = CabinCRUD.getAllCabin();
         return list.get(list.size() - 1).getCabinId();
     }
 
@@ -1013,8 +978,8 @@ public class DataSeeder {
         Role o = new Role();
         o.setRoleName(roleName);
         o.setDepartment(department);
-        roleF.addRole(o);
-        List<Role> list = roleF.getAllRole();
+        RoleCRUD.addRole(o);
+        List<Role> list = RoleCRUD.getAllRole();
         return list.get(list.size() - 1).getRoleId();
     }
 
@@ -1026,10 +991,8 @@ public class DataSeeder {
         p.setFirstName(firstName);
         p.setLastName(lastName);
         p.setGender(gender);
-        p.setBirthDate(parseDate(birthDate)); 
-        personF.addPerson(p);
-        List<Person> list = personF.getAllPerson();
-        return list.get(list.size() - 1).getPersonId();
+        p.setBirthDate(parseDate(birthDate));
+        return PersonCRUD.addPerson(p);   // addPerson yeni person_id'yi dondurur
     }
 
     static final java.util.Set<String> FEMALE_NAMES = new java.util.HashSet<>(
@@ -1047,7 +1010,7 @@ public class DataSeeder {
         o.setRoleId(roleId);
         o.setHireDate(parseDate(hireDate)); 
         o.setSalary(new BigDecimal(salary));
-        employeeF.addEmployee(o);
+        EmployeeCRUD.addEmployee(o);
         return personId;
     }
 
@@ -1061,8 +1024,8 @@ public class DataSeeder {
         o.setPersonId(personId);
         o.setPhoneNumber(phoneNumber);
         o.setLineType(lineType);
-        personPhoneF.addPersonPhone(o);
-        List<PersonPhone> list = personPhoneF.getAllPersonPhone();
+        PersonPhoneCRUD.addPersonPhone(o);
+        List<PersonPhone> list = PersonPhoneCRUD.getAllPersonPhone();
         return list.get(list.size() - 1).getPersonPhoneId();
     }
 
@@ -1072,8 +1035,8 @@ public class DataSeeder {
         o.setCountryId(countryId);
         o.setFullAddress(fullAddress);
         o.setPostalCode(postalCode);
-        personAddressF.addPersonAddress(o);
-        List<PersonAddress> list = personAddressF.getAllPersonAddress();
+        PersonAddressCRUD.addPersonAddress(o);
+        List<PersonAddress> list = PersonAddressCRUD.getAllPersonAddress();
         return list.get(list.size() - 1).getPersonAddressId();
     }
 
@@ -1081,8 +1044,8 @@ public class DataSeeder {
         PassengerType o = new PassengerType();
         o.setTypeName(typeName);
         o.setDiscountRate(new BigDecimal(discountRate));
-        passengerTypeF.addPassengerType(o);
-        List<PassengerType> list = passengerTypeF.getAllPassengerType();
+        PassengerTypeCRUD.addPassengerType(o);
+        List<PassengerType> list = PassengerTypeCRUD.getAllPassengerType();
         return list.get(list.size() - 1).getPassengerTypeId();
     }
 
@@ -1091,23 +1054,23 @@ public class DataSeeder {
         Passenger o = new Passenger();
         o.setPersonId(personId);
         o.setPassengerTypeId(passengerTypeId);
-        passengerF.addPassenger(o);
+        PassengerCRUD.addPassenger(o);
         return personId;
     }
 
     static int voyageType(String typeName) throws Exception {
         VoyageType o = new VoyageType();
         o.setTypeName(typeName);
-        voyageTypeF.addVoyageType(o);
-        List<VoyageType> list = voyageTypeF.getAllVoyageType();
+        VoyageTypeCRUD.addVoyageType(o);
+        List<VoyageType> list = VoyageTypeCRUD.getAllVoyageType();
         return list.get(list.size() - 1).getVoyageTypeId();
     }
 
     static int route(String routeName) throws Exception {
         Route o = new Route();
         o.setRouteName(routeName);
-        routeF.addRoute(o);
-        List<Route> list = routeF.getAllRoute();
+        RouteCRUD.addRoute(o);
+        List<Route> list = RouteCRUD.getAllRoute();
         for (Route r : list) {
             if (routeName.equals(r.getRouteName())) {
                 return r.getRouteId();
@@ -1121,8 +1084,8 @@ public class DataSeeder {
         o.setRouteId(routeId);
         o.setPortId(portId);
         o.setStopOrder(stopOrder);
-        routeStopF.addRouteStop(o);
-        List<RouteStop> list = routeStopF.getAllRouteStop();
+        RouteStopCRUD.addRouteStop(o);
+        List<RouteStop> list = RouteStopCRUD.getAllRouteStop();
         return list.get(list.size() - 1).getRouteStopId();
     }
 
@@ -1134,8 +1097,8 @@ public class DataSeeder {
         o.setDepartureTime(parseTimestamp(departureTime).toLocalDateTime());
         o.setEstimatedArrival(parseTimestamp(estimatedArrival).toLocalDateTime());
         o.setStatus(status);
-        voyageF.addVoyage(o);
-        List<Voyage> list = voyageF.getAllVoyage();
+        VoyageCRUD.addVoyage(o);
+        List<Voyage> list = VoyageCRUD.getAllVoyage();
         return list.get(list.size() - 1).getVoyageId();
     }
 
@@ -1145,8 +1108,8 @@ public class DataSeeder {
         o.setRouteStopId(routeStopId);
         o.setArrivalTime(parseTimestamp(arrivalTime).toLocalDateTime());
         o.setDepartureTime(parseTimestamp(departureTime).toLocalDateTime());
-        voyageStopF.addVoyageStop(o);
-        List<VoyageStop> list = voyageStopF.getAllVoyageStop();
+        VoyageStopCRUD.addVoyageStop(o);
+        List<VoyageStop> list = VoyageStopCRUD.getAllVoyageStop();
         return list.get(list.size() - 1).getVoyageStopId();
     }
 
@@ -1155,8 +1118,8 @@ public class DataSeeder {
         o.setVoyageId(voyageId);
         o.setEmployeeId(employeeId);
         o.setTaskDetails(taskDetails);
-        voyageCrewF.addVoyageCrew(o);
-        List<VoyageCrew> list = voyageCrewF.getAllVoyageCrew();
+        VoyageCrewCRUD.addVoyageCrew(o);
+        List<VoyageCrew> list = VoyageCrewCRUD.getAllVoyageCrew();
         return list.get(list.size() - 1).getVoyageCrewId();
     }
 
@@ -1166,8 +1129,8 @@ public class DataSeeder {
         o.setTypeName(typeName);
         o.setPriceMultiplier(new BigDecimal(priceMultiplier));
         o.setBaggageAllowanceKg(baggageAllowanceKg); // Objeye set edildi
-        ticketTypeF.addTicketType(o);
-        List<TicketType> list = ticketTypeF.getAllTicketType();
+        TicketTypeCRUD.addTicketType(o);
+        List<TicketType> list = TicketTypeCRUD.getAllTicketType();
         return list.get(list.size() - 1).getTicketTypeId();
     }
 
@@ -1176,8 +1139,8 @@ public class DataSeeder {
         o.setVoyageId(voyageId);
         o.setTicketTypeId(ticketTypeId);
         o.setMaxQuantity(maxQuantity);
-        voyageTicketQuotaF.addVoyageTicketQuota(o);
-        List<VoyageTicketQuota> list = voyageTicketQuotaF.getAllVoyageTicketQuota();
+        VoyageTicketQuotaCRUD.addVoyageTicketQuota(o);
+        List<VoyageTicketQuota> list = VoyageTicketQuotaCRUD.getAllVoyageTicketQuota();
         return list.get(list.size() - 1).getVoyageTicketQuotaId();
     }
 
@@ -1186,8 +1149,8 @@ public class DataSeeder {
         o.setAgencyName(agencyName);
         o.setContactPerson(contactPerson);
         o.setCommissionRate(new BigDecimal(commissionRate));
-        agencyF.addAgency(o);
-        List<Agency> list = agencyF.getAllAgency();
+        AgencyCRUD.addAgency(o);
+        List<Agency> list = AgencyCRUD.getAllAgency();
         return list.get(list.size() - 1).getAgencyId();
     }
 
@@ -1204,8 +1167,8 @@ public class DataSeeder {
         }
         o.setTicketPrice(new BigDecimal(ticketPrice));
         o.setStatus(status);
-        ticketF.addTicket(o);
-        List<Ticket> list = ticketF.getAllTicket();
+        TicketCRUD.addTicket(o);
+        List<Ticket> list = TicketCRUD.getAllTicket();
         return list.get(list.size() - 1).getTicketId();
     }
 
@@ -1214,16 +1177,16 @@ public class DataSeeder {
         o.setTicketId(ticketId);
         o.setWeightKg(new BigDecimal(weightKg));
         o.setIsDelivered(isDelivered);
-        baggageF.addBaggage(o);
-        List<Baggage> list = baggageF.getAllBaggage();
+        BaggageCRUD.addBaggage(o);
+        List<Baggage> list = BaggageCRUD.getAllBaggage();
         return list.get(list.size() - 1).getBaggageId();
     }
 
     static int paymentMethod(String methodName) throws Exception {
         PaymentMethod o = new PaymentMethod();
         o.setMethodName(methodName);
-        paymentMethodF.addPaymentMethod(o);
-        List<PaymentMethod> list = paymentMethodF.getAllPaymentMethod();
+        PaymentMethodCRUD.addPaymentMethod(o);
+        List<PaymentMethod> list = PaymentMethodCRUD.getAllPaymentMethod();
         return list.get(list.size() - 1).getPaymentMethodId();
     }
 
@@ -1233,8 +1196,8 @@ public class DataSeeder {
         o.setInvoiceNumber(invoiceNumber);
         o.setTotalAmount(new BigDecimal(totalAmount));
         o.setIssueDate(parseTimestamp(issueDate).toLocalDateTime());
-        invoiceF.addInvoice(o);
-        List<Invoice> list = invoiceF.getAllInvoice();
+        InvoiceCRUD.addInvoice(o);
+        List<Invoice> list = InvoiceCRUD.getAllInvoice();
         return list.get(list.size() - 1).getInvoiceId();
     }
 
@@ -1245,8 +1208,8 @@ public class DataSeeder {
         o.setPaymentDate(parseTimestamp(paymentDate).toLocalDateTime());
         o.setAmount(new BigDecimal(amount));
         o.setTransactionReference(transactionReference);
-        paymentF.addPayment(o);
-        List<Payment> list = paymentF.getAllPayment();
+        PaymentCRUD.addPayment(o);
+        List<Payment> list = PaymentCRUD.getAllPayment();
         return list.get(list.size() - 1).getPaymentId();
     }
 }

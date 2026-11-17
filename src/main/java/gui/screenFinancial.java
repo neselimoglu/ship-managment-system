@@ -102,108 +102,60 @@ public class screenFinancial extends javax.swing.JFrame {
         return value == null ? "" : value.toString();
     }
 
+    private String fmtTs(Object o) {
+        if (o == null) return "";
+        if (o instanceof java.sql.Timestamp ts) return ts.toLocalDateTime().toString();
+        if (o instanceof java.time.LocalDateTime ldt) return ldt.toString();
+        return o.toString();
+    }
+
     private void refreshDashboard() {
         try {
-            java.math.BigDecimal totalRevenue = java.math.BigDecimal.ZERO;
-            int totalTickets = 0;
-
             javax.swing.table.DefaultTableModel voyageModel = new javax.swing.table.DefaultTableModel();
             voyageModel.setColumnIdentifiers(new String[]{"Voyage ID", "Route", "Ship", "Revenue", "Tickets", "System Status"});
 
-            if (voyages != null) {
-                for (Voyage v : voyages) {
-                    if (!v.isActive()) continue;
-
-                    java.math.BigDecimal revenue = java.math.BigDecimal.ZERO;
-                    int ticketCount = 0;
-                    if (invoices != null) {
-                        for (Invoice inv : invoices) {
-                            if (!inv.isActive() || !inDateRange(inv.getIssueDate())) continue;
-                            Integer vid = voyageIdOfInvoice(inv);
-                            if (vid != null && vid == v.getVoyageId()) {
-                                if (inv.getTotalAmount() != null) revenue = revenue.add(inv.getTotalAmount());
-                                ticketCount++;
-                            }
-                        }
-                    }
-
-                    String routeName = "Unknown", shipName = "Unknown";
-                    if (routes != null) {
-                        for (Route r : routes) {
-                            if (r.getRouteId() == v.getRouteId()) { routeName = r.getRouteName(); break; }
-                        }
-                    }
-                    if (ships != null) {
-                        for (Ship s : ships) {
-                            if (s.getShipId() == v.getShipId()) { shipName = s.getShipName(); break; }
-                        }
-                    }
-
-                    voyageModel.addRow(new Object[]{
-                        v.getVoyageId(), routeName, shipName,
-                        revenue.toString(), ticketCount, "Active"
-                    });
-                }
+            List<Object[]> revenueRows = database.selectAllMethodsCRUD.screenFinancialVoyageRevenue(null, filterStartDate, filterEndDate);
+            for (Object[] row : revenueRows) {
+                if (!Boolean.TRUE.equals(row[3])) continue;
+                voyageModel.addRow(new Object[]{
+                    row[0], row[1], row[2], row[4], row[5],
+                    Boolean.TRUE.equals(row[3]) ? "Active" : "Inactive"
+                });
             }
             jTable1.setModel(voyageModel);
 
-            if (invoices != null) {
-                for (Invoice inv : invoices) {
-                    if (!inv.isActive() || !inDateRange(inv.getIssueDate())) continue;
-                    if (inv.getTotalAmount() != null) totalRevenue = totalRevenue.add(inv.getTotalAmount());
-                    totalTickets++;
-                }
+            Object[] summary = database.selectAllMethodsCRUD.screenFinancialTotalSummary(null, filterStartDate, filterEndDate);
+            if (summary != null) {
+                labelRevenue.setText(summary[0] != null ? summary[0].toString() : "0");
+                labelTickets.setText(summary[1] != null ? summary[1].toString() : "0");
+            } else {
+                labelRevenue.setText("0");
+                labelTickets.setText("0");
             }
-            labelRevenue.setText(totalRevenue.toString());
-            labelTickets.setText(String.valueOf(totalTickets));
 
             javax.swing.table.DefaultTableModel invoiceModel = new javax.swing.table.DefaultTableModel();
             invoiceModel.setColumnIdentifiers(new String[]{"Invoice ID", "Invoice No", "Ticket ID", "Amount", "Issue Date", "System Status"});
-            if (invoices != null) {
-                for (Invoice inv : invoices) {
-                    if (!inv.isActive() || !inDateRange(inv.getIssueDate())) continue;
-                    if (selectedVoyageFilterId != -1) {
-                        Integer vid = voyageIdOfInvoice(inv);
-                        if (vid == null || vid != selectedVoyageFilterId) continue;
-                    }
-                    invoiceModel.addRow(new Object[]{
-                        inv.getInvoiceId(), inv.getInvoiceNumber(), inv.getTicketId(),
-                        inv.getTotalAmount() != null ? inv.getTotalAmount().toString() : "",
-                        inv.getIssueDate() != null ? inv.getIssueDate().toString() : "",
-                        "Active"
-                    });
-                }
+            List<Object[]> invoiceRows = database.selectAllMethodsCRUD.screenFinancialInvoice(null, filterStartDate, filterEndDate);
+            for (Object[] row : invoiceRows) {
+                if (!Boolean.TRUE.equals(row[4])) continue;
+                if (selectedVoyageFilterId != -1 && ((Number) row[7]).intValue() != selectedVoyageFilterId) continue;
+                invoiceModel.addRow(new Object[]{
+                    row[0], row[1], row[5], row[2], fmtTs(row[3]),
+                    "Active"
+                });
             }
             tableInvoice.setModel(invoiceModel);
 
             javax.swing.table.DefaultTableModel paymentModel = new javax.swing.table.DefaultTableModel();
             paymentModel.setColumnIdentifiers(new String[]{"Payment ID", "Invoice ID", "Method", "Amount", "Payment Date", "Reference", "System Status"});
-            if (payments != null) {
-                for (Payment p : payments) {
-                    if (!p.isActive() || !inDateRange(p.getPaymentDate())) continue;
-                    if (selectedVoyageFilterId != -1) {
-                        Integer vid = voyageIdOfPayment(p);
-                        if (vid == null || vid != selectedVoyageFilterId) continue;
-                    }
-
-                    String methodName = "Unknown";
-                    if (paymentMethods != null && p.getPaymentMethodId() != null) {
-                        for (PaymentMethod pm : paymentMethods) {
-                            if (pm.getPaymentMethodId() == p.getPaymentMethodId()) {
-                                methodName = pm.getMethodName();
-                                break;
-                            }
-                        }
-                    }
-
-                    paymentModel.addRow(new Object[]{
-                        p.getPaymentId(), p.getInvoiceId(), methodName,
-                        p.getAmount() != null ? p.getAmount().toString() : "",
-                        p.getPaymentDate() != null ? p.getPaymentDate().toString() : "",
-                        p.getTransactionReference() != null ? p.getTransactionReference() : "",
-                        "Active"
-                    });
-                }
+            List<Object[]> paymentRows = database.selectAllMethodsCRUD.screenFinancialPayment(null, filterStartDate, filterEndDate);
+            for (Object[] row : paymentRows) {
+                if (!Boolean.TRUE.equals(row[4])) continue;
+                if (selectedVoyageFilterId != -1 && ((Number) row[7]).intValue() != selectedVoyageFilterId) continue;
+                paymentModel.addRow(new Object[]{
+                    row[0], row[6], row[5], row[1], fmtTs(row[2]), row[3],
+                    "Active"
+                });
             }
             tablePayment.setModel(paymentModel);
         } catch (Exception e) {

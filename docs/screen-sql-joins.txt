@@ -1,68 +1,88 @@
 ================================================================================
-SCREEN EKRANLARI - SQL JOIN VE AGGREGATE KARSILIKLARI
+SCREEN EKRANLARI - SADECE ANA TABLO FİLTRELİ SQL LİSTESİ
 ================================================================================
-Aciklama: screen* ekranlarinin bellekte (Java for-dongusuyle) yaptigi iliskisel
-cozumlemelerin SQL karsiliklari. CRUD katmani tek tablo SELECT attigi icin
-join'ler ekranda bellekte yapiliyor; bu dosya SQL ile nasil yapilacaklarini gosterir.
 
-Tablo adlari sema ile birebir (snake_case), kolon adlari da semadaki gibidir.
+KULLANIM KURALI:
+- p_active parametresi SADECE FROM ile başlayan ana tablonun is_active durumunu kontrol eder.
+- JOIN'lenen tablolar sadece bilgi (isim, tip vb.) getirmek içindir, aktif/pasif durumları filtrelenmez.
+- ? yerine Stored Procedure standart isimlendirilmiş parametreleri kullanılmıştır.
 
 ================================================================================
 1) JOIN'LER
 ================================================================================
 
 --------------------------------------------------------------------------------
-screenRegionCountry - Country ile Region birlestiren
+screenRegionCountry - Country ile Region birleştiren
+Ana Tablo: Country
+Parametreler: p_active (BOOLEAN)
 --------------------------------------------------------------------------------
 SELECT c.country_id, c.country_name, c.is_active, r.region_name
 FROM Country c
-JOIN Region r ON c.region_id = r.region_id;
+JOIN Region r ON c.region_id = r.region_id
+WHERE (p_active IS NULL OR c.is_active = p_active);
 
 --------------------------------------------------------------------------------
-screenPortType - Port ile Country ve Port_Type birlestiren
+screenPortType - Port ile Country ve Port_Type birleştiren
+Ana Tablo: Port
+Parametreler: p_active (BOOLEAN)
 --------------------------------------------------------------------------------
 SELECT p.port_id, p.port_name, p.capacity, p.is_active,
        co.country_name, pt.type_name AS port_type
 FROM Port p
 JOIN Country co ON p.country_id = co.country_id
-JOIN Port_Type pt ON p.port_type_id = pt.port_type_id;
+JOIN Port_Type pt ON p.port_type_id = pt.port_type_id
+WHERE (p_active IS NULL OR p.is_active = p_active);
 
 --------------------------------------------------------------------------------
-screenRoute - Route_Stop ile Route ve Port birlestiren
+screenRoute - Route_Stop ile Route ve Port birleştiren
+Ana Tablo: Route_Stop
+Parametreler: p_active (BOOLEAN)
 --------------------------------------------------------------------------------
 SELECT rs.route_stop_id, rs.stop_order, rs.is_active,
        r.route_name, po.port_name
 FROM Route_Stop rs
 JOIN Route r ON rs.route_id = r.route_id
-JOIN Port po ON rs.port_id = po.port_id;
+JOIN Port po ON rs.port_id = po.port_id
+WHERE (p_active IS NULL OR rs.is_active = p_active);
 
 --------------------------------------------------------------------------------
-screenShipModels - Ship ile Ship_Model birlestiren
+screenShipModels - Ship ile Ship_Model birleştiren
+Ana Tablo: Ship
+Parametreler: p_active (BOOLEAN)
 --------------------------------------------------------------------------------
 SELECT s.ship_id, s.ship_name, s.registry_number, s.is_active,
        sm.model_name, sm.production_year, sm.max_passenger, sm.max_crew
 FROM Ship s
-JOIN Ship_Model sm ON s.ship_model_id = sm.ship_model_id;
+JOIN Ship_Model sm ON s.ship_model_id = sm.ship_model_id
+WHERE (p_active IS NULL OR s.is_active = p_active);
 
 --------------------------------------------------------------------------------
-screenCabinType - Cabin ile Ship ve Cabin_Type birlestiren
+screenCabinType - Cabin ile Ship ve Cabin_Type birleştiren
+Ana Tablo: Cabin
+Parametreler: p_active (BOOLEAN)
 --------------------------------------------------------------------------------
 SELECT c.cabin_id, c.door_number, c.floor, c.bed_count, c.is_active,
        s.ship_name, ct.type_name AS cabin_type, ct.base_price
 FROM Cabin c
 JOIN Ship s ON c.ship_id = s.ship_id
-JOIN Cabin_Type ct ON c.cabin_type_id = ct.cabin_type_id;
+JOIN Cabin_Type ct ON c.cabin_type_id = ct.cabin_type_id
+WHERE (p_active IS NULL OR c.is_active = p_active);
 
 --------------------------------------------------------------------------------
-screenShipMaintenance - Ship_Maintenance ile Ship birlestiren
+screenShipMaintenance - Ship_Maintenance ile Ship birleştiren
+Ana Tablo: Ship_Maintenance
+Parametreler: p_active (BOOLEAN)
 --------------------------------------------------------------------------------
 SELECT sm.ship_maintenance_id, sm.maintenance_date, sm.description,
        sm.cost, sm.is_active, s.ship_name
 FROM Ship_Maintenance sm
-JOIN Ship s ON sm.ship_id = s.ship_id;
+JOIN Ship s ON sm.ship_id = s.ship_id
+WHERE (p_active IS NULL OR sm.is_active = p_active);
 
 --------------------------------------------------------------------------------
 screenHumanResources (Employee) - Employee -> Person -> Country + Role
+Ana Tablo: Employee
+Parametreler: p_active (BOOLEAN)
 --------------------------------------------------------------------------------
 SELECT e.person_id, p.first_name, p.last_name, p.birth_date,
        p.gender, p.national_id, co.country_name AS nationality,
@@ -70,82 +90,112 @@ SELECT e.person_id, p.first_name, p.last_name, p.birth_date,
 FROM Employee e
 JOIN Person p ON e.person_id = p.person_id
 JOIN Country co ON p.nationality_id = co.country_id
-JOIN Role r ON e.role_id = r.role_id;
+JOIN Role r ON e.role_id = r.role_id
+WHERE (p_active IS NULL OR e.is_active = p_active);
 
 --------------------------------------------------------------------------------
 screenHumanResources (Contact - Phone) - Person_Phone ile Person
+Ana Tablo: Person_Phone
+Parametreler: p_active (BOOLEAN)
 --------------------------------------------------------------------------------
 SELECT pp.person_phone_id, pp.phone_number, pp.line_type, pp.is_active,
        p.first_name, p.last_name
 FROM Person_Phone pp
-JOIN Person p ON pp.person_id = p.person_id;
+JOIN Person p ON pp.person_id = p.person_id
+WHERE (p_active IS NULL OR pp.is_active = p_active);
 
 --------------------------------------------------------------------------------
 screenHumanResources (Contact - Address) - Person_Address ile Person + Country
+Ana Tablo: Person_Address
+Parametreler: p_active (BOOLEAN)
 --------------------------------------------------------------------------------
 SELECT pa.person_address_id, pa.full_address, pa.postal_code, pa.is_active,
        p.first_name, p.last_name, co.country_name
 FROM Person_Address pa
 JOIN Person p ON pa.person_id = p.person_id
-JOIN Country co ON pa.country_id = co.country_id;
+JOIN Country co ON pa.country_id = co.country_id
+WHERE (p_active IS NULL OR pa.is_active = p_active);
 
 --------------------------------------------------------------------------------
 screenHumanResources (Current Ship) - Employee -> Voyage_Crew -> Voyage -> Ship
+Ana Tablo: Employee
+Parametreler: p_active (BOOLEAN)
 --------------------------------------------------------------------------------
 SELECT e.person_id, s.ship_name, v.departure_time, v.status
 FROM Employee e
 JOIN Voyage_Crew vc ON e.person_id = vc.employee_id
-JOIN Voyage v ON vc.voyage_id = v.voyage_id AND v.is_active = TRUE
+JOIN Voyage v ON vc.voyage_id = v.voyage_id
 JOIN Ship s ON v.ship_id = s.ship_id
-WHERE vc.is_active = TRUE AND v.status IN ('Boarding','In Transit','Scheduled');
+WHERE (p_active IS NULL OR e.is_active = p_active)
+ORDER BY FIELD(v.status,'In Transit','Boarding','Scheduled'),
+         v.departure_time DESC;
 
 --------------------------------------------------------------------------------
 screenVoyage (Voyage listesi) - Voyage ile Route, Ship, Voyage_Type
+Ana Tablo: Voyage
+Parametreler: p_active (BOOLEAN)
 --------------------------------------------------------------------------------
 SELECT v.voyage_id, v.departure_time, v.estimated_arrival, v.status, v.is_active,
        r.route_name, s.ship_name, vt.type_name AS voyage_type
 FROM Voyage v
 JOIN Route r ON v.route_id = r.route_id
 JOIN Ship s ON v.ship_id = s.ship_id
-JOIN Voyage_Type vt ON v.voyage_type_id = vt.voyage_type_id;
+JOIN Voyage_Type vt ON v.voyage_type_id = vt.voyage_type_id
+WHERE (p_active IS NULL OR v.is_active = p_active);
 
 --------------------------------------------------------------------------------
 screenVoyage (Duraklar) - Voyage_Stop ile Route_Stop ve Port
+Ana Tablo: Voyage_Stop
+Parametreler: p_active (BOOLEAN), p_voyage_id (INT)
 --------------------------------------------------------------------------------
 SELECT vs.voyage_stop_id, vs.arrival_time, vs.departure_time, vs.is_active,
        rs.stop_order, po.port_name
 FROM Voyage_Stop vs
 JOIN Route_Stop rs ON vs.route_stop_id = rs.route_stop_id
-JOIN Port po ON rs.port_id = po.port_id;
+JOIN Port po ON rs.port_id = po.port_id
+WHERE (p_active IS NULL OR vs.is_active = p_active)
+  AND vs.voyage_id = p_voyage_id
+ORDER BY rs.stop_order;
 
 --------------------------------------------------------------------------------
 screenTicket - Voyage_Ticket_Quota ile Ticket_Type
+Ana Tablo: Voyage_Ticket_Quota
+Parametreler: p_active (BOOLEAN)
 --------------------------------------------------------------------------------
 SELECT q.voyage_ticket_quota_id, q.max_quantity, q.is_active,
        t.type_name AS ticket_type
 FROM Voyage_Ticket_Quota q
-JOIN Ticket_Type t ON q.ticket_type_id = t.ticket_type_id;
+JOIN Ticket_Type t ON q.ticket_type_id = t.ticket_type_id
+WHERE (p_active IS NULL OR q.is_active = p_active);
 
 --------------------------------------------------------------------------------
 screenTicket - Voyage listesi - Voyage ile Route ve Ship
+Ana Tablo: Voyage
+Parametreler: p_active (BOOLEAN)
 --------------------------------------------------------------------------------
 SELECT v.voyage_id, v.departure_time, v.estimated_arrival, v.status, v.is_active,
        r.route_name, s.ship_name
 FROM Voyage v
 JOIN Route r ON v.route_id = r.route_id
-JOIN Ship s ON v.ship_id = s.ship_id;
+JOIN Ship s ON v.ship_id = s.ship_id
+WHERE (p_active IS NULL OR v.is_active = p_active);
 
 --------------------------------------------------------------------------------
 screenPassanger - Passenger ile Person ve Passenger_Type
+Ana Tablo: Passenger
+Parametreler: p_active (BOOLEAN)
 --------------------------------------------------------------------------------
 SELECT pa.person_id, p.first_name, p.last_name, p.is_active,
        pt.type_name, pt.discount_rate
 FROM Passenger pa
 JOIN Person p ON pa.person_id = p.person_id
-JOIN Passenger_Type pt ON pa.passenger_type_id = pt.passenger_type_id;
+JOIN Passenger_Type pt ON pa.passenger_type_id = pt.passenger_type_id
+WHERE (p_active IS NULL OR pa.is_active = p_active);
 
 --------------------------------------------------------------------------------
-screenPassanger (Voyage gorunumu) - Ticket -> Voyage -> Route/Ship
+screenPassanger (Voyage görünümü) - Ticket -> Voyage -> Route/Ship
+Ana Tablo: Ticket
+Parametreler: p_active (BOOLEAN), p_person_id (INT)
 --------------------------------------------------------------------------------
 SELECT t.ticket_id, t.pnr_code, t.ticket_price, t.sale_date, t.status, t.is_active,
        v.voyage_id, v.departure_time, r.route_name, s.ship_name
@@ -153,10 +203,13 @@ FROM Ticket t
 JOIN Voyage v ON t.voyage_id = v.voyage_id
 JOIN Route r ON v.route_id = r.route_id
 JOIN Ship s ON v.ship_id = s.ship_id
-WHERE t.passenger_id = ?;
+WHERE (p_active IS NULL OR t.is_active = p_active)
+  AND t.passenger_id = p_person_id;
 
 --------------------------------------------------------------------------------
-screenFinancial (Invoice tarafi) - Invoice -> Ticket -> Voyage -> Route/Ship
+screenFinancial (Invoice tarafı) - Invoice -> Ticket -> Voyage -> Route/Ship
+Ana Tablo: Invoice
+Parametreler: p_active (BOOLEAN), p_start_date (DATE), p_end_date (DATE)
 --------------------------------------------------------------------------------
 SELECT i.invoice_id, i.invoice_number, i.total_amount, i.issue_date, i.is_active,
        t.ticket_id, t.pnr_code, v.voyage_id, r.route_name, s.ship_name
@@ -164,65 +217,84 @@ FROM Invoice i
 JOIN Ticket t ON i.ticket_id = t.ticket_id
 JOIN Voyage v ON t.voyage_id = v.voyage_id
 JOIN Route r ON v.route_id = r.route_id
-JOIN Ship s ON v.ship_id = s.ship_id;
+JOIN Ship s ON v.ship_id = s.ship_id
+WHERE (p_active IS NULL OR i.is_active = p_active)
+  AND (p_start_date IS NULL OR DATE(i.issue_date) >= p_start_date)
+  AND (p_end_date IS NULL OR DATE(i.issue_date) <= p_end_date);
 
 --------------------------------------------------------------------------------
-screenFinancial (Payment tarafi) - Payment -> Invoice -> Payment_Method
+screenFinancial (Payment tarafı) - Payment -> Invoice -> Payment_Method -> Ticket -> Voyage
+Ana Tablo: Payment
+Parametreler: p_active (BOOLEAN), p_start_date (DATE), p_end_date (DATE)
 --------------------------------------------------------------------------------
 SELECT p.payment_id, p.amount, p.payment_date, p.transaction_reference, p.is_active,
        pm.method_name, i.invoice_id
 FROM Payment p
 JOIN Invoice i ON p.invoice_id = i.invoice_id
-JOIN Payment_Method pm ON p.payment_method_id = pm.payment_method_id;
+JOIN Payment_Method pm ON p.payment_method_id = pm.payment_method_id
+JOIN Ticket t ON i.ticket_id = t.ticket_id
+JOIN Voyage v ON t.voyage_id = v.voyage_id
+WHERE (p_active IS NULL OR p.is_active = p_active)
+  AND (p_start_date IS NULL OR DATE(p.payment_date) >= p_start_date)
+  AND (p_end_date IS NULL OR DATE(p.payment_date) <= p_end_date);
 
 ================================================================================
-2) AGGREGATE'LER (GROUP BY / SUM / COUNT / GROUP_CONCAT)
+2) AGGREGATE'LER
 ================================================================================
 
 --------------------------------------------------------------------------------
-screenHumanResources - Phone IDs kolonu (kisi basina telefon ID'leri)
+screenHumanResources - Phone IDs kolonu (kişi başına telefon ID'leri)
+Ana Tablo: Person
+Parametreler: p_active (BOOLEAN)
 --------------------------------------------------------------------------------
 SELECT p.person_id,
        GROUP_CONCAT(DISTINCT pp.person_phone_id ORDER BY pp.person_phone_id
                     SEPARATOR ', ') AS phone_ids
 FROM Person p
-LEFT JOIN Person_Phone pp ON p.person_id = pp.person_id AND pp.is_active = TRUE
+LEFT JOIN Person_Phone pp ON p.person_id = pp.person_id
+WHERE (p_active IS NULL OR p.is_active = p_active)
 GROUP BY p.person_id;
 
 --------------------------------------------------------------------------------
-screenHumanResources - Address IDs kolonu (kisi basina adres ID'leri)
+screenHumanResources - Address IDs kolonu (kişi başına adres ID'leri)
+Ana Tablo: Person
+Parametreler: p_active (BOOLEAN)
 --------------------------------------------------------------------------------
 SELECT p.person_id,
        GROUP_CONCAT(DISTINCT pa.person_address_id ORDER BY pa.person_address_id
                     SEPARATOR ', ') AS address_ids
 FROM Person p
-LEFT JOIN Person_Address pa ON p.person_id = pa.person_id AND pa.is_active = TRUE
+LEFT JOIN Person_Address pa ON p.person_id = pa.person_id
+WHERE (p_active IS NULL OR p.is_active = p_active)
 GROUP BY p.person_id;
 
 --------------------------------------------------------------------------------
-screenHumanResources - Employee "Current Ship" (en guncel seferin gemisi)
+screenHumanResources - Employee "Current Ship" (en güncel seferin gemisi)
+Ana Tablo: Voyage_Crew
+Parametreler: p_active (BOOLEAN)
 --------------------------------------------------------------------------------
 SELECT vc.employee_id, s.ship_name, v.departure_time
 FROM Voyage_Crew vc
 JOIN Voyage v ON vc.voyage_id = v.voyage_id
 JOIN Ship s ON v.ship_id = s.ship_id
-WHERE vc.is_active = TRUE AND v.is_active = TRUE
-ORDER BY v.departure_time DESC;
--- NOT: Java'daki oncelik mantigi (In Transit/Boarding > Scheduled > diger)
--- SQL'de ORDER BY FIELD(v.status,'In Transit','Boarding','Scheduled'),
---              v.departure_time DESC
--- seklinde ilk satiri alarak taklit edilebilir.
+WHERE (p_active IS NULL OR vc.is_active = p_active)
+ORDER BY FIELD(v.status,'In Transit','Boarding','Scheduled'),
+         v.departure_time DESC;
 
 --------------------------------------------------------------------------------
-screenPassanger - Total Spent kolonu (kisi basina harcanan toplam para)
+screenPassanger - Total Spent kolonu (kişi başına harcanan toplam para)
+Ana Tablo: Ticket
+Parametreler: p_active (BOOLEAN)
 --------------------------------------------------------------------------------
 SELECT t.passenger_id, SUM(t.ticket_price) AS total_spent
 FROM Ticket t
-WHERE t.is_active = TRUE
+WHERE (p_active IS NULL OR t.is_active = p_active)
 GROUP BY t.passenger_id;
 
 --------------------------------------------------------------------------------
-screenFinancial - jTable1 sefer bazli ciro (sefer basina revenue + bilet sayisi)
+screenFinancial - jTable1 sefer bazlı ciro (sefer başına revenue + bilet sayısı)
+Ana Tablo: Voyage
+Parametreler: p_active (BOOLEAN), p_start_date (DATE), p_end_date (DATE)
 --------------------------------------------------------------------------------
 SELECT v.voyage_id, r.route_name, s.ship_name, v.is_active,
        COALESCE(SUM(i.total_amount), 0) AS revenue,
@@ -230,29 +302,33 @@ SELECT v.voyage_id, r.route_name, s.ship_name, v.is_active,
 FROM Voyage v
 JOIN Route r ON v.route_id = r.route_id
 JOIN Ship s ON v.ship_id = s.ship_id
-LEFT JOIN Ticket t ON v.voyage_id = t.voyage_id AND t.is_active = TRUE
+LEFT JOIN Ticket t ON v.voyage_id = t.voyage_id
 LEFT JOIN Invoice i ON t.ticket_id = i.ticket_id
-    AND i.is_active = TRUE
-    AND DATE(i.issue_date) BETWEEN ? AND ?
-WHERE v.is_active = TRUE
+    AND (p_start_date IS NULL OR DATE(i.issue_date) >= p_start_date)
+    AND (p_end_date IS NULL OR DATE(i.issue_date) <= p_end_date)
+WHERE (p_active IS NULL OR v.is_active = p_active)
 GROUP BY v.voyage_id, r.route_name, s.ship_name, v.is_active;
--- NOT: Tarih opsiyonelse "AND (? IS NULL OR DATE(i.issue_date) >= ?)"
--- kalibiyla nullable parametre kullanilabilir.
 
 --------------------------------------------------------------------------------
 screenFinancial - Toplam gelir / toplam bilet (tarih filtreli)
+Ana Tablo: Invoice
+Parametreler: p_active (BOOLEAN), p_start_date (DATE), p_end_date (DATE)
 --------------------------------------------------------------------------------
 SELECT COALESCE(SUM(i.total_amount), 0) AS total_revenue,
        COUNT(i.invoice_id) AS total_tickets
 FROM Invoice i
-WHERE i.is_active = TRUE
-  AND DATE(i.issue_date) BETWEEN ? AND ?;
+WHERE (p_active IS NULL OR i.is_active = p_active)
+  AND (p_start_date IS NULL OR DATE(i.issue_date) >= p_start_date)
+  AND (p_end_date IS NULL OR DATE(i.issue_date) <= p_end_date);
 
 --------------------------------------------------------------------------------
-screenVoyage - Rota duraklari (stop_order sirali)
+screenVoyage - Rota durakları (stop_order sıralı)
+Ana Tablo: Route_Stop
+Parametreler: p_active (BOOLEAN), p_route_id (INT)
 --------------------------------------------------------------------------------
 SELECT rs.route_stop_id, rs.stop_order, po.port_name
 FROM Route_Stop rs
 JOIN Port po ON rs.port_id = po.port_id
-WHERE rs.route_id = ? AND rs.is_active = TRUE
+WHERE (p_active IS NULL OR rs.is_active = p_active)
+  AND rs.route_id = p_route_id
 ORDER BY rs.stop_order;

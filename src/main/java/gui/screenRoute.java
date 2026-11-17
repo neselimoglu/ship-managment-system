@@ -86,23 +86,18 @@ public class screenRoute extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel stopModel = new javax.swing.table.DefaultTableModel();
             stopModel.setColumnIdentifiers(new String[]{"Route Stop ID", "Route Name", "Port Name", "Stop Order", "Real Order", "Status"});
 
-            RouteStopFunctions stopF = new RouteStopFunctions();
-            routeStops = stopF.getAllRouteStop();
-            if (routeStops == null) {
-                routeStops = new java.util.ArrayList<>();
-            }
-
-            java.util.List<RouteStop> filteredStops = new java.util.ArrayList<>();
-            for (RouteStop rs : routeStops) {
-                if (filterRouteId == -1 || rs.getRouteId() == filterRouteId) {
-                    filteredStops.add(rs);
+            List<Object[]> stopRows = database.selectAllMethodsCRUD.screenRoute(null);
+            List<Object[]> filtered = new java.util.ArrayList<>();
+            for (Object[] row : stopRows) {
+                if (filterRouteId == -1 || ((Number) row[5]).intValue() == filterRouteId) {
+                    filtered.add(row);
                 }
             }
 
-            filteredStops.sort((s1, s2) -> {
-                int c = Integer.compare(s1.getRouteId(), s2.getRouteId());
+            filtered.sort((a, b) -> {
+                int c = Integer.compare(((Number) a[5]).intValue(), ((Number) b[5]).intValue());
                 if (c == 0) {
-                    return Integer.compare(s1.getStopOrder(), s2.getStopOrder());
+                    return Integer.compare(((Number) a[1]).intValue(), ((Number) b[1]).intValue());
                 }
                 return c;
             });
@@ -110,45 +105,27 @@ public class screenRoute extends javax.swing.JFrame {
             int currentRouteIdForCounter = -1;
             int realOrderCounter = 1;
 
-            for (RouteStop rs : filteredStops) {
-                if (rs.getRouteId() != currentRouteIdForCounter) {
-                    currentRouteIdForCounter = rs.getRouteId();
+            for (Object[] rs : filtered) {
+                int rowRouteId = ((Number) rs[5]).intValue();
+                if (rowRouteId != currentRouteIdForCounter) {
+                    currentRouteIdForCounter = rowRouteId;
                     realOrderCounter = 1;
                 }
 
-                String routeName = "Unknown";
-                if (routes != null) {
-                    for (Route r : routes) {
-                        if (r.getRouteId() == rs.getRouteId()) {
-                            routeName = r.getRouteName();
-                            break;
-                        }
-                    }
-                }
-
-                String portName = "Unknown";
-                if (ports != null) {
-                    for (Port p : ports) {
-                        if (p.getPortId() == rs.getPortId()) {
-                            portName = p.getPortName();
-                            break;
-                        }
-                    }
-                }
-
+                boolean active = Boolean.TRUE.equals(rs[2]);
                 String realOrderDisplay = "-";
-                if (rs.isActive()) {
+                if (active) {
                     realOrderDisplay = String.valueOf(realOrderCounter);
                     realOrderCounter++;
                 }
 
                 stopModel.addRow(new Object[]{
-                    rs.getRouteStopId(),
-                    routeName,
-                    portName,
-                    rs.getStopOrder(),
+                    rs[0],
+                    rs[3],
+                    rs[4],
+                    rs[1],
                     realOrderDisplay,
-                    rs.isActive() ? "Active" : "Inactive"
+                    active ? "Active" : "Inactive"
                 });
             }
             tableRouteStop.setModel(stopModel);

@@ -99,7 +99,8 @@ public class selectAllMethods1 {
                 rs.getInt("stop_order"),
                 rs.getBoolean("is_active"),
                 rs.getString("route_name"),
-                rs.getString("port_name")
+                rs.getString("port_name"),
+                rs.getInt("route_id")
             };
             list.add(row);
         }
@@ -205,7 +206,8 @@ public class selectAllMethods1 {
                 rs.getString("description"),
                 rs.getBigDecimal("cost"),
                 rs.getBoolean("is_active"),
-                rs.getString("ship_name")
+                rs.getString("ship_name"),
+                rs.getInt("ship_id")
             };
             list.add(row);
         }
@@ -279,7 +281,8 @@ public class selectAllMethods1 {
                 rs.getString("line_type"),
                 rs.getBoolean("is_active"),
                 rs.getString("first_name"),
-                rs.getString("last_name")
+                rs.getString("last_name"),
+                rs.getInt("person_id")
             };
             list.add(row);
         }
@@ -314,7 +317,8 @@ public class selectAllMethods1 {
                 rs.getBoolean("is_active"),
                 rs.getString("first_name"),
                 rs.getString("last_name"),
-                rs.getString("country_name")
+                rs.getString("country_name"),
+                rs.getInt("person_id")
             };
             list.add(row);
         }
@@ -449,7 +453,8 @@ public class selectAllMethods1 {
                 rs.getInt("voyage_ticket_quota_id"),
                 rs.getInt("max_quantity"),
                 rs.getBoolean("is_active"),
-                rs.getString("ticket_type")
+                rs.getString("ticket_type"),
+                rs.getInt("voyage_id")
             };
             list.add(row);
         }
@@ -650,7 +655,8 @@ public class selectAllMethods1 {
                 rs.getString("transaction_reference"),
                 rs.getBoolean("is_active"),
                 rs.getString("method_name"),
-                rs.getInt("invoice_id")
+                rs.getInt("invoice_id"),
+                rs.getInt("voyage_id")
             };
             list.add(row);
         }
@@ -887,6 +893,80 @@ public class selectAllMethods1 {
                 rs.getInt("route_stop_id"),
                 rs.getInt("stop_order"),
                 rs.getString("port_name")
+            };
+            list.add(row);
+        }
+
+        rs.close();
+        cstmt.close();
+        conn.close();
+
+        return list;
+    }
+
+    // 26. screenHumanResources - Person details + Phone/Address IDs + Nationality
+    public static List<Object[]> screenHumanResourcesPersonDetails(Boolean isActive) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "{call sp_screenHumanResources_PersonDetails(?)}";
+        CallableStatement cstmt = conn.prepareCall(sql);
+        if (isActive == null) {
+            cstmt.setNull(1, Types.BOOLEAN);
+        } else {
+            cstmt.setBoolean(1, isActive);
+        }
+
+        ResultSet rs = cstmt.executeQuery();
+        List<Object[]> list = new ArrayList<>();
+
+        while (rs.next()) {
+            Object[] row = {
+                rs.getInt("person_id"),
+                rs.getString("first_name"),
+                rs.getString("last_name"),
+                rs.getString("national_id"),
+                rs.getString("passport_number"),
+                rs.getDate("birth_date"),
+                rs.getString("gender"),
+                rs.getBoolean("is_active"),
+                rs.getString("nationality"),
+                rs.getString("phone_ids"),
+                rs.getString("address_ids")
+            };
+            list.add(row);
+        }
+
+        rs.close();
+        cstmt.close();
+        conn.close();
+
+        return list;
+    }
+
+    // 27. screenHumanResources - Voyage Crew list (Person join)
+    public static List<Object[]> screenHumanResourcesCrew(Boolean isActive) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "{call sp_screenHumanResources_Crew(?)}";
+        CallableStatement cstmt = conn.prepareCall(sql);
+        if (isActive == null) {
+            cstmt.setNull(1, Types.BOOLEAN);
+        } else {
+            cstmt.setBoolean(1, isActive);
+        }
+
+        ResultSet rs = cstmt.executeQuery();
+        List<Object[]> list = new ArrayList<>();
+
+        while (rs.next()) {
+            Object[] row = {
+                rs.getInt("voyage_crew_id"),
+                rs.getInt("voyage_id"),
+                rs.getInt("employee_id"),
+                rs.getString("task_details"),
+                rs.getBoolean("is_active"),
+                rs.getString("first_name"),
+                rs.getString("last_name")
             };
             list.add(row);
         }

@@ -159,22 +159,13 @@ public class screenShipModels extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel shipTableModel = new javax.swing.table.DefaultTableModel();
             shipTableModel.setColumnIdentifiers(new String[]{"Ship ID", "Ship Name", "Registry Number", "Model Name"});
 
-            ShipFunctions shipF = new ShipFunctions();
-            ships = shipF.getAllShip();
-
-            for (Ship s : ships) {
-                String modelName = "Unknown";
-                for (ShipModel sm : shipModels) {
-                    if (sm.getShipModelId() == s.getShipModelId()) {
-                        modelName = sm.getModelName();
-                        break;
-                    }
-                }
+            List<Object[]> shipRows = database.selectAllMethodsCRUD.screenShipModels(null);
+            for (Object[] row : shipRows) {
                 shipTableModel.addRow(new Object[]{
-                    s.getShipId(),
-                    s.getShipName(),
-                    s.getRegistryNumber(),
-                    modelName
+                    row[0],
+                    row[1],
+                    row[2],
+                    row[4]
                 });
             }
             jTable2.setModel(shipTableModel);

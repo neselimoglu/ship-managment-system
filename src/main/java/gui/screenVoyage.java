@@ -146,49 +146,24 @@ public class screenVoyage extends javax.swing.JFrame {
         loadVoyageStopTable(-1);
     }
 
+    private String fmtTs(Object o) {
+        if (o == null) return "";
+        if (o instanceof java.sql.Timestamp ts) return ts.toLocalDateTime().toString();
+        if (o instanceof java.time.LocalDateTime ldt) return ldt.toString();
+        return o.toString();
+    }
+
     private void loadVoyageTable() {
         try {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"ID", "Type", "Route", "Ship", "Departure", "Arrival", "State", "System Status"});
 
-            VoyageFunctions vf = new VoyageFunctions();
-            voyages = vf.getAllVoyage();
-            if (voyages == null) {
-                voyages = new java.util.ArrayList<>();
-            }
-
-            for (Voyage v : voyages) {
-                String typeName = "Unknown", routeName = "Unknown", shipName = "Unknown";
-
-                if (voyageTypes != null) {
-                    for (VoyageType vt : voyageTypes) {
-                        if (vt.getVoyageTypeId() == v.getVoyageTypeId()) {
-                            typeName = vt.getTypeName();
-                            break;
-                        }
-                    }
-                }
-                if (routes != null) {
-                    for (Route r : routes) {
-                        if (r.getRouteId() == v.getRouteId()) {
-                            routeName = r.getRouteName();
-                            break;
-                        }
-                    }
-                }
-                if (ships != null) {
-                    for (Ship s : ships) {
-                        if (s.getShipId() == v.getShipId()) {
-                            shipName = s.getShipName();
-                            break;
-                        }
-                    }
-                }
-
+            List<Object[]> voyageRows = database.selectAllMethodsCRUD.screenVoyageList(null);
+            for (Object[] row : voyageRows) {
                 model.addRow(new Object[]{
-                    v.getVoyageId(), typeName, routeName, shipName,
-                    v.getDepartureTime().toString(), v.getEstimatedArrival().toString(),
-                    v.getStatus(), v.isActive() ? "Active" : "Inactive"
+                    row[0], row[7], row[5], row[6],
+                    fmtTs(row[1]), fmtTs(row[2]),
+                    row[3], Boolean.TRUE.equals(row[4]) ? "Active" : "Inactive"
                 });
             }
             tableVoyage.setModel(model);
@@ -202,37 +177,27 @@ public class screenVoyage extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"Stop ID", "Voyage ID", "Stop Target", "Arrival", "Departure", "System Status"});
 
-            VoyageStopFunctions vsf = new VoyageStopFunctions();
-            voyageStops = vsf.getAllVoyageStop();
-            if (voyageStops == null) {
-                voyageStops = new java.util.ArrayList<>();
+            java.util.List<Integer> voyageIds = new java.util.ArrayList<>();
+            if (filterVoyageId != -1) {
+                voyageIds.add(filterVoyageId);
+            } else if (tableVoyage.getModel() instanceof javax.swing.table.DefaultTableModel m) {
+                for (int i = 0; i < m.getRowCount(); i++) {
+                    try {
+                        voyageIds.add(Integer.parseInt(String.valueOf(m.getValueAt(i, 0))));
+                    } catch (NumberFormatException ignored) {}
+                }
             }
 
-            for (VoyageStop vs : voyageStops) {
-                if (filterVoyageId != -1 && vs.getVoyageId() != filterVoyageId) {
-                    continue;
+            for (int vid : voyageIds) {
+                List<Object[]> stopRows = database.selectAllMethodsCRUD.screenVoyageStops(null, vid);
+                for (Object[] rs : stopRows) {
+                    model.addRow(new Object[]{
+                        rs[0], vid,
+                        rs[4] + " - " + rs[5],
+                        fmtTs(rs[1]), fmtTs(rs[2]),
+                        Boolean.TRUE.equals(rs[3]) ? "Active" : "Inactive"
+                    });
                 }
-
-                String stopTarget = "Unknown";
-                if (routeStops != null && ports != null) {
-                    for (RouteStop rs : routeStops) {
-                        if (rs.getRouteStopId() == vs.getRouteStopId()) {
-                            for (Port p : ports) {
-                                if (p.getPortId() == rs.getPortId()) {
-                                    stopTarget = rs.getStopOrder() + " - " + p.getPortName();
-                                    break;
-                                }
-                            }
-                            break;
-                        }
-                    }
-                }
-
-                model.addRow(new Object[]{
-                    vs.getVoyageStopId(), vs.getVoyageId(), stopTarget,
-                    vs.getArrivalTime().toString(), vs.getDepartureTime().toString(),
-                    vs.isActive() ? "Active" : "Inactive"
-                });
             }
             tableVoyageStop.setModel(model);
         } catch (Exception e) {

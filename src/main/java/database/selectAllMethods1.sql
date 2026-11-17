@@ -1,391 +1,269 @@
+-- MySQL 8.0+ uyumlu stored procedure dosyasi
+-- Veritabani: CruiseManagement (gerekirse USE satirini degistirin)
+-- MySQL procedure parametrelerinde varsayilan deger desteklenmedigi icin
+-- sp_GetVoyageList cagrilarinda filtre kullanilmiyorsa 'All' gonderin.
 
------------------JOINLER------------------
--- 1. screenRegionCountry - Country ile Region birleştiren
-CREATE PROCEDURE sp_screenRegionCountry
-    @p_active BIT = NULL
-AS
-BEGIN
-    SELECT c.country_id, c.country_name, c.is_active, r.region_name
-    FROM Country c
-    JOIN Region r ON c.region_id = r.region_id
-    WHERE (@p_active IS NULL OR c.is_active = @p_active);
-END;
-GO
+USE CruiseManagement;
 
--- 2. screenPortType - Port ile Country ve Port_Type birleştiren
-CREATE PROCEDURE sp_screenPortType
-    @p_active BIT = NULL
-AS
-BEGIN
-    SELECT p.port_id, p.port_name, p.capacity, p.is_active,
-           co.country_name, pt.type_name AS port_type
-    FROM Port p
-    JOIN Country co ON p.country_id = co.country_id
-    JOIN Port_Type pt ON p.port_type_id = pt.port_type_id
-    WHERE (@p_active IS NULL OR p.is_active = @p_active);
-END;
-GO
+DELIMITER //
 
--- 3. screenRoute - Route_Stop ile Route ve Port birleştiren
-CREATE PROCEDURE sp_screenRoute
-    @p_active BIT = NULL
-AS
+-- 1. Kullanıcı Bilgileri
+DROP PROCEDURE IF EXISTS sp_GetUserInfo//
+CREATE PROCEDURE sp_GetUserInfo(
+    IN p_person_id INT
+)
 BEGIN
-    SELECT rs.route_stop_id, rs.stop_order, rs.is_active,
-           r.route_name, po.port_name
-    FROM Route_Stop rs
-    JOIN Route r ON rs.route_id = r.route_id
-    JOIN Port po ON rs.port_id = po.port_id
-    WHERE (@p_active IS NULL OR rs.is_active = @p_active);
-END;
-GO
+    SELECT
+        p.first_name AS name,
+        p.last_name AS surname,
+        p.gender,
+        p.birth_date,
+        c_nat.country_name AS nationality,
+        CASE
+            WHEN c_nat.country_name IN ('Turkey', 'Türkiye') THEN p.national_id
+            ELSE p.passport_number
+        END AS identity_document,
+        pp.line_type,
+        pp.phone_number,
+        c_addr.country_name AS address_country,
+        pa.postal_code,
+        pa.full_address AS address
+    FROM Passenger pas
+    INNER JOIN Person p
+        ON pas.person_id = p.person_id
+    LEFT JOIN Country c_nat
+        ON p.nationality_id = c_nat.country_id
+    LEFT JOIN Person_Phone pp
+        ON p.person_id = pp.person_id AND pp.is_active = 1
+    LEFT JOIN Person_Address pa
+        ON p.person_id = pa.person_id AND pa.is_active = 1
+    LEFT JOIN Country c_addr
+        ON pa.country_id = c_addr.country_id
+    WHERE pas.person_id = p_person_id
+      AND pas.is_active = 1
+      AND p.is_active = 1
+    LIMIT 1;
+END//
 
--- 4. screenShipModels - Ship ile Ship_Model birleştiren
-CREATE PROCEDURE sp_screenShipModels
-    @p_active BIT = NULL
-AS
+-- 2. Sefer Tablosu
+DROP PROCEDURE IF EXISTS sp_GetVoyageList//
+CREATE PROCEDURE sp_GetVoyageList(
+    IN p_voyage_type VARCHAR(100),
+    IN p_voyage_date VARCHAR(20),
+    IN p_destination VARCHAR(100)
+)
 BEGIN
-    SELECT s.ship_id, s.ship_name, s.registry_number, s.is_active,
-           sm.model_name, sm.production_year, sm.max_passenger, sm.max_crew
-    FROM Ship s
-    JOIN Ship_Model sm ON s.ship_model_id = sm.ship_model_id
-    WHERE (@p_active IS NULL OR s.is_active = @p_active);
-END;
-GO
-
--- 5. screenCabinType - Cabin ile Ship ve Cabin_Type birleştiren
-CREATE PROCEDURE sp_screenCabinType
-    @p_active BIT = NULL
-AS
-BEGIN
-    SELECT c.cabin_id, c.door_number, c.floor, c.bed_count, c.is_active,
-           s.ship_name, ct.type_name AS cabin_type, ct.base_price
-    FROM Cabin c
-    JOIN Ship s ON c.ship_id = s.ship_id
-    JOIN Cabin_Type ct ON c.cabin_type_id = ct.cabin_type_id
-    WHERE (@p_active IS NULL OR c.is_active = @p_active);
-END;
-GO
-
--- 6. screenShipMaintenance - Ship_Maintenance ile Ship birleştiren
-CREATE PROCEDURE sp_screenShipMaintenance
-    @p_active BIT = NULL
-AS
-BEGIN
-    SELECT sm.ship_maintenance_id, sm.maintenance_date, sm.description,
-           sm.cost, sm.is_active, s.ship_name
-    FROM Ship_Maintenance sm
-    JOIN Ship s ON sm.ship_id = s.ship_id
-    WHERE (@p_active IS NULL OR sm.is_active = @p_active);
-END;
-GO
-
--- 7. screenHumanResources (Employee) - Employee -> Person -> Country + Role
-CREATE PROCEDURE sp_screenHumanResources_Employee
-    @p_active BIT = NULL
-AS
-BEGIN
-    SELECT e.person_id, p.first_name, p.last_name, p.birth_date,
-           p.gender, p.national_id, co.country_name AS nationality,
-           r.role_name, r.department, e.hire_date, e.salary, e.is_active
-    FROM Employee e
-    JOIN Person p ON e.person_id = p.person_id
-    JOIN Country co ON p.nationality_id = co.country_id
-    JOIN Role r ON e.role_id = r.role_id
-    WHERE (@p_active IS NULL OR e.is_active = @p_active);
-END;
-GO
-
--- 8. screenHumanResources (Contact - Phone) - Person_Phone ile Person
-CREATE PROCEDURE sp_screenHumanResources_ContactPhone
-    @p_active BIT = NULL
-AS
-BEGIN
-    SELECT pp.person_phone_id, pp.phone_number, pp.line_type, pp.is_active,
-           p.first_name, p.last_name
-    FROM Person_Phone pp
-    JOIN Person p ON pp.person_id = p.person_id
-    WHERE (@p_active IS NULL OR pp.is_active = @p_active);
-END;
-GO
-
--- 9. screenHumanResources (Contact - Address) - Person_Address ile Person + Country
-CREATE PROCEDURE sp_screenHumanResources_ContactAddress
-    @p_active BIT = NULL
-AS
-BEGIN
-    SELECT pa.person_address_id, pa.full_address, pa.postal_code, pa.is_active,
-           p.first_name, p.last_name, co.country_name
-    FROM Person_Address pa
-    JOIN Person p ON pa.person_id = p.person_id
-    JOIN Country co ON pa.country_id = co.country_id
-    WHERE (@p_active IS NULL OR pa.is_active = @p_active);
-END;
-GO
-
--- 10. screenHumanResources (Current Ship) - Employee -> Voyage_Crew -> Voyage -> Ship
-CREATE PROCEDURE sp_screenHumanResources_CurrentShip
-    @p_active BIT = NULL
-AS
-BEGIN
-    SELECT e.person_id, s.ship_name, v.departure_time, v.status
-    FROM Employee e
-    JOIN Voyage_Crew vc ON e.person_id = vc.employee_id
-    JOIN Voyage v ON vc.voyage_id = v.voyage_id
-    JOIN Ship s ON v.ship_id = s.ship_id
-    WHERE (@p_active IS NULL OR e.is_active = @p_active)
-    ORDER BY 
-        CASE v.status 
-            WHEN 'In Transit' THEN 1 
-            WHEN 'Boarding' THEN 2 
-            WHEN 'Scheduled' THEN 3 
-            ELSE 4 
-        END,
-        v.departure_time DESC;
-END;
-GO
-
--- 11. screenVoyage (Voyage listesi) - Voyage ile Route, Ship, Voyage_Type
-CREATE PROCEDURE sp_screenVoyage_List
-    @p_active BIT = NULL
-AS
-BEGIN
-    SELECT v.voyage_id, v.departure_time, v.estimated_arrival, v.status, v.is_active,
-           r.route_name, s.ship_name, vt.type_name AS voyage_type
+    SELECT
+        v.voyage_id,
+        vt.type_name AS voyage_type,
+        CAST(v.departure_time AS DATE) AS voyage_date,
+        c.country_name AS destination
     FROM Voyage v
-    JOIN Route r ON v.route_id = r.route_id
-    JOIN Ship s ON v.ship_id = s.ship_id
-    JOIN Voyage_Type vt ON v.voyage_type_id = vt.voyage_type_id
-    WHERE (@p_active IS NULL OR v.is_active = @p_active);
-END;
-GO
+    INNER JOIN Voyage_Type vt
+        ON v.voyage_type_id = vt.voyage_type_id
+    INNER JOIN Route r
+        ON v.route_id = r.route_id
+    INNER JOIN Route_Stop rs
+        ON r.route_id = rs.route_id AND rs.is_active = 1
+    INNER JOIN Port p
+        ON rs.port_id = p.port_id
+    INNER JOIN Country c
+        ON p.country_id = c.country_id
+    WHERE v.is_active = 1
+      AND rs.stop_order = (
+          SELECT MAX(rs2.stop_order)
+          FROM Route_Stop rs2
+          WHERE rs2.route_id = r.route_id
+            AND rs2.is_active = 1
+      )
+      AND (p_voyage_type = 'All' OR vt.type_name = p_voyage_type)
+      AND (
+          p_voyage_date = 'All'
+          OR DATE(v.departure_time) = STR_TO_DATE(p_voyage_date, '%Y-%m-%d')
+      )
+      AND (p_destination = 'All' OR c.country_name = p_destination)
+    ORDER BY v.departure_time ASC;
+END//
 
--- 12. screenVoyage (Duraklar) - Voyage_Stop ile Route_Stop ve Port
-CREATE PROCEDURE sp_screenVoyage_Stops
-    @p_active BIT = NULL,
-    @p_voyage_id INT
-AS
+-- 3. Sepet Tablosu
+DROP PROCEDURE IF EXISTS sp_GetUserCart//
+CREATE PROCEDURE sp_GetUserCart(
+    IN p_passenger_id INT
+)
 BEGIN
-    SELECT vs.voyage_stop_id, vs.arrival_time, vs.departure_time, vs.is_active,
-           rs.stop_order, po.port_name
-    FROM Voyage_Stop vs
-    JOIN Route_Stop rs ON vs.route_stop_id = rs.route_stop_id
-    JOIN Port po ON rs.port_id = po.port_id
-    WHERE (@p_active IS NULL OR vs.is_active = @p_active)
-      AND vs.voyage_id = @p_voyage_id
-    ORDER BY rs.stop_order;
-END;
-GO
+    SELECT
+        ci.cart_item_id,
+        r.route_name AS route,
+        DATE_FORMAT(v.departure_time, '%Y-%m-%d %H:%i') AS voyage_date,
+        tt.type_name AS ticket_type,
+        CONCAT(cb.door_number, ' (', ct.type_name, ')') AS cabin,
+        ci.unit_price AS price
+    FROM Cart c
+    INNER JOIN Cart_Item ci
+        ON c.cart_id = ci.cart_id AND ci.is_active = 1
+    INNER JOIN Voyage v
+        ON ci.voyage_id = v.voyage_id
+    INNER JOIN Route r
+        ON v.route_id = r.route_id
+    INNER JOIN Cabin cb
+        ON ci.cabin_id = cb.cabin_id
+    INNER JOIN Cabin_Type ct
+        ON cb.cabin_type_id = ct.cabin_type_id
+    INNER JOIN Ticket_Type tt
+        ON ci.ticket_type_id = tt.ticket_type_id
+    WHERE c.passenger_id = p_passenger_id
+      AND c.status = 'Active'
+      AND c.is_active = 1;
+END//
 
--- 13. screenTicket - Voyage_Ticket_Quota ile Ticket_Type
-CREATE PROCEDURE sp_screenTicket_Quota
-    @p_active BIT = NULL
-AS
+-- 4. Geçmiş Biletler Tablosu
+DROP PROCEDURE IF EXISTS sp_GetPastTickets//
+CREATE PROCEDURE sp_GetPastTickets(
+    IN p_passenger_id INT
+)
 BEGIN
-    SELECT q.voyage_ticket_quota_id, q.max_quantity, q.is_active,
-           t.type_name AS ticket_type
-    FROM Voyage_Ticket_Quota q
-    JOIN Ticket_Type t ON q.ticket_type_id = t.ticket_type_id
-    WHERE (@p_active IS NULL OR q.is_active = @p_active);
-END;
-GO
-
--- 14. screenTicket - Voyage listesi - Voyage ile Route ve Ship
-CREATE PROCEDURE sp_screenTicket_VoyageList
-    @p_active BIT = NULL
-AS
-BEGIN
-    SELECT v.voyage_id, v.departure_time, v.estimated_arrival, v.status, v.is_active,
-           r.route_name, s.ship_name
-    FROM Voyage v
-    JOIN Route r ON v.route_id = r.route_id
-    JOIN Ship s ON v.ship_id = s.ship_id
-    WHERE (@p_active IS NULL OR v.is_active = @p_active);
-END;
-GO
-
--- 15. screenPassanger - Passenger ile Person ve Passenger_Type
-CREATE PROCEDURE sp_screenPassanger
-    @p_active BIT = NULL
-AS
-BEGIN
-    SELECT pa.person_id, p.first_name, p.last_name, p.is_active,
-           pt.type_name, pt.discount_rate
-    FROM Passenger pa
-    JOIN Person p ON pa.person_id = p.person_id
-    JOIN Passenger_Type pt ON pa.passenger_type_id = pt.passenger_type_id
-    WHERE (@p_active IS NULL OR pa.is_active = @p_active);
-END;
-GO
-
--- 16. screenPassanger (Voyage görünümü) - Ticket -> Voyage -> Route/Ship
-CREATE PROCEDURE sp_screenPassanger_VoyageView
-    @p_active BIT = NULL,
-    @p_person_id INT
-AS
-BEGIN
-    SELECT t.ticket_id, t.pnr_code, t.ticket_price, t.sale_date, t.status, t.is_active,
-           v.voyage_id, v.departure_time, r.route_name, s.ship_name
+    SELECT
+        t.ticket_id,
+        t.pnr_code,
+        r.route_name AS route,
+        DATE_FORMAT(v.departure_time, '%Y-%m-%d %H:%i') AS voyage_date,
+        tt.type_name AS ticket_type,
+        CONCAT(c.door_number, ' (', ct.type_name, ')') AS cabin,
+        t.ticket_price AS price,
+        t.status
     FROM Ticket t
-    JOIN Voyage v ON t.voyage_id = v.voyage_id
-    JOIN Route r ON v.route_id = r.route_id
-    JOIN Ship s ON v.ship_id = s.ship_id
-    WHERE (@p_active IS NULL OR t.is_active = @p_active)
-      AND t.passenger_id = @p_person_id;
-END;
-GO
+    INNER JOIN Ticket_Type tt
+        ON t.ticket_type_id = tt.ticket_type_id
+    INNER JOIN Voyage v
+        ON t.voyage_id = v.voyage_id
+    INNER JOIN Route r
+        ON v.route_id = r.route_id
+    INNER JOIN Cabin c
+        ON t.cabin_id = c.cabin_id
+    INNER JOIN Cabin_Type ct
+        ON c.cabin_type_id = ct.cabin_type_id
+    WHERE t.passenger_id = p_passenger_id
+      AND t.is_active = 1
+    ORDER BY v.departure_time DESC;
+END//
 
--- 17. screenFinancial (Invoice tarafı) - Invoice -> Ticket -> Voyage -> Route/Ship
-CREATE PROCEDURE sp_screenFinancial_Invoice
-    @p_active BIT = NULL,
-    @p_start_date DATE = NULL,
-    @p_end_date DATE = NULL
-AS
+-- 5. Sefer Bilgileri
+DROP PROCEDURE IF EXISTS sp_GetVoyageDetails//
+CREATE PROCEDURE sp_GetVoyageDetails(
+    IN p_voyage_id INT
+)
 BEGIN
-    SELECT i.invoice_id, i.invoice_number, i.total_amount, i.issue_date, i.is_active,
-           t.ticket_id, t.pnr_code, v.voyage_id, r.route_name, s.ship_name
-    FROM Invoice i
-    JOIN Ticket t ON i.ticket_id = t.ticket_id
-    JOIN Voyage v ON t.voyage_id = v.voyage_id
-    JOIN Route r ON v.route_id = r.route_id
-    JOIN Ship s ON v.ship_id = s.ship_id
-    WHERE (@p_active IS NULL OR i.is_active = @p_active)
-      AND (@p_start_date IS NULL OR CAST(i.issue_date AS DATE) >= @p_start_date)
-      AND (@p_end_date IS NULL OR CAST(i.issue_date AS DATE) <= @p_end_date);
-END;
-GO
+    SELECT
+        -- Sefer ve Zaman
+        v.voyage_id,
+        vt.type_name AS voyage_type,
+        v.status,
+        DATE_FORMAT(v.departure_time, '%Y-%m-%d %H:%i') AS departure_time,
+        DATE_FORMAT(v.estimated_arrival, '%Y-%m-%d %H:%i') AS estimated_arrival,
+        TIMESTAMPDIFF(HOUR, v.departure_time, v.estimated_arrival) AS duration_hours,
 
--- 18. screenFinancial (Payment tarafı) - Payment -> Invoice -> Payment_Method -> Ticket -> Voyage
-CREATE PROCEDURE sp_screenFinancial_Payment
-    @p_active BIT = NULL,
-    @p_start_date DATE = NULL,
-    @p_end_date DATE = NULL
-AS
-BEGIN
-    SELECT p.payment_id, p.amount, p.payment_date, p.transaction_reference, p.is_active,
-           pm.method_name, i.invoice_id
-    FROM Payment p
-    JOIN Invoice i ON p.invoice_id = i.invoice_id
-    JOIN Payment_Method pm ON p.payment_method_id = pm.payment_method_id
-    JOIN Ticket t ON i.ticket_id = t.ticket_id
-    JOIN Voyage v ON t.voyage_id = v.voyage_id
-    WHERE (@p_active IS NULL OR p.is_active = @p_active)
-      AND (@p_start_date IS NULL OR CAST(p.payment_date AS DATE) >= @p_start_date)
-      AND (@p_end_date IS NULL OR CAST(p.payment_date AS DATE) <= @p_end_date);
-END;
-GO
+        -- Rota ve Liman Detayları
+        r.route_name,
+        CONCAT(p_dep.port_name, ', ', c_dep.country_name) AS departure_location,
+        pt_dep.type_name AS departure_port_type,
+        reg_dep.region_name AS departure_region,
+        CONCAT(p_arr.port_name, ', ', c_arr.country_name) AS destination_location,
+        pt_arr.type_name AS destination_port_type,
+        reg_arr.region_name AS destination_region,
+        (SELECT COUNT(*)
+         FROM Route_Stop
+         WHERE route_id = r.route_id AND is_active = 1) AS total_stops,
 
-------------------------AGRREGATELER------------------------
--- 19. screenHumanResources - Phone IDs kolonu (kişi başına telefon ID'leri)
-CREATE PROCEDURE sp_screenHumanResources_PhoneIds
-    @p_active BIT = NULL
-AS
-BEGIN
-    SELECT p.person_id,
-           STRING_AGG(CAST(pp.person_phone_id AS VARCHAR), ', ') WITHIN GROUP (ORDER BY pp.person_phone_id) AS phone_ids
-    FROM Person p
-    LEFT JOIN Person_Phone pp ON p.person_id = pp.person_id
-    WHERE (@p_active IS NULL OR p.is_active = @p_active)
-    GROUP BY p.person_id;
-END;
-GO
+        -- Gemi ve Müsaitlik
+        s.ship_name,
+        sm.model_name AS ship_model,
+        sm.production_year,
+        sm.max_passenger,
+        (SELECT COUNT(*)
+         FROM Cabin cb
+         WHERE cb.ship_id = s.ship_id
+           AND cb.is_active = 1
+           AND cb.cabin_id NOT IN (
+               SELECT t.cabin_id
+               FROM Ticket t
+               WHERE t.voyage_id = v.voyage_id
+                 AND t.status <> 'Cancelled'
+                 AND t.is_active = 1
+           )) AS available_cabins,
 
--- 20. screenHumanResources - Address IDs kolonu (kişi başına adres ID'leri)
-CREATE PROCEDURE sp_screenHumanResources_AddressIds
-    @p_active BIT = NULL
-AS
-BEGIN
-    SELECT p.person_id,
-           STRING_AGG(CAST(pa.person_address_id AS VARCHAR), ', ') WITHIN GROUP (ORDER BY pa.person_address_id) AS address_ids
-    FROM Person p
-    LEFT JOIN Person_Address pa ON p.person_id = pa.person_id
-    WHERE (@p_active IS NULL OR p.is_active = @p_active)
-    GROUP BY p.person_id;
-END;
-GO
+        -- Fiyat Aralığı ve Bagaj Hakkı
+        (SELECT MIN(ct.base_price)
+         FROM Cabin cb
+         INNER JOIN Cabin_Type ct
+             ON cb.cabin_type_id = ct.cabin_type_id
+         WHERE cb.ship_id = s.ship_id AND cb.is_active = 1) AS starting_price,
+        (SELECT MAX(ct.base_price)
+         FROM Cabin cb
+         INNER JOIN Cabin_Type ct
+             ON cb.cabin_type_id = ct.cabin_type_id
+         WHERE cb.ship_id = s.ship_id AND cb.is_active = 1) AS max_price,
+        (SELECT MIN(tt.baggage_allowance_kg)
+         FROM Voyage_Ticket_Quota vtq
+         INNER JOIN Ticket_Type tt
+             ON vtq.ticket_type_id = tt.ticket_type_id
+         WHERE vtq.voyage_id = v.voyage_id AND vtq.is_active = 1) AS min_baggage_kg
 
--- 21. screenHumanResources - Employee "Current Ship" (en güncel seferin gemisi)
-CREATE PROCEDURE sp_screenHumanResources_EmployeeCurrentShip
-    @p_active BIT = NULL
-AS
-BEGIN
-    SELECT vc.employee_id, s.ship_name, v.departure_time
-    FROM Voyage_Crew vc
-    JOIN Voyage v ON vc.voyage_id = v.voyage_id
-    JOIN Ship s ON v.ship_id = s.ship_id
-    WHERE (@p_active IS NULL OR vc.is_active = @p_active)
-    ORDER BY 
-        CASE v.status 
-            WHEN 'In Transit' THEN 1 
-            WHEN 'Boarding' THEN 2 
-            WHEN 'Scheduled' THEN 3 
-            ELSE 4 
-        END,
-        v.departure_time DESC;
-END;
-GO
-
--- 22. screenPassanger - Total Spent kolonu (kişi başına harcanan toplam para)
-CREATE PROCEDURE sp_screenPassanger_TotalSpent
-    @p_active BIT = NULL
-AS
-BEGIN
-    SELECT t.passenger_id, SUM(t.ticket_price) AS total_spent
-    FROM Ticket t
-    WHERE (@p_active IS NULL OR t.is_active = @p_active)
-    GROUP BY t.passenger_id;
-END;
-GO
-
--- 23. screenFinancial - jTable1 sefer bazlı ciro (sefer başına revenue + bilet sayısı)
-CREATE PROCEDURE sp_screenFinancial_VoyageRevenue
-    @p_active BIT = NULL,
-    @p_start_date DATE = NULL,
-    @p_end_date DATE = NULL
-AS
-BEGIN
-    SELECT v.voyage_id, r.route_name, s.ship_name, v.is_active,
-           COALESCE(SUM(i.total_amount), 0) AS revenue,
-           COUNT(i.invoice_id) AS ticket_count
     FROM Voyage v
-    JOIN Route r ON v.route_id = r.route_id
-    JOIN Ship s ON v.ship_id = s.ship_id
-    LEFT JOIN Ticket t ON v.voyage_id = t.voyage_id
-    LEFT JOIN Invoice i ON t.ticket_id = i.ticket_id
-        AND (@p_start_date IS NULL OR CAST(i.issue_date AS DATE) >= @p_start_date)
-        AND (@p_end_date IS NULL OR CAST(i.issue_date AS DATE) <= @p_end_date)
-    WHERE (@p_active IS NULL OR v.is_active = @p_active)
-    GROUP BY v.voyage_id, r.route_name, s.ship_name, v.is_active;
-END;
-GO
+    INNER JOIN Voyage_Type vt
+        ON v.voyage_type_id = vt.voyage_type_id
+    INNER JOIN Route r
+        ON v.route_id = r.route_id
+    INNER JOIN Ship s
+        ON v.ship_id = s.ship_id
+    INNER JOIN Ship_Model sm
+        ON s.ship_model_id = sm.ship_model_id
 
--- 24. screenFinancial - Toplam gelir / toplam bilet (tarih filtreli)
-CREATE PROCEDURE sp_screenFinancial_TotalSummary
-    @p_active BIT = NULL,
-    @p_start_date DATE = NULL,
-    @p_end_date DATE = NULL
-AS
-BEGIN
-    SELECT COALESCE(SUM(i.total_amount), 0) AS total_revenue,
-           COUNT(i.invoice_id) AS total_tickets
-    FROM Invoice i
-    WHERE (@p_active IS NULL OR i.is_active = @p_active)
-      AND (@p_start_date IS NULL OR CAST(i.issue_date AS DATE) >= @p_start_date)
-      AND (@p_end_date IS NULL OR CAST(i.issue_date AS DATE) <= @p_end_date);
-END;
-GO
+    -- Kalkış Durağı ve Liman Tipi
+    LEFT JOIN Route_Stop rs_dep
+        ON r.route_id = rs_dep.route_id
+       AND rs_dep.is_active = 1
+       AND rs_dep.stop_order = (
+           SELECT MIN(stop_order)
+           FROM Route_Stop
+           WHERE route_id = r.route_id AND is_active = 1
+       )
+    LEFT JOIN Port p_dep
+        ON rs_dep.port_id = p_dep.port_id
+    LEFT JOIN Port_Type pt_dep
+        ON p_dep.port_type_id = pt_dep.port_type_id
+    LEFT JOIN Country c_dep
+        ON p_dep.country_id = c_dep.country_id
+    LEFT JOIN Region reg_dep
+        ON c_dep.region_id = reg_dep.region_id
 
--- 25. screenVoyage - Rota durakları (stop_order sıralı)
-CREATE PROCEDURE sp_screenVoyage_RouteStops
-    @p_active BIT = NULL,
-    @p_route_id INT
-AS
-BEGIN
-    SELECT rs.route_stop_id, rs.stop_order, po.port_name
-    FROM Route_Stop rs
-    JOIN Port po ON rs.port_id = po.port_id
-    WHERE (@p_active IS NULL OR rs.is_active = @p_active)
-      AND rs.route_id = @p_route_id
-    ORDER BY rs.stop_order;
-END;
-GO
+    -- Varış Durağı ve Liman Tipi
+    LEFT JOIN Route_Stop rs_arr
+        ON r.route_id = rs_arr.route_id
+       AND rs_arr.is_active = 1
+       AND rs_arr.stop_order = (
+           SELECT MAX(stop_order)
+           FROM Route_Stop
+           WHERE route_id = r.route_id AND is_active = 1
+       )
+    LEFT JOIN Port p_arr
+        ON rs_arr.port_id = p_arr.port_id
+    LEFT JOIN Port_Type pt_arr
+        ON p_arr.port_type_id = pt_arr.port_type_id
+    LEFT JOIN Country c_arr
+        ON p_arr.country_id = c_arr.country_id
+    LEFT JOIN Region reg_arr
+        ON c_arr.region_id = reg_arr.region_id
+
+    WHERE v.voyage_id = p_voyage_id
+      AND v.is_active = 1;
+END//
+
+DELIMITER ;
+
+-- Örnek çağrılar (isterseniz ayrı ayrı çalıştırın):
+-- CALL sp_GetUserInfo(1);
+-- CALL sp_GetVoyageList('All', 'All', 'All');
+-- CALL sp_GetVoyageList('Cruise', '2026-12-01', 'Türkiye');
+-- CALL sp_GetUserCart(1);
+-- CALL sp_GetPastTickets(1);
+-- CALL sp_GetVoyageDetails(1);
