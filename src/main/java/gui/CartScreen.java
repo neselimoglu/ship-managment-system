@@ -25,7 +25,7 @@ public class CartScreen extends javax.swing.JFrame {
         
         DefaultTableModel tableModel = new DefaultTableModel();
         tableTicket.setModel(tableModel);
-        String[] column = {"Id","Name","Type"};
+        String[] column = {"Id","Route","Date","Type","Cabin","Price"};
         tableModel.setColumnIdentifiers(column);
         
         cBoxPaymentMethod.setSelectedIndex(-1);

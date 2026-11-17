@@ -24,7 +24,7 @@ public class TicketScreen extends javax.swing.JFrame {
         
         DefaultTableModel tableModel = new DefaultTableModel();
         tableTicket.setModel(tableModel);
-        String[] column = {"Id","Name","Type"};
+        String[] column = {"Id","PNR","Route","Date","Type","Cabin","Price","Status"};
         tableModel.setColumnIdentifiers(column);
     }
 
@@ -127,7 +127,7 @@ public class TicketScreen extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tableTicket);
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 10, 950, 650));
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 40, 890, 610));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
