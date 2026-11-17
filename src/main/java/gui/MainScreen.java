@@ -46,13 +46,7 @@ public class MainScreen extends javax.swing.JFrame {
         cBoxDate.addItem("All");
         cBoxDestination.addItem("All");
         
-        
-        
         loadAllData();
-        
-        cBoxVoyageType.setSelectedIndex(-1);
-        cBoxDate.setSelectedIndex(-1);
-        cBoxDestination.setSelectedIndex(-1);
     }
 
     /**
@@ -267,24 +261,6 @@ public class MainScreen extends javax.swing.JFrame {
         {
             String cName = c.getCountryName();
             cBoxDestination.addItem(cName);
-        }
-        
-        listModel.clear();
-        List<VoyageStop> vsList = vsf.getAllVoyageStop();
-        for (Voyage v : vList)
-        {
-            int vsId;
-            for (VoyageStop vs : vsList)
-            {
-                if (vs.getVoyageId() == v.getVoyageId())
-                {
-                    vsId = vs.getVoyageStopId();
-                }
-            }
-            String vId = v.getVoyageId().toString();
-            String vDepartureTime = v.getDepartureTime().toString();
-            
-            listModel.addElement(vId + " - " + vDepartureTime);
         }
     }
     
