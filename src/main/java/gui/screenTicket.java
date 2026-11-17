@@ -85,15 +85,12 @@ public class screenTicket extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"Voyage ID", "Route", "Ship", "Departure", "Arrival", "Status", "System Status"});
 
-            List<Object[]> voyageRows = database.selectAllMethodsCRUD.screenTicketVoyageList(null);
+            List<Object[]> voyageRows = database.selectAllMethodsCRUD.screenTicketVoyageList(activeFilter());
             for (Object[] row : voyageRows) {
-                if (!Boolean.TRUE.equals(row[4])) {
-                    continue;
-                }
                 model.addRow(new Object[]{
                     row[0], row[5], row[6],
                     fmtTs(row[1]), fmtTs(row[2]),
-                    row[3], "Active"
+                    row[3], Boolean.TRUE.equals(row[4]) ? "Active" : "Inactive"
                 });
             }
             jTable1.setModel(model);
@@ -107,7 +104,7 @@ public class screenTicket extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"Quota ID", "Ticket Type", "Max Quantity", "System Status"});
 
-            List<Object[]> quotaRows = database.selectAllMethodsCRUD.screenTicketQuota(null);
+            List<Object[]> quotaRows = database.selectAllMethodsCRUD.screenTicketQuota(activeFilter());
             for (Object[] row : quotaRows) {
                 if (filterVoyageId != -1 && ((Number) row[4]).intValue() != filterVoyageId) {
                     continue;
@@ -230,7 +227,12 @@ public class screenTicket extends javax.swing.JFrame {
         txtMaxQuantity = new javax.swing.JTextField();
         btnAdd = new javax.swing.JButton();
         btnUpdate = new javax.swing.JButton();
+        btnSoftDelete = new javax.swing.JButton();
         btnDelete = new javax.swing.JButton();
+        jLabel7 = new javax.swing.JLabel();
+        checkAll = new javax.swing.JCheckBox();
+        checkActive = new javax.swing.JCheckBox();
+        checkInactive = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(1200, 700));
@@ -295,9 +297,28 @@ public class screenTicket extends javax.swing.JFrame {
         btnUpdate.addActionListener(this::btnUpdateActionPerformed);
         getContentPane().add(btnUpdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(900, 560, -1, -1));
 
+        btnSoftDelete.setText("SOFT DELETE");
+        btnSoftDelete.addActionListener(this::btnSoftDeleteActionPerformed);
+        getContentPane().add(btnSoftDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 640, -1, -1));
+
         btnDelete.setText("DELETE");
         btnDelete.addActionListener(this::btnDeleteActionPerformed);
-        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 640, -1, -1));
+        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(900, 640, -1, -1));
+
+        jLabel7.setText("FILTER");
+        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 180, 90, -1));
+
+        checkAll.setText("ALL");
+        checkAll.addActionListener(this::checkAllActionPerformed);
+        getContentPane().add(checkAll, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 210, -1, -1));
+
+        checkActive.setText("ACTIVE");
+        checkActive.addActionListener(this::checkActiveActionPerformed);
+        getContentPane().add(checkActive, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 250, -1, -1));
+
+        checkInactive.setText("INACTIVE");
+        checkInactive.addActionListener(this::checkInactiveActionPerformed);
+        getContentPane().add(checkInactive, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 290, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -310,7 +331,7 @@ public class screenTicket extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_txtMaxQuantityKeyTyped
 
-    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+    private void btnSoftDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSoftDeleteActionPerformed
         if (lastSelectedTable == null) {
             javax.swing.JOptionPane.showMessageDialog(this, "Please select a quota record to toggle status!");
             return;
@@ -345,7 +366,7 @@ public class screenTicket extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
             e.printStackTrace();
         }
-    }//GEN-LAST:event_btnDeleteActionPerformed
+    }//GEN-LAST:event_btnSoftDeleteActionPerformed
 
     private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
         try {
@@ -486,6 +507,78 @@ public class screenTicket extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnUpdateActionPerformed
 
+    private Boolean activeFilter() {
+        if (checkActive.isSelected()) {
+            return Boolean.TRUE;
+        }
+        if (checkInactive.isSelected()) {
+            return Boolean.FALSE;
+        }
+        return null;
+    }
+
+    private void reloadFilteredTables() {
+        loadVoyageTable();
+        loadQuotaTable(selectedVoyageFilterId);
+    }
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+        if (lastSelectedTable != jTable2) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please select a quota record to delete!");
+            return;
+        }
+
+        try {
+            int selectedRow = jTable2.getSelectedRow();
+            if (selectedRow == -1) {
+                return;
+            }
+
+            int quotaId = Integer.parseInt(cell(jTable2, selectedRow, 0));
+
+            int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+                    "Are you sure you want to permanently delete this quota?",
+                    "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION,
+                    javax.swing.JOptionPane.WARNING_MESSAGE);
+            if (confirm != javax.swing.JOptionPane.YES_NO_OPTION) {
+                return;
+            }
+
+            VoyageTicketQuotaFunctions vqf = new VoyageTicketQuotaFunctions();
+            vqf.deleteVoyageTicketQuota(quotaId);
+            loadQuotaTable(selectedVoyageFilterId);
+            lastSelectedTable = null;
+            selectedQuotaId = -1;
+            comboTicketType.setSelectedIndex(-1);
+            txtMaxQuantity.setText("");
+            javax.swing.JOptionPane.showMessageDialog(this, "Quota deleted successfully!");
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }//GEN-LAST:event_btnDeleteActionPerformed
+
+    private void checkAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkAllActionPerformed
+        checkAll.setSelected(true);
+        checkActive.setSelected(false);
+        checkInactive.setSelected(false);
+        reloadFilteredTables();
+    }//GEN-LAST:event_checkAllActionPerformed
+
+    private void checkActiveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkActiveActionPerformed
+        checkActive.setSelected(true);
+        checkAll.setSelected(false);
+        checkInactive.setSelected(false);
+        reloadFilteredTables();
+    }//GEN-LAST:event_checkActiveActionPerformed
+
+    private void checkInactiveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkInactiveActionPerformed
+        checkInactive.setSelected(true);
+        checkAll.setSelected(false);
+        checkActive.setSelected(false);
+        reloadFilteredTables();
+    }//GEN-LAST:event_checkInactiveActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -514,12 +607,17 @@ public class screenTicket extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdd;
     private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnSoftDelete;
     private javax.swing.JButton btnUpdate;
+    private javax.swing.JCheckBox checkActive;
+    private javax.swing.JCheckBox checkAll;
+    private javax.swing.JCheckBox checkInactive;
     private javax.swing.JComboBox<String> comboTicketType;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel7;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable jTable1;

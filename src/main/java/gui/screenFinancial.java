@@ -114,9 +114,8 @@ public class screenFinancial extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel voyageModel = new javax.swing.table.DefaultTableModel();
             voyageModel.setColumnIdentifiers(new String[]{"Voyage ID", "Route", "Ship", "Revenue", "Tickets", "System Status"});
 
-            List<Object[]> revenueRows = database.selectAllMethodsCRUD.screenFinancialVoyageRevenue(null, filterStartDate, filterEndDate);
+            List<Object[]> revenueRows = database.selectAllMethodsCRUD.screenFinancialVoyageRevenue(true, filterStartDate, filterEndDate);
             for (Object[] row : revenueRows) {
-                if (!Boolean.TRUE.equals(row[3])) continue;
                 voyageModel.addRow(new Object[]{
                     row[0], row[1], row[2], row[4], row[5],
                     Boolean.TRUE.equals(row[3]) ? "Active" : "Inactive"
@@ -124,7 +123,7 @@ public class screenFinancial extends javax.swing.JFrame {
             }
             jTable1.setModel(voyageModel);
 
-            Object[] summary = database.selectAllMethodsCRUD.screenFinancialTotalSummary(null, filterStartDate, filterEndDate);
+            Object[] summary = database.selectAllMethodsCRUD.screenFinancialTotalSummary(true, filterStartDate, filterEndDate);
             if (summary != null) {
                 labelRevenue.setText(summary[0] != null ? summary[0].toString() : "0");
                 labelTickets.setText(summary[1] != null ? summary[1].toString() : "0");
@@ -135,26 +134,24 @@ public class screenFinancial extends javax.swing.JFrame {
 
             javax.swing.table.DefaultTableModel invoiceModel = new javax.swing.table.DefaultTableModel();
             invoiceModel.setColumnIdentifiers(new String[]{"Invoice ID", "Invoice No", "Ticket ID", "Amount", "Issue Date", "System Status"});
-            List<Object[]> invoiceRows = database.selectAllMethodsCRUD.screenFinancialInvoice(null, filterStartDate, filterEndDate);
+            List<Object[]> invoiceRows = database.selectAllMethodsCRUD.screenFinancialInvoice(true, filterStartDate, filterEndDate);
             for (Object[] row : invoiceRows) {
-                if (!Boolean.TRUE.equals(row[4])) continue;
                 if (selectedVoyageFilterId != -1 && ((Number) row[7]).intValue() != selectedVoyageFilterId) continue;
                 invoiceModel.addRow(new Object[]{
                     row[0], row[1], row[5], row[2], fmtTs(row[3]),
-                    "Active"
+                    Boolean.TRUE.equals(row[4]) ? "Active" : "Inactive"
                 });
             }
             tableInvoice.setModel(invoiceModel);
 
             javax.swing.table.DefaultTableModel paymentModel = new javax.swing.table.DefaultTableModel();
             paymentModel.setColumnIdentifiers(new String[]{"Payment ID", "Invoice ID", "Method", "Amount", "Payment Date", "Reference", "System Status"});
-            List<Object[]> paymentRows = database.selectAllMethodsCRUD.screenFinancialPayment(null, filterStartDate, filterEndDate);
+            List<Object[]> paymentRows = database.selectAllMethodsCRUD.screenFinancialPayment(true, filterStartDate, filterEndDate);
             for (Object[] row : paymentRows) {
-                if (!Boolean.TRUE.equals(row[4])) continue;
                 if (selectedVoyageFilterId != -1 && ((Number) row[7]).intValue() != selectedVoyageFilterId) continue;
                 paymentModel.addRow(new Object[]{
                     row[0], row[6], row[5], row[1], fmtTs(row[2]), row[3],
-                    "Active"
+                    Boolean.TRUE.equals(row[4]) ? "Active" : "Inactive"
                 });
             }
             tablePayment.setModel(paymentModel);
@@ -350,6 +347,7 @@ public class screenFinancial extends javax.swing.JFrame {
             evt.consume();
         }
     }//GEN-LAST:event_txtEndDateKeyTyped
+
 
     /**
      * @param args the command line arguments

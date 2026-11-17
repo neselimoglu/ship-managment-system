@@ -137,35 +137,39 @@ public class screenShipModels extends javax.swing.JFrame {
         try {
 
             javax.swing.table.DefaultTableModel modelTableModel = new javax.swing.table.DefaultTableModel();
-            modelTableModel.setColumnIdentifiers(new String[]{"Model ID", "Model Name", "Production Year", "Max Passenger", "Max Crew"});
+            modelTableModel.setColumnIdentifiers(new String[]{"Model ID", "Model Name", "Production Year", "Max Passenger", "Max Crew", "System Status"});
 
             ShipModelFunctions modelF = new ShipModelFunctions();
             shipModels = modelF.getAllShipModel();
 
             comboShipModel.removeAllItems();
             for (ShipModel sm : shipModels) {
-                modelTableModel.addRow(new Object[]{
-                    sm.getShipModelId(),
-                    sm.getModelName(),
-                    sm.getProductionYear(),
-                    sm.getMaxPassenger(),
-                    sm.getMaxCrew()
-                });
+                if (matchesStatusFilter(sm.isActive())) {
+                    modelTableModel.addRow(new Object[]{
+                        sm.getShipModelId(),
+                        sm.getModelName(),
+                        sm.getProductionYear(),
+                        sm.getMaxPassenger(),
+                        sm.getMaxCrew(),
+                        sm.isActive() ? "Active" : "Inactive"
+                    });
+                }
                 comboShipModel.addItem(sm.getModelName());
             }
             jTable1.setModel(modelTableModel);
 
             // SAĞ TABLO: Ships (jTable2)
             javax.swing.table.DefaultTableModel shipTableModel = new javax.swing.table.DefaultTableModel();
-            shipTableModel.setColumnIdentifiers(new String[]{"Ship ID", "Ship Name", "Registry Number", "Model Name"});
+            shipTableModel.setColumnIdentifiers(new String[]{"Ship ID", "Ship Name", "Registry Number", "Model Name", "System Status"});
 
-            List<Object[]> shipRows = database.selectAllMethodsCRUD.screenShipModels(null);
+            List<Object[]> shipRows = database.selectAllMethodsCRUD.screenShipModels(activeFilter());
             for (Object[] row : shipRows) {
                 shipTableModel.addRow(new Object[]{
                     row[0],
                     row[1],
                     row[2],
-                    row[4]
+                    row[4],
+                    Boolean.TRUE.equals(row[3]) ? "Active" : "Inactive"
                 });
             }
             jTable2.setModel(shipTableModel);
@@ -207,7 +211,12 @@ public class screenShipModels extends javax.swing.JFrame {
         comboShipModel = new javax.swing.JComboBox<>();
         btnAdd = new javax.swing.JButton();
         btnUpdate = new javax.swing.JButton();
+        btnSoftDelete = new javax.swing.JButton();
         btnDelete = new javax.swing.JButton();
+        jLabel10 = new javax.swing.JLabel();
+        checkAll = new javax.swing.JCheckBox();
+        checkActive = new javax.swing.JCheckBox();
+        checkInactive = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -321,9 +330,28 @@ public class screenShipModels extends javax.swing.JFrame {
         btnUpdate.addActionListener(this::btnUpdateActionPerformed);
         getContentPane().add(btnUpdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 600, -1, -1));
 
+        btnSoftDelete.setText("SOFT DELETE");
+        btnSoftDelete.addActionListener(this::btnSoftDeleteActionPerformed);
+        getContentPane().add(btnSoftDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 650, -1, -1));
+
         btnDelete.setText("DELETE");
         btnDelete.addActionListener(this::btnDeleteActionPerformed);
-        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 650, -1, -1));
+        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 650, -1, -1));
+
+        jLabel10.setText("FILTER");
+        getContentPane().add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 180, 90, -1));
+
+        checkAll.setText("ALL");
+        checkAll.addActionListener(this::checkAllActionPerformed);
+        getContentPane().add(checkAll, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 210, -1, -1));
+
+        checkActive.setText("ACTIVE");
+        checkActive.addActionListener(this::checkActiveActionPerformed);
+        getContentPane().add(checkActive, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 250, -1, -1));
+
+        checkInactive.setText("INACTIVE");
+        checkInactive.addActionListener(this::checkInactiveActionPerformed);
+        getContentPane().add(checkInactive, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 290, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -720,7 +748,7 @@ public class screenShipModels extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnUpdateActionPerformed
 
-    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+    private void btnSoftDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSoftDeleteActionPerformed
 if (lastSelectedTable == null) {
             javax.swing.JOptionPane.showMessageDialog(this, "Please select a model or ship to deactivate!");
             return;
@@ -779,7 +807,148 @@ if (lastSelectedTable == null) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
             e.printStackTrace();
         }
+    }//GEN-LAST:event_btnSoftDeleteActionPerformed
+
+    private Boolean activeFilter() {
+        if (checkActive.isSelected()) {
+            return Boolean.TRUE;
+        }
+        if (checkInactive.isSelected()) {
+            return Boolean.FALSE;
+        }
+        return null;
+    }
+
+    private boolean matchesStatusFilter(boolean active) {
+        Boolean filter = activeFilter();
+        return filter == null || filter == active;
+    }
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+        if (lastSelectedTable == null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please select a model or ship to delete!");
+            return;
+        }
+
+        try {
+            ShipModelFunctions modelF = new ShipModelFunctions();
+            ShipFunctions shipF = new ShipFunctions();
+
+            if (lastSelectedTable == jTable1) {
+                int selectedRow = jTable1.getSelectedRow();
+                if (selectedRow == -1) {
+                    return;
+                }
+
+                int modelId = Integer.parseInt(jTable1.getValueAt(selectedRow, 0).toString());
+
+                int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+                        "Are you sure you want to permanently delete this ship model?",
+                        "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION,
+                        javax.swing.JOptionPane.WARNING_MESSAGE);
+                if (confirm != javax.swing.JOptionPane.YES_OPTION) {
+                    return;
+                }
+
+                ships = shipF.getAllShip();
+                for (Ship s : ships) {
+                    if (s.getShipModelId() == modelId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This model is used by one or more ships.");
+                        return;
+                    }
+                }
+
+                modelF.deleteShipModel(modelId);
+                loadTables();
+
+                txtModelName.setText("");
+                txtProductionYear.setText("");
+                txtMaxPassanger.setText("");
+                txtMaxCrew.setText("");
+                comboShipModel.setSelectedIndex(-1);
+                lastSelectedTable = null;
+                javax.swing.JOptionPane.showMessageDialog(this, "Ship model deleted successfully!");
+
+            } else if (lastSelectedTable == jTable2) {
+                int selectedRow = jTable2.getSelectedRow();
+                if (selectedRow == -1) {
+                    return;
+                }
+
+                int shipId = Integer.parseInt(jTable2.getValueAt(selectedRow, 0).toString());
+
+                int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+                        "Are you sure you want to permanently delete this ship?",
+                        "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION,
+                        javax.swing.JOptionPane.WARNING_MESSAGE);
+                if (confirm != javax.swing.JOptionPane.YES_OPTION) {
+                    return;
+                }
+
+                java.util.List<classes.Cabin> cabins = new functions.CabinFunctions().getAllCabin();
+                for (classes.Cabin c : cabins) {
+                    if (c.getShipId() == shipId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This ship has cabins.");
+                        return;
+                    }
+                }
+
+                java.util.List<classes.Voyage> voyages = new functions.VoyageFunctions().getAllVoyage();
+                for (classes.Voyage v : voyages) {
+                    if (v.getShipId() == shipId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This ship is assigned to one or more voyages.");
+                        return;
+                    }
+                }
+
+                java.util.List<classes.ShipMaintenance> maintenances = new functions.ShipMaintenanceFunctions().getAllShipMaintenance();
+                for (classes.ShipMaintenance m : maintenances) {
+                    if (m.getShipId() == shipId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This ship has maintenance records.");
+                        return;
+                    }
+                }
+
+                shipF.deleteShip(shipId);
+                loadTables();
+
+                txtShipName.setText("");
+                txtRegisteryNumber.setText("");
+                comboShipModel.setSelectedIndex(-1);
+                lastSelectedTable = null;
+                javax.swing.JOptionPane.showMessageDialog(this, "Ship deleted successfully!");
+            }
+
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
+            e.printStackTrace();
+        }
     }//GEN-LAST:event_btnDeleteActionPerformed
+
+    private void checkAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkAllActionPerformed
+        checkAll.setSelected(true);
+        checkActive.setSelected(false);
+        checkInactive.setSelected(false);
+        loadTables();
+    }//GEN-LAST:event_checkAllActionPerformed
+
+    private void checkActiveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkActiveActionPerformed
+        checkActive.setSelected(true);
+        checkAll.setSelected(false);
+        checkInactive.setSelected(false);
+        loadTables();
+    }//GEN-LAST:event_checkActiveActionPerformed
+
+    private void checkInactiveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkInactiveActionPerformed
+        checkInactive.setSelected(true);
+        checkAll.setSelected(false);
+        checkActive.setSelected(false);
+        loadTables();
+    }//GEN-LAST:event_checkInactiveActionPerformed
 
     /**
      * @param args the command line arguments
@@ -809,9 +978,14 @@ if (lastSelectedTable == null) {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdd;
     private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnSoftDelete;
     private javax.swing.JButton btnUpdate;
+    private javax.swing.JCheckBox checkActive;
+    private javax.swing.JCheckBox checkAll;
+    private javax.swing.JCheckBox checkInactive;
     private javax.swing.JComboBox<String> comboShipModel;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;

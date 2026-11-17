@@ -55,12 +55,14 @@ public class screenShipMaintenance extends javax.swing.JFrame {
             ships = shipF.getAllShip();
 
             for (Ship s : ships) {
-                shipModel.addRow(new Object[]{
-                    s.getShipId(),
-                    s.getShipName(),
-                    s.getRegistryNumber(),
-                    s.isActive() ? "Active" : "Inactive"
-                });
+                if (matchesStatusFilter(s.isActive())) {
+                    shipModel.addRow(new Object[]{
+                        s.getShipId(),
+                        s.getShipName(),
+                        s.getRegistryNumber(),
+                        s.isActive() ? "Active" : "Inactive"
+                    });
+                }
             }
             tableShip.setModel(shipModel);
         } catch (Exception e) {
@@ -72,9 +74,9 @@ public class screenShipMaintenance extends javax.swing.JFrame {
     private void loadMaintenanceTable(int filterShipId) {
         try {
             javax.swing.table.DefaultTableModel maintenanceModel = new javax.swing.table.DefaultTableModel();
-            maintenanceModel.setColumnIdentifiers(new String[]{"Maintenance ID", "Ship Name", "Date", "Description", "Cost"});
+            maintenanceModel.setColumnIdentifiers(new String[]{"Maintenance ID", "Ship Name", "Date", "Description", "Cost", "System Status"});
 
-            List<Object[]> maintenanceRows = database.selectAllMethodsCRUD.screenShipMaintenance(null);
+            List<Object[]> maintenanceRows = database.selectAllMethodsCRUD.screenShipMaintenance(activeFilter());
             for (Object[] row : maintenanceRows) {
                 if (filterShipId != -1 && ((Number) row[6]).intValue() != filterShipId) {
                     continue;
@@ -84,7 +86,8 @@ public class screenShipMaintenance extends javax.swing.JFrame {
                     row[5],
                     row[1],
                     row[2],
-                    row[3]
+                    row[3],
+                    Boolean.TRUE.equals(row[4]) ? "Active" : "Inactive"
                 });
             }
             tableMaintenance.setModel(maintenanceModel);
@@ -165,7 +168,12 @@ public class screenShipMaintenance extends javax.swing.JFrame {
         txtDate = new javax.swing.JFormattedTextField();
         btnAdd = new javax.swing.JButton();
         btnUpdate = new javax.swing.JButton();
+        btnSoftDelete = new javax.swing.JButton();
         btnDelete = new javax.swing.JButton();
+        jLabel7 = new javax.swing.JLabel();
+        checkAll = new javax.swing.JCheckBox();
+        checkActive = new javax.swing.JCheckBox();
+        checkInactive = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(1200, 700));
@@ -238,9 +246,28 @@ public class screenShipMaintenance extends javax.swing.JFrame {
         btnUpdate.addActionListener(this::btnUpdateActionPerformed);
         getContentPane().add(btnUpdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 570, -1, -1));
 
+        btnSoftDelete.setText("SOFT DELETE");
+        btnSoftDelete.addActionListener(this::btnSoftDeleteActionPerformed);
+        getContentPane().add(btnSoftDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 640, -1, -1));
+
         btnDelete.setText("DELETE");
         btnDelete.addActionListener(this::btnDeleteActionPerformed);
-        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 640, -1, -1));
+        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 640, -1, -1));
+
+        jLabel7.setText("FILTER");
+        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 180, 90, -1));
+
+        checkAll.setText("ALL");
+        checkAll.addActionListener(this::checkAllActionPerformed);
+        getContentPane().add(checkAll, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 210, -1, -1));
+
+        checkActive.setText("ACTIVE");
+        checkActive.addActionListener(this::checkActiveActionPerformed);
+        getContentPane().add(checkActive, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 250, -1, -1));
+
+        checkInactive.setText("INACTIVE");
+        checkInactive.addActionListener(this::checkInactiveActionPerformed);
+        getContentPane().add(checkInactive, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 290, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -376,7 +403,7 @@ public class screenShipMaintenance extends javax.swing.JFrame {
 
         }    }//GEN-LAST:event_btnUpdateActionPerformed
 
-    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+    private void btnSoftDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSoftDeleteActionPerformed
         if (lastSelectedTable != tableMaintenance) {
             javax.swing.JOptionPane.showMessageDialog(this, "Please select a maintenance record!");
             return;
@@ -416,7 +443,94 @@ public class screenShipMaintenance extends javax.swing.JFrame {
             e.printStackTrace();
         }
 
+    }//GEN-LAST:event_btnSoftDeleteActionPerformed
+
+    private Boolean activeFilter() {
+        if (checkActive.isSelected()) {
+            return Boolean.TRUE;
+        }
+        if (checkInactive.isSelected()) {
+            return Boolean.FALSE;
+        }
+        return null;
+    }
+
+    private boolean matchesStatusFilter(boolean active) {
+        Boolean filter = activeFilter();
+        return filter == null || filter == active;
+    }
+
+    private void reloadFilteredTables() {
+        loadShipTable();
+        loadMaintenanceTable(selectedShipFilterId);
+    }
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+        int selectedRow = tableMaintenance.getSelectedRow();
+        if (selectedRow == -1) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please select a maintenance record to delete!");
+            return;
+        }
+
+        try {
+            int mainId = Integer.parseInt(tableMaintenance.getValueAt(selectedRow, 0).toString());
+
+            int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+                    "Are you sure you want to permanently delete this maintenance record?",
+                    "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION,
+                    javax.swing.JOptionPane.WARNING_MESSAGE);
+            if (confirm != javax.swing.JOptionPane.YES_OPTION) {
+                return;
+            }
+
+            ShipMaintenanceFunctions mainF = new ShipMaintenanceFunctions();
+            mainF.deleteShipMaintenance(mainId);
+
+            int currentShipFilter = selectedShipFilterId;
+            loadShipTable();
+            loadMaintenanceTable(currentShipFilter);
+
+            if (currentShipFilter != -1) {
+                for (int i = 0; i < tableShip.getRowCount(); i++) {
+                    if (Integer.parseInt(tableShip.getValueAt(i, 0).toString()) == currentShipFilter) {
+                        tableShip.setRowSelectionInterval(i, i);
+                        break;
+                    }
+                }
+            }
+
+            txtDate.setText("");
+            txtDescription.setText("");
+            txtCost.setText("");
+            lastSelectedTable = null;
+            javax.swing.JOptionPane.showMessageDialog(this, "Maintenance record deleted successfully!");
+
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
+            e.printStackTrace();
+        }
     }//GEN-LAST:event_btnDeleteActionPerformed
+
+    private void checkAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkAllActionPerformed
+        checkAll.setSelected(true);
+        checkActive.setSelected(false);
+        checkInactive.setSelected(false);
+        reloadFilteredTables();
+    }//GEN-LAST:event_checkAllActionPerformed
+
+    private void checkActiveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkActiveActionPerformed
+        checkActive.setSelected(true);
+        checkAll.setSelected(false);
+        checkInactive.setSelected(false);
+        reloadFilteredTables();
+    }//GEN-LAST:event_checkActiveActionPerformed
+
+    private void checkInactiveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkInactiveActionPerformed
+        checkInactive.setSelected(true);
+        checkAll.setSelected(false);
+        checkActive.setSelected(false);
+        reloadFilteredTables();
+    }//GEN-LAST:event_checkInactiveActionPerformed
 
     /**
      * @param args the command line arguments
@@ -446,12 +560,17 @@ public class screenShipMaintenance extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdd;
     private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnSoftDelete;
     private javax.swing.JButton btnUpdate;
+    private javax.swing.JCheckBox checkActive;
+    private javax.swing.JCheckBox checkAll;
+    private javax.swing.JCheckBox checkInactive;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel7;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;

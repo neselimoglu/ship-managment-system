@@ -171,7 +171,7 @@ public class screenHumanResources extends javax.swing.JFrame {
     private java.util.Map<Integer, String> currentShipMap() {
         java.util.Map<Integer, String> map = new java.util.HashMap<>();
         try {
-            List<Object[]> rows = database.selectAllMethodsCRUD.screenHumanResourcesEmployeeCurrentShip(null);
+            List<Object[]> rows = database.selectAllMethodsCRUD.screenHumanResourcesEmployeeCurrentShip(employeeFilter());
             for (Object[] row : rows) {
                 int empId = ((Number) row[0]).intValue();
                 map.putIfAbsent(empId, String.valueOf(row[1]));
@@ -208,7 +208,7 @@ public class screenHumanResources extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"Crew ID", "Voyage ID", "Person ID", "Name", "Task", "System Status"});
 
-            List<Object[]> crewRows = database.selectAllMethodsCRUD.screenHumanResourcesCrew(null);
+            List<Object[]> crewRows = database.selectAllMethodsCRUD.screenHumanResourcesCrew(crewFilter());
             for (Object[] row : crewRows) {
                 int voyageId = ((Number) row[1]).intValue();
                 if (filterVoyageId != -1 && voyageId != filterVoyageId) continue;
@@ -233,7 +233,7 @@ public class screenHumanResources extends javax.swing.JFrame {
 
             java.util.Map<Integer, String> shipMap = currentShipMap();
 
-            List<Object[]> empRows = database.selectAllMethodsCRUD.screenHumanResourcesEmployee(null);
+            List<Object[]> empRows = database.selectAllMethodsCRUD.screenHumanResourcesEmployee(employeeFilter());
             for (Object[] row : empRows) {
                 int personId = ((Number) row[0]).intValue();
                 model.addRow(new Object[]{
@@ -304,10 +304,12 @@ public class screenHumanResources extends javax.swing.JFrame {
             }
 
             for (Role r : roles) {
-                model.addRow(new Object[]{
-                    r.getRoleId(), r.getRoleName(), r.getDepartment(),
-                    r.isActive() ? "Active" : "Inactive"
-                });
+                if (matchesStatusFilter(r.isActive(), roleFilter())) {
+                    model.addRow(new Object[]{
+                        r.getRoleId(), r.getRoleName(), r.getDepartment(),
+                        r.isActive() ? "Active" : "Inactive"
+                    });
+                }
             }
             tableRole.setModel(model);
         } catch (Exception e) {
@@ -320,7 +322,7 @@ public class screenHumanResources extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"Person ID", "First Name", "Last Name", "National ID", "Passport No", "Birth Date", "Gender", "Nationality", "Phone IDs", "Address IDs", "System Status"});
 
-            List<Object[]> personRows = database.selectAllMethodsCRUD.screenHumanResourcesPersonDetails(null);
+            List<Object[]> personRows = database.selectAllMethodsCRUD.screenHumanResourcesPersonDetails(personFilter());
             for (Object[] row : personRows) {
                 model.addRow(new Object[]{
                     row[0], row[1], row[2], row[3], row[4],
@@ -343,7 +345,7 @@ public class screenHumanResources extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"Phone ID", "Person ID", "Phone Number", "Line Type", "System Status"});
 
-            List<Object[]> phoneRows = database.selectAllMethodsCRUD.screenHumanResourcesContactPhone(null);
+            List<Object[]> phoneRows = database.selectAllMethodsCRUD.screenHumanResourcesContactPhone(contactFilter());
             for (Object[] row : phoneRows) {
                 int personId = ((Number) row[6]).intValue();
                 if (filterPersonId != -1 && personId != filterPersonId) continue;
@@ -365,7 +367,7 @@ public class screenHumanResources extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"Address ID", "Person ID", "Country", "Postal Code", "Full Address", "System Status"});
 
-            List<Object[]> addressRows = database.selectAllMethodsCRUD.screenHumanResourcesContactAddress(null);
+            List<Object[]> addressRows = database.selectAllMethodsCRUD.screenHumanResourcesContactAddress(contactFilter());
             for (Object[] row : addressRows) {
                 int personId = ((Number) row[7]).intValue();
                 if (filterPersonId != -1 && personId != filterPersonId) continue;
@@ -723,6 +725,10 @@ public class screenHumanResources extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         txtRoleName = new javax.swing.JTextField();
         txtDepartment = new javax.swing.JTextField();
+        checkInactive = new javax.swing.JCheckBox();
+        jLabel21 = new javax.swing.JLabel();
+        checkActive = new javax.swing.JCheckBox();
+        checkAll = new javax.swing.JCheckBox();
         jPanel2 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         jScrollPane3 = new javax.swing.JScrollPane();
@@ -741,6 +747,10 @@ public class screenHumanResources extends javax.swing.JFrame {
         txtBirthDate1 = new javax.swing.JFormattedTextField();
         comboGender1 = new javax.swing.JComboBox<>();
         comboNationality1 = new javax.swing.JComboBox<>();
+        checkAll1 = new javax.swing.JCheckBox();
+        checkInactive1 = new javax.swing.JCheckBox();
+        jLabel22 = new javax.swing.JLabel();
+        checkActive1 = new javax.swing.JCheckBox();
         jPanel3 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
         tableAdress = new javax.swing.JTable();
@@ -757,6 +767,10 @@ public class screenHumanResources extends javax.swing.JFrame {
         comboAddressCountry = new javax.swing.JComboBox<>();
         jScrollPane5 = new javax.swing.JScrollPane();
         txtFullAddress = new javax.swing.JTextArea();
+        jLabel24 = new javax.swing.JLabel();
+        checkAll3 = new javax.swing.JCheckBox();
+        checkActive3 = new javax.swing.JCheckBox();
+        checkInactive3 = new javax.swing.JCheckBox();
         jPanel5 = new javax.swing.JPanel();
         jScrollPane6 = new javax.swing.JScrollPane();
         tableEmployee = new javax.swing.JTable();
@@ -766,6 +780,10 @@ public class screenHumanResources extends javax.swing.JFrame {
         txtHireDate = new javax.swing.JFormattedTextField();
         jLabel17 = new javax.swing.JLabel();
         txtSalary = new javax.swing.JTextField();
+        jLabel25 = new javax.swing.JLabel();
+        checkAll4 = new javax.swing.JCheckBox();
+        checkActive4 = new javax.swing.JCheckBox();
+        checkInactive4 = new javax.swing.JCheckBox();
         jPanel6 = new javax.swing.JPanel();
         jScrollPane7 = new javax.swing.JScrollPane();
         tableCrewVoyage = new javax.swing.JTable();
@@ -775,9 +793,14 @@ public class screenHumanResources extends javax.swing.JFrame {
         jLabel19 = new javax.swing.JLabel();
         jLabel20 = new javax.swing.JLabel();
         jTextField1 = new javax.swing.JTextField();
-        btnDelete = new javax.swing.JButton();
+        jLabel23 = new javax.swing.JLabel();
+        checkAll2 = new javax.swing.JCheckBox();
+        checkActive2 = new javax.swing.JCheckBox();
+        checkInactive2 = new javax.swing.JCheckBox();
+        btnSoftDelete = new javax.swing.JButton();
         btnAdd = new javax.swing.JButton();
         btnUpdate = new javax.swing.JButton();
+        btnDelete = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(1200, 700));
@@ -807,6 +830,21 @@ public class screenHumanResources extends javax.swing.JFrame {
         jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 170, -1, -1));
         jPanel1.add(txtRoleName, new org.netbeans.lib.awtextra.AbsoluteConstraints(910, 100, 250, -1));
         jPanel1.add(txtDepartment, new org.netbeans.lib.awtextra.AbsoluteConstraints(910, 160, 250, -1));
+
+        checkInactive.setText("INACTIVE");
+        checkInactive.addActionListener(this::checkInactiveActionPerformed);
+        jPanel1.add(checkInactive, new org.netbeans.lib.awtextra.AbsoluteConstraints(910, 400, -1, -1));
+
+        jLabel21.setText("FILTER");
+        jPanel1.add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(910, 290, 90, -1));
+
+        checkActive.setText("ACTIVE");
+        checkActive.addActionListener(this::checkActiveActionPerformed);
+        jPanel1.add(checkActive, new org.netbeans.lib.awtextra.AbsoluteConstraints(910, 360, -1, -1));
+
+        checkAll.setText("ALL");
+        checkAll.addActionListener(this::checkAllActionPerformed);
+        jPanel1.add(checkAll, new org.netbeans.lib.awtextra.AbsoluteConstraints(910, 320, -1, -1));
 
         tabbedPane.addTab("Role", jPanel1);
 
@@ -876,6 +914,21 @@ public class screenHumanResources extends javax.swing.JFrame {
         jPanel4.add(comboGender1, new org.netbeans.lib.awtextra.AbsoluteConstraints(1030, 400, 110, -1));
 
         jPanel4.add(comboNationality1, new org.netbeans.lib.awtextra.AbsoluteConstraints(1030, 360, 110, -1));
+
+        checkAll1.setText("ALL");
+        checkAll1.addActionListener(this::checkAll1ActionPerformed);
+        jPanel4.add(checkAll1, new org.netbeans.lib.awtextra.AbsoluteConstraints(960, 60, -1, 20));
+
+        checkInactive1.setText("INACTIVE");
+        checkInactive1.addActionListener(this::checkInactive1ActionPerformed);
+        jPanel4.add(checkInactive1, new org.netbeans.lib.awtextra.AbsoluteConstraints(960, 140, -1, 20));
+
+        jLabel22.setText("FILTER");
+        jPanel4.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(960, 30, 90, 20));
+
+        checkActive1.setText("ACTIVE");
+        checkActive1.addActionListener(this::checkActive1ActionPerformed);
+        jPanel4.add(checkActive1, new org.netbeans.lib.awtextra.AbsoluteConstraints(960, 100, -1, 20));
 
         jPanel2.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1200, -1));
 
@@ -952,6 +1005,21 @@ public class screenHumanResources extends javax.swing.JFrame {
 
         jPanel3.add(jScrollPane5, new org.netbeans.lib.awtextra.AbsoluteConstraints(850, 510, -1, 40));
 
+        jLabel24.setText("FILTER");
+        jPanel3.add(jLabel24, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 420, 90, 20));
+
+        checkAll3.setText("ALL");
+        checkAll3.addActionListener(this::checkAll3ActionPerformed);
+        jPanel3.add(checkAll3, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 450, -1, 20));
+
+        checkActive3.setText("ACTIVE");
+        checkActive3.addActionListener(this::checkActive3ActionPerformed);
+        jPanel3.add(checkActive3, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 490, -1, 20));
+
+        checkInactive3.setText("INACTIVE");
+        checkInactive3.addActionListener(this::checkInactive3ActionPerformed);
+        jPanel3.add(checkInactive3, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 530, -1, 20));
+
         tabbedPane.addTab("Contact", jPanel3);
 
         jPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -989,6 +1057,21 @@ public class screenHumanResources extends javax.swing.JFrame {
             }
         });
         jPanel5.add(txtSalary, new org.netbeans.lib.awtextra.AbsoluteConstraints(920, 300, 210, -1));
+
+        jLabel25.setText("FILTER");
+        jPanel5.add(jLabel25, new org.netbeans.lib.awtextra.AbsoluteConstraints(730, 360, 90, -1));
+
+        checkAll4.setText("ALL");
+        checkAll4.addActionListener(this::checkAll4ActionPerformed);
+        jPanel5.add(checkAll4, new org.netbeans.lib.awtextra.AbsoluteConstraints(730, 390, -1, -1));
+
+        checkActive4.setText("ACTIVE");
+        checkActive4.addActionListener(this::checkActive4ActionPerformed);
+        jPanel5.add(checkActive4, new org.netbeans.lib.awtextra.AbsoluteConstraints(730, 430, -1, -1));
+
+        checkInactive4.setText("INACTIVE");
+        checkInactive4.addActionListener(this::checkInactive4ActionPerformed);
+        jPanel5.add(checkInactive4, new org.netbeans.lib.awtextra.AbsoluteConstraints(730, 470, -1, -1));
 
         tabbedPane.addTab("Employee", jPanel5);
 
@@ -1034,13 +1117,28 @@ public class screenHumanResources extends javax.swing.JFrame {
         jPanel6.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 520, -1, -1));
         jPanel6.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 520, 160, -1));
 
+        jLabel23.setText("FILTER");
+        jPanel6.add(jLabel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 180, 90, -1));
+
+        checkAll2.setText("ALL");
+        checkAll2.addActionListener(this::checkAll2ActionPerformed);
+        jPanel6.add(checkAll2, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 210, -1, -1));
+
+        checkActive2.setText("ACTIVE");
+        checkActive2.addActionListener(this::checkActive2ActionPerformed);
+        jPanel6.add(checkActive2, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 250, -1, -1));
+
+        checkInactive2.setText("INACTIVE");
+        checkInactive2.addActionListener(this::checkInactive2ActionPerformed);
+        jPanel6.add(checkInactive2, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 290, -1, -1));
+
         tabbedPane.addTab("Crew Managment", jPanel6);
 
         getContentPane().add(tabbedPane, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1200, 600));
 
-        btnDelete.setText("DELETE");
-        btnDelete.addActionListener(this::btnDeleteActionPerformed);
-        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 660, -1, -1));
+        btnSoftDelete.setText("SOFT DELETE");
+        btnSoftDelete.addActionListener(this::btnSoftDeleteActionPerformed);
+        getContentPane().add(btnSoftDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 660, -1, -1));
 
         btnAdd.setText("ADD");
         btnAdd.addActionListener(this::btnAddActionPerformed);
@@ -1049,6 +1147,10 @@ public class screenHumanResources extends javax.swing.JFrame {
         btnUpdate.setText("UPDATE");
         btnUpdate.addActionListener(this::btnUpdateActionPerformed);
         getContentPane().add(btnUpdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 660, -1, -1));
+
+        btnDelete.setText("DELETE");
+        btnDelete.addActionListener(this::btnDeleteActionPerformed);
+        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 660, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -1601,7 +1703,7 @@ public class screenHumanResources extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnUpdateActionPerformed
 
-    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+    private void btnSoftDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSoftDeleteActionPerformed
         if (lastSelectedTable == null) {
             javax.swing.JOptionPane.showMessageDialog(this, "Please select a record to toggle status!");
             return;
@@ -1765,7 +1867,7 @@ public class screenHumanResources extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
             e.printStackTrace();
         }
-    }//GEN-LAST:event_btnDeleteActionPerformed
+    }//GEN-LAST:event_btnSoftDeleteActionPerformed
 
     private void txtSalaryKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtSalaryKeyReleased
         keepOnlyDigits(txtSalary);
@@ -1790,6 +1892,338 @@ public class screenHumanResources extends javax.swing.JFrame {
     private void txtBirthDate1KeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBirthDate1KeyReleased
         keepOnlyDateChars(txtBirthDate1);
     }//GEN-LAST:event_txtBirthDate1KeyReleased
+
+    private Boolean filterFrom(javax.swing.JCheckBox all, javax.swing.JCheckBox active, javax.swing.JCheckBox inactive) {
+        if (active.isSelected()) {
+            return Boolean.TRUE;
+        }
+        if (inactive.isSelected()) {
+            return Boolean.FALSE;
+        }
+        return null;
+    }
+
+    private boolean matchesStatusFilter(boolean active, Boolean filter) {
+        return filter == null || filter == active;
+    }
+
+    private Boolean roleFilter() {
+        return filterFrom(checkAll, checkActive, checkInactive);
+    }
+
+    private Boolean personFilter() {
+        return filterFrom(checkAll1, checkActive1, checkInactive1);
+    }
+
+    private Boolean crewFilter() {
+        return filterFrom(checkAll2, checkActive2, checkInactive2);
+    }
+
+    private Boolean contactFilter() {
+        return filterFrom(checkAll3, checkActive3, checkInactive3);
+    }
+
+    private Boolean employeeFilter() {
+        return filterFrom(checkAll4, checkActive4, checkInactive4);
+    }
+
+    private int confirmDelete(String message) {
+        return javax.swing.JOptionPane.showConfirmDialog(this, message,
+                "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION,
+                javax.swing.JOptionPane.WARNING_MESSAGE);
+    }
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+        if (lastSelectedTable == null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please select a record to delete!");
+            return;
+        }
+
+        try {
+            RoleFunctions rf = new RoleFunctions();
+            PersonFunctions pf = new PersonFunctions();
+            PersonPhoneFunctions ppf = new PersonPhoneFunctions();
+            PersonAddressFunctions paf = new PersonAddressFunctions();
+            EmployeeFunctions ef = new EmployeeFunctions();
+            VoyageCrewFunctions vcf = new VoyageCrewFunctions();
+
+            if (lastSelectedTable == tableRole) {
+                int selectedRow = tableRole.getSelectedRow();
+                if (selectedRow == -1) return;
+
+                int roleId = Integer.parseInt(tableRole.getValueAt(selectedRow, 0).toString());
+
+                if (confirmDelete("Are you sure you want to permanently delete this role?") != javax.swing.JOptionPane.YES_OPTION) {
+                    return;
+                }
+
+                employees = ef.getAllEmployee();
+                for (Employee emp : employees) {
+                    if (emp.getRoleId() == roleId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This role is used by one or more employees.");
+                        return;
+                    }
+                }
+
+                rf.deleteRole(roleId);
+                loadRoleTable();
+                lastSelectedTable = null;
+                selectedRoleId = -1;
+                javax.swing.JOptionPane.showMessageDialog(this, "Role deleted successfully!");
+
+            } else if (lastSelectedTable == tablePerson) {
+                int selectedRow = tablePerson.getSelectedRow();
+                if (selectedRow == -1) return;
+
+                int personId = Integer.parseInt(tablePerson.getValueAt(selectedRow, 0).toString());
+
+                if (confirmDelete("Are you sure you want to permanently delete this person?") != javax.swing.JOptionPane.YES_OPTION) {
+                    return;
+                }
+
+                employees = ef.getAllEmployee();
+                for (Employee emp : employees) {
+                    if (emp.getPersonId() == personId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This person is an employee.");
+                        return;
+                    }
+                }
+
+                java.util.List<classes.Passenger> passengers = new functions.PassengerFunctions().getAllPassenger();
+                for (classes.Passenger p : passengers) {
+                    if (p.getPersonId() == personId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This person is a passenger.");
+                        return;
+                    }
+                }
+
+                java.util.List<classes.Admin> admins = new functions.AdminFunctions().getAllAdmin();
+                for (classes.Admin a : admins) {
+                    if (a.getPersonId() == personId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This person is an admin.");
+                        return;
+                    }
+                }
+
+                personPhones = ppf.getAllPersonPhone();
+                for (PersonPhone pp : personPhones) {
+                    if (pp.getPersonId() == personId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This person has phone records.");
+                        return;
+                    }
+                }
+
+                personAddresses = paf.getAllPersonAddress();
+                for (PersonAddress pa : personAddresses) {
+                    if (pa.getPersonId() == personId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This person has address records.");
+                        return;
+                    }
+                }
+
+                pf.deletePerson(personId);
+                selectedPersonFilterId = -1;
+                selectedPhoneId = -1;
+                selectedAddressId = -1;
+                loadTables();
+                lastSelectedTable = null;
+                javax.swing.JOptionPane.showMessageDialog(this, "Person deleted successfully!");
+
+            } else if (lastSelectedTable == tablePhone) {
+                int selectedRow = tablePhone.getSelectedRow();
+                if (selectedRow == -1) return;
+
+                int phoneId = Integer.parseInt(tablePhone.getValueAt(selectedRow, 0).toString());
+
+                if (confirmDelete("Are you sure you want to permanently delete this phone record?") != javax.swing.JOptionPane.YES_OPTION) {
+                    return;
+                }
+
+                ppf.deletePersonPhone(phoneId);
+                loadPhoneTable(selectedPersonFilterId);
+                lastSelectedTable = null;
+                selectedPhoneId = -1;
+                javax.swing.JOptionPane.showMessageDialog(this, "Phone record deleted successfully!");
+
+            } else if (lastSelectedTable == tableAdress) {
+                int selectedRow = tableAdress.getSelectedRow();
+                if (selectedRow == -1) return;
+
+                int addressId = Integer.parseInt(tableAdress.getValueAt(selectedRow, 0).toString());
+
+                if (confirmDelete("Are you sure you want to permanently delete this address record?") != javax.swing.JOptionPane.YES_OPTION) {
+                    return;
+                }
+
+                paf.deletePersonAddress(addressId);
+                loadAddressTable(selectedPersonFilterId);
+                lastSelectedTable = null;
+                selectedAddressId = -1;
+                javax.swing.JOptionPane.showMessageDialog(this, "Address record deleted successfully!");
+
+            } else if (lastSelectedTable == tableEmployee) {
+                int selectedRow = tableEmployee.getSelectedRow();
+                if (selectedRow == -1) return;
+
+                int personId = Integer.parseInt(tableEmployee.getValueAt(selectedRow, 0).toString());
+
+                if (confirmDelete("Are you sure you want to permanently delete this employee record?") != javax.swing.JOptionPane.YES_OPTION) {
+                    return;
+                }
+
+                voyageCrews = vcf.getAllVoyageCrew();
+                for (VoyageCrew vc : voyageCrews) {
+                    if (vc.getEmployeeId() == personId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This employee has voyage crew assignments.");
+                        return;
+                    }
+                }
+
+                ef.deleteEmployee(personId);
+                loadEmployeeTable();
+                lastSelectedTable = null;
+                selectedEmployeePersonId = -1;
+                javax.swing.JOptionPane.showMessageDialog(this, "Employee record deleted successfully!");
+
+            } else if (lastSelectedTable == tableVoyage) {
+                int selectedRow = tableVoyage.getSelectedRow();
+                if (selectedRow == -1) return;
+
+                int crewId = Integer.parseInt(tableVoyage.getValueAt(selectedRow, 0).toString());
+
+                if (confirmDelete("Are you sure you want to permanently delete this crew assignment?") != javax.swing.JOptionPane.YES_OPTION) {
+                    return;
+                }
+
+                vcf.deleteVoyageCrew(crewId);
+                loadCrewTable(selectedCrewVoyageId);
+                lastSelectedTable = null;
+                selectedCrewId = -1;
+                javax.swing.JOptionPane.showMessageDialog(this, "Crew assignment deleted successfully!");
+            }
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }//GEN-LAST:event_btnDeleteActionPerformed
+
+    private void checkAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkAllActionPerformed
+        checkAll.setSelected(true);
+        checkActive.setSelected(false);
+        checkInactive.setSelected(false);
+        loadRoleTable();
+    }//GEN-LAST:event_checkAllActionPerformed
+
+    private void checkActiveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkActiveActionPerformed
+        checkActive.setSelected(true);
+        checkAll.setSelected(false);
+        checkInactive.setSelected(false);
+        loadRoleTable();
+    }//GEN-LAST:event_checkActiveActionPerformed
+
+    private void checkInactiveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkInactiveActionPerformed
+        checkInactive.setSelected(true);
+        checkAll.setSelected(false);
+        checkActive.setSelected(false);
+        loadRoleTable();
+    }//GEN-LAST:event_checkInactiveActionPerformed
+
+    private void checkAll1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkAll1ActionPerformed
+        checkAll1.setSelected(true);
+        checkActive1.setSelected(false);
+        checkInactive1.setSelected(false);
+        loadPersonTable();
+    }//GEN-LAST:event_checkAll1ActionPerformed
+
+    private void checkActive1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkActive1ActionPerformed
+        checkActive1.setSelected(true);
+        checkAll1.setSelected(false);
+        checkInactive1.setSelected(false);
+        loadPersonTable();
+    }//GEN-LAST:event_checkActive1ActionPerformed
+
+    private void checkInactive1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkInactive1ActionPerformed
+        checkInactive1.setSelected(true);
+        checkAll1.setSelected(false);
+        checkActive1.setSelected(false);
+        loadPersonTable();
+    }//GEN-LAST:event_checkInactive1ActionPerformed
+
+    private void checkAll2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkAll2ActionPerformed
+        checkAll2.setSelected(true);
+        checkActive2.setSelected(false);
+        checkInactive2.setSelected(false);
+        loadCrewVoyageTable();
+        loadCrewTable(selectedCrewVoyageId);
+    }//GEN-LAST:event_checkAll2ActionPerformed
+
+    private void checkActive2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkActive2ActionPerformed
+        checkActive2.setSelected(true);
+        checkAll2.setSelected(false);
+        checkInactive2.setSelected(false);
+        loadCrewVoyageTable();
+        loadCrewTable(selectedCrewVoyageId);
+    }//GEN-LAST:event_checkActive2ActionPerformed
+
+    private void checkInactive2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkInactive2ActionPerformed
+        checkInactive2.setSelected(true);
+        checkAll2.setSelected(false);
+        checkActive2.setSelected(false);
+        loadCrewVoyageTable();
+        loadCrewTable(selectedCrewVoyageId);
+    }//GEN-LAST:event_checkInactive2ActionPerformed
+
+    private void checkAll3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkAll3ActionPerformed
+        checkAll3.setSelected(true);
+        checkActive3.setSelected(false);
+        checkInactive3.setSelected(false);
+        loadPhoneTable(selectedPersonFilterId);
+        loadAddressTable(selectedPersonFilterId);
+    }//GEN-LAST:event_checkAll3ActionPerformed
+
+    private void checkActive3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkActive3ActionPerformed
+        checkActive3.setSelected(true);
+        checkAll3.setSelected(false);
+        checkInactive3.setSelected(false);
+        loadPhoneTable(selectedPersonFilterId);
+        loadAddressTable(selectedPersonFilterId);
+    }//GEN-LAST:event_checkActive3ActionPerformed
+
+    private void checkInactive3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkInactive3ActionPerformed
+        checkInactive3.setSelected(true);
+        checkAll3.setSelected(false);
+        checkActive3.setSelected(false);
+        loadPhoneTable(selectedPersonFilterId);
+        loadAddressTable(selectedPersonFilterId);
+    }//GEN-LAST:event_checkInactive3ActionPerformed
+
+    private void checkAll4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkAll4ActionPerformed
+        checkAll4.setSelected(true);
+        checkActive4.setSelected(false);
+        checkInactive4.setSelected(false);
+        loadEmployeeTable();
+    }//GEN-LAST:event_checkAll4ActionPerformed
+
+    private void checkActive4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkActive4ActionPerformed
+        checkActive4.setSelected(true);
+        checkAll4.setSelected(false);
+        checkInactive4.setSelected(false);
+        loadEmployeeTable();
+    }//GEN-LAST:event_checkActive4ActionPerformed
+
+    private void checkInactive4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkInactive4ActionPerformed
+        checkInactive4.setSelected(true);
+        checkAll4.setSelected(false);
+        checkActive4.setSelected(false);
+        loadEmployeeTable();
+    }//GEN-LAST:event_checkInactive4ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -1819,7 +2253,23 @@ public class screenHumanResources extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdd;
     private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnSoftDelete;
     private javax.swing.JButton btnUpdate;
+    private javax.swing.JCheckBox checkActive;
+    private javax.swing.JCheckBox checkActive1;
+    private javax.swing.JCheckBox checkActive2;
+    private javax.swing.JCheckBox checkActive3;
+    private javax.swing.JCheckBox checkActive4;
+    private javax.swing.JCheckBox checkAll;
+    private javax.swing.JCheckBox checkAll1;
+    private javax.swing.JCheckBox checkAll2;
+    private javax.swing.JCheckBox checkAll3;
+    private javax.swing.JCheckBox checkAll4;
+    private javax.swing.JCheckBox checkInactive;
+    private javax.swing.JCheckBox checkInactive1;
+    private javax.swing.JCheckBox checkInactive2;
+    private javax.swing.JCheckBox checkInactive3;
+    private javax.swing.JCheckBox checkInactive4;
     private javax.swing.JComboBox<String> comboAddressCountry;
     private javax.swing.JComboBox<String> comboGender1;
     private javax.swing.JComboBox<String> comboLineType;
@@ -1838,6 +2288,11 @@ public class screenHumanResources extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel20;
+    private javax.swing.JLabel jLabel21;
+    private javax.swing.JLabel jLabel22;
+    private javax.swing.JLabel jLabel23;
+    private javax.swing.JLabel jLabel24;
+    private javax.swing.JLabel jLabel25;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;

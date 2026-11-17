@@ -32,7 +32,6 @@ public class screenAgencyPayment extends javax.swing.JFrame {
         setupListeners();
         btnAdd.addActionListener(this::btnAddActionPerformed);
         btnUpdate.addActionListener(this::btnUpdateActionPerformed);
-        btnDelete.addActionListener(this::btnDeleteActionPerformed);
         tableAgency.setDefaultEditor(Object.class, null);
         tablePayment.setDefaultEditor(Object.class, null);
     }
@@ -54,11 +53,13 @@ public class screenAgencyPayment extends javax.swing.JFrame {
             }
 
             for (Agency a : agencies) {
-                model.addRow(new Object[]{
-                    a.getAgencyId(), a.getAgencyName(), a.getContactPerson(),
-                    a.getCommissionRate() != null ? a.getCommissionRate().toString() : "",
-                    a.isActive() ? "Active" : "Inactive"
-                });
+                if (matchesStatusFilter(a.isActive())) {
+                    model.addRow(new Object[]{
+                        a.getAgencyId(), a.getAgencyName(), a.getContactPerson(),
+                        a.getCommissionRate() != null ? a.getCommissionRate().toString() : "",
+                        a.isActive() ? "Active" : "Inactive"
+                    });
+                }
             }
             tableAgency.setModel(model);
         } catch (Exception e) {
@@ -78,10 +79,12 @@ public class screenAgencyPayment extends javax.swing.JFrame {
             }
 
             for (PaymentMethod pm : paymentMethods) {
-                model.addRow(new Object[]{
-                    pm.getPaymentMethodId(), pm.getMethodName(),
-                    pm.isActive() ? "Active" : "Inactive"
-                });
+                if (matchesStatusFilter(pm.isActive())) {
+                    model.addRow(new Object[]{
+                        pm.getPaymentMethodId(), pm.getMethodName(),
+                        pm.isActive() ? "Active" : "Inactive"
+                    });
+                }
             }
             tablePayment.setModel(model);
         } catch (Exception e) {
@@ -171,7 +174,12 @@ public class screenAgencyPayment extends javax.swing.JFrame {
         txtPayment = new javax.swing.JTextField();
         btnAdd = new javax.swing.JButton();
         btnUpdate = new javax.swing.JButton();
+        btnSoftDelete = new javax.swing.JButton();
         btnDelete = new javax.swing.JButton();
+        jLabel7 = new javax.swing.JLabel();
+        checkAll = new javax.swing.JCheckBox();
+        checkActive = new javax.swing.JCheckBox();
+        checkInactive = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(1200, 700));
@@ -241,8 +249,28 @@ public class screenAgencyPayment extends javax.swing.JFrame {
         btnUpdate.setText("UPDATE");
         getContentPane().add(btnUpdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 570, -1, -1));
 
+        btnSoftDelete.setText("SOFT DELETE");
+        btnSoftDelete.addActionListener(this::btnSoftDeleteActionPerformed);
+        getContentPane().add(btnSoftDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 620, -1, -1));
+
         btnDelete.setText("DELETE");
-        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 620, -1, -1));
+        btnDelete.addActionListener(this::btnDeleteActionPerformed);
+        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 620, -1, -1));
+
+        jLabel7.setText("FILTER");
+        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 180, 90, -1));
+
+        checkAll.setText("ALL");
+        checkAll.addActionListener(this::checkAllActionPerformed);
+        getContentPane().add(checkAll, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 210, -1, -1));
+
+        checkActive.setText("ACTIVE");
+        checkActive.addActionListener(this::checkActiveActionPerformed);
+        getContentPane().add(checkActive, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 250, -1, -1));
+
+        checkInactive.setText("INACTIVE");
+        checkInactive.addActionListener(this::checkInactiveActionPerformed);
+        getContentPane().add(checkInactive, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 290, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -417,6 +445,92 @@ public class screenAgencyPayment extends javax.swing.JFrame {
 
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
         if (lastSelectedTable == null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please select a record to delete!");
+            return;
+        }
+
+        try {
+            AgencyFunctions af = new AgencyFunctions();
+            PaymentMethodFunctions pmf = new PaymentMethodFunctions();
+
+            if (lastSelectedTable == tableAgency) {
+                int selectedRow = tableAgency.getSelectedRow();
+                if (selectedRow == -1) return;
+
+                int agencyId = Integer.parseInt(cell(tableAgency, selectedRow, 0));
+
+                int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+                        "Are you sure you want to permanently delete this agency?",
+                        "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION,
+                        javax.swing.JOptionPane.WARNING_MESSAGE);
+                if (confirm != javax.swing.JOptionPane.YES_NO_OPTION) {
+                    return;
+                }
+
+                java.util.List<classes.Ticket> tickets = new functions.TicketFunctions().getAllTicket();
+                for (classes.Ticket t : tickets) {
+                    if (t.getAgencyId() != null && t.getAgencyId() == agencyId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This agency is used by one or more tickets.");
+                        return;
+                    }
+                }
+
+                af.deleteAgency(agencyId);
+                loadAgencyTable();
+                lastSelectedTable = null;
+                selectedAgencyId = -1;
+                clearAgencyFields();
+                javax.swing.JOptionPane.showMessageDialog(this, "Agency deleted successfully!");
+
+            } else if (lastSelectedTable == tablePayment) {
+                int selectedRow = tablePayment.getSelectedRow();
+                if (selectedRow == -1) return;
+
+                int methodId = Integer.parseInt(cell(tablePayment, selectedRow, 0));
+
+                int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+                        "Are you sure you want to permanently delete this payment method?",
+                        "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION,
+                        javax.swing.JOptionPane.WARNING_MESSAGE);
+                if (confirm != javax.swing.JOptionPane.YES_NO_OPTION) {
+                    return;
+                }
+
+                java.util.List<classes.Payment> payments = new functions.PaymentFunctions().getAllPayment();
+                for (classes.Payment p : payments) {
+                    if (p.getPaymentMethodId() == methodId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This payment method is used by one or more payments.");
+                        return;
+                    }
+                }
+
+                pmf.deletePaymentMethod(methodId);
+                loadPaymentTable();
+                lastSelectedTable = null;
+                selectedPaymentMethodId = -1;
+                txtPayment.setText("");
+                javax.swing.JOptionPane.showMessageDialog(this, "Payment method deleted successfully!");
+            }
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }//GEN-LAST:event_btnDeleteActionPerformed
+
+    private void txtCommsionRateKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtCommsionRateKeyTyped
+        char c = evt.getKeyChar();
+        if (c == java.awt.event.KeyEvent.CHAR_UNDEFINED) return;
+        if (!(Character.isDigit(c) || c == '.')) {
+            evt.consume();
+        } else if (c == '.' && txtCommsionRate.getText().contains(".")) {
+            evt.consume();
+        }
+    }//GEN-LAST:event_txtCommsionRateKeyTyped
+
+    private void btnSoftDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSoftDeleteActionPerformed
+if (lastSelectedTable == null) {
             javax.swing.JOptionPane.showMessageDialog(this, "Please select a record to toggle status!");
             return;
         }
@@ -458,18 +572,43 @@ public class screenAgencyPayment extends javax.swing.JFrame {
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
             e.printStackTrace();
-        }
-    }//GEN-LAST:event_btnDeleteActionPerformed
+        }    }//GEN-LAST:event_btnSoftDeleteActionPerformed
 
-    private void txtCommsionRateKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtCommsionRateKeyTyped
-        char c = evt.getKeyChar();
-        if (c == java.awt.event.KeyEvent.CHAR_UNDEFINED) return;
-        if (!(Character.isDigit(c) || c == '.')) {
-            evt.consume();
-        } else if (c == '.' && txtCommsionRate.getText().contains(".")) {
-            evt.consume();
+    private Boolean activeFilter() {
+        if (checkActive.isSelected()) {
+            return Boolean.TRUE;
         }
-    }//GEN-LAST:event_txtCommsionRateKeyTyped
+        if (checkInactive.isSelected()) {
+            return Boolean.FALSE;
+        }
+        return null;
+    }
+
+    private boolean matchesStatusFilter(boolean active) {
+        Boolean filter = activeFilter();
+        return filter == null || filter == active;
+    }
+
+    private void checkAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkAllActionPerformed
+        checkAll.setSelected(true);
+        checkActive.setSelected(false);
+        checkInactive.setSelected(false);
+        loadTables();
+    }//GEN-LAST:event_checkAllActionPerformed
+
+    private void checkActiveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkActiveActionPerformed
+        checkActive.setSelected(true);
+        checkAll.setSelected(false);
+        checkInactive.setSelected(false);
+        loadTables();
+    }//GEN-LAST:event_checkActiveActionPerformed
+
+    private void checkInactiveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkInactiveActionPerformed
+        checkInactive.setSelected(true);
+        checkAll.setSelected(false);
+        checkActive.setSelected(false);
+        loadTables();
+    }//GEN-LAST:event_checkInactiveActionPerformed
 
     /**
      * @param args the command line arguments
@@ -499,13 +638,18 @@ public class screenAgencyPayment extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdd;
     private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnSoftDelete;
     private javax.swing.JButton btnUpdate;
+    private javax.swing.JCheckBox checkActive;
+    private javax.swing.JCheckBox checkAll;
+    private javax.swing.JCheckBox checkInactive;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable tableAgency;

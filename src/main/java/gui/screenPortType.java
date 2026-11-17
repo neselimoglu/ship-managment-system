@@ -19,6 +19,7 @@ import java.util.List;
 public class screenPortType extends javax.swing.JFrame {
 
     private javax.swing.JTable lastSelectedTable = null;
+    private String selectedPortTypeName = null;
 
     List<Port> ports;
     List<PortType> portTypes;
@@ -55,33 +56,40 @@ public class screenPortType extends javax.swing.JFrame {
                 lastSelectedTable = tablePortType;
                 int selectedRow = tablePortType.rowAtPoint(evt.getPoint());
                 if (selectedRow != -1) {
+                    if (evt.getClickCount() == 2) {
+                        selectedPortTypeName = null;
+                        tablePortType.clearSelection();
+                        txtPortType.setText("");
+                        txtPort.setText("");
+                        txtCapacity.setText("");
+                        comboCountry.setSelectedIndex(-1);
+                        tablePort.clearSelection();
+                        lastSelectedTable = null;
+                        loadPortTable();
+                        return;
+                    }
+
                     String portTypeName = tablePortType.getValueAt(selectedRow, 1).toString();
 
                     if (tablePortType.isRowSelected(selectedRow) && portTypeName.equals(txtPortType.getText())) {
                         tablePortType.clearSelection();
+                        selectedPortTypeName = null;
                         txtPortType.setText("");
                         txtPort.setText("");
-                        txtCapacity.setText(""); // Kapasiteyi temizle
+                        txtCapacity.setText("");
                         comboCountry.setSelectedIndex(-1);
                         tablePort.clearSelection();
                         lastSelectedTable = null;
+                        loadPortTable();
                     } else {
                         txtPortType.setText(portTypeName);
                         txtPort.setText("");
-                        txtCapacity.setText(""); // Kapasiteyi temizle
+                        txtCapacity.setText("");
                         comboCountry.setSelectedIndex(-1);
-                        tablePort.clearSelection();
 
-                        for (int i = 0; i < tablePort.getRowCount(); i++) {
-                            Object ptVal = tablePort.getValueAt(i, 3);
-                            if (ptVal != null && ptVal.toString().equalsIgnoreCase(portTypeName)) {
-                                if (tablePort.getSelectionModel().isSelectionEmpty()) {
-                                    tablePort.setRowSelectionInterval(i, i);
-                                } else {
-                                    tablePort.addRowSelectionInterval(i, i);
-                                }
-                            }
-                        }
+                        selectedPortTypeName = portTypeName;
+                        tablePort.clearSelection();
+                        loadPortTable();
                     }
                 }
             }
@@ -128,40 +136,59 @@ public class screenPortType extends javax.swing.JFrame {
     }
 
     private void loadPortAndPortTypeTables() {
+        loadPortTypeTable();
+        loadPortTable();
+    }
+
+    private void loadPortTypeTable() {
         try {
             javax.swing.table.DefaultTableModel portTypeModel = new javax.swing.table.DefaultTableModel();
-            portTypeModel.setColumnIdentifiers(new String[]{"Port Type ID", "Port Type Name"});
+            portTypeModel.setColumnIdentifiers(new String[]{"Port Type ID", "Port Type Name", "System Status"});
 
             PortTypeFunctions portTypeF = new PortTypeFunctions();
             portTypes = portTypeF.getAllPortType();
 
             for (PortType pt : portTypes) {
-                portTypeModel.addRow(new Object[]{
-                    pt.getPortTypeId(),
-                    pt.getTypeName()
-                });
+                if (matchesStatusFilter(pt.isActive())) {
+                    portTypeModel.addRow(new Object[]{
+                        pt.getPortTypeId(),
+                        pt.getTypeName(),
+                        pt.isActive() ? "Active" : "Inactive"
+                    });
+                }
             }
 
             tablePortType.setModel(portTypeModel);
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error loading port types: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
 
+    private void loadPortTable() {
+        try {
             javax.swing.table.DefaultTableModel portModel = new javax.swing.table.DefaultTableModel();
-            portModel.setColumnIdentifiers(new String[]{"Port ID", "Port Name", "Country Name", "Port Type Name", "Capacity"});
+            portModel.setColumnIdentifiers(new String[]{"Port ID", "Port Name", "Country Name", "Port Type Name", "Capacity", "System Status"});
 
-            List<Object[]> portRows = database.selectAllMethodsCRUD.screenPortType(null);
+            List<Object[]> portRows = database.selectAllMethodsCRUD.screenPortType(activeFilter());
             for (Object[] row : portRows) {
+                if (selectedPortTypeName != null
+                        && (row[5] == null || !selectedPortTypeName.equalsIgnoreCase(row[5].toString()))) {
+                    continue;
+                }
                 portModel.addRow(new Object[]{
                     row[0],
                     row[1],
                     row[4],
                     row[5],
-                    row[2]
+                    row[2],
+                    Boolean.TRUE.equals(row[3]) ? "Active" : "Inactive"
                 });
             }
 
             tablePort.setModel(portModel);
-
         } catch (Exception e) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Error " + e.getMessage());
+            javax.swing.JOptionPane.showMessageDialog(this, "Error loading ports: " + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -175,6 +202,7 @@ public class screenPortType extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        buttonGroup1 = new javax.swing.ButtonGroup();
         jScrollPane1 = new javax.swing.JScrollPane();
         tablePortType = new javax.swing.JTable();
         jScrollPane2 = new javax.swing.JScrollPane();
@@ -189,9 +217,14 @@ public class screenPortType extends javax.swing.JFrame {
         jLabel5 = new javax.swing.JLabel();
         btnAdd = new javax.swing.JButton();
         btnUpdate = new javax.swing.JButton();
-        btnDelete = new javax.swing.JButton();
+        btnSoftDelete = new javax.swing.JButton();
         jLabel6 = new javax.swing.JLabel();
         txtCapacity = new javax.swing.JTextField();
+        btnDelete = new javax.swing.JButton();
+        checkAll = new javax.swing.JCheckBox();
+        checkActive = new javax.swing.JCheckBox();
+        checkInactive = new javax.swing.JCheckBox();
+        jLabel7 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(1200, 700));
@@ -260,15 +293,15 @@ public class screenPortType extends javax.swing.JFrame {
 
         btnAdd.setText("ADD");
         btnAdd.addActionListener(this::btnAddActionPerformed);
-        getContentPane().add(btnAdd, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 540, -1, -1));
+        getContentPane().add(btnAdd, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 490, -1, -1));
 
         btnUpdate.setText("UPDATE");
         btnUpdate.addActionListener(this::btnUpdateActionPerformed);
-        getContentPane().add(btnUpdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 590, -1, -1));
+        getContentPane().add(btnUpdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 540, -1, -1));
 
-        btnDelete.setText("DELETE");
-        btnDelete.addActionListener(this::btnDeleteActionPerformed);
-        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 640, -1, -1));
+        btnSoftDelete.setText("SOFT DELETE");
+        btnSoftDelete.addActionListener(this::btnSoftDeleteActionPerformed);
+        getContentPane().add(btnSoftDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 590, -1, -1));
 
         jLabel6.setText("Capacity");
         getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 660, -1, -1));
@@ -279,6 +312,28 @@ public class screenPortType extends javax.swing.JFrame {
             }
         });
         getContentPane().add(txtCapacity, new org.netbeans.lib.awtextra.AbsoluteConstraints(840, 650, 320, -1));
+
+        btnDelete.setText("DELETE");
+        btnDelete.addActionListener(this::btnDeleteActionPerformed);
+        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 640, -1, -1));
+
+        buttonGroup1.add(checkAll);
+        checkAll.setText("ALL");
+        checkAll.addActionListener(this::checkAllActionPerformed);
+        getContentPane().add(checkAll, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 210, -1, -1));
+
+        buttonGroup1.add(checkActive);
+        checkActive.setText("ACTIVE");
+        checkActive.addActionListener(this::checkActiveActionPerformed);
+        getContentPane().add(checkActive, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 250, -1, -1));
+
+        buttonGroup1.add(checkInactive);
+        checkInactive.setText("INACTIVE");
+        checkInactive.addActionListener(this::checkInactiveActionPerformed);
+        getContentPane().add(checkInactive, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 290, -1, -1));
+
+        jLabel7.setText("FILTER");
+        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 180, 90, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -534,7 +589,7 @@ public class screenPortType extends javax.swing.JFrame {
 
     }//GEN-LAST:event_btnUpdateActionPerformed
 
-    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+    private void btnSoftDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSoftDeleteActionPerformed
         if (lastSelectedTable == null) {
             javax.swing.JOptionPane.showMessageDialog(this, "Please select a port type or port to deactivate!");
             return;
@@ -589,7 +644,7 @@ public class screenPortType extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
             e.printStackTrace();
         }
-    }//GEN-LAST:event_btnDeleteActionPerformed
+    }//GEN-LAST:event_btnSoftDeleteActionPerformed
 
     private void txtPortTypeKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtPortTypeKeyReleased
 
@@ -602,6 +657,8 @@ public class screenPortType extends javax.swing.JFrame {
             txtCapacity.setText("");
             comboCountry.setSelectedIndex(-1);
             lastSelectedTable = null;
+            selectedPortTypeName = null;
+            loadPortTable();
             return;
         }
 
@@ -620,16 +677,9 @@ public class screenPortType extends javax.swing.JFrame {
                 tablePort.clearSelection();
 
                 String portTypeName = value.toString();
-                for (int j = 0; j < tablePort.getRowCount(); j++) {
-                    Object ptVal = tablePort.getValueAt(j, 3);
-                    if (ptVal != null && ptVal.toString().equalsIgnoreCase(portTypeName)) {
-                        if (tablePort.getSelectionModel().isSelectionEmpty()) {
-                            tablePort.setRowSelectionInterval(j, j);
-                        } else {
-                            tablePort.addRowSelectionInterval(j, j);
-                        }
-                    }
-                }
+                selectedPortTypeName = portTypeName;
+                tablePort.clearSelection();
+                loadPortTable();
 
                 found = true;
                 break;
@@ -643,6 +693,8 @@ public class screenPortType extends javax.swing.JFrame {
             txtCapacity.setText("");
             comboCountry.setSelectedIndex(-1);
             lastSelectedTable = null;
+            selectedPortTypeName = null;
+            loadPortTable();
         }
 
 
@@ -711,6 +763,129 @@ public class screenPortType extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_txtCapacityKeyTyped
 
+    private Boolean activeFilter() {
+        if (checkActive.isSelected()) {
+            return Boolean.TRUE;
+        }
+        if (checkInactive.isSelected()) {
+            return Boolean.FALSE;
+        }
+        return null;
+    }
+
+    private boolean matchesStatusFilter(boolean active) {
+        Boolean filter = activeFilter();
+        return filter == null || filter == active;
+    }
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+        if (lastSelectedTable == null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please select a port type or port to delete!");
+            return;
+        }
+
+        try {
+            PortTypeFunctions portTypeF = new PortTypeFunctions();
+            PortFunctions portF = new PortFunctions();
+
+            if (lastSelectedTable == tablePort) {
+                int selectedRow = tablePort.getSelectedRow();
+                if (selectedRow == -1) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please select a port to delete!");
+                    return;
+                }
+
+                int portId = Integer.parseInt(tablePort.getValueAt(selectedRow, 0).toString());
+
+                int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+                        "Are you sure you want to permanently delete this port?",
+                        "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION,
+                        javax.swing.JOptionPane.WARNING_MESSAGE);
+                if (confirm != javax.swing.JOptionPane.YES_OPTION) {
+                    return;
+                }
+
+                java.util.List<classes.RouteStop> routeStops = new functions.RouteStopFunctions().getAllRouteStop();
+                for (classes.RouteStop rs : routeStops) {
+                    if (rs.getPortId() == portId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This port is used in one or more route stops.");
+                        return;
+                    }
+                }
+
+                portF.deletePort(portId);
+                loadPortAndPortTypeTables();
+                txtPort.setText("");
+                txtPortType.setText("");
+                txtCapacity.setText("");
+                comboCountry.setSelectedIndex(-1);
+                lastSelectedTable = null;
+                javax.swing.JOptionPane.showMessageDialog(this, "Port deleted successfully!");
+
+            } else if (lastSelectedTable == tablePortType) {
+                int selectedRow = tablePortType.getSelectedRow();
+                if (selectedRow == -1) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please select a port type to delete!");
+                    return;
+                }
+
+                int portTypeId = Integer.parseInt(tablePortType.getValueAt(selectedRow, 0).toString());
+
+                int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+                        "Are you sure you want to permanently delete this port type?",
+                        "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION,
+                        javax.swing.JOptionPane.WARNING_MESSAGE);
+                if (confirm != javax.swing.JOptionPane.YES_OPTION) {
+                    return;
+                }
+
+                ports = portF.getAllPort();
+                for (Port p : ports) {
+                    if (p.getPortTypeId() == portTypeId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This port type is used by one or more ports.");
+                        return;
+                    }
+                }
+
+                portTypeF.deletePortType(portTypeId);
+                loadPortAndPortTypeTables();
+                txtPortType.setText("");
+                txtPort.setText("");
+                txtCapacity.setText("");
+                comboCountry.setSelectedIndex(-1);
+                lastSelectedTable = null;
+                javax.swing.JOptionPane.showMessageDialog(this, "Port type deleted successfully!");
+            }
+
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }//GEN-LAST:event_btnDeleteActionPerformed
+
+    private void checkAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkAllActionPerformed
+        checkAll.setSelected(true);
+        checkActive.setSelected(false);
+        checkInactive.setSelected(false);
+        loadPortAndPortTypeTables();
+    }//GEN-LAST:event_checkAllActionPerformed
+
+    private void checkActiveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkActiveActionPerformed
+        checkActive.setSelected(true);
+        checkAll.setSelected(false);
+        checkInactive.setSelected(false);
+        loadPortAndPortTypeTables();
+    }//GEN-LAST:event_checkActiveActionPerformed
+
+    private void checkInactiveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkInactiveActionPerformed
+        checkInactive.setSelected(true);
+        checkAll.setSelected(false);
+        checkActive.setSelected(false);
+        loadPortAndPortTypeTables();
+    }//GEN-LAST:event_checkInactiveActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -737,7 +912,12 @@ public class screenPortType extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdd;
     private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnSoftDelete;
     private javax.swing.JButton btnUpdate;
+    private javax.swing.ButtonGroup buttonGroup1;
+    private javax.swing.JCheckBox checkActive;
+    private javax.swing.JCheckBox checkAll;
+    private javax.swing.JCheckBox checkInactive;
     private javax.swing.JComboBox<String> comboCountry;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -745,6 +925,7 @@ public class screenPortType extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable tablePort;

@@ -158,7 +158,7 @@ public class screenVoyage extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"ID", "Type", "Route", "Ship", "Departure", "Arrival", "State", "System Status"});
 
-            List<Object[]> voyageRows = database.selectAllMethodsCRUD.screenVoyageList(null);
+            List<Object[]> voyageRows = database.selectAllMethodsCRUD.screenVoyageList(activeFilter());
             for (Object[] row : voyageRows) {
                 model.addRow(new Object[]{
                     row[0], row[7], row[5], row[6],
@@ -189,7 +189,7 @@ public class screenVoyage extends javax.swing.JFrame {
             }
 
             for (int vid : voyageIds) {
-                List<Object[]> stopRows = database.selectAllMethodsCRUD.screenVoyageStops(null, vid);
+                List<Object[]> stopRows = database.selectAllMethodsCRUD.screenVoyageStops(activeFilter(), vid);
                 for (Object[] rs : stopRows) {
                     model.addRow(new Object[]{
                         rs[0], vid,
@@ -324,7 +324,12 @@ public class screenVoyage extends javax.swing.JFrame {
         comboStatus = new javax.swing.JComboBox<>();
         btnAdd = new javax.swing.JButton();
         btnUpdate = new javax.swing.JButton();
+        btnSoftDelete = new javax.swing.JButton();
         btnDelete = new javax.swing.JButton();
+        jLabel12 = new javax.swing.JLabel();
+        checkAll = new javax.swing.JCheckBox();
+        checkActive = new javax.swing.JCheckBox();
+        checkInactive = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(1200, 700));
@@ -415,9 +420,28 @@ public class screenVoyage extends javax.swing.JFrame {
         btnUpdate.addActionListener(this::btnUpdateActionPerformed);
         getContentPane().add(btnUpdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 550, -1, -1));
 
+        btnSoftDelete.setText("SOFT DELETE");
+        btnSoftDelete.addActionListener(this::btnSoftDeleteActionPerformed);
+        getContentPane().add(btnSoftDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 610, -1, -1));
+
         btnDelete.setText("DELETE");
         btnDelete.addActionListener(this::btnDeleteActionPerformed);
-        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 610, -1, -1));
+        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 650, -1, -1));
+
+        jLabel12.setText("FILTER");
+        getContentPane().add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 180, 90, -1));
+
+        checkAll.setText("ALL");
+        checkAll.addActionListener(this::checkAllActionPerformed);
+        getContentPane().add(checkAll, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 210, -1, -1));
+
+        checkActive.setText("ACTIVE");
+        checkActive.addActionListener(this::checkActiveActionPerformed);
+        getContentPane().add(checkActive, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 250, -1, -1));
+
+        checkInactive.setText("INACTIVE");
+        checkInactive.addActionListener(this::checkInactiveActionPerformed);
+        getContentPane().add(checkInactive, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 290, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -631,7 +655,7 @@ public class screenVoyage extends javax.swing.JFrame {
             e.printStackTrace();
         }    }//GEN-LAST:event_btnUpdateActionPerformed
 
-    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+    private void btnSoftDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSoftDeleteActionPerformed
         if (lastSelectedTable == null) {
             javax.swing.JOptionPane.showMessageDialog(this, "Please select a record to toggle status!");
             return;
@@ -705,7 +729,148 @@ public class screenVoyage extends javax.swing.JFrame {
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
             e.printStackTrace();
-        }    }//GEN-LAST:event_btnDeleteActionPerformed
+        }    }//GEN-LAST:event_btnSoftDeleteActionPerformed
+
+    private Boolean activeFilter() {
+        if (checkActive.isSelected()) {
+            return Boolean.TRUE;
+        }
+        if (checkInactive.isSelected()) {
+            return Boolean.FALSE;
+        }
+        return null;
+    }
+
+    private void reloadFilteredTables() {
+        loadVoyageTable();
+        loadVoyageStopTable(selectedVoyageFilterId);
+    }
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+        if (lastSelectedTable == null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please select a record to delete!");
+            return;
+        }
+
+        try {
+            VoyageFunctions vf = new VoyageFunctions();
+            VoyageStopFunctions vsf = new VoyageStopFunctions();
+
+            if (lastSelectedTable == tableVoyage) {
+                int selectedRow = tableVoyage.getSelectedRow();
+                if (selectedRow == -1) {
+                    return;
+                }
+
+                int vId = Integer.parseInt(tableVoyage.getValueAt(selectedRow, 0).toString());
+
+                int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+                        "Are you sure you want to permanently delete this voyage?",
+                        "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION,
+                        javax.swing.JOptionPane.WARNING_MESSAGE);
+                if (confirm != javax.swing.JOptionPane.YES_OPTION) {
+                    return;
+                }
+
+                voyageStops = vsf.getAllVoyageStop();
+                for (VoyageStop vs : voyageStops) {
+                    if (vs.getVoyageId() == vId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This voyage has stops.");
+                        return;
+                    }
+                }
+
+                java.util.List<classes.Ticket> tickets = new functions.TicketFunctions().getAllTicket();
+                for (classes.Ticket t : tickets) {
+                    if (t.getVoyageId() == vId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This voyage has tickets.");
+                        return;
+                    }
+                }
+
+                java.util.List<classes.VoyageCrew> crews = new functions.VoyageCrewFunctions().getAllVoyageCrew();
+                for (classes.VoyageCrew vc : crews) {
+                    if (vc.getVoyageId() == vId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This voyage has crew assignments.");
+                        return;
+                    }
+                }
+
+                java.util.List<classes.VoyageTicketQuota> quotas = new functions.VoyageTicketQuotaFunctions().getAllVoyageTicketQuota();
+                for (classes.VoyageTicketQuota q : quotas) {
+                    if (q.getVoyageId() == vId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This voyage has ticket quotas.");
+                        return;
+                    }
+                }
+
+                java.util.List<classes.CartItem> cartItems = new functions.CartItemFunctions().getAllCartItem();
+                for (classes.CartItem ci : cartItems) {
+                    if (ci.getVoyageId() == vId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This voyage is in one or more carts.");
+                        return;
+                    }
+                }
+
+                vf.deleteVoyage(vId);
+                selectedVoyageFilterId = -1;
+                loadTables();
+                lastSelectedTable = null;
+                javax.swing.JOptionPane.showMessageDialog(this, "Voyage deleted successfully!");
+
+            } else if (lastSelectedTable == tableVoyageStop) {
+                int selectedRow = tableVoyageStop.getSelectedRow();
+                if (selectedRow == -1) {
+                    return;
+                }
+
+                int vsId = Integer.parseInt(tableVoyageStop.getValueAt(selectedRow, 0).toString());
+
+                int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+                        "Are you sure you want to permanently delete this voyage stop?",
+                        "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION,
+                        javax.swing.JOptionPane.WARNING_MESSAGE);
+                if (confirm != javax.swing.JOptionPane.YES_NO_OPTION) {
+                    return;
+                }
+
+                vsf.deleteVoyageStop(vsId);
+                loadVoyageStopTable(selectedVoyageFilterId);
+                lastSelectedTable = null;
+                tableVoyageStop.clearSelection();
+                javax.swing.JOptionPane.showMessageDialog(this, "Voyage stop deleted successfully!");
+            }
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }//GEN-LAST:event_btnDeleteActionPerformed
+
+    private void checkAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkAllActionPerformed
+        checkAll.setSelected(true);
+        checkActive.setSelected(false);
+        checkInactive.setSelected(false);
+        reloadFilteredTables();
+    }//GEN-LAST:event_checkAllActionPerformed
+
+    private void checkActiveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkActiveActionPerformed
+        checkActive.setSelected(true);
+        checkAll.setSelected(false);
+        checkInactive.setSelected(false);
+        reloadFilteredTables();
+    }//GEN-LAST:event_checkActiveActionPerformed
+
+    private void checkInactiveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkInactiveActionPerformed
+        checkInactive.setSelected(true);
+        checkAll.setSelected(false);
+        checkActive.setSelected(false);
+        reloadFilteredTables();
+    }//GEN-LAST:event_checkInactiveActionPerformed
 
     /**
      * @param args the command line arguments
@@ -735,7 +900,11 @@ public class screenVoyage extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdd;
     private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnSoftDelete;
     private javax.swing.JButton btnUpdate;
+    private javax.swing.JCheckBox checkActive;
+    private javax.swing.JCheckBox checkAll;
+    private javax.swing.JCheckBox checkInactive;
     private javax.swing.JComboBox<String> comboRoute;
     private javax.swing.JComboBox<String> comboRouteStop;
     private javax.swing.JComboBox<String> comboShip;
@@ -744,6 +913,7 @@ public class screenVoyage extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;

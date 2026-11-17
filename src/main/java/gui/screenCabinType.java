@@ -21,6 +21,7 @@ public class screenCabinType extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(screenCabinType.class.getName());
 
     private javax.swing.JTable lastSelectedTable = null;
+    private String selectedCabinTypeName = null;
 
     List<Cabin> cabins;
     List<CabinType> cabinTypes;
@@ -39,48 +40,67 @@ public class screenCabinType extends javax.swing.JFrame {
     }
 
     private void loadTables() {
+        loadCabinTypeTable();
+        loadCabinTable();
+    }
+
+    private void loadCabinTypeTable() {
         try {
             javax.swing.table.DefaultTableModel typeModel = new javax.swing.table.DefaultTableModel();
-            typeModel.setColumnIdentifiers(new String[]{"Type ID", "Type Name", "Base Price"});
+            typeModel.setColumnIdentifiers(new String[]{"Type ID", "Type Name", "Base Price", "System Status"});
 
             CabinTypeFunctions typeF = new CabinTypeFunctions();
             cabinTypes = typeF.getAllCabinType();
 
             for (CabinType ct : cabinTypes) {
-                typeModel.addRow(new Object[]{
-                    ct.getCabinTypeId(),
-                    ct.getTypeName(),
-                    ct.getBasePrice()
-                });
+                if (matchesStatusFilter(ct.isActive())) {
+                    typeModel.addRow(new Object[]{
+                        ct.getCabinTypeId(),
+                        ct.getTypeName(),
+                        ct.getBasePrice(),
+                        ct.isActive() ? "Active" : "Inactive"
+                    });
+                }
             }
             tableCabinType.setModel(typeModel);
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error loading cabin types: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
 
+    private void loadCabinTable() {
+        try {
             javax.swing.table.DefaultTableModel cabinModel = new javax.swing.table.DefaultTableModel();
-            cabinModel.setColumnIdentifiers(new String[]{"Cabin ID", "Ship Name", "Type Name", "Door Number", "Floor", "Bed Count"});
+            cabinModel.setColumnIdentifiers(new String[]{"Cabin ID", "Ship Name", "Type Name", "Door Number", "Floor", "Bed Count", "System Status"});
 
             ShipFunctions shipF = new ShipFunctions();
             ships = shipF.getAllShip();
 
             comboShip.removeAllItems();
-            for (Ship s : ships) {
-                comboShip.addItem(s.getShipName());
+            for (Ship sh : ships) {
+                comboShip.addItem(sh.getShipName());
             }
 
-            List<Object[]> cabinRows = database.selectAllMethodsCRUD.screenCabinType(null);
+            List<Object[]> cabinRows = database.selectAllMethodsCRUD.screenCabinType(activeFilter());
             for (Object[] row : cabinRows) {
+                if (selectedCabinTypeName != null
+                        && (row[6] == null || !selectedCabinTypeName.equalsIgnoreCase(row[6].toString()))) {
+                    continue;
+                }
                 cabinModel.addRow(new Object[]{
                     row[0],
                     row[5],
                     row[6],
                     row[1],
                     row[2],
-                    row[3]
+                    row[3],
+                    Boolean.TRUE.equals(row[4]) ? "Active" : "Inactive"
                 });
             }
             tableCabin.setModel(cabinModel);
-
         } catch (Exception e) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Error loading tables: " + e.getMessage());
+            javax.swing.JOptionPane.showMessageDialog(this, "Error loading cabins: " + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -93,10 +113,8 @@ public class screenCabinType extends javax.swing.JFrame {
                 int selectedRow = tableCabinType.rowAtPoint(evt.getPoint());
 
                 if (selectedRow != -1) {
-                    String typeName = tableCabinType.getValueAt(selectedRow, 1).toString();
-                    String basePrice = tableCabinType.getValueAt(selectedRow, 2).toString();
-
-                    if (tableCabinType.isRowSelected(selectedRow) && typeName.equals(txtTypeName.getText())) {
+                    if (evt.getClickCount() == 2) {
+                        selectedCabinTypeName = null;
                         tableCabinType.clearSelection();
                         txtTypeName.setText("");
                         txtBasePrice.setText("");
@@ -106,6 +124,25 @@ public class screenCabinType extends javax.swing.JFrame {
                         comboShip.setSelectedIndex(-1);
                         tableCabin.clearSelection();
                         lastSelectedTable = null;
+                        loadCabinTable();
+                        return;
+                    }
+
+                    String typeName = tableCabinType.getValueAt(selectedRow, 1).toString();
+                    String basePrice = tableCabinType.getValueAt(selectedRow, 2).toString();
+
+                    if (tableCabinType.isRowSelected(selectedRow) && typeName.equals(txtTypeName.getText())) {
+                        tableCabinType.clearSelection();
+                        selectedCabinTypeName = null;
+                        txtTypeName.setText("");
+                        txtBasePrice.setText("");
+                        txtDoorNumber.setText("");
+                        txtFloor.setText("");
+                        txtBedCount.setText("");
+                        comboShip.setSelectedIndex(-1);
+                        tableCabin.clearSelection();
+                        lastSelectedTable = null;
+                        loadCabinTable();
                     } else {
                         txtTypeName.setText(typeName);
                         txtBasePrice.setText(basePrice);
@@ -114,17 +151,9 @@ public class screenCabinType extends javax.swing.JFrame {
                         txtBedCount.setText("");
                         comboShip.setSelectedIndex(-1);
 
+                        selectedCabinTypeName = typeName;
                         tableCabin.clearSelection();
-                        for (int i = 0; i < tableCabin.getRowCount(); i++) {
-                            Object cabinTypeVal = tableCabin.getValueAt(i, 2);
-                            if (cabinTypeVal != null && cabinTypeVal.toString().equalsIgnoreCase(typeName)) {
-                                if (tableCabin.getSelectionModel().isSelectionEmpty()) {
-                                    tableCabin.setRowSelectionInterval(i, i);
-                                } else {
-                                    tableCabin.addRowSelectionInterval(i, i);
-                                }
-                            }
-                        }
+                        loadCabinTable();
                     }
                 }
             }
@@ -204,7 +233,12 @@ public class screenCabinType extends javax.swing.JFrame {
         txtTypeName = new javax.swing.JTextField();
         btnAdd = new javax.swing.JButton();
         btnUpdate = new javax.swing.JButton();
+        btnSoftDelete = new javax.swing.JButton();
         btnDelete = new javax.swing.JButton();
+        jLabel9 = new javax.swing.JLabel();
+        checkAll = new javax.swing.JCheckBox();
+        checkActive = new javax.swing.JCheckBox();
+        checkInactive = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -309,9 +343,28 @@ public class screenCabinType extends javax.swing.JFrame {
         btnUpdate.addActionListener(this::btnUpdateActionPerformed);
         getContentPane().add(btnUpdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 520, -1, -1));
 
+        btnSoftDelete.setText("SOFT DELETE");
+        btnSoftDelete.addActionListener(this::btnSoftDeleteActionPerformed);
+        getContentPane().add(btnSoftDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 580, -1, -1));
+
         btnDelete.setText("DELETE");
         btnDelete.addActionListener(this::btnDeleteActionPerformed);
-        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 580, -1, -1));
+        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 630, -1, -1));
+
+        jLabel9.setText("FILTER");
+        getContentPane().add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 180, 90, -1));
+
+        checkAll.setText("ALL");
+        checkAll.addActionListener(this::checkAllActionPerformed);
+        getContentPane().add(checkAll, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 210, -1, -1));
+
+        checkActive.setText("ACTIVE");
+        checkActive.addActionListener(this::checkActiveActionPerformed);
+        getContentPane().add(checkActive, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 250, -1, -1));
+
+        checkInactive.setText("INACTIVE");
+        checkInactive.addActionListener(this::checkInactiveActionPerformed);
+        getContentPane().add(checkInactive, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 290, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -329,6 +382,8 @@ public class screenCabinType extends javax.swing.JFrame {
             tableCabin.clearSelection();
             txtBasePrice.setText("");
             lastSelectedTable = null;
+            selectedCabinTypeName = null;
+            loadCabinTable();
             return;
         }
 
@@ -351,16 +406,9 @@ public class screenCabinType extends javax.swing.JFrame {
                 tableCabin.clearSelection();
 
                 String typeName = value.toString();
-                for (int j = 0; j < tableCabin.getRowCount(); j++) {
-                    Object cabinTypeVal = tableCabin.getValueAt(j, 2); 
-                    if (cabinTypeVal != null && cabinTypeVal.toString().equalsIgnoreCase(typeName)) {
-                        if (tableCabin.getSelectionModel().isSelectionEmpty()) {
-                            tableCabin.setRowSelectionInterval(j, j);
-                        } else {
-                            tableCabin.addRowSelectionInterval(j, j);
-                        }
-                    }
-                }
+                selectedCabinTypeName = typeName;
+                tableCabin.clearSelection();
+                loadCabinTable();
 
                 found = true;
                 break;
@@ -372,6 +420,8 @@ public class screenCabinType extends javax.swing.JFrame {
             tableCabin.clearSelection();
             txtBasePrice.setText("");
             lastSelectedTable = null;
+            selectedCabinTypeName = null;
+            loadCabinTable();
         }
     }//GEN-LAST:event_txtTypeNameKeyReleased
 
@@ -646,7 +696,7 @@ public class screenCabinType extends javax.swing.JFrame {
 
     }//GEN-LAST:event_btnAddActionPerformed
 
-    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+    private void btnSoftDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSoftDeleteActionPerformed
         if (lastSelectedTable == null) {
             javax.swing.JOptionPane.showMessageDialog(this, "Please select a type or cabin to deactivate!");
             return;
@@ -704,7 +754,135 @@ public class screenCabinType extends javax.swing.JFrame {
             e.printStackTrace();
         }
 
+    }//GEN-LAST:event_btnSoftDeleteActionPerformed
+
+    private Boolean activeFilter() {
+        if (checkActive.isSelected()) {
+            return Boolean.TRUE;
+        }
+        if (checkInactive.isSelected()) {
+            return Boolean.FALSE;
+        }
+        return null;
+    }
+
+    private boolean matchesStatusFilter(boolean active) {
+        Boolean filter = activeFilter();
+        return filter == null || filter == active;
+    }
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+        if (lastSelectedTable == null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please select a type or cabin to delete!");
+            return;
+        }
+        try {
+            CabinTypeFunctions typeF = new CabinTypeFunctions();
+            CabinFunctions cabinF = new CabinFunctions();
+
+            if (lastSelectedTable == tableCabinType) {
+                int selectedRow = tableCabinType.getSelectedRow();
+                if (selectedRow == -1) {
+                    return;
+                }
+
+                int typeId = Integer.parseInt(tableCabinType.getValueAt(selectedRow, 0).toString());
+
+                int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+                        "Are you sure you want to permanently delete this cabin type?",
+                        "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION,
+                        javax.swing.JOptionPane.WARNING_MESSAGE);
+                if (confirm != javax.swing.JOptionPane.YES_OPTION) {
+                    return;
+                }
+
+                cabins = cabinF.getAllCabin();
+                for (Cabin c : cabins) {
+                    if (c.getCabinTypeId() == typeId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This cabin type is used by one or more cabins.");
+                        return;
+                    }
+                }
+
+                typeF.deleteCabinType(typeId);
+                loadTables();
+                txtTypeName.setText("");
+                txtBasePrice.setText("");
+                lastSelectedTable = null;
+                javax.swing.JOptionPane.showMessageDialog(this, "Cabin type deleted successfully!");
+
+            } else if (lastSelectedTable == tableCabin) {
+                int selectedRow = tableCabin.getSelectedRow();
+                if (selectedRow == -1) {
+                    return;
+                }
+
+                int cabinId = Integer.parseInt(tableCabin.getValueAt(selectedRow, 0).toString());
+
+                int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+                        "Are you sure you want to permanently delete this cabin?",
+                        "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION,
+                        javax.swing.JOptionPane.WARNING_MESSAGE);
+                if (confirm != javax.swing.JOptionPane.YES_OPTION) {
+                    return;
+                }
+
+                java.util.List<classes.Ticket> tickets = new functions.TicketFunctions().getAllTicket();
+                for (classes.Ticket t : tickets) {
+                    if (t.getCabinId() == cabinId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This cabin is used by one or more tickets.");
+                        return;
+                    }
+                }
+
+                java.util.List<classes.CartItem> cartItems = new functions.CartItemFunctions().getAllCartItem();
+                for (classes.CartItem ci : cartItems) {
+                    if (ci.getCabinId() == cabinId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This cabin is in one or more carts.");
+                        return;
+                    }
+                }
+
+                cabinF.deleteCabin(cabinId);
+                loadTables();
+                txtDoorNumber.setText("");
+                txtFloor.setText("");
+                txtBedCount.setText("");
+                txtTypeName.setText("");
+                txtBasePrice.setText("");
+                comboShip.setSelectedIndex(-1);
+                lastSelectedTable = null;
+                javax.swing.JOptionPane.showMessageDialog(this, "Cabin deleted successfully!");
+            }
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
+            e.printStackTrace();
+        }
     }//GEN-LAST:event_btnDeleteActionPerformed
+
+    private void checkAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkAllActionPerformed
+        checkAll.setSelected(true);
+        checkActive.setSelected(false);
+        checkInactive.setSelected(false);
+        loadTables();
+    }//GEN-LAST:event_checkAllActionPerformed
+
+    private void checkActiveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkActiveActionPerformed
+        checkActive.setSelected(true);
+        checkAll.setSelected(false);
+        checkInactive.setSelected(false);
+        loadTables();
+    }//GEN-LAST:event_checkActiveActionPerformed
+
+    private void checkInactiveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkInactiveActionPerformed
+        checkInactive.setSelected(true);
+        checkAll.setSelected(false);
+        checkActive.setSelected(false);
+        loadTables();
+    }//GEN-LAST:event_checkInactiveActionPerformed
 
     /**
      * @param args the command line arguments
@@ -734,7 +912,11 @@ public class screenCabinType extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdd;
     private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnSoftDelete;
     private javax.swing.JButton btnUpdate;
+    private javax.swing.JCheckBox checkActive;
+    private javax.swing.JCheckBox checkAll;
+    private javax.swing.JCheckBox checkInactive;
     private javax.swing.JComboBox<String> comboShip;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -744,6 +926,7 @@ public class screenCabinType extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable tableCabin;

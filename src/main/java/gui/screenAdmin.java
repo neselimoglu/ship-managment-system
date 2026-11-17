@@ -17,12 +17,13 @@ public class screenAdmin extends javax.swing.JFrame {
      */
     public screenAdmin() {
         initComponents();
-        comboGeneral.addItem("Geographical & Port Management");
-        comboGeneral.addItem("Fleet Management");
-        comboGeneral.addItem("Voyage & Route Planning");
-        comboGeneral.addItem("Human Resources");
-        comboGeneral.addItem("Finance & Rules");
-        comboGeneral.addItem("Ticketing & Operations");
+
+    }
+
+    private void openScreen(javax.swing.JFrame screen) {
+        screen.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        screen.setLocationRelativeTo(this);
+        screen.setVisible(true);
     }
 
     /**
@@ -35,15 +36,28 @@ public class screenAdmin extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        tableAdmin = new javax.swing.JTable();
-        btnAdd = new javax.swing.JButton();
-        btnDelete = new javax.swing.JButton();
-        btnUpdate = new javax.swing.JButton();
-        btnSee = new javax.swing.JButton();
-        comboGeneral = new javax.swing.JComboBox<>();
-        comboDetail = new javax.swing.JComboBox<>();
         labelHeader = new javax.swing.JLabel();
+        jPanel2 = new javax.swing.JPanel();
+        labelHeader1 = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        btnRegionandCountry = new javax.swing.JButton();
+        btnPortanTerminal = new javax.swing.JButton();
+        btnShipMaintenanceTracking = new javax.swing.JButton();
+        btnShipModelInventory = new javax.swing.JButton();
+        btnCabinandCapacityManagement = new javax.swing.JButton();
+        btnFinancialReportingandSummary = new javax.swing.JButton();
+        btnRoutePlanningCenter = new javax.swing.JButton();
+        btnVoyageScheduleManagement = new javax.swing.JButton();
+        btnPersonnelandCrewManagement = new javax.swing.JButton();
+        btnCustomerRelations = new javax.swing.JButton();
+        btnVoyageQuotaandnventoryManagement = new javax.swing.JButton();
+        btnPricingRules = new javax.swing.JButton();
+        btnAgencyandPaymentManagement = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -51,42 +65,86 @@ public class screenAdmin extends javax.swing.JFrame {
         jPanel1.setSize(new java.awt.Dimension(1200, 700));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        tableAdmin.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
-            },
-            new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
-            }
-        ));
-        jScrollPane1.setViewportView(tableAdmin);
+        labelHeader.setText("ADMIN PANEL");
+        jPanel1.add(labelHeader, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 30, 610, 50));
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 150, 760, 500));
+        jPanel2.setPreferredSize(new java.awt.Dimension(1200, 700));
+        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        btnAdd.setText("Add");
-        btnAdd.addActionListener(this::btnAddActionPerformed);
-        jPanel1.add(btnAdd, new org.netbeans.lib.awtextra.AbsoluteConstraints(880, 190, -1, -1));
+        labelHeader1.setText("ADMIN PANEL");
+        jPanel2.add(labelHeader1, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 30, 610, 50));
 
-        btnDelete.setText("Delete");
-        jPanel1.add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(1040, 190, -1, -1));
+        jLabel1.setText("Finance & Rules");
+        jPanel2.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(1070, 180, -1, -1));
 
-        btnUpdate.setText("Update");
-        jPanel1.add(btnUpdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(880, 290, -1, -1));
+        jLabel2.setText("Geography & Port Management");
+        jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 180, -1, -1));
 
-        btnSee.setText("See");
-        btnSee.addActionListener(this::btnSeeActionPerformed);
-        jPanel1.add(btnSee, new org.netbeans.lib.awtextra.AbsoluteConstraints(1110, 450, -1, -1));
+        jLabel3.setText("Fleet Management");
+        jPanel2.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 180, -1, -1));
 
-        comboGeneral.addActionListener(this::comboGeneralActionPerformed);
-        jPanel1.add(comboGeneral, new org.netbeans.lib.awtextra.AbsoluteConstraints(880, 420, 180, -1));
+        jLabel4.setText("Route & Voyage");
+        jPanel2.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 180, -1, 30));
 
-        jPanel1.add(comboDetail, new org.netbeans.lib.awtextra.AbsoluteConstraints(880, 480, 180, -1));
+        jLabel5.setText("Human Resources");
+        jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 380, -1, -1));
 
-        labelHeader.setText("jLabel1");
-        jPanel1.add(labelHeader, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 70, 610, 50));
+        jLabel6.setText("Customer & Operations");
+        jPanel2.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 190, -1, -1));
+
+        btnRegionandCountry.setText("Region & Country Management");
+        btnRegionandCountry.addActionListener(this::btnRegionandCountryActionPerformed);
+        jPanel2.add(btnRegionandCountry, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 230, -1, -1));
+
+        btnPortanTerminal.setText("Port & Terminal Management");
+        btnPortanTerminal.addActionListener(this::btnPortanTerminalActionPerformed);
+        jPanel2.add(btnPortanTerminal, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 280, -1, -1));
+
+        btnShipMaintenanceTracking.setText("Ship Maintenance Tracking");
+        btnShipMaintenanceTracking.addActionListener(this::btnShipMaintenanceTrackingActionPerformed);
+        jPanel2.add(btnShipMaintenanceTracking, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 300, -1, -1));
+
+        btnShipModelInventory.setText("Ship & Model Inventory");
+        btnShipModelInventory.addActionListener(this::btnShipModelInventoryActionPerformed);
+        jPanel2.add(btnShipModelInventory, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 220, -1, -1));
+
+        btnCabinandCapacityManagement.setText("Cabin & Capacity Management");
+        btnCabinandCapacityManagement.addActionListener(this::btnCabinandCapacityManagementActionPerformed);
+        jPanel2.add(btnCabinandCapacityManagement, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 260, -1, -1));
+
+        btnFinancialReportingandSummary.setText("Financial Reporting & Summary");
+        btnFinancialReportingandSummary.addActionListener(this::btnFinancialReportingandSummaryActionPerformed);
+        jPanel2.add(btnFinancialReportingandSummary, new org.netbeans.lib.awtextra.AbsoluteConstraints(990, 290, -1, -1));
+
+        btnRoutePlanningCenter.setText("Route Planning Center");
+        btnRoutePlanningCenter.addActionListener(this::btnRoutePlanningCenterActionPerformed);
+        jPanel2.add(btnRoutePlanningCenter, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 220, -1, -1));
+
+        btnVoyageScheduleManagement.setText("Voyage Schedule Management");
+        btnVoyageScheduleManagement.addActionListener(this::btnVoyageScheduleManagementActionPerformed);
+        jPanel2.add(btnVoyageScheduleManagement, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 270, -1, -1));
+
+        btnPersonnelandCrewManagement.setText("Personnel & Crew Management");
+        btnPersonnelandCrewManagement.addActionListener(this::btnPersonnelandCrewManagementActionPerformed);
+        jPanel2.add(btnPersonnelandCrewManagement, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 420, -1, -1));
+
+        btnCustomerRelations.setText("Customer Relations");
+        btnCustomerRelations.addActionListener(this::btnCustomerRelationsActionPerformed);
+        jPanel2.add(btnCustomerRelations, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 230, -1, -1));
+
+        btnVoyageQuotaandnventoryManagement.setText("Voyage Quota & Inventory Management");
+        btnVoyageQuotaandnventoryManagement.addActionListener(this::btnVoyageQuotaandnventoryManagementActionPerformed);
+        jPanel2.add(btnVoyageQuotaandnventoryManagement, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 310, -1, -1));
+
+        btnPricingRules.setText("Pricing Rules");
+        btnPricingRules.addActionListener(this::btnPricingRulesActionPerformed);
+        jPanel2.add(btnPricingRules, new org.netbeans.lib.awtextra.AbsoluteConstraints(1080, 210, -1, -1));
+
+        btnAgencyandPaymentManagement.setText("Agency & Payment Management");
+        btnAgencyandPaymentManagement.addActionListener(this::btnAgencyandPaymentManagementActionPerformed);
+        jPanel2.add(btnAgencyandPaymentManagement, new org.netbeans.lib.awtextra.AbsoluteConstraints(960, 250, -1, -1));
+
+        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -112,71 +170,57 @@ public class screenAdmin extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
-        String selectedGeneral = (String) comboGeneral.getSelectedItem();
-        String selectedDetail = (String) comboDetail.getSelectedItem();
-        if (selectedGeneral == "Geographical & Port Management" && selectedDetail == "Region & Country") {
+    private void btnRegionandCountryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegionandCountryActionPerformed
+        openScreen(new screenRegionCountry());
+    }//GEN-LAST:event_btnRegionandCountryActionPerformed
 
-            screenRegionCountry screen = new screenRegionCountry();
-            screen.setVisible(true);
-        }
-    }//GEN-LAST:event_btnAddActionPerformed
+    private void btnPortanTerminalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPortanTerminalActionPerformed
+        openScreen(new screenPortType());
+    }//GEN-LAST:event_btnPortanTerminalActionPerformed
 
-    private void btnSeeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSeeActionPerformed
-        screenRegionCountry screen = new screenRegionCountry();
+    private void btnShipModelInventoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnShipModelInventoryActionPerformed
+        openScreen(new screenShipModels());
+    }//GEN-LAST:event_btnShipModelInventoryActionPerformed
 
-        screen.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        screen.setLocationRelativeTo(null);
-        screen.setVisible(true);
-    }//GEN-LAST:event_btnSeeActionPerformed
+    private void btnCabinandCapacityManagementActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCabinandCapacityManagementActionPerformed
+        openScreen(new screenCabinType());
+    }//GEN-LAST:event_btnCabinandCapacityManagementActionPerformed
 
-    private void comboGeneralActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_comboGeneralActionPerformed
-        String selectedGeneral = (String) comboGeneral.getSelectedItem();
+    private void btnShipMaintenanceTrackingActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnShipMaintenanceTrackingActionPerformed
+        openScreen(new screenShipMaintenance());
+    }//GEN-LAST:event_btnShipMaintenanceTrackingActionPerformed
 
-        comboDetail.removeAllItems();
+    private void btnRoutePlanningCenterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRoutePlanningCenterActionPerformed
+        openScreen(new screenRoute());
+    }//GEN-LAST:event_btnRoutePlanningCenterActionPerformed
 
-        if (selectedGeneral == null) {
-            return;
-        }
+    private void btnVoyageScheduleManagementActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoyageScheduleManagementActionPerformed
+        openScreen(new screenVoyage());
+    }//GEN-LAST:event_btnVoyageScheduleManagementActionPerformed
 
-        switch (selectedGeneral) {
-            case "Geographical & Port Management":
-                comboDetail.addItem("Region & Country");
-                comboDetail.addItem("PortType & Port");
-                break;
+    private void btnCustomerRelationsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCustomerRelationsActionPerformed
+        openScreen(new screenPassanger());
+    }//GEN-LAST:event_btnCustomerRelationsActionPerformed
 
-            case "Fleet Management":
-                comboDetail.addItem("Ship & ShipModel");
-                comboDetail.addItem("Cabin & CabinType");
-                comboDetail.addItem("ShipMaintenance");
-                break;
+    private void btnVoyageQuotaandnventoryManagementActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoyageQuotaandnventoryManagementActionPerformed
+        openScreen(new screenTicket());
+    }//GEN-LAST:event_btnVoyageQuotaandnventoryManagementActionPerformed
 
-            case "Voyage & Route Planning":
-                comboDetail.addItem("Route & RouteStop");
-                comboDetail.addItem("Voyage & VoyageStop");
-                break;
+    private void btnPersonnelandCrewManagementActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPersonnelandCrewManagementActionPerformed
+        openScreen(new screenHumanResources());
+    }//GEN-LAST:event_btnPersonnelandCrewManagementActionPerformed
 
-            case "Human Resources":
-                comboDetail.addItem("Role");
-                comboDetail.addItem("Personnel Management");
-                break;
+    private void btnPricingRulesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPricingRulesActionPerformed
+        openScreen(new screenPassangerTicketType());
+    }//GEN-LAST:event_btnPricingRulesActionPerformed
 
-            case "Finance & Rules":
-                comboDetail.addItem("PassengerType & TicketType");
-                comboDetail.addItem("Agency & PaymentMethod");
-                break;
-                
-            case "Ticketing & Operations": 
-                comboDetail.addItem("Passenger Management");
-                comboDetail.addItem("Ticket & Baggage");
-                comboDetail.addItem("Invoice & Payment");
-                break;
+    private void btnAgencyandPaymentManagementActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgencyandPaymentManagementActionPerformed
+        openScreen(new screenAgencyPayment());
+    }//GEN-LAST:event_btnAgencyandPaymentManagementActionPerformed
 
-            default:
-                comboDetail.addItem("Select a category first");
-                break;
-        }
-    }//GEN-LAST:event_comboGeneralActionPerformed
+    private void btnFinancialReportingandSummaryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFinancialReportingandSummaryActionPerformed
+        openScreen(new screenFinancial());
+    }//GEN-LAST:event_btnFinancialReportingandSummaryActionPerformed
 
     /**
      * @param args the command line arguments
@@ -204,15 +248,28 @@ public class screenAdmin extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAdd;
-    private javax.swing.JButton btnDelete;
-    private javax.swing.JButton btnSee;
-    private javax.swing.JButton btnUpdate;
-    private javax.swing.JComboBox<String> comboDetail;
-    private javax.swing.JComboBox<String> comboGeneral;
+    private javax.swing.JButton btnAgencyandPaymentManagement;
+    private javax.swing.JButton btnCabinandCapacityManagement;
+    private javax.swing.JButton btnCustomerRelations;
+    private javax.swing.JButton btnFinancialReportingandSummary;
+    private javax.swing.JButton btnPersonnelandCrewManagement;
+    private javax.swing.JButton btnPortanTerminal;
+    private javax.swing.JButton btnPricingRules;
+    private javax.swing.JButton btnRegionandCountry;
+    private javax.swing.JButton btnRoutePlanningCenter;
+    private javax.swing.JButton btnShipMaintenanceTracking;
+    private javax.swing.JButton btnShipModelInventory;
+    private javax.swing.JButton btnVoyageQuotaandnventoryManagement;
+    private javax.swing.JButton btnVoyageScheduleManagement;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JPanel jPanel2;
     private javax.swing.JLabel labelHeader;
-    private javax.swing.JTable tableAdmin;
+    private javax.swing.JLabel labelHeader1;
     // End of variables declaration//GEN-END:variables
 }

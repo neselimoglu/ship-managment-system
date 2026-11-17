@@ -69,11 +69,13 @@ public class screenRoute extends javax.swing.JFrame {
             routes = routeF.getAllRoute();
 
             for (Route r : routes) {
-                routeModel.addRow(new Object[]{
-                    r.getRouteId(),
-                    r.getRouteName(),
-                    r.isActive() ? "Active" : "Inactive"
-                });
+                if (matchesStatusFilter(r.isActive())) {
+                    routeModel.addRow(new Object[]{
+                        r.getRouteId(),
+                        r.getRouteName(),
+                        r.isActive() ? "Active" : "Inactive"
+                    });
+                }
             }
             tableRoute.setModel(routeModel);
         } catch (Exception e) {
@@ -86,7 +88,7 @@ public class screenRoute extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel stopModel = new javax.swing.table.DefaultTableModel();
             stopModel.setColumnIdentifiers(new String[]{"Route Stop ID", "Route Name", "Port Name", "Stop Order", "Real Order", "Status"});
 
-            List<Object[]> stopRows = database.selectAllMethodsCRUD.screenRoute(null);
+            List<Object[]> stopRows = database.selectAllMethodsCRUD.screenRoute(activeFilter());
             List<Object[]> filtered = new java.util.ArrayList<>();
             for (Object[] row : stopRows) {
                 if (filterRouteId == -1 || ((Number) row[5]).intValue() == filterRouteId) {
@@ -220,6 +222,11 @@ public class screenRoute extends javax.swing.JFrame {
         txtRouteName = new javax.swing.JTextField();
         btnAdd = new javax.swing.JButton();
         btnUpdate = new javax.swing.JButton();
+        btnSoftDelete = new javax.swing.JButton();
+        checkInactive = new javax.swing.JCheckBox();
+        checkActive = new javax.swing.JCheckBox();
+        checkAll1 = new javax.swing.JCheckBox();
+        jLabel7 = new javax.swing.JLabel();
         btnDelete = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -289,9 +296,28 @@ public class screenRoute extends javax.swing.JFrame {
         btnUpdate.addActionListener(this::btnUpdateActionPerformed);
         getContentPane().add(btnUpdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 580, -1, -1));
 
+        btnSoftDelete.setText("SOFT DELETE");
+        btnSoftDelete.addActionListener(this::btnSoftDeleteActionPerformed);
+        getContentPane().add(btnSoftDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 650, -1, -1));
+
+        checkInactive.setText("INACTIVE");
+        checkInactive.addActionListener(this::checkInactiveActionPerformed);
+        getContentPane().add(checkInactive, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 290, -1, -1));
+
+        checkActive.setText("ACTIVE");
+        checkActive.addActionListener(this::checkActiveActionPerformed);
+        getContentPane().add(checkActive, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 250, -1, -1));
+
+        checkAll1.setText("ALL");
+        checkAll1.addActionListener(this::checkAll1ActionPerformed);
+        getContentPane().add(checkAll1, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 210, -1, -1));
+
+        jLabel7.setText("FILTER");
+        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 180, 90, -1));
+
         btnDelete.setText("DELETE");
         btnDelete.addActionListener(this::btnDeleteActionPerformed);
-        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 650, -1, -1));
+        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 650, -1, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -530,7 +556,27 @@ public class screenRoute extends javax.swing.JFrame {
 
         }    }//GEN-LAST:event_btnUpdateActionPerformed
 
-    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+    private Boolean activeFilter() {
+        if (checkActive.isSelected()) {
+            return Boolean.TRUE;
+        }
+        if (checkInactive.isSelected()) {
+            return Boolean.FALSE;
+        }
+        return null;
+    }
+
+    private boolean matchesStatusFilter(boolean active) {
+        Boolean filter = activeFilter();
+        return filter == null || filter == active;
+    }
+
+    private void reloadFilteredTables() {
+        loadRouteTable();
+        loadRouteStopTable(selectedRouteFilterId);
+    }
+
+    private void btnSoftDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSoftDeleteActionPerformed
         if (lastSelectedTable == null) {
             javax.swing.JOptionPane.showMessageDialog(this, "Please select a route or stop to toggle status!");
             return;
@@ -625,6 +671,131 @@ public class screenRoute extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
             e.printStackTrace();
 
+        }    }//GEN-LAST:event_btnSoftDeleteActionPerformed
+
+    private void checkAll1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkAll1ActionPerformed
+        checkAll1.setSelected(true);
+        checkActive.setSelected(false);
+        checkInactive.setSelected(false);
+        reloadFilteredTables();
+    }//GEN-LAST:event_checkAll1ActionPerformed
+
+    private void checkActiveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkActiveActionPerformed
+        checkActive.setSelected(true);
+        checkAll1.setSelected(false);
+        checkInactive.setSelected(false);
+        reloadFilteredTables();
+    }//GEN-LAST:event_checkActiveActionPerformed
+
+    private void checkInactiveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkInactiveActionPerformed
+        checkInactive.setSelected(true);
+        checkAll1.setSelected(false);
+        checkActive.setSelected(false);
+        reloadFilteredTables();
+    }//GEN-LAST:event_checkInactiveActionPerformed
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+        if (lastSelectedTable == null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please select a route or stop to delete!");
+            return;
+        }
+
+        try {
+            RouteFunctions routeF = new RouteFunctions();
+            RouteStopFunctions stopF = new RouteStopFunctions();
+
+            if (lastSelectedTable == tableRoute) {
+                int selectedRow = tableRoute.getSelectedRow();
+                if (selectedRow == -1) {
+                    return;
+                }
+
+                int routeId = Integer.parseInt(tableRoute.getValueAt(selectedRow, 0).toString());
+
+                int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+                        "Are you sure you want to permanently delete this route?",
+                        "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION,
+                        javax.swing.JOptionPane.WARNING_MESSAGE);
+                if (confirm != javax.swing.JOptionPane.YES_OPTION) {
+                    return;
+                }
+
+                routeStops = stopF.getAllRouteStop();
+                for (RouteStop rs : routeStops) {
+                    if (rs.getRouteId() == routeId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This route has stops.");
+                        return;
+                    }
+                }
+
+                java.util.List<classes.Voyage> voyages = new functions.VoyageFunctions().getAllVoyage();
+                for (classes.Voyage v : voyages) {
+                    if (v.getRouteId() == routeId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This route is used by one or more voyages.");
+                        return;
+                    }
+                }
+
+                routeF.deleteRoute(routeId);
+                selectedRouteFilterId = -1;
+                loadTables();
+
+                txtRouteName.setText("");
+                txtStopOrder.setText("");
+                comboPort.setSelectedIndex(-1);
+                lastSelectedTable = null;
+                javax.swing.JOptionPane.showMessageDialog(this, "Route deleted successfully!");
+
+            } else if (lastSelectedTable == tableRouteStop) {
+                int selectedRow = tableRouteStop.getSelectedRow();
+                if (selectedRow == -1) {
+                    return;
+                }
+
+                int stopId = Integer.parseInt(tableRouteStop.getValueAt(selectedRow, 0).toString());
+
+                int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+                        "Are you sure you want to permanently delete this route stop?",
+                        "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION,
+                        javax.swing.JOptionPane.WARNING_MESSAGE);
+                if (confirm != javax.swing.JOptionPane.YES_OPTION) {
+                    return;
+                }
+
+                java.util.List<classes.VoyageStop> voyageStops = new functions.VoyageStopFunctions().getAllVoyageStop();
+                for (classes.VoyageStop vs : voyageStops) {
+                    if (vs.getRouteStopId() == stopId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This stop is used in one or more voyages.");
+                        return;
+                    }
+                }
+
+                stopF.deleteRouteStop(stopId);
+                int currentFilter = selectedRouteFilterId;
+                loadRouteTable();
+                loadRouteStopTable(currentFilter);
+
+                if (currentFilter != -1) {
+                    for (int i = 0; i < tableRoute.getRowCount(); i++) {
+                        if (Integer.parseInt(tableRoute.getValueAt(i, 0).toString()) == currentFilter) {
+                            tableRoute.setRowSelectionInterval(i, i);
+                            break;
+                        }
+                    }
+                }
+
+                txtStopOrder.setText("");
+                comboPort.setSelectedIndex(-1);
+                lastSelectedTable = null;
+                javax.swing.JOptionPane.showMessageDialog(this, "Route stop deleted successfully!");
+            }
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
+            e.printStackTrace();
+
         }    }//GEN-LAST:event_btnDeleteActionPerformed
 
     /**
@@ -655,13 +826,18 @@ public class screenRoute extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdd;
     private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnSoftDelete;
     private javax.swing.JButton btnUpdate;
+    private javax.swing.JCheckBox checkActive;
+    private javax.swing.JCheckBox checkAll1;
+    private javax.swing.JCheckBox checkInactive;
     private javax.swing.JComboBox<String> comboPort;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel7;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable tableRoute;

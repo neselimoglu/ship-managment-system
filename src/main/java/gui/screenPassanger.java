@@ -122,12 +122,12 @@ public class screenPassanger extends javax.swing.JFrame {
             model.setColumnIdentifiers(new String[]{"Person ID", "First Name", "Last Name", "Passenger Type", "Discount Rate", "Total Spent", "System Status"});
 
             java.util.Map<Integer, Object> spentMap = new java.util.HashMap<>();
-            List<Object[]> spentRows = database.selectAllMethodsCRUD.screenPassangerTotalSpent(null);
+            List<Object[]> spentRows = database.selectAllMethodsCRUD.screenPassangerTotalSpent(activeFilter());
             for (Object[] row : spentRows) {
                 spentMap.put(((Number) row[0]).intValue(), row[1]);
             }
 
-            List<Object[]> passengerRows = database.selectAllMethodsCRUD.screenPassanger(null);
+            List<Object[]> passengerRows = database.selectAllMethodsCRUD.screenPassanger(activeFilter());
             for (Object[] row : passengerRows) {
                 int personId = ((Number) row[0]).intValue();
                 model.addRow(new Object[]{
@@ -152,7 +152,7 @@ public class screenPassanger extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"Ticket ID", "PNR", "Voyage ID", "Route", "Ship", "Departure", "Ticket Price", "Sale Date", "Status", "System Status"});
 
-            List<Object[]> voyageRows = database.selectAllMethodsCRUD.screenPassangerVoyageView(null, personId);
+            List<Object[]> voyageRows = database.selectAllMethodsCRUD.screenPassangerVoyageView(activeFilter(), personId);
             for (Object[] row : voyageRows) {
                 model.addRow(new Object[]{
                     row[0],
@@ -225,24 +225,37 @@ public class screenPassanger extends javax.swing.JFrame {
                     return;
                 }
 
-                Person person = findPerson(selectedPersonId);
-                if (person != null && !person.isActive() && passenger.isActive()) {
-                    javax.swing.JOptionPane.showMessageDialog(this, "Cannot activate passenger: parent person is inactive!");
+                int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+                        "Are you sure you want to permanently delete this passenger?",
+                        "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION,
+                        javax.swing.JOptionPane.WARNING_MESSAGE);
+                if (confirm != javax.swing.JOptionPane.YES_NO_OPTION) {
                     return;
                 }
 
-                if (passenger.isActive()) {
-                    passengerFunctions.unactivatePassenger(selectedPersonId);
-                } else {
-                    passengerFunctions.activatePassenger(selectedPersonId);
+                tickets = new TicketFunctions().getAllTicket();
+                for (Ticket t : tickets) {
+                    if (t.getPassengerId() == selectedPersonId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This passenger has tickets.");
+                        return;
+                    }
                 }
+
+                java.util.List<classes.Cart> carts = new functions.CartFunctions().getAllCart();
+                for (classes.Cart c : carts) {
+                    if (c.getPassengerId() == selectedPersonId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This passenger has a cart.");
+                        return;
+                    }
+                }
+
+                passengerFunctions.deletePassenger(selectedPersonId);
+                selectedPersonId = -1;
                 loadData();
-                if (showingVoyages) {
-                    loadVoyageTable(selectedPersonId);
-                } else {
-                    loadPassengerTable();
-                    selectRowByPersonId(selectedPersonId);
-                }
+                loadPassengerTable();
+                javax.swing.JOptionPane.showMessageDialog(this, "Passenger deleted successfully!");
             } catch (Exception e) {
                 javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
             }
@@ -263,6 +276,10 @@ public class screenPassanger extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         btnDelete = new javax.swing.JButton();
         btnBack = new javax.swing.JButton();
+        jLabel7 = new javax.swing.JLabel();
+        checkAll = new javax.swing.JCheckBox();
+        checkActive = new javax.swing.JCheckBox();
+        checkInactive = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(1200, 700));
@@ -293,6 +310,21 @@ public class screenPassanger extends javax.swing.JFrame {
         btnBack.addActionListener(this::btnBackActionPerformed);
         getContentPane().add(btnBack, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 570, -1, -1));
 
+        jLabel7.setText("FILTER");
+        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 510, 90, -1));
+
+        checkAll.setText("ALL");
+        checkAll.addActionListener(this::checkAllActionPerformed);
+        getContentPane().add(checkAll, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 540, -1, -1));
+
+        checkActive.setText("ACTIVE");
+        checkActive.addActionListener(this::checkActiveActionPerformed);
+        getContentPane().add(checkActive, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 580, -1, -1));
+
+        checkInactive.setText("INACTIVE");
+        checkInactive.addActionListener(this::checkInactiveActionPerformed);
+        getContentPane().add(checkInactive, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 620, -1, -1));
+
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -308,6 +340,46 @@ public class screenPassanger extends javax.swing.JFrame {
             goBackToPassengers();
         }
     }//GEN-LAST:event_btnBackActionPerformed
+
+    private Boolean activeFilter() {
+        if (checkActive.isSelected()) {
+            return Boolean.TRUE;
+        }
+        if (checkInactive.isSelected()) {
+            return Boolean.FALSE;
+        }
+        return null;
+    }
+
+    private void reloadFilteredTables() {
+        if (showingVoyages) {
+            loadVoyageTable(selectedPersonId);
+        } else {
+            loadPassengerTable();
+            selectRowByPersonId(selectedPersonId);
+        }
+    }
+
+    private void checkAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkAllActionPerformed
+        checkAll.setSelected(true);
+        checkActive.setSelected(false);
+        checkInactive.setSelected(false);
+        reloadFilteredTables();
+    }//GEN-LAST:event_checkAllActionPerformed
+
+    private void checkActiveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkActiveActionPerformed
+        checkActive.setSelected(true);
+        checkAll.setSelected(false);
+        checkInactive.setSelected(false);
+        reloadFilteredTables();
+    }//GEN-LAST:event_checkActiveActionPerformed
+
+    private void checkInactiveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkInactiveActionPerformed
+        checkInactive.setSelected(true);
+        checkAll.setSelected(false);
+        checkActive.setSelected(false);
+        reloadFilteredTables();
+    }//GEN-LAST:event_checkInactiveActionPerformed
 
     /**
      * @param args the command line arguments
@@ -337,7 +409,11 @@ public class screenPassanger extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBack;
     private javax.swing.JButton btnDelete;
+    private javax.swing.JCheckBox checkActive;
+    private javax.swing.JCheckBox checkAll;
+    private javax.swing.JCheckBox checkInactive;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel7;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable tablePassanger;
     // End of variables declaration//GEN-END:variables

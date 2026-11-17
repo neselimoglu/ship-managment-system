@@ -61,11 +61,13 @@ public class screenPassangerTicketType extends javax.swing.JFrame {
             }
 
             for (PassengerType pt : passengerTypes) {
-                model.addRow(new Object[]{
-                    pt.getPassengerTypeId(), pt.getTypeName(),
-                    pt.getDiscountRate() != null ? pt.getDiscountRate().toString() : "",
-                    pt.isActive() ? "Active" : "Inactive"
-                });
+                if (matchesStatusFilter(pt.isActive())) {
+                    model.addRow(new Object[]{
+                        pt.getPassengerTypeId(), pt.getTypeName(),
+                        pt.getDiscountRate() != null ? pt.getDiscountRate().toString() : "",
+                        pt.isActive() ? "Active" : "Inactive"
+                    });
+                }
             }
             tablePassangerType.setModel(model);
         } catch (Exception e) {
@@ -85,12 +87,14 @@ public class screenPassangerTicketType extends javax.swing.JFrame {
             }
 
             for (TicketType tt : ticketTypes) {
-                model.addRow(new Object[]{
-                    tt.getTicketTypeId(), tt.getTypeName(),
-                    tt.getPriceMultiplier() != null ? tt.getPriceMultiplier().toString() : "",
-                    tt.getBaggageAllowanceKg(),
-                    tt.isActive() ? "Active" : "Inactive"
-                });
+                if (matchesStatusFilter(tt.isActive())) {
+                    model.addRow(new Object[]{
+                        tt.getTicketTypeId(), tt.getTypeName(),
+                        tt.getPriceMultiplier() != null ? tt.getPriceMultiplier().toString() : "",
+                        tt.getBaggageAllowanceKg(),
+                        tt.isActive() ? "Active" : "Inactive"
+                    });
+                }
             }
             tableTicketType.setModel(model);
         } catch (Exception e) {
@@ -186,9 +190,14 @@ public class screenPassangerTicketType extends javax.swing.JFrame {
         txtPriceMultiplier = new javax.swing.JTextField();
         btnAdd = new javax.swing.JButton();
         btnUpdate = new javax.swing.JButton();
-        btnDelete = new javax.swing.JButton();
+        btnSoftDelete = new javax.swing.JButton();
         jLabel7 = new javax.swing.JLabel();
         txtBaggage = new javax.swing.JTextField();
+        btnDelete = new javax.swing.JButton();
+        checkInactive = new javax.swing.JCheckBox();
+        checkActive = new javax.swing.JCheckBox();
+        checkAll = new javax.swing.JCheckBox();
+        jLabel8 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(1200, 700));
@@ -266,13 +275,32 @@ public class screenPassangerTicketType extends javax.swing.JFrame {
         btnUpdate.addActionListener(this::btnUpdateActionPerformed);
         getContentPane().add(btnUpdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 580, -1, -1));
 
-        btnDelete.setText("DELETE");
-        btnDelete.addActionListener(this::btnDeleteActionPerformed);
-        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 630, -1, -1));
+        btnSoftDelete.setText("SOFT DELETE");
+        btnSoftDelete.addActionListener(this::btnSoftDeleteActionPerformed);
+        getContentPane().add(btnSoftDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 630, -1, -1));
 
         jLabel7.setText("Baggage");
         getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(760, 570, -1, -1));
         getContentPane().add(txtBaggage, new org.netbeans.lib.awtextra.AbsoluteConstraints(940, 560, 100, -1));
+
+        btnDelete.setText("DELETE");
+        btnDelete.addActionListener(this::btnDeleteActionPerformed);
+        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 670, -1, -1));
+
+        checkInactive.setText("INACTIVE");
+        checkInactive.addActionListener(this::checkInactiveActionPerformed);
+        getContentPane().add(checkInactive, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 290, -1, -1));
+
+        checkActive.setText("ACTIVE");
+        checkActive.addActionListener(this::checkActiveActionPerformed);
+        getContentPane().add(checkActive, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 250, -1, -1));
+
+        checkAll.setText("ALL");
+        checkAll.addActionListener(this::checkAllActionPerformed);
+        getContentPane().add(checkAll, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 210, -1, -1));
+
+        jLabel8.setText("FILTER");
+        getContentPane().add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 180, 90, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -449,7 +477,7 @@ public class screenPassangerTicketType extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnUpdateActionPerformed
 
-    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+    private void btnSoftDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSoftDeleteActionPerformed
         if (lastSelectedTable == null) {
             javax.swing.JOptionPane.showMessageDialog(this, "Please select a record to toggle status!");
             return;
@@ -493,7 +521,7 @@ public class screenPassangerTicketType extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
             e.printStackTrace();
         }
-    }//GEN-LAST:event_btnDeleteActionPerformed
+    }//GEN-LAST:event_btnSoftDeleteActionPerformed
 
     private void txtDiscountRateKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtDiscountRateKeyTyped
         char c = evt.getKeyChar();
@@ -514,6 +542,136 @@ public class screenPassangerTicketType extends javax.swing.JFrame {
             evt.consume();
         }
     }//GEN-LAST:event_txtPriceMultiplierKeyTyped
+
+    private Boolean activeFilter() {
+        if (checkActive.isSelected()) {
+            return Boolean.TRUE;
+        }
+        if (checkInactive.isSelected()) {
+            return Boolean.FALSE;
+        }
+        return null;
+    }
+
+    private boolean matchesStatusFilter(boolean active) {
+        Boolean filter = activeFilter();
+        return filter == null || filter == active;
+    }
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+        if (lastSelectedTable == null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Please select a record to delete!");
+            return;
+        }
+
+        try {
+            PassengerTypeFunctions ptf = new PassengerTypeFunctions();
+            TicketTypeFunctions ttf = new TicketTypeFunctions();
+
+            if (lastSelectedTable == tablePassangerType) {
+                int selectedRow = tablePassangerType.getSelectedRow();
+                if (selectedRow == -1) return;
+
+                int typeId = Integer.parseInt(cell(tablePassangerType, selectedRow, 0));
+
+                int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+                        "Are you sure you want to permanently delete this passenger type?",
+                        "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION,
+                        javax.swing.JOptionPane.WARNING_MESSAGE);
+                if (confirm != javax.swing.JOptionPane.YES_NO_OPTION) {
+                    return;
+                }
+
+                java.util.List<classes.Passenger> passengers = new functions.PassengerFunctions().getAllPassenger();
+                for (classes.Passenger p : passengers) {
+                    if (p.getPassengerTypeId() == typeId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This passenger type is used by one or more passengers.");
+                        return;
+                    }
+                }
+
+                ptf.deletePassengerType(typeId);
+                loadPassengerTypeTable();
+                lastSelectedTable = null;
+                selectedPassengerTypeId = -1;
+                clearPassengerFields();
+                javax.swing.JOptionPane.showMessageDialog(this, "Passenger type deleted successfully!");
+
+            } else if (lastSelectedTable == tableTicketType) {
+                int selectedRow = tableTicketType.getSelectedRow();
+                if (selectedRow == -1) return;
+
+                int typeId = Integer.parseInt(cell(tableTicketType, selectedRow, 0));
+
+                int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+                        "Are you sure you want to permanently delete this ticket type?",
+                        "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION,
+                        javax.swing.JOptionPane.WARNING_MESSAGE);
+                if (confirm != javax.swing.JOptionPane.YES_NO_OPTION) {
+                    return;
+                }
+
+                java.util.List<classes.Ticket> tickets = new functions.TicketFunctions().getAllTicket();
+                for (classes.Ticket t : tickets) {
+                    if (t.getTicketTypeId() == typeId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This ticket type is used by one or more tickets.");
+                        return;
+                    }
+                }
+
+                java.util.List<classes.VoyageTicketQuota> quotas = new functions.VoyageTicketQuotaFunctions().getAllVoyageTicketQuota();
+                for (classes.VoyageTicketQuota q : quotas) {
+                    if (q.getTicketTypeId() == typeId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This ticket type has voyage quotas.");
+                        return;
+                    }
+                }
+
+                java.util.List<classes.CartItem> cartItems = new functions.CartItemFunctions().getAllCartItem();
+                for (classes.CartItem ci : cartItems) {
+                    if (ci.getTicketTypeId() == typeId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This ticket type is in one or more carts.");
+                        return;
+                    }
+                }
+
+                ttf.deleteTicketType(typeId);
+                loadTicketTypeTable();
+                lastSelectedTable = null;
+                selectedTicketTypeId = -1;
+                clearTicketFields();
+                javax.swing.JOptionPane.showMessageDialog(this, "Ticket type deleted successfully!");
+            }
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }//GEN-LAST:event_btnDeleteActionPerformed
+
+    private void checkInactiveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkInactiveActionPerformed
+        checkInactive.setSelected(true);
+        checkAll.setSelected(false);
+        checkActive.setSelected(false);
+        loadTables();
+    }//GEN-LAST:event_checkInactiveActionPerformed
+
+    private void checkActiveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkActiveActionPerformed
+        checkActive.setSelected(true);
+        checkAll.setSelected(false);
+        checkInactive.setSelected(false);
+        loadTables();
+    }//GEN-LAST:event_checkActiveActionPerformed
+
+    private void checkAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkAllActionPerformed
+        checkAll.setSelected(true);
+        checkActive.setSelected(false);
+        checkInactive.setSelected(false);
+        loadTables();
+    }//GEN-LAST:event_checkAllActionPerformed
 
     /**
      * @param args the command line arguments
@@ -543,7 +701,11 @@ public class screenPassangerTicketType extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdd;
     private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnSoftDelete;
     private javax.swing.JButton btnUpdate;
+    private javax.swing.JCheckBox checkActive;
+    private javax.swing.JCheckBox checkAll;
+    private javax.swing.JCheckBox checkInactive;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -551,6 +713,7 @@ public class screenPassangerTicketType extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable tablePassangerType;
