@@ -208,7 +208,7 @@ public class VoyageScreen extends javax.swing.JFrame {
             String portName = port != null ? port.getPortName() : "Unknown Port";
             String location = "";
             if (port != null) {
-                String city = port.getCity();
+                String city = cityName(port);
                 Country country = port.getCountryId() != null ? new CountryFunctions().getCountryById(port.getCountryId()) : null;
                 String countryName = country != null ? country.getCountryName() : null;
                 if (city != null && !city.isEmpty()) {
@@ -229,13 +229,19 @@ public class VoyageScreen extends javax.swing.JFrame {
         txtAreaDescription.setText(itinerary.length() > 0 ? itinerary.toString() : "No stops defined for this route.");
     }
 
+    private String cityName(Port port) {
+        if (port == null || port.getCityId() == null) return null;
+        classes.City city = new functions.CityFunctions().getCityById(port.getCityId());
+        return city != null ? city.getCityName() : null;
+    }
+
     private void fillPortLabels(Port port, boolean departure) {
         if (port == null) return;
         javax.swing.JLabel loc = departure ? lblDepartureLocation : lblDestinationLocation;
         javax.swing.JLabel type = departure ? lblDeparturePortType : lblDestinationPortType;
         javax.swing.JLabel region = departure ? lblDepartureRegion : lblDestinationRegion;
 
-        loc.setText(port.getPortName() + (port.getCity() != null && !port.getCity().isEmpty() ? " — " + port.getCity() : ""));
+        loc.setText(port.getPortName() + (cityName(port) != null ? " — " + cityName(port) : ""));
 
         PortType portType = port.getPortTypeId() != null ? new PortTypeFunctions().getPortTypeById(port.getPortTypeId()) : null;
         type.setText(portType != null ? portType.getTypeName() : "-");

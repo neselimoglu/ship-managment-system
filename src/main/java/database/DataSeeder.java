@@ -910,12 +910,21 @@ public class DataSeeder {
         return list.get(list.size() - 1).getPortTypeId();
     }
 
+    static int city(int countryId, String cityName) throws Exception {
+        classes.City o = new classes.City();
+        o.setCountryId(countryId);
+        o.setCityName(cityName);
+        database.crud.CityCRUD.addCity(o);
+        List<classes.City> list = database.crud.CityCRUD.getAllCity();
+        return list.get(list.size() - 1).getCityId();
+    }
+
     static int port(int countryId, int portTypeId, String portName, String city, int capacity) throws Exception {
         Port o = new Port();
         o.setCountryId(countryId);
         o.setPortTypeId(portTypeId);
         o.setPortName(portName);
-        o.setCity(city);
+        o.setCityId(city(countryId, city));
         o.setCapacity(capacity);
         PortCRUD.addPort(o);
         List<Port> list = PortCRUD.getAllPort();

@@ -214,8 +214,8 @@ BEGIN
          WHERE vtq.voyage_id = v.voyage_id AND vtq.is_active = 1) AS min_baggage_kg,
         v.route_id,
         v.ship_id,
-        p_dep.city AS departure_city,
-        p_arr.city AS destination_city
+        city_dep.city_name AS departure_city,
+        city_arr.city_name AS destination_city
 
     FROM Voyage v
     INNER JOIN Voyage_Type vt
@@ -238,6 +238,8 @@ BEGIN
        )
     LEFT JOIN Port p_dep
         ON rs_dep.port_id = p_dep.port_id
+    LEFT JOIN City city_dep
+        ON p_dep.city_id = city_dep.city_id
     LEFT JOIN Port_Type pt_dep
         ON p_dep.port_type_id = pt_dep.port_type_id
     LEFT JOIN Country c_dep
@@ -256,6 +258,8 @@ BEGIN
        )
     LEFT JOIN Port p_arr
         ON rs_arr.port_id = p_arr.port_id
+    LEFT JOIN City city_arr
+        ON p_arr.city_id = city_arr.city_id
     LEFT JOIN Port_Type pt_arr
         ON p_arr.port_type_id = pt_arr.port_type_id
     LEFT JOIN Country c_arr

@@ -6,9 +6,11 @@ package gui;
 
 import functions.CountryFunctions;
 import functions.RegionFunctions;
+import functions.CityFunctions;
 import java.util.List;
 import classes.Region;
 import classes.Country;
+import classes.City;
 import database.selectAllMethodsCRUD;
 
 /**
@@ -28,6 +30,7 @@ public class screenRegionCountry extends javax.swing.JFrame {
     List<Country> countries;
     private String selectedRegionFilter = null;
     private String selectedCountryRegionFilter = null;
+    private Integer selectedCityCountryId = null;
 
     public screenRegionCountry() {
         initComponents();
@@ -46,8 +49,11 @@ public class screenRegionCountry extends javax.swing.JFrame {
 
                 if (evt.getClickCount() == 2 || (selectedRegionFilter != null && selectedRegionFilter.equalsIgnoreCase(regionName))) {
                     selectedRegionFilter = null;
+                    selectedCityCountryId = null;
                     txtRegion.setText("");
+                    txtCity.setText("");
                     tableCountry.clearSelection();
+                    tableCity.clearSelection();
                 } else {
                     selectedRegionFilter = regionName;
                     txtRegion.setText(regionName);
@@ -68,19 +74,73 @@ public class screenRegionCountry extends javax.swing.JFrame {
 
                 if (evt.getClickCount() == 2 || (selectedCountryRegionFilter != null && selectedCountryRegionFilter.equalsIgnoreCase(regionName))) {
                     selectedCountryRegionFilter = null;
+                    selectedCityCountryId = null;
                     txtCountry.setText("");
                     txtRegion.setText("");
+                    txtCity.setText("");
                     tableRegion.clearSelection();
+                    tableCity.clearSelection();
                 } else {
                     selectedCountryRegionFilter = regionName;
+                    selectedCityCountryId = Integer.parseInt(tableCountry.getValueAt(selectedRow, 0).toString());
                     txtCountry.setText(countryName);
                     txtRegion.setText(regionName);
+                    txtCity.setText("");
                     tableRegion.clearSelection();
+                    tableCity.clearSelection();
                 }
                 loadRegionAndCountryTables();
             }
         });
 
+        tableCity.setDefaultEditor(Object.class, null);
+        tableCity.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                int selectedRow = tableCity.rowAtPoint(evt.getPoint());
+                if (selectedRow == -1) return;
+                String cityName = tableCity.getValueAt(selectedRow, 1).toString();
+
+                if (evt.getClickCount() == 2 || (txtCity.getText() != null && txtCity.getText().equals(cityName))) {
+                    txtCity.setText("");
+                    tableCity.clearSelection();
+                    lastSelectedTable = null;
+                } else {
+                    txtCity.setText(cityName);
+                    lastSelectedTable = tableCity;
+                }
+            }
+        });
+
+    }
+
+    private void loadCityTable() {
+        javax.swing.table.DefaultTableModel cityModel = new javax.swing.table.DefaultTableModel();
+        cityModel.setColumnIdentifiers(new String[]{"City ID", "City Name", "Country", "System Status"});
+
+        if (selectedCityCountryId != null) {
+            try {
+                String countryName = "";
+                CountryFunctions countryF = new CountryFunctions();
+                Country selCountry = countryF.getCountryById(selectedCityCountryId);
+                if (selCountry != null) countryName = selCountry.getCountryName();
+
+                for (City c : new CityFunctions().getAllCity()) {
+                    if (c.isActive() && c.getCountryId() != null && c.getCountryId() == selectedCityCountryId
+                            && matchesStatusFilter(c.isActive())) {
+                        cityModel.addRow(new Object[]{
+                            c.getCityId(),
+                            c.getCityName(),
+                            countryName,
+                            c.isActive() ? "Active" : "Inactive"
+                        });
+                    }
+                }
+            } catch (Exception e) {
+                logger.log(java.util.logging.Level.SEVERE, null, e);
+            }
+        }
+        tableCity.setModel(cityModel);
     }
 
     private void loadRegionAndCountryTables() {
@@ -124,6 +184,8 @@ public class screenRegionCountry extends javax.swing.JFrame {
 
             tableCountry.setModel(countryModel);
 
+            loadCityTable();
+
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this,
                     "Error " + e.getMessage());
@@ -159,6 +221,11 @@ public class screenRegionCountry extends javax.swing.JFrame {
         checkAll = new javax.swing.JCheckBox();
         checkActive = new javax.swing.JCheckBox();
         checkInactive = new javax.swing.JCheckBox();
+        labelCountry1 = new javax.swing.JLabel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        tableCity = new javax.swing.JTable();
+        jLabel3 = new javax.swing.JLabel();
+        txtCity = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -193,7 +260,7 @@ public class screenRegionCountry extends javax.swing.JFrame {
         ));
         jScrollPane2.setViewportView(tableCountry);
 
-        jPanel1.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 50, -1, -1));
+        jPanel1.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 50, -1, 200));
 
         labelRegion.setText("Region");
         jPanel1.add(labelRegion, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 10, 320, 30));
@@ -252,6 +319,34 @@ public class screenRegionCountry extends javax.swing.JFrame {
         checkInactive.addActionListener(this::checkInactiveActionPerformed);
         jPanel1.add(checkInactive, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 290, -1, -1));
 
+        labelCountry1.setText("City");
+        jPanel1.add(labelCountry1, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 270, 350, 20));
+
+        tableCity.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane3.setViewportView(tableCity);
+
+        jPanel1.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(720, 300, -1, 200));
+
+        jLabel3.setText("City Name:");
+        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 570, 100, -1));
+
+        txtCity.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtCityKeyReleased(evt);
+            }
+        });
+        jPanel1.add(txtCity, new org.netbeans.lib.awtextra.AbsoluteConstraints(880, 560, 260, 30));
+
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, 700));
 
         pack();
@@ -259,8 +354,39 @@ public class screenRegionCountry extends javax.swing.JFrame {
 
     private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
 
+        String cityText = txtCity.getText().trim();
         String regionText = txtRegion.getText().trim();
         String countryText = txtCountry.getText().trim();
+
+        if (!cityText.isEmpty()) {
+            if (selectedCityCountryId == null) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Please select a country from the table first!");
+                return;
+            }
+            try {
+                CityFunctions cityF = new CityFunctions();
+                for (City c : cityF.getAllCity()) {
+                    if (c.getCountryId() != null && c.getCountryId() == selectedCityCountryId
+                            && c.getCityName() != null && c.getCityName().equalsIgnoreCase(cityText)) {
+                        javax.swing.JOptionPane.showMessageDialog(this, "City already exists in this country!");
+                        return;
+                    }
+                }
+                City newCity = new City();
+                newCity.setCountryId(selectedCityCountryId);
+                newCity.setCityName(cityText);
+                cityF.addCity(newCity);
+                loadRegionAndCountryTables();
+                txtCity.setText("");
+                tableCity.clearSelection();
+                lastSelectedTable = null;
+                javax.swing.JOptionPane.showMessageDialog(this, "City added successfully!");
+            } catch (Exception e) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
+                e.printStackTrace();
+            }
+            return;
+        }
 
         if (regionText.isEmpty() && countryText.isEmpty()) {
             javax.swing.JOptionPane.showMessageDialog(this, "Please enter a region or country name!");
@@ -472,9 +598,16 @@ if (lastSelectedTable == null) {
 
                 int countryId = Integer.parseInt(tableCountry.getValueAt(selectedRow, 0).toString());
                 countryF.unactivateCountry(countryId);
+                CityFunctions cityF = new CityFunctions();
+                for (City ct : cityF.getAllCity()) {
+                    if (ct.getCountryId() != null && ct.getCountryId() == countryId) {
+                        cityF.unactivateCity(ct.getCityId());
+                    }
+                }
                 loadRegionAndCountryTables();
                 txtCountry.setText("");
                 txtRegion.setText("");
+                txtCity.setText("");
                 lastSelectedTable = null;
                 javax.swing.JOptionPane.showMessageDialog(this, "Country deactivated successfully!");
 
@@ -495,11 +628,36 @@ if (lastSelectedTable == null) {
                 }
 
                 regionF.unactivateRegion(regionId);
+                CityFunctions cityF = new CityFunctions();
+                for (Country c : countries) {
+                    if (c.getRegionId() == regionId) {
+                        for (City ct : cityF.getAllCity()) {
+                            if (ct.getCountryId() != null && ct.getCountryId() == c.getCountryId()) {
+                                cityF.unactivateCity(ct.getCityId());
+                            }
+                        }
+                    }
+                }
                 loadRegionAndCountryTables();
                 txtRegion.setText("");
                 txtCountry.setText("");
+                txtCity.setText("");
                 lastSelectedTable = null;
                 javax.swing.JOptionPane.showMessageDialog(this, "Region and its countries deactivated successfully!");
+            } else if (lastSelectedTable == tableCity) {
+                int selectedRow = tableCity.getSelectedRow();
+                if (selectedRow == -1) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please select a city to deactivate!");
+                    return;
+                }
+
+                int cityId = Integer.parseInt(tableCity.getValueAt(selectedRow, 0).toString());
+                new CityFunctions().unactivateCity(cityId);
+                loadRegionAndCountryTables();
+                txtCity.setText("");
+                lastSelectedTable = null;
+                tableCity.clearSelection();
+                javax.swing.JOptionPane.showMessageDialog(this, "City deactivated successfully!");
             }
 
         } catch (Exception e) {
@@ -592,6 +750,44 @@ if (lastSelectedTable == null) {
                 tableRegion.clearSelection();
                 tableCountry.clearSelection();
                 javax.swing.JOptionPane.showMessageDialog(this, "Region updated successfully!");
+            } else if (lastSelectedTable == tableCity) {
+                int selectedRow = tableCity.getSelectedRow();
+                if (selectedRow == -1) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please select a city to update!");
+                    return;
+                }
+
+                String newCityName = txtCity.getText().trim();
+                if (newCityName.isEmpty()) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "City name cannot be empty!");
+                    return;
+                }
+
+                int cityId = Integer.parseInt(tableCity.getValueAt(selectedRow, 0).toString());
+                CityFunctions cityF = new CityFunctions();
+
+                for (City c : cityF.getAllCity()) {
+                    if (c.getCityId() != cityId && c.getCountryId() != null
+                            && selectedCityCountryId != null && c.getCountryId() == selectedCityCountryId
+                            && c.getCityName() != null && c.getCityName().equalsIgnoreCase(newCityName)) {
+                        javax.swing.JOptionPane.showMessageDialog(this, "City already exists in this country!");
+                        return;
+                    }
+                }
+
+                City updatedCity = cityF.getCityById(cityId);
+                if (updatedCity == null) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "City not found!");
+                    return;
+                }
+                updatedCity.setCityName(newCityName);
+                cityF.updateCity(updatedCity);
+
+                loadRegionAndCountryTables();
+                txtCity.setText("");
+                lastSelectedTable = null;
+                tableCity.clearSelection();
+                javax.swing.JOptionPane.showMessageDialog(this, "City updated successfully!");
             }
 
         } catch (Exception e) {
@@ -670,6 +866,14 @@ if (lastSelectedTable == null) {
                     }
                 }
 
+                for (City ct : new CityFunctions().getAllCity()) {
+                    if (ct.getCountryId() != null && ct.getCountryId() == countryId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This country has cities.");
+                        return;
+                    }
+                }
+
                 countryF.deleteCountry(countryId);
                 loadRegionAndCountryTables();
                 txtCountry.setText("");
@@ -707,8 +911,41 @@ if (lastSelectedTable == null) {
                 loadRegionAndCountryTables();
                 txtRegion.setText("");
                 txtCountry.setText("");
+                txtCity.setText("");
                 lastSelectedTable = null;
                 javax.swing.JOptionPane.showMessageDialog(this, "Region deleted successfully!");
+            } else if (lastSelectedTable == tableCity) {
+                int selectedRow = tableCity.getSelectedRow();
+                if (selectedRow == -1) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please select a city to delete!");
+                    return;
+                }
+
+                int cityId = Integer.parseInt(tableCity.getValueAt(selectedRow, 0).toString());
+
+                int confirm = javax.swing.JOptionPane.showConfirmDialog(this,
+                        "Are you sure you want to permanently delete this city?",
+                        "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION,
+                        javax.swing.JOptionPane.WARNING_MESSAGE);
+                if (confirm != javax.swing.JOptionPane.YES_OPTION) {
+                    return;
+                }
+
+                java.util.List<classes.Port> ports = new functions.PortFunctions().getAllPort();
+                for (classes.Port p : ports) {
+                    if (p.getCityId() != null && p.getCityId() == cityId) {
+                        javax.swing.JOptionPane.showMessageDialog(this,
+                                "Cannot delete! This city has ports.");
+                        return;
+                    }
+                }
+
+                new CityFunctions().deleteCity(cityId);
+                loadRegionAndCountryTables();
+                txtCity.setText("");
+                lastSelectedTable = null;
+                tableCity.clearSelection();
+                javax.swing.JOptionPane.showMessageDialog(this, "City deleted successfully!");
             }
 
         } catch (Exception e) {
@@ -737,6 +974,24 @@ if (lastSelectedTable == null) {
         checkActive.setSelected(false);
         loadRegionAndCountryTables();
     }//GEN-LAST:event_checkInactiveActionPerformed
+
+    private void txtCityKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtCityKeyReleased
+        String text = txtCity.getText().trim().toLowerCase();
+
+        if (text.isEmpty()) {
+            tableCity.clearSelection();
+            return;
+        }
+
+        for (int i = 0; i < tableCity.getRowCount(); i++) {
+            Object value = tableCity.getValueAt(i, 1);
+            if (value != null && value.toString().toLowerCase().startsWith(text)) {
+                tableCity.setRowSelectionInterval(i, i);
+                tableCity.scrollRectToVisible(tableCity.getCellRect(i, 0, true));
+                break;
+            }
+        }
+    }//GEN-LAST:event_txtCityKeyReleased
 
     /**
      * @param args the command line arguments
@@ -773,14 +1028,19 @@ if (lastSelectedTable == null) {
     private javax.swing.JCheckBox checkInactive;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JLabel labelCountry;
+    private javax.swing.JLabel labelCountry1;
     private javax.swing.JLabel labelRegion;
+    private javax.swing.JTable tableCity;
     private javax.swing.JTable tableCountry;
     private javax.swing.JTable tableRegion;
+    private javax.swing.JTextField txtCity;
     private javax.swing.JTextField txtCountry;
     private javax.swing.JTextField txtRegion;
     // End of variables declaration//GEN-END:variables

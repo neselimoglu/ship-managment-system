@@ -16,6 +16,15 @@ CREATE TABLE Country (
     FOREIGN KEY (region_id) REFERENCES Region(region_id)
 );
 
+CREATE TABLE City (
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    city_id INT AUTO_INCREMENT PRIMARY KEY,
+    country_id INT NOT NULL,
+    city_name VARCHAR(100) NOT NULL,
+    UNIQUE KEY uq_city_country (country_id, city_name),
+    FOREIGN KEY (country_id) REFERENCES Country(country_id)
+);
+
 CREATE TABLE Port_Type (
     is_active BOOLEAN NOT NULL DEFAULT TRUE,
     port_type_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -28,10 +37,11 @@ CREATE TABLE Port (
     country_id INT NOT NULL,
     port_type_id INT NOT NULL,
     port_name VARCHAR(255) NOT NULL,
-    city VARCHAR(100) NOT NULL,
+    city_id INT NOT NULL,
     capacity INT NOT NULL,
     FOREIGN KEY (country_id) REFERENCES Country(country_id),
-    FOREIGN KEY (port_type_id) REFERENCES Port_Type(port_type_id)
+    FOREIGN KEY (port_type_id) REFERENCES Port_Type(port_type_id),
+    FOREIGN KEY (city_id) REFERENCES City(city_id)
 );
 
 CREATE TABLE Ship_Model (
