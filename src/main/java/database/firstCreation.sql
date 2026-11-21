@@ -28,6 +28,7 @@ CREATE TABLE Port (
     country_id INT NOT NULL,
     port_type_id INT NOT NULL,
     port_name VARCHAR(255) NOT NULL,
+    city VARCHAR(100) NOT NULL,
     capacity INT NOT NULL,
     FOREIGN KEY (country_id) REFERENCES Country(country_id),
     FOREIGN KEY (port_type_id) REFERENCES Port_Type(port_type_id)

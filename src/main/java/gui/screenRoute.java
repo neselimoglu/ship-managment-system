@@ -86,7 +86,7 @@ public class screenRoute extends javax.swing.JFrame {
     private void loadRouteStopTable(int filterRouteId) {
         try {
             javax.swing.table.DefaultTableModel stopModel = new javax.swing.table.DefaultTableModel();
-            stopModel.setColumnIdentifiers(new String[]{"Route Stop ID", "Route Name", "Port Name", "Stop Order", "Real Order", "Status"});
+            stopModel.setColumnIdentifiers(new String[]{"Route Stop ID", "Route Name", "Port Name", "Stop Order", "Real Order", "Status", "City"});
 
             List<Object[]> stopRows = database.selectAllMethodsCRUD.screenRoute(activeFilter());
             List<Object[]> filtered = new java.util.ArrayList<>();
@@ -127,7 +127,8 @@ public class screenRoute extends javax.swing.JFrame {
                     rs[4],
                     rs[1],
                     realOrderDisplay,
-                    active ? "Active" : "Inactive"
+                    active ? "Active" : "Inactive",
+                    rs[6]
                 });
             }
             tableRouteStop.setModel(stopModel);

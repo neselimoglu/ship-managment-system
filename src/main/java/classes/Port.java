@@ -6,6 +6,7 @@ public class Port {
     private Integer countryId;
     private Integer portTypeId;
     private String portName;
+    private String city;
     private Integer capacity;
 
     private boolean isActive = true;
@@ -51,6 +52,14 @@ public class Port {
 
     public void setPortName(String portName) {
         this.portName = portName;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
     }
 
     public Integer getCapacity() {

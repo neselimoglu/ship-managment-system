@@ -9,7 +9,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 /**
- * Service katmani: selectAllMethods1 ve selectAllMethods2 icindeki
+ * Service katmani: selectAllMethods1 icindeki
  * stored procedure cagri metodlarina tek noktadan erisim saglar.
  *
  * @author erens
@@ -143,36 +143,36 @@ public class selectAllMethodsCRUD {
         return selectAllMethods1.screenVoyageRouteStops(isActive, routeId);
     }
 
-    // ==================== selectAllMethods2 ====================
+    // ==================== Kullanıcı SP metotları (sp_Get*) ====================
 
     // 1. Kullanıcı Bilgileri (sp_GetUserInfo)
     public static Object[] getUserInfo(int personId) throws SQLException {
-        return selectAllMethods2.getUserInfo(personId);
+        return selectAllMethods1.getUserInfo(personId);
     }
 
     // 2. Sefer Tablosu (sp_GetVoyageList)
     public static List<Object[]> getVoyageList(String voyageType, String voyageDate, String destination) throws SQLException {
-        return selectAllMethods2.getVoyageList(voyageType, voyageDate, destination);
+        return selectAllMethods1.getVoyageList(voyageType, voyageDate, destination);
     }
 
     // 3. Sepet Tablosu (sp_GetUserCart)
     public static List<Object[]> getUserCart(int passengerId) throws SQLException {
-        return selectAllMethods2.getUserCart(passengerId);
+        return selectAllMethods1.getUserCart(passengerId);
     }
 
     // 4. Geçmiş Biletler Tablosu (sp_GetPastTickets)
     public static List<Object[]> getPastTickets(int passengerId) throws SQLException {
-        return selectAllMethods2.getPastTickets(passengerId);
+        return selectAllMethods1.getPastTickets(passengerId);
     }
 
     // 5. Sefer Bilgileri (sp_GetVoyageDetails)
     public static Object[] getVoyageDetails(int voyageId) throws SQLException {
-        return selectAllMethods2.getVoyageDetails(voyageId);
+        return selectAllMethods1.getVoyageDetails(voyageId);
     }
 
     // 6. Kullanıcı Sefer Listeleme (sp_GetVoyageBrowse)
     public static List<Object[]> getVoyageBrowse() throws SQLException {
-        return selectAllMethods2.getVoyageBrowse();
+        return selectAllMethods1.getVoyageBrowse();
     }
 
     // 26. screenHumanResources - Person details + Phone/Address IDs + Nationality

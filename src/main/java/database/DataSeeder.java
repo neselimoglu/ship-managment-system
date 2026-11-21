@@ -62,19 +62,19 @@ public class DataSeeder {
         portTypeIds[2] = portType("Marina");
         
         int[] portIds = new int[13];
-        portIds[0] = port(countryIds[0], portTypeIds[0], "Istanbul Galataport", 12000);
-        portIds[1] = port(countryIds[0], portTypeIds[0], "Izmir Port", 8000);
-        portIds[2] = port(countryIds[0], portTypeIds[0], "Kusadasi Port", 6000);
-        portIds[3] = port(countryIds[0], portTypeIds[2], "Bodrum Marina", 1500);
-        portIds[4] = port(countryIds[1], portTypeIds[0], "Piraeus Port", 15000);
-        portIds[5] = port(countryIds[1], portTypeIds[1], "Santorini Athinios Port", 4000);
-        portIds[6] = port(countryIds[2], portTypeIds[0], "Civitavecchia Port", 14000);
-        portIds[7] = port(countryIds[2], portTypeIds[0], "Venice Maritime Terminal", 10000);
-        portIds[8] = port(countryIds[3], portTypeIds[0], "Barcelona Cruise Port", 18000);
-        portIds[9] = port(countryIds[4], portTypeIds[1], "Marseille Provence Port", 9000);
-        portIds[10] = port(countryIds[5], portTypeIds[0], "Dubrovnik Gruz Port", 5000);
-        portIds[11] = port(countryIds[8], portTypeIds[1], "Alexandria Port", 7000);
-        portIds[12] = port(countryIds[9], portTypeIds[0], "PortMiami", 25000);
+        portIds[0] = port(countryIds[0], portTypeIds[0], "Istanbul Galataport", "Istanbul", 12000);
+        portIds[1] = port(countryIds[0], portTypeIds[0], "Izmir Port", "Izmir", 8000);
+        portIds[2] = port(countryIds[0], portTypeIds[0], "Kusadasi Port", "Kusadasi", 6000);
+        portIds[3] = port(countryIds[0], portTypeIds[2], "Bodrum Marina", "Bodrum", 1500);
+        portIds[4] = port(countryIds[1], portTypeIds[0], "Piraeus Port", "Piraeus", 15000);
+        portIds[5] = port(countryIds[1], portTypeIds[1], "Santorini Athinios Port", "Santorini", 4000);
+        portIds[6] = port(countryIds[2], portTypeIds[0], "Civitavecchia Port", "Civitavecchia", 14000);
+        portIds[7] = port(countryIds[2], portTypeIds[0], "Venice Maritime Terminal", "Venice", 10000);
+        portIds[8] = port(countryIds[3], portTypeIds[0], "Barcelona Cruise Port", "Barcelona", 18000);
+        portIds[9] = port(countryIds[4], portTypeIds[1], "Marseille Provence Port", "Marseille", 9000);
+        portIds[10] = port(countryIds[5], portTypeIds[0], "Dubrovnik Gruz Port", "Dubrovnik", 5000);
+        portIds[11] = port(countryIds[8], portTypeIds[1], "Alexandria Port", "Alexandria", 7000);
+        portIds[12] = port(countryIds[9], portTypeIds[0], "PortMiami", "Miami", 25000);
         
         int[] shipModelIds = new int[3];
         shipModelIds[0] = shipModel("Aurora Class", 2015, 3000, 1200);
@@ -910,11 +910,12 @@ public class DataSeeder {
         return list.get(list.size() - 1).getPortTypeId();
     }
 
-    static int port(int countryId, int portTypeId, String portName, int capacity) throws Exception {
+    static int port(int countryId, int portTypeId, String portName, String city, int capacity) throws Exception {
         Port o = new Port();
         o.setCountryId(countryId);
         o.setPortTypeId(portTypeId);
         o.setPortName(portName);
+        o.setCity(city);
         o.setCapacity(capacity);
         PortCRUD.addPort(o);
         List<Port> list = PortCRUD.getAllPort();

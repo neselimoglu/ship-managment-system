@@ -177,7 +177,7 @@ public class screenVoyage extends javax.swing.JFrame {
     private void loadVoyageStopTable(int filterVoyageId) {
         try {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
-            model.setColumnIdentifiers(new String[]{"Stop ID", "Voyage ID", "Stop Target", "Arrival", "Departure", "System Status"});
+            model.setColumnIdentifiers(new String[]{"Stop ID", "Voyage ID", "Stop Target", "Arrival", "Departure", "System Status", "City"});
 
             java.util.List<Integer> voyageIds = new java.util.ArrayList<>();
             if (filterVoyageId != -1) {
@@ -197,7 +197,8 @@ public class screenVoyage extends javax.swing.JFrame {
                         rs[0], vid,
                         rs[4] + " - " + rs[5],
                         fmtTs(rs[1]), fmtTs(rs[2]),
-                        Boolean.TRUE.equals(rs[3]) ? "Active" : "Inactive"
+                        Boolean.TRUE.equals(rs[3]) ? "Active" : "Inactive",
+                        rs[6]
                     });
                 }
             }

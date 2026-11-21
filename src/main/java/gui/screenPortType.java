@@ -62,6 +62,7 @@ public class screenPortType extends javax.swing.JFrame {
                         txtPortType.setText("");
                         txtPort.setText("");
                         txtCapacity.setText("");
+                        txtCity.setText("");
                         comboCountry.setSelectedIndex(-1);
                         tablePort.clearSelection();
                         lastSelectedTable = null;
@@ -77,6 +78,7 @@ public class screenPortType extends javax.swing.JFrame {
                         txtPortType.setText("");
                         txtPort.setText("");
                         txtCapacity.setText("");
+                        txtCity.setText("");
                         comboCountry.setSelectedIndex(-1);
                         tablePort.clearSelection();
                         lastSelectedTable = null;
@@ -85,6 +87,7 @@ public class screenPortType extends javax.swing.JFrame {
                         txtPortType.setText(portTypeName);
                         txtPort.setText("");
                         txtCapacity.setText("");
+                        txtCity.setText("");
                         comboCountry.setSelectedIndex(-1);
 
                         selectedPortTypeName = portTypeName;
@@ -106,12 +109,14 @@ public class screenPortType extends javax.swing.JFrame {
                     String countryName = tablePort.getValueAt(selectedRow, 2).toString();
                     String portTypeName = tablePort.getValueAt(selectedRow, 3).toString();
                     String capacityVal = tablePort.getValueAt(selectedRow, 4).toString(); // 5. sütun Kapasite
+                    String cityVal = tablePort.getValueAt(selectedRow, 5).toString();
 
                     if (tablePort.isRowSelected(selectedRow) && portName.equals(txtPort.getText())) {
                         tablePort.clearSelection();
                         txtPort.setText("");
                         txtPortType.setText("");
                         txtCapacity.setText(""); // Kapasiteyi temizle
+                        txtCity.setText("");
                         comboCountry.setSelectedIndex(-1);
                         tablePortType.clearSelection();
                         lastSelectedTable = null;
@@ -119,6 +124,7 @@ public class screenPortType extends javax.swing.JFrame {
                         txtPort.setText(portName);
                         txtPortType.setText(portTypeName);
                         txtCapacity.setText(capacityVal); // Kapasiteyi yazdır
+                        txtCity.setText(cityVal);
                         comboCountry.setSelectedItem(countryName);
 
                         for (int i = 0; i < tablePortType.getRowCount(); i++) {
@@ -168,7 +174,7 @@ public class screenPortType extends javax.swing.JFrame {
     private void loadPortTable() {
         try {
             javax.swing.table.DefaultTableModel portModel = new javax.swing.table.DefaultTableModel();
-            portModel.setColumnIdentifiers(new String[]{"Port ID", "Port Name", "Country Name", "Port Type Name", "Capacity", "System Status"});
+            portModel.setColumnIdentifiers(new String[]{"Port ID", "Port Name", "Country Name", "Port Type Name", "Capacity", "City", "System Status"});
 
             List<Object[]> portRows = database.selectAllMethodsCRUD.screenPortType(activeFilter());
             for (Object[] row : portRows) {
@@ -182,6 +188,7 @@ public class screenPortType extends javax.swing.JFrame {
                     row[4],
                     row[5],
                     row[2],
+                    row[6],
                     Boolean.TRUE.equals(row[3]) ? "Active" : "Inactive"
                 });
             }
@@ -227,7 +234,7 @@ public class screenPortType extends javax.swing.JFrame {
         jLabel7 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setMinimumSize(new java.awt.Dimension(1200, 700));
+        setMinimumSize(new java.awt.Dimension(1200, 780));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         tablePortType.setModel(new javax.swing.table.DefaultTableModel(
@@ -334,6 +341,12 @@ public class screenPortType extends javax.swing.JFrame {
 
         jLabel7.setText("FILTER");
         getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 180, 90, -1));
+
+        txtCity = new javax.swing.JTextField();
+        jLabelCity = new javax.swing.JLabel();
+        jLabelCity.setText("City");
+        getContentPane().add(jLabelCity, new org.netbeans.lib.awtextra.AbsoluteConstraints(710, 705, -1, -1));
+        getContentPane().add(txtCity, new org.netbeans.lib.awtextra.AbsoluteConstraints(840, 700, 320, -1));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -445,6 +458,7 @@ public class screenPortType extends javax.swing.JFrame {
 
                 Port newPort = new Port();
                 newPort.setPortName(portText);
+                newPort.setCity(txtCity.getText().trim());
                 newPort.setPortTypeId(targetType.getPortTypeId());
                 newPort.setCountryId(countryId);
                 newPort.setCapacity(capacity);
@@ -454,7 +468,9 @@ public class screenPortType extends javax.swing.JFrame {
                 loadPortAndPortTypeTables();
                 txtPortType.setText("");
                 txtPort.setText("");
+                txtCity.setText("");
                 txtCapacity.setText("");
+                txtCity.setText("");
                 comboCountry.setSelectedIndex(-1);
                 javax.swing.JOptionPane.showMessageDialog(this, "Port added successfully!");
             }
@@ -536,6 +552,7 @@ public class screenPortType extends javax.swing.JFrame {
                 }
 
                 updatedPort.setPortName(newPortName);
+                updatedPort.setCity(txtCity.getText().trim());
                 updatedPort.setPortTypeId(targetType.getPortTypeId());
                 updatedPort.setCountryId(countryId);
                 updatedPort.setCapacity(capacity);
@@ -544,7 +561,9 @@ public class screenPortType extends javax.swing.JFrame {
                 loadPortAndPortTypeTables();
                 txtPort.setText("");
                 txtPortType.setText("");
+                txtCity.setText("");
                 txtCapacity.setText("");
+                txtCity.setText("");
                 comboCountry.setSelectedIndex(-1);
                 lastSelectedTable = null;
                 tablePortType.clearSelection();
@@ -574,7 +593,9 @@ public class screenPortType extends javax.swing.JFrame {
                 loadPortAndPortTypeTables();
                 txtPortType.setText("");
                 txtPort.setText("");
+                txtCity.setText("");
                 txtCapacity.setText("");
+                txtCity.setText("");
                 comboCountry.setSelectedIndex(-1);
                 lastSelectedTable = null;
                 tablePortType.clearSelection();
@@ -655,6 +676,7 @@ public class screenPortType extends javax.swing.JFrame {
             tablePort.clearSelection();
             txtPort.setText("");
             txtCapacity.setText("");
+            txtCity.setText("");
             comboCountry.setSelectedIndex(-1);
             lastSelectedTable = null;
             selectedPortTypeName = null;
@@ -673,6 +695,7 @@ public class screenPortType extends javax.swing.JFrame {
 
                 txtPort.setText("");
                 txtCapacity.setText("");
+                txtCity.setText("");
                 comboCountry.setSelectedIndex(-1);
                 tablePort.clearSelection();
 
@@ -691,6 +714,7 @@ public class screenPortType extends javax.swing.JFrame {
             tablePort.clearSelection();
             txtPort.setText("");
             txtCapacity.setText("");
+            txtCity.setText("");
             comboCountry.setSelectedIndex(-1);
             lastSelectedTable = null;
             selectedPortTypeName = null;
@@ -708,6 +732,7 @@ public class screenPortType extends javax.swing.JFrame {
             tablePortType.clearSelection();
             comboCountry.setSelectedIndex(-1);
             txtCapacity.setText("");
+            txtCity.setText("");
             txtPortType.setText("");
             lastSelectedTable = null;
             return;
@@ -749,6 +774,7 @@ public class screenPortType extends javax.swing.JFrame {
             tablePortType.clearSelection();
             comboCountry.setSelectedIndex(-1);
             txtCapacity.setText("");
+            txtCity.setText("");
             lastSelectedTable = null;
         }
 
@@ -818,7 +844,9 @@ public class screenPortType extends javax.swing.JFrame {
                 loadPortAndPortTypeTables();
                 txtPort.setText("");
                 txtPortType.setText("");
+                txtCity.setText("");
                 txtCapacity.setText("");
+                txtCity.setText("");
                 comboCountry.setSelectedIndex(-1);
                 lastSelectedTable = null;
                 javax.swing.JOptionPane.showMessageDialog(this, "Port deleted successfully!");
@@ -853,7 +881,9 @@ public class screenPortType extends javax.swing.JFrame {
                 loadPortAndPortTypeTables();
                 txtPortType.setText("");
                 txtPort.setText("");
+                txtCity.setText("");
                 txtCapacity.setText("");
+                txtCity.setText("");
                 comboCountry.setSelectedIndex(-1);
                 lastSelectedTable = null;
                 javax.swing.JOptionPane.showMessageDialog(this, "Port type deleted successfully!");
@@ -926,11 +956,13 @@ public class screenPortType extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabelCity;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable tablePort;
     private javax.swing.JTable tablePortType;
     private javax.swing.JTextField txtCapacity;
+    private javax.swing.JTextField txtCity;
     private javax.swing.JTextField txtPort;
     private javax.swing.JTextField txtPortType;
     // End of variables declaration//GEN-END:variables

@@ -16,7 +16,7 @@ public class VoyageCRUD {
         pstmt.setInt(3, obj.getShipId());
         pstmt.setTimestamp(4, obj.getDepartureTime() != null ? java.sql.Timestamp.valueOf(obj.getDepartureTime()) : null);
         pstmt.setTimestamp(5, obj.getEstimatedArrival() != null ? java.sql.Timestamp.valueOf(obj.getEstimatedArrival()) : null);
-        pstmt.setString(7, obj.getStatus());
+        pstmt.setString(6, obj.getStatus());
         pstmt.executeUpdate(); 
         pstmt.close(); 
         DatabaseConnection.closeConnection(conn);

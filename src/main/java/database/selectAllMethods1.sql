@@ -213,7 +213,9 @@ BEGIN
              ON vtq.ticket_type_id = tt.ticket_type_id
          WHERE vtq.voyage_id = v.voyage_id AND vtq.is_active = 1) AS min_baggage_kg,
         v.route_id,
-        v.ship_id
+        v.ship_id,
+        p_dep.city AS departure_city,
+        p_arr.city AS destination_city
 
     FROM Voyage v
     INNER JOIN Voyage_Type vt

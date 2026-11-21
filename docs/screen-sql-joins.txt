@@ -27,7 +27,7 @@ Ana Tablo: Port
 Parametreler: p_active (BOOLEAN)
 --------------------------------------------------------------------------------
 SELECT p.port_id, p.port_name, p.capacity, p.is_active,
-       co.country_name, pt.type_name AS port_type
+       co.country_name, pt.type_name AS port_type, p.city
 FROM Port p
 JOIN Country co ON p.country_id = co.country_id
 JOIN Port_Type pt ON p.port_type_id = pt.port_type_id
@@ -39,7 +39,7 @@ Ana Tablo: Route_Stop
 Parametreler: p_active (BOOLEAN)
 --------------------------------------------------------------------------------
 SELECT rs.route_stop_id, rs.stop_order, rs.is_active,
-       r.route_name, po.port_name
+       r.route_name, po.port_name, po.city
 FROM Route_Stop rs
 JOIN Route r ON rs.route_id = r.route_id
 JOIN Port po ON rs.port_id = po.port_id
@@ -149,7 +149,7 @@ Ana Tablo: Voyage_Stop
 Parametreler: p_active (BOOLEAN), p_voyage_id (INT)
 --------------------------------------------------------------------------------
 SELECT vs.voyage_stop_id, vs.arrival_time, vs.departure_time, vs.is_active,
-       rs.stop_order, po.port_name
+       rs.stop_order, po.port_name, po.city
 FROM Voyage_Stop vs
 JOIN Route_Stop rs ON vs.route_stop_id = rs.route_stop_id
 JOIN Port po ON rs.port_id = po.port_id
@@ -326,7 +326,7 @@ screenVoyage - Rota durakları (stop_order sıralı)
 Ana Tablo: Route_Stop
 Parametreler: p_active (BOOLEAN), p_route_id (INT)
 --------------------------------------------------------------------------------
-SELECT rs.route_stop_id, rs.stop_order, po.port_name
+SELECT rs.route_stop_id, rs.stop_order, po.port_name, po.city
 FROM Route_Stop rs
 JOIN Port po ON rs.port_id = po.port_id
 WHERE (p_active IS NULL OR rs.is_active = p_active)

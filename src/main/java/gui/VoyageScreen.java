@@ -208,9 +208,13 @@ public class VoyageScreen extends javax.swing.JFrame {
             String portName = port != null ? port.getPortName() : "Unknown Port";
             String location = "";
             if (port != null) {
+                String city = port.getCity();
                 Country country = port.getCountryId() != null ? new CountryFunctions().getCountryById(port.getCountryId()) : null;
-                if (country != null && country.getCountryName() != null) {
-                    location = " — " + country.getCountryName();
+                String countryName = country != null ? country.getCountryName() : null;
+                if (city != null && !city.isEmpty()) {
+                    location = " — " + city + (countryName != null ? ", " + countryName : "");
+                } else if (countryName != null) {
+                    location = " — " + countryName;
                 }
             }
             itinerary.append(order++).append(". ").append(portName).append(location).append("\n");
@@ -231,7 +235,7 @@ public class VoyageScreen extends javax.swing.JFrame {
         javax.swing.JLabel type = departure ? lblDeparturePortType : lblDestinationPortType;
         javax.swing.JLabel region = departure ? lblDepartureRegion : lblDestinationRegion;
 
-        loc.setText(port.getPortName());
+        loc.setText(port.getPortName() + (port.getCity() != null && !port.getCity().isEmpty() ? " — " + port.getCity() : ""));
 
         PortType portType = port.getPortTypeId() != null ? new PortTypeFunctions().getPortTypeById(port.getPortTypeId()) : null;
         type.setText(portType != null ? portType.getTypeName() : "-");
