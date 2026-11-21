@@ -17,7 +17,7 @@ public class ShipMaintenanceCRUD {
         pstmt.setBigDecimal(4, obj.getCost());
         pstmt.executeUpdate(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void deleteShipMaintenance(int id) throws SQLException {
@@ -26,7 +26,7 @@ public class ShipMaintenanceCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void unactivateShipMaintenance(int id) throws SQLException {
@@ -37,7 +37,7 @@ public class ShipMaintenanceCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activateShipMaintenance(int id) throws SQLException {
@@ -48,7 +48,7 @@ public class ShipMaintenanceCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updateShipMaintenance(ShipMaintenance obj) throws SQLException {
@@ -62,7 +62,7 @@ public class ShipMaintenanceCRUD {
         pstmt.setInt(6, obj.getShipMaintenanceId());
         pstmt.executeUpdate(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static ShipMaintenance getShipMaintenanceById(int id) throws SQLException {
@@ -74,19 +74,19 @@ public class ShipMaintenanceCRUD {
         if (rs.next()) obj = mapShipMaintenance(rs);
         rs.close(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
     public static List<ShipMaintenance> getAllShipMaintenance() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship_Maintenance WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship_Maintenance");
         ResultSet rs = pstmt.executeQuery();
         List<ShipMaintenance> list = new ArrayList<>();
         while (rs.next()) list.add(mapShipMaintenance(rs));
         rs.close(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -96,7 +96,7 @@ public class ShipMaintenanceCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<ShipMaintenance> list = new ArrayList<>();
         while (rs.next()) list.add(mapShipMaintenance(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -106,7 +106,7 @@ public class ShipMaintenanceCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<ShipMaintenance> list = new ArrayList<>();
         while (rs.next()) list.add(mapShipMaintenance(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

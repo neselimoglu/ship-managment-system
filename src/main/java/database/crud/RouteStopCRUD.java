@@ -15,14 +15,14 @@ public class RouteStopCRUD {
         pstmt.setInt(1, obj.getRouteId());
         pstmt.setInt(2, obj.getPortId());
         pstmt.setInt(3, obj.getStopOrder());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void deleteRouteStop(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Route_Stop WHERE route_stop_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void unactivateRouteStop(int id) throws SQLException {
@@ -33,7 +33,7 @@ public class RouteStopCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activateRouteStop(int id) throws SQLException {
@@ -44,7 +44,7 @@ public class RouteStopCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updateRouteStop(RouteStop obj) throws SQLException {
@@ -55,7 +55,7 @@ public class RouteStopCRUD {
         pstmt.setInt(3, obj.getPortId());
         pstmt.setInt(4, obj.getStopOrder());
         pstmt.setInt(5, obj.getRouteStopId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static RouteStop getRouteStopById(int id) throws SQLException {
@@ -65,7 +65,7 @@ public class RouteStopCRUD {
         ResultSet rs = pstmt.executeQuery();
         RouteStop obj = null;
         if (rs.next()) obj = mapRouteStop(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -75,7 +75,7 @@ public class RouteStopCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<RouteStop> list = new ArrayList<>();
         while (rs.next()) list.add(mapRouteStop(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -85,7 +85,7 @@ public class RouteStopCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<RouteStop> list = new ArrayList<>();
         while (rs.next()) list.add(mapRouteStop(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -95,7 +95,7 @@ public class RouteStopCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<RouteStop> list = new ArrayList<>();
         while (rs.next()) list.add(mapRouteStop(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

@@ -13,14 +13,14 @@ public class RoleCRUD {
         PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Role (role_name, department) VALUES (?, ?)");
         pstmt.setString(1, obj.getRoleName());
         pstmt.setString(2, obj.getDepartment());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void deleteRole(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Role WHERE role_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void unactivateRole(int id) throws SQLException {
@@ -31,7 +31,7 @@ public class RoleCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activateRole(int id) throws SQLException {
@@ -42,7 +42,7 @@ public class RoleCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updateRole(Role obj) throws SQLException {
@@ -52,7 +52,7 @@ public class RoleCRUD {
         pstmt.setString(2, obj.getRoleName());
         pstmt.setString(3, obj.getDepartment());
         pstmt.setInt(4, obj.getRoleId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static Role getRoleById(int id) throws SQLException {
@@ -62,7 +62,7 @@ public class RoleCRUD {
         ResultSet rs = pstmt.executeQuery();
         Role obj = null;
         if (rs.next()) obj = mapRole(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -72,7 +72,7 @@ public class RoleCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Role> list = new ArrayList<>();
         while (rs.next()) list.add(mapRole(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -82,7 +82,7 @@ public class RoleCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Role> list = new ArrayList<>();
         while (rs.next()) list.add(mapRole(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -92,7 +92,7 @@ public class RoleCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Role> list = new ArrayList<>();
         while (rs.next()) list.add(mapRole(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

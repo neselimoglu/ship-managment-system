@@ -16,7 +16,7 @@ public class BaggageCRUD {
         pstmt.setBoolean(3, obj.getIsDelivered()); 
         pstmt.executeUpdate(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void deleteBaggage(int id) throws SQLException {
@@ -25,7 +25,7 @@ public class BaggageCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
         public static void unactivateBaggage(int id) throws SQLException {
@@ -36,7 +36,7 @@ public class BaggageCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activateBaggage(int id) throws SQLException {
@@ -47,7 +47,7 @@ public class BaggageCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updateBaggage(Baggage obj) throws SQLException {
@@ -60,7 +60,7 @@ public class BaggageCRUD {
         pstmt.setInt(5, obj.getBaggageId());
         pstmt.executeUpdate(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static Baggage getBaggageById(int id) throws SQLException {
@@ -72,7 +72,7 @@ public class BaggageCRUD {
         if (rs.next()) obj = mapBaggage(rs);
         rs.close(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -84,7 +84,7 @@ public class BaggageCRUD {
         while (rs.next()) list.add(mapBaggage(rs));
         rs.close(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -94,7 +94,7 @@ public class BaggageCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Baggage> list = new ArrayList<>();
         while (rs.next()) list.add(mapBaggage(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -104,7 +104,7 @@ public class BaggageCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Baggage> list = new ArrayList<>();
         while (rs.next()) list.add(mapBaggage(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

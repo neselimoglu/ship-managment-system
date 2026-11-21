@@ -14,14 +14,14 @@ public class TicketTypeCRUD {
         pstmt.setString(1, obj.getTypeName());
         pstmt.setBigDecimal(2, obj.getPriceMultiplier());
         pstmt.setInt(3, obj.getBaggageAllowanceKg());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void deleteTicketType(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Ticket_Type WHERE ticket_type_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void unactivateTicketType(int id) throws SQLException {
@@ -32,7 +32,7 @@ public class TicketTypeCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activateTicketType(int id) throws SQLException {
@@ -43,7 +43,7 @@ public class TicketTypeCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updateTicketType(TicketType obj) throws SQLException {
@@ -54,7 +54,7 @@ public class TicketTypeCRUD {
         pstmt.setBigDecimal(3, obj.getPriceMultiplier());
         pstmt.setInt(4, obj.getBaggageAllowanceKg());
         pstmt.setInt(5, obj.getTicketTypeId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static TicketType getTicketTypeById(int id) throws SQLException {
@@ -64,7 +64,7 @@ public class TicketTypeCRUD {
         ResultSet rs = pstmt.executeQuery();
         TicketType obj = null;
         if (rs.next()) obj = mapTicketType(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -74,7 +74,7 @@ public class TicketTypeCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<TicketType> list = new ArrayList<>();
         while (rs.next()) list.add(mapTicketType(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -84,7 +84,7 @@ public class TicketTypeCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<TicketType> list = new ArrayList<>();
         while (rs.next()) list.add(mapTicketType(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -94,7 +94,7 @@ public class TicketTypeCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<TicketType> list = new ArrayList<>();
         while (rs.next()) list.add(mapTicketType(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

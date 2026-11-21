@@ -11,6 +11,8 @@ import classes.Route;
 import classes.Cabin;
 import classes.TicketType;
 import classes.PaymentMethod;
+import classes.Invoice;
+import classes.Payment;
 import functions.CartFunctions;
 import functions.CartItemFunctions;
 import functions.VoyageFunctions;
@@ -356,16 +358,39 @@ public class CartScreen extends javax.swing.JFrame {
             return;
         }
         try {
+            Integer paymentMethodId = null;
+            for (PaymentMethod pm : new PaymentMethodFunctions().getAllPaymentMethod()) {
+                if (pm.isActive() && method.equals(pm.getMethodName())) {
+                    paymentMethodId = pm.getPaymentMethodId();
+                    break;
+                }
+            }
+            if (paymentMethodId == null) {
+                JOptionPane.showMessageDialog(this, "Invalid payment method!");
+                return;
+            }
+
             java.util.Set<String> existingPnrs = new java.util.HashSet<>();
             for (Ticket t : new TicketFunctions().getAllTicket()) {
                 if (t.getPnrCode() != null) existingPnrs.add(t.getPnrCode());
             }
+            java.util.Set<String> existingRefs = new java.util.HashSet<>();
+            for (Payment p : new functions.PaymentFunctions().getAllPayment()) {
+                if (p.getTransactionReference() != null) existingRefs.add(p.getTransactionReference());
+            }
+            java.util.Set<String> existingInvoices = new java.util.HashSet<>();
+            for (Invoice inv : new functions.InvoiceFunctions().getAllInvoice()) {
+                if (inv.getInvoiceNumber() != null) existingInvoices.add(inv.getInvoiceNumber());
+            }
 
-            boolean found = false;
             int ticketCount = 0;
-            for (Cart cart : new CartFunctions().getAllCart()) {
-                if (cart.isActive() && "Active".equalsIgnoreCase(cart.getStatus())
-                        && cart.getPassengerId() == MainScreen.currentUserId) {
+            database.DatabaseConnection.beginTransaction();
+            try {
+                for (Cart cart : new CartFunctions().getAllCart()) {
+                    if (!cart.isActive() || !"Active".equalsIgnoreCase(cart.getStatus())
+                            || cart.getPassengerId() != MainScreen.currentUserId) {
+                        continue;
+                    }
 
                     for (CartItem item : new CartItemFunctions().getAllCartItem()) {
                         if (!item.isActive() || item.getCartId() != cart.getCartId()) continue;
@@ -381,16 +406,38 @@ public class CartScreen extends javax.swing.JFrame {
                         ticket.setTicketPrice(item.getUnitPrice());
                         ticket.setStatus("Active");
                         ticket.setIsActive(true);
-                        new TicketFunctions().addTicket(ticket);
+                        int ticketId = database.crud.TicketCRUD.addTicket(ticket);
+
+                        Invoice invoice = new Invoice();
+                        invoice.setTicketId(ticketId);
+                        invoice.setInvoiceNumber(generateUniqueCode("INV", existingInvoices));
+                        invoice.setTotalAmount(item.getUnitPrice());
+                        invoice.setIssueDate(java.time.LocalDateTime.now());
+                        invoice.setIsActive(true);
+                        int invoiceId = database.crud.InvoiceCRUD.addInvoice(invoice);
+
+                        Payment payment = new Payment();
+                        payment.setInvoiceId(invoiceId);
+                        payment.setPaymentMethodId(paymentMethodId);
+                        payment.setPaymentDate(java.time.LocalDateTime.now());
+                        payment.setAmount(item.getUnitPrice());
+                        payment.setTransactionReference(generateUniqueCode("TXN", existingRefs));
+                        payment.setIsActive(true);
+                        database.crud.PaymentCRUD.addPayment(payment);
+
+                        database.crud.CartItemCRUD.unactivateCartItem(item.getCartItemId());
                         ticketCount++;
                     }
 
-                    cart.setStatus("Completed");
-                    new CartFunctions().updateCart(cart);
-                    found = true;
+                    database.crud.CartCRUD.updateCartStatus(cart.getCartId(), "Completed");
                 }
+                database.DatabaseConnection.commitTransaction();
+            } catch (Exception txEx) {
+                database.DatabaseConnection.rollbackTransaction();
+                throw txEx;
             }
-            if (!found) {
+
+            if (ticketCount == 0) {
                 JOptionPane.showMessageDialog(this, "Your cart is empty!");
                 return;
             }
@@ -410,6 +457,16 @@ public class CartScreen extends javax.swing.JFrame {
         } while (existing.contains(pnr));
         existing.add(pnr);
         return pnr;
+    }
+
+    private String generateUniqueCode(String prefix, java.util.Set<String> existing) {
+        java.util.Random random = new java.util.Random();
+        String code;
+        do {
+            code = prefix + String.format("%08d", random.nextInt(100000000));
+        } while (existing.contains(code));
+        existing.add(code);
+        return code;
     }
 
     /**

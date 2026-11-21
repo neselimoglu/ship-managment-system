@@ -18,14 +18,14 @@ public class AgencyCRUD {
         pstmt.setString(1, obj.getAgencyName());
         pstmt.setString(2, obj.getContactPerson());
         pstmt.setBigDecimal(3, obj.getCommissionRate());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void deleteAgency(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Agency WHERE agency_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
     
     public static void unactivateAgency(int id) throws SQLException {
@@ -36,7 +36,7 @@ public class AgencyCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activateAgency(int id) throws SQLException {
@@ -47,7 +47,7 @@ public class AgencyCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updateAgency(Agency obj) throws SQLException {
@@ -58,7 +58,7 @@ public class AgencyCRUD {
         pstmt.setString(3, obj.getContactPerson());
         pstmt.setBigDecimal(4, obj.getCommissionRate());
         pstmt.setInt(5, obj.getAgencyId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static Agency getAgencyById(int id) throws SQLException {
@@ -68,7 +68,7 @@ public class AgencyCRUD {
         ResultSet rs = pstmt.executeQuery();
         Agency obj = null;
         if (rs.next()) obj = mapAgency(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -78,7 +78,7 @@ public class AgencyCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Agency> list = new ArrayList<>();
         while (rs.next()) list.add(mapAgency(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -88,7 +88,7 @@ public class AgencyCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Agency> list = new ArrayList<>();
         while (rs.next()) list.add(mapAgency(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -98,7 +98,7 @@ public class AgencyCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Agency> list = new ArrayList<>();
         while (rs.next()) list.add(mapAgency(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

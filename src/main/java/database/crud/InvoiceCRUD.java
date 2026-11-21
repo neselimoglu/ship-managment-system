@@ -8,16 +8,18 @@ import classes.Invoice;
 
 public class InvoiceCRUD {
 
-    public static void addInvoice(Invoice obj) throws SQLException {
+    public static int addInvoice(Invoice obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Invoice (ticket_id, invoice_number, total_amount, issue_date) VALUES (?, ?, ?, ?)");
+        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Invoice (ticket_id, invoice_number, total_amount, issue_date) VALUES (?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
         pstmt.setInt(1, obj.getTicketId());
         pstmt.setString(2, obj.getInvoiceNumber());
         pstmt.setBigDecimal(3, obj.getTotalAmount());
         pstmt.setTimestamp(4, obj.getIssueDate() != null ? java.sql.Timestamp.valueOf(obj.getIssueDate()) : null);
-        pstmt.executeUpdate(); 
-        pstmt.close(); 
-        conn.close();
+        pstmt.executeUpdate();
+        ResultSet keys = pstmt.getGeneratedKeys();
+        int newId = keys.next() ? keys.getInt(1) : -1;
+        keys.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
+        return newId;
     }
 
     public static void deleteInvoice(int id) throws SQLException {
@@ -26,7 +28,7 @@ public class InvoiceCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void unactivateInvoice(int id) throws SQLException {
@@ -37,7 +39,7 @@ public class InvoiceCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activateInvoice(int id) throws SQLException {
@@ -48,7 +50,7 @@ public class InvoiceCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updateInvoice(Invoice obj) throws SQLException {
@@ -62,7 +64,7 @@ public class InvoiceCRUD {
         pstmt.setInt(6, obj.getInvoiceId());
         pstmt.executeUpdate(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static Invoice getInvoiceById(int id) throws SQLException {
@@ -74,7 +76,7 @@ public class InvoiceCRUD {
         if (rs.next()) obj = mapInvoice(rs);
         rs.close(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -86,7 +88,7 @@ public class InvoiceCRUD {
         while (rs.next()) list.add(mapInvoice(rs));
         rs.close(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -96,7 +98,7 @@ public class InvoiceCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Invoice> list = new ArrayList<>();
         while (rs.next()) list.add(mapInvoice(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -106,7 +108,7 @@ public class InvoiceCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Invoice> list = new ArrayList<>();
         while (rs.next()) list.add(mapInvoice(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

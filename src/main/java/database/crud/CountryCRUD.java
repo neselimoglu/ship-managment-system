@@ -13,14 +13,14 @@ public class CountryCRUD {
         PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Country (region_id, country_name) VALUES (?, ?)");
         pstmt.setInt(1, obj.getRegionId());
         pstmt.setString(2, obj.getCountryName());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void deleteCountry(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Country WHERE country_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void unactivateCountry(int id) throws SQLException {
@@ -31,7 +31,7 @@ public class CountryCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activateCountry(int id) throws SQLException {
@@ -42,7 +42,7 @@ public class CountryCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updateCountry(Country obj) throws SQLException {
@@ -52,7 +52,7 @@ public class CountryCRUD {
         pstmt.setInt(2, obj.getRegionId());
         pstmt.setString(3, obj.getCountryName());
         pstmt.setInt(4, obj.getCountryId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static Country getCountryById(int id) throws SQLException {
@@ -62,7 +62,7 @@ public class CountryCRUD {
         ResultSet rs = pstmt.executeQuery();
         Country obj = null;
         if (rs.next()) obj = mapCountry(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -72,7 +72,7 @@ public class CountryCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Country> list = new ArrayList<>();
         while (rs.next()) list.add(mapCountry(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -82,7 +82,7 @@ public class CountryCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Country> list = new ArrayList<>();
         while (rs.next()) list.add(mapCountry(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -92,7 +92,7 @@ public class CountryCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Country> list = new ArrayList<>();
         while (rs.next()) list.add(mapCountry(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

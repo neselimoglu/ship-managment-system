@@ -12,14 +12,14 @@ public class PortTypeCRUD {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Port_Type (type_name) VALUES (?)");
         pstmt.setString(1, obj.getTypeName());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void deletePortType(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Port_Type WHERE port_type_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void unactivatePortType(int id) throws SQLException {
@@ -30,7 +30,7 @@ public class PortTypeCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activatePortType(int id) throws SQLException {
@@ -41,7 +41,7 @@ public class PortTypeCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updatePortType(PortType obj) throws SQLException {
@@ -50,7 +50,7 @@ public class PortTypeCRUD {
         pstmt.setBoolean(1, obj.isActive());
         pstmt.setString(2, obj.getTypeName());
         pstmt.setInt(3, obj.getPortTypeId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static PortType getPortTypeById(int id) throws SQLException {
@@ -60,7 +60,7 @@ public class PortTypeCRUD {
         ResultSet rs = pstmt.executeQuery();
         PortType obj = null;
         if (rs.next()) obj = mapPortType(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -70,7 +70,7 @@ public class PortTypeCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<PortType> list = new ArrayList<>();
         while (rs.next()) list.add(mapPortType(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -80,7 +80,7 @@ public class PortTypeCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<PortType> list = new ArrayList<>();
         while (rs.next()) list.add(mapPortType(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -90,7 +90,7 @@ public class PortTypeCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<PortType> list = new ArrayList<>();
         while (rs.next()) list.add(mapPortType(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

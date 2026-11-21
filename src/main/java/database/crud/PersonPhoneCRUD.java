@@ -14,14 +14,14 @@ public class PersonPhoneCRUD {
         pstmt.setInt(1, obj.getPersonId());
         pstmt.setString(2, obj.getPhoneNumber());
         pstmt.setString(3, obj.getLineType());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void deletePersonPhone(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Person_Phone WHERE person_phone_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void unactivatePersonPhone(int id) throws SQLException {
@@ -32,7 +32,7 @@ public class PersonPhoneCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activatePersonPhone(int id) throws SQLException {
@@ -43,7 +43,7 @@ public class PersonPhoneCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updatePersonPhone(PersonPhone obj) throws SQLException {
@@ -54,7 +54,7 @@ public class PersonPhoneCRUD {
         pstmt.setString(3, obj.getPhoneNumber());
         pstmt.setString(4, obj.getLineType());
         pstmt.setInt(5, obj.getPersonPhoneId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static PersonPhone getPersonPhoneById(int id) throws SQLException {
@@ -64,7 +64,7 @@ public class PersonPhoneCRUD {
         ResultSet rs = pstmt.executeQuery();
         PersonPhone obj = null;
         if (rs.next()) obj = mapPersonPhone(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -74,7 +74,7 @@ public class PersonPhoneCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<PersonPhone> list = new ArrayList<>();
         while (rs.next()) list.add(mapPersonPhone(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -84,7 +84,7 @@ public class PersonPhoneCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<PersonPhone> list = new ArrayList<>();
         while (rs.next()) list.add(mapPersonPhone(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -94,7 +94,7 @@ public class PersonPhoneCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<PersonPhone> list = new ArrayList<>();
         while (rs.next()) list.add(mapPersonPhone(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

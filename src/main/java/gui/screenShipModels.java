@@ -20,6 +20,8 @@ public class screenShipModels extends javax.swing.JFrame {
 
     List<Ship> ships;
     List<ShipModel> shipModels;
+    private String selectedModelFilter = null;
+    private String selectedShipModelFilter = null;
     javax.swing.JTable lastSelectedTable;
 
     /**
@@ -59,32 +61,22 @@ public class screenShipModels extends javax.swing.JFrame {
                     String maxPass = jTable1.getValueAt(selectedRow, 3).toString();
                     String maxCrew = jTable1.getValueAt(selectedRow, 4).toString();
 
-                    if (jTable1.isRowSelected(selectedRow) && modelName.equals(txtModelName.getText())) {
-                        jTable1.clearSelection();
+                    if (evt.getClickCount() == 2 || (selectedModelFilter != null && selectedModelFilter.equalsIgnoreCase(modelName))) {
+                        selectedModelFilter = null;
                         txtModelName.setText("");
                         txtProductionYear.setText("");
                         txtMaxPassanger.setText("");
                         txtMaxCrew.setText("");
                         jTable2.clearSelection();
-                        lastSelectedTable = null;
                     } else {
+                        selectedModelFilter = modelName;
                         txtModelName.setText(modelName);
                         txtProductionYear.setText(prodYear);
                         txtMaxPassanger.setText(maxPass);
                         txtMaxCrew.setText(maxCrew);
-
                         jTable2.clearSelection();
-                        for (int i = 0; i < jTable2.getRowCount(); i++) {
-                            Object modelVal = jTable2.getValueAt(i, 3);
-                            if (modelVal != null && modelVal.toString().equalsIgnoreCase(modelName)) {
-                                if (jTable2.getSelectionModel().isSelectionEmpty()) {
-                                    jTable2.setRowSelectionInterval(i, i);
-                                } else {
-                                    jTable2.addRowSelectionInterval(i, i);
-                                }
-                            }
-                        }
                     }
+                    loadTables();
                 }
             }
         });
@@ -101,14 +93,14 @@ public class screenShipModels extends javax.swing.JFrame {
                     String registryNo = jTable2.getValueAt(selectedRow, 2).toString();
                     String modelName = jTable2.getValueAt(selectedRow, 3).toString();
 
-                    if (jTable2.isRowSelected(selectedRow) && shipName.equals(txtShipName.getText())) {
-                        jTable2.clearSelection();
+                    if (evt.getClickCount() == 2 || (selectedShipModelFilter != null && selectedShipModelFilter.equalsIgnoreCase(modelName))) {
+                        selectedShipModelFilter = null;
                         txtShipName.setText("");
                         txtRegisteryNumber.setText("");
                         comboShipModel.setSelectedIndex(-1);
                         jTable1.clearSelection();
-                        lastSelectedTable = null;
                     } else {
+                        selectedShipModelFilter = modelName;
                         txtShipName.setText(shipName);
                         txtRegisteryNumber.setText(registryNo);
                         comboShipModel.setSelectedItem(modelName);
@@ -116,9 +108,6 @@ public class screenShipModels extends javax.swing.JFrame {
                         for (int i = 0; i < jTable1.getRowCount(); i++) {
                             Object modVal = jTable1.getValueAt(i, 1);
                             if (modVal != null && modVal.toString().equalsIgnoreCase(modelName)) {
-                                jTable1.setRowSelectionInterval(i, i);
-                                jTable1.scrollRectToVisible(jTable1.getCellRect(i, 0, true));
-
                                 txtModelName.setText(modVal.toString());
                                 txtProductionYear.setText(jTable1.getValueAt(i, 2).toString());
                                 txtMaxPassanger.setText(jTable1.getValueAt(i, 3).toString());
@@ -126,7 +115,9 @@ public class screenShipModels extends javax.swing.JFrame {
                                 break;
                             }
                         }
+                        jTable1.clearSelection();
                     }
+                    loadTables();
                 }
             }
         });
@@ -144,7 +135,9 @@ public class screenShipModels extends javax.swing.JFrame {
 
             comboShipModel.removeAllItems();
             for (ShipModel sm : shipModels) {
-                if (matchesStatusFilter(sm.isActive())) {
+                if (matchesStatusFilter(sm.isActive())
+                        && (selectedShipModelFilter == null
+                            || (sm.getModelName() != null && sm.getModelName().equalsIgnoreCase(selectedShipModelFilter)))) {
                     modelTableModel.addRow(new Object[]{
                         sm.getShipModelId(),
                         sm.getModelName(),
@@ -164,6 +157,10 @@ public class screenShipModels extends javax.swing.JFrame {
 
             List<Object[]> shipRows = database.selectAllMethodsCRUD.screenShipModels(activeFilter());
             for (Object[] row : shipRows) {
+                if (selectedModelFilter != null
+                        && (row[4] == null || !row[4].toString().equalsIgnoreCase(selectedModelFilter))) {
+                    continue;
+                }
                 shipTableModel.addRow(new Object[]{
                     row[0],
                     row[1],

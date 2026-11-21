@@ -8,9 +8,9 @@ import classes.Ticket;
 
 public class TicketCRUD {
 
-    public static void addTicket(Ticket obj) throws SQLException {
+    public static int addTicket(Ticket obj) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Ticket (voyage_id, passenger_id, cabin_id, ticket_type_id, agency_id, pnr_code, sale_date, ticket_price, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Ticket (voyage_id, passenger_id, cabin_id, ticket_type_id, agency_id, pnr_code, sale_date, ticket_price, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS);
         pstmt.setInt(1, obj.getVoyageId());
         pstmt.setInt(2, obj.getPassengerId());
         pstmt.setInt(3, obj.getCabinId());
@@ -20,9 +20,11 @@ public class TicketCRUD {
         pstmt.setTimestamp(7, obj.getSaleDate() != null ? java.sql.Timestamp.valueOf(obj.getSaleDate()) : null);
         pstmt.setBigDecimal(8, obj.getTicketPrice());
         pstmt.setString(9, obj.getStatus());
-        pstmt.executeUpdate(); 
-        pstmt.close(); 
-        conn.close();
+        pstmt.executeUpdate();
+        ResultSet keys = pstmt.getGeneratedKeys();
+        int newId = keys.next() ? keys.getInt(1) : -1;
+        keys.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
+        return newId;
     }
 
     public static void deleteTicket(int id) throws SQLException {
@@ -31,7 +33,7 @@ public class TicketCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void unactivateTicket(int id) throws SQLException {
@@ -42,7 +44,7 @@ public class TicketCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activateTicket(int id) throws SQLException {
@@ -53,7 +55,7 @@ public class TicketCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updateTicket(Ticket obj) throws SQLException {
@@ -72,7 +74,7 @@ public class TicketCRUD {
         pstmt.setInt(11, obj.getTicketId());
         pstmt.executeUpdate(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static Ticket getTicketById(int id) throws SQLException {
@@ -84,7 +86,7 @@ public class TicketCRUD {
         if (rs.next()) obj = mapTicket(rs);
         rs.close(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -96,7 +98,7 @@ public class TicketCRUD {
         while (rs.next()) list.add(mapTicket(rs));
         rs.close(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -106,7 +108,7 @@ public class TicketCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Ticket> list = new ArrayList<>();
         while (rs.next()) list.add(mapTicket(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -116,7 +118,7 @@ public class TicketCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Ticket> list = new ArrayList<>();
         while (rs.next()) list.add(mapTicket(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

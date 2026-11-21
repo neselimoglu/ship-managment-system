@@ -47,6 +47,8 @@ public class screenVoyage extends javax.swing.JFrame {
         loadDynamicComboBoxes();
         loadTables();
         setupListeners();
+        tableVoyage.setDefaultEditor(Object.class, null);
+        tableVoyageStop.setDefaultEditor(Object.class, null);
 
     }
 

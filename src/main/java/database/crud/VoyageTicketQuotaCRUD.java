@@ -18,14 +18,14 @@ public class VoyageTicketQuotaCRUD {
         pstmt.setInt(1, obj.getVoyageId());
         pstmt.setInt(2, obj.getTicketTypeId());
         pstmt.setInt(3, obj.getMaxQuantity());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void deleteVoyageTicketQuota(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Voyage_Ticket_Quota WHERE voyage_ticket_quota_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
     
     public static void unactivateVoyageTicketQuota(int id) throws SQLException {
@@ -36,7 +36,7 @@ public class VoyageTicketQuotaCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activateVoyageTicketQuota(int id) throws SQLException {
@@ -47,7 +47,7 @@ public class VoyageTicketQuotaCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updateVoyageTicketQuota(VoyageTicketQuota obj) throws SQLException {
@@ -58,7 +58,7 @@ public class VoyageTicketQuotaCRUD {
         pstmt.setInt(3, obj.getTicketTypeId());
         pstmt.setInt(4, obj.getMaxQuantity());
         pstmt.setInt(5, obj.getVoyageTicketQuotaId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static VoyageTicketQuota getVoyageTicketQuotaById(int id) throws SQLException {
@@ -68,7 +68,7 @@ public class VoyageTicketQuotaCRUD {
         ResultSet rs = pstmt.executeQuery();
         VoyageTicketQuota obj = null;
         if (rs.next()) obj = mapVoyageTicketQuota(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -78,7 +78,7 @@ public class VoyageTicketQuotaCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<VoyageTicketQuota> list = new ArrayList<>();
         while (rs.next()) list.add(mapVoyageTicketQuota(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -88,7 +88,7 @@ public class VoyageTicketQuotaCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<VoyageTicketQuota> list = new ArrayList<>();
         while (rs.next()) list.add(mapVoyageTicketQuota(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -98,7 +98,7 @@ public class VoyageTicketQuotaCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<VoyageTicketQuota> list = new ArrayList<>();
         while (rs.next()) list.add(mapVoyageTicketQuota(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -111,7 +111,7 @@ public class VoyageTicketQuotaCRUD {
         ResultSet rs = pstmt.executeQuery();
         VoyageTicketQuota obj = null;
         if (rs.next()) obj = mapVoyageTicketQuota(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return obj;
     }
 

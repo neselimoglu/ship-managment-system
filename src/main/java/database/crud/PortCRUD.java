@@ -15,14 +15,14 @@ public class PortCRUD {
         pstmt.setInt(2, obj.getPortTypeId());
         pstmt.setString(3, obj.getPortName());
         pstmt.setInt(4, obj.getCapacity());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void deletePort(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Port WHERE port_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void unactivatePort(int id) throws SQLException {
@@ -33,7 +33,7 @@ public class PortCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activatePort(int id) throws SQLException {
@@ -44,7 +44,7 @@ public class PortCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updatePort(Port obj) throws SQLException {
@@ -55,8 +55,8 @@ public class PortCRUD {
         pstmt.setInt(3, obj.getPortTypeId());
         pstmt.setString(4, obj.getPortName());
         pstmt.setInt(5, obj.getCapacity());
-        pstmt.setInt(5, obj.getPortId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.setInt(6, obj.getPortId());
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static Port getPortById(int id) throws SQLException {
@@ -66,7 +66,7 @@ public class PortCRUD {
         ResultSet rs = pstmt.executeQuery();
         Port obj = null;
         if (rs.next()) obj = mapPort(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -76,7 +76,7 @@ public class PortCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Port> list = new ArrayList<>();
         while (rs.next()) list.add(mapPort(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -86,7 +86,7 @@ public class PortCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Port> list = new ArrayList<>();
         while (rs.next()) list.add(mapPort(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -96,7 +96,7 @@ public class PortCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Port> list = new ArrayList<>();
         while (rs.next()) list.add(mapPort(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

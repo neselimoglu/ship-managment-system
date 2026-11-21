@@ -26,6 +26,8 @@ public class screenRegionCountry extends javax.swing.JFrame {
      */
     List<Region> regions;
     List<Country> countries;
+    private String selectedRegionFilter = null;
+    private String selectedCountryRegionFilter = null;
 
     public screenRegionCountry() {
         initComponents();
@@ -39,28 +41,19 @@ public class screenRegionCountry extends javax.swing.JFrame {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lastSelectedTable = tableRegion;
                 int selectedRow = tableRegion.rowAtPoint(evt.getPoint());
-                if (selectedRow != -1) {
-                    String regionName = tableRegion.getValueAt(selectedRow, 1).toString();
-                    if (tableRegion.isRowSelected(selectedRow) && regionName.equals(txtRegion.getText())) {
-                        tableRegion.clearSelection();
-                        txtRegion.setText("");
-                        tableCountry.clearSelection();
-                        lastSelectedTable = null;
-                    } else {
-                        txtRegion.setText(regionName);
-                        tableCountry.clearSelection();
-                        for (int i = 0; i < tableCountry.getRowCount(); i++) {
-                            Object regVal = tableCountry.getValueAt(i, 2);
-                            if (regVal != null && regVal.toString().equalsIgnoreCase(regionName)) {
-                                if (tableCountry.getSelectionModel().isSelectionEmpty()) {
-                                    tableCountry.setRowSelectionInterval(i, i);
-                                } else {
-                                    tableCountry.addRowSelectionInterval(i, i);
-                                }
-                            }
-                        }
-                    }
+                if (selectedRow == -1) return;
+                String regionName = tableRegion.getValueAt(selectedRow, 1).toString();
+
+                if (evt.getClickCount() == 2 || (selectedRegionFilter != null && selectedRegionFilter.equalsIgnoreCase(regionName))) {
+                    selectedRegionFilter = null;
+                    txtRegion.setText("");
+                    tableCountry.clearSelection();
+                } else {
+                    selectedRegionFilter = regionName;
+                    txtRegion.setText(regionName);
+                    tableCountry.clearSelection();
                 }
+                loadRegionAndCountryTables();
             }
         });
 
@@ -69,29 +62,22 @@ public class screenRegionCountry extends javax.swing.JFrame {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 lastSelectedTable = tableCountry;
                 int selectedRow = tableCountry.rowAtPoint(evt.getPoint());
-                if (selectedRow != -1) {
-                    String countryName = tableCountry.getValueAt(selectedRow, 1).toString();
-                    String regionName = tableCountry.getValueAt(selectedRow, 2).toString();
-                    if (tableCountry.isRowSelected(selectedRow) && countryName.equals(txtCountry.getText())) {
-                        tableCountry.clearSelection();
-                        txtCountry.setText("");
-                        txtRegion.setText("");
-                        tableRegion.clearSelection();
-                        lastSelectedTable = null;
-                    } else {
-                        txtCountry.setText(countryName);
-                        txtRegion.setText(regionName);
+                if (selectedRow == -1) return;
+                String countryName = tableCountry.getValueAt(selectedRow, 1).toString();
+                String regionName = tableCountry.getValueAt(selectedRow, 2).toString();
 
-                        for (int i = 0; i < tableRegion.getRowCount(); i++) {
-                            Object regVal = tableRegion.getValueAt(i, 1);
-                            if (regVal != null && regVal.toString().equalsIgnoreCase(regionName)) {
-                                tableRegion.setRowSelectionInterval(i, i);
-                                tableRegion.scrollRectToVisible(tableRegion.getCellRect(i, 0, true));
-                                break;
-                            }
-                        }
-                    }
+                if (evt.getClickCount() == 2 || (selectedCountryRegionFilter != null && selectedCountryRegionFilter.equalsIgnoreCase(regionName))) {
+                    selectedCountryRegionFilter = null;
+                    txtCountry.setText("");
+                    txtRegion.setText("");
+                    tableRegion.clearSelection();
+                } else {
+                    selectedCountryRegionFilter = regionName;
+                    txtCountry.setText(countryName);
+                    txtRegion.setText(regionName);
+                    tableRegion.clearSelection();
                 }
+                loadRegionAndCountryTables();
             }
         });
 
@@ -106,7 +92,9 @@ public class screenRegionCountry extends javax.swing.JFrame {
             regions = regionF.getAllRegion();
 
             for (Region r : regions) {
-                if (matchesStatusFilter(r.isActive())) {
+                if (matchesStatusFilter(r.isActive())
+                        && (selectedCountryRegionFilter == null
+                            || (r.getRegionName() != null && r.getRegionName().equalsIgnoreCase(selectedCountryRegionFilter)))) {
                     regionModel.addRow(new Object[]{
                         r.getRegionId(),
                         r.getRegionName(),
@@ -122,6 +110,10 @@ public class screenRegionCountry extends javax.swing.JFrame {
 
             List<Object[]> countryRows = selectAllMethodsCRUD.screenRegionCountry(activeFilter());
             for (Object[] row : countryRows) {
+                if (selectedRegionFilter != null
+                        && (row[3] == null || !row[3].toString().equalsIgnoreCase(selectedRegionFilter))) {
+                    continue;
+                }
                 countryModel.addRow(new Object[]{
                     row[0],
                     row[1],

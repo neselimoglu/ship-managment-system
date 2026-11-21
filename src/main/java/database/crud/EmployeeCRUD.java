@@ -15,14 +15,14 @@ public class EmployeeCRUD {
         pstmt.setInt(2, obj.getRoleId());
         pstmt.setDate(3, obj.getHireDate());
         pstmt.setBigDecimal(4, obj.getSalary());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void deleteEmployee(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Employee WHERE person_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void unactivateEmployee(int id) throws SQLException {
@@ -33,7 +33,7 @@ public class EmployeeCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activateEmployee(int id) throws SQLException {
@@ -44,7 +44,7 @@ public class EmployeeCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updateEmployee(Employee obj) throws SQLException {
@@ -55,7 +55,7 @@ public class EmployeeCRUD {
         pstmt.setDate(3, obj.getHireDate());
         pstmt.setBigDecimal(4, obj.getSalary());
         pstmt.setInt(5, obj.getPersonId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static Employee getEmployeeById(int id) throws SQLException {
@@ -65,7 +65,7 @@ public class EmployeeCRUD {
         ResultSet rs = pstmt.executeQuery();
         Employee obj = null;
         if (rs.next()) obj = mapEmployee(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -75,7 +75,7 @@ public class EmployeeCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Employee> list = new ArrayList<>();
         while (rs.next()) list.add(mapEmployee(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -85,7 +85,7 @@ public class EmployeeCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Employee> list = new ArrayList<>();
         while (rs.next()) list.add(mapEmployee(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -95,7 +95,7 @@ public class EmployeeCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Employee> list = new ArrayList<>();
         while (rs.next()) list.add(mapEmployee(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

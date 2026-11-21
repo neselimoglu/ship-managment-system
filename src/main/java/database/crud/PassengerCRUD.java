@@ -14,14 +14,14 @@ public class PassengerCRUD {
         PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Passenger (person_id, passenger_type_id) VALUES (?, ?)");
         pstmt.setInt(1, obj.getPersonId());
         pstmt.setInt(2, obj.getPassengerTypeId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void deletePassenger(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Passenger WHERE person_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void unactivatePassenger(int id) throws SQLException {
@@ -32,7 +32,7 @@ public class PassengerCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activatePassenger(int id) throws SQLException {
@@ -43,7 +43,7 @@ public class PassengerCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updatePassenger(Passenger obj) throws SQLException {
@@ -52,7 +52,7 @@ public class PassengerCRUD {
         pstmt.setBoolean(1, obj.isActive());
         pstmt.setInt(2, obj.getPassengerTypeId());
         pstmt.setInt(3, obj.getPersonId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static Passenger getPassengerById(int id) throws SQLException {
@@ -62,7 +62,7 @@ public class PassengerCRUD {
         ResultSet rs = pstmt.executeQuery();
         Passenger obj = null;
         if (rs.next()) obj = mapPassenger(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -72,7 +72,7 @@ public class PassengerCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Passenger> list = new ArrayList<>();
         while (rs.next()) list.add(mapPassenger(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -82,7 +82,7 @@ public class PassengerCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Passenger> list = new ArrayList<>();
         while (rs.next()) list.add(mapPassenger(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -92,7 +92,7 @@ public class PassengerCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Passenger> list = new ArrayList<>();
         while (rs.next()) list.add(mapPassenger(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

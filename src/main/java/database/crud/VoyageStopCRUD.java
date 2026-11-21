@@ -17,7 +17,7 @@ public class VoyageStopCRUD {
         pstmt.setTimestamp(4, obj.getDepartureTime() != null ? java.sql.Timestamp.valueOf(obj.getDepartureTime()) : null);
         pstmt.executeUpdate(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void deleteVoyageStop(int id) throws SQLException {
@@ -26,7 +26,7 @@ public class VoyageStopCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void unactivateVoyageStop(int id) throws SQLException {
@@ -37,7 +37,7 @@ public class VoyageStopCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activateVoyageStop(int id) throws SQLException {
@@ -48,7 +48,7 @@ public class VoyageStopCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updateVoyageStop(VoyageStop obj) throws SQLException {
@@ -62,7 +62,7 @@ public class VoyageStopCRUD {
         pstmt.setInt(6, obj.getVoyageStopId());
         pstmt.executeUpdate(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static VoyageStop getVoyageStopById(int id) throws SQLException {
@@ -74,7 +74,7 @@ public class VoyageStopCRUD {
         if (rs.next()) obj = mapVoyageStop(rs);
         rs.close(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -86,7 +86,7 @@ public class VoyageStopCRUD {
         while (rs.next()) list.add(mapVoyageStop(rs));
         rs.close(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -96,7 +96,7 @@ public class VoyageStopCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<VoyageStop> list = new ArrayList<>();
         while (rs.next()) list.add(mapVoyageStop(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -106,7 +106,7 @@ public class VoyageStopCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<VoyageStop> list = new ArrayList<>();
         while (rs.next()) list.add(mapVoyageStop(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

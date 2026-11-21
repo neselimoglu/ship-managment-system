@@ -20,14 +20,14 @@
             pstmt.setString(3, obj.getDoorNumber());
             pstmt.setInt(4, obj.getFloor());
             pstmt.setInt(5, obj.getBedCount());
-            pstmt.executeUpdate(); pstmt.close(); conn.close();
+            pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         }
 
         public static void deleteCabin(int id) throws SQLException {
             Connection conn = DatabaseConnection.getConnection();
             PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Cabin WHERE cabin_id = ?");
             pstmt.setInt(1, id);
-            pstmt.executeUpdate(); pstmt.close(); conn.close();
+            pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         }
 
         public static void unactivateCabin(int id) throws SQLException {
@@ -38,7 +38,7 @@
             pstmt.setInt(1, id);
             pstmt.executeUpdate();
             pstmt.close();
-            conn.close();
+            DatabaseConnection.closeConnection(conn);
         }
 
         public static void activateCabin(int id) throws SQLException {
@@ -49,7 +49,7 @@
             pstmt.setInt(1, id);
             pstmt.executeUpdate();
             pstmt.close();
-            conn.close();
+            DatabaseConnection.closeConnection(conn);
         }
 
         public static void updateCabin(Cabin obj) throws SQLException {
@@ -61,8 +61,8 @@
             pstmt.setString(4, obj.getDoorNumber());
             pstmt.setInt(5, obj.getFloor());
             pstmt.setInt(6, obj.getBedCount());
-            pstmt.setInt(6, obj.getCabinId());
-            pstmt.executeUpdate(); pstmt.close(); conn.close();
+            pstmt.setInt(7, obj.getCabinId());
+            pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         }
 
         public static Cabin getCabinById(int id) throws SQLException {
@@ -72,7 +72,7 @@
             ResultSet rs = pstmt.executeQuery();
             Cabin obj = null;
             if (rs.next()) obj = mapCabin(rs);
-            rs.close(); pstmt.close(); conn.close();
+            rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
             return obj;
         }
 
@@ -82,7 +82,7 @@
             ResultSet rs = pstmt.executeQuery();
             List<Cabin> list = new ArrayList<>();
             while (rs.next()) list.add(mapCabin(rs));
-            rs.close(); pstmt.close(); conn.close();
+            rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
             return list;
         }
 
@@ -92,7 +92,7 @@
             ResultSet rs = pstmt.executeQuery();
             List<Cabin> list = new ArrayList<>();
             while (rs.next()) list.add(mapCabin(rs));
-            rs.close(); pstmt.close(); conn.close();
+            rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
             return list;
         }
 
@@ -102,7 +102,7 @@
             ResultSet rs = pstmt.executeQuery();
             List<Cabin> list = new ArrayList<>();
             while (rs.next()) list.add(mapCabin(rs));
-            rs.close(); pstmt.close(); conn.close();
+            rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
             return list;
         }
 

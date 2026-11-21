@@ -17,14 +17,14 @@ public class AdminCRUD {
         PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Admin (person_id, admin_level) VALUES (?, ?)");
         pstmt.setInt(1, obj.getPersonId());
         pstmt.setString(2, obj.getAdminLevel());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void deleteAdmin(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Admin WHERE person_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void unactivateAdmin(int id) throws SQLException {
@@ -35,7 +35,7 @@ public class AdminCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activateAdmin(int id) throws SQLException {
@@ -46,7 +46,7 @@ public class AdminCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updateAdmin(Admin obj) throws SQLException {
@@ -55,7 +55,7 @@ public class AdminCRUD {
         pstmt.setBoolean(1, obj.isActive());
         pstmt.setString(2, obj.getAdminLevel());
         pstmt.setInt(3, obj.getPersonId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static Admin getAdminById(int id) throws SQLException {
@@ -65,7 +65,7 @@ public class AdminCRUD {
         ResultSet rs = pstmt.executeQuery();
         Admin obj = null;
         if (rs.next()) obj = mapAdmin(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -75,7 +75,7 @@ public class AdminCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Admin> list = new ArrayList<>();
         while (rs.next()) list.add(mapAdmin(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -85,7 +85,7 @@ public class AdminCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Admin> list = new ArrayList<>();
         while (rs.next()) list.add(mapAdmin(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -95,7 +95,7 @@ public class AdminCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Admin> list = new ArrayList<>();
         while (rs.next()) list.add(mapAdmin(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

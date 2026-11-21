@@ -1,7 +1,6 @@
 package database.crud;
 
 import database.DatabaseConnection;
-import database.DatabaseConnection;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,15 +12,14 @@ public class RegionCRUD {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Region (region_name) VALUES (?)");
         pstmt.setString(1, obj.getRegionName());
-        System.out.println("sa");
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void deleteRegion(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Region WHERE region_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void unactivateRegion(int id) throws SQLException {
@@ -32,7 +30,7 @@ public class RegionCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activateRegion(int id) throws SQLException {
@@ -43,7 +41,7 @@ public class RegionCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updateRegion(Region obj) throws SQLException {
@@ -52,7 +50,7 @@ public class RegionCRUD {
         pstmt.setBoolean(1, obj.isActive());
         pstmt.setString(2, obj.getRegionName());
         pstmt.setInt(3, obj.getRegionId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static Region getRegionById(int id) throws SQLException {
@@ -62,7 +60,7 @@ public class RegionCRUD {
         ResultSet rs = pstmt.executeQuery();
         Region obj = null;
         if (rs.next()) obj = mapRegion(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -72,7 +70,7 @@ public class RegionCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Region> list = new ArrayList<>();
         while (rs.next()) list.add(mapRegion(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -82,7 +80,7 @@ public class RegionCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Region> list = new ArrayList<>();
         while (rs.next()) list.add(mapRegion(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -92,7 +90,7 @@ public class RegionCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Region> list = new ArrayList<>();
         while (rs.next()) list.add(mapRegion(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

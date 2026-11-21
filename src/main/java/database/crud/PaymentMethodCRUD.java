@@ -14,7 +14,7 @@ public class PaymentMethodCRUD {
         pstmt.setString(1, obj.getMethodName());
         pstmt.executeUpdate(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void deletePaymentMethod(int id) throws SQLException {
@@ -23,7 +23,7 @@ public class PaymentMethodCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
         public static void unactivatePaymentMethod(int id) throws SQLException {
@@ -34,7 +34,7 @@ public class PaymentMethodCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activatePaymentMethod(int id) throws SQLException {
@@ -45,7 +45,7 @@ public class PaymentMethodCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updatePaymentMethod(PaymentMethod obj) throws SQLException {
@@ -56,7 +56,7 @@ public class PaymentMethodCRUD {
         pstmt.setInt(3, obj.getPaymentMethodId());
         pstmt.executeUpdate(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static PaymentMethod getPaymentMethodById(int id) throws SQLException {
@@ -68,7 +68,7 @@ public class PaymentMethodCRUD {
         if (rs.next()) obj = mapPaymentMethod(rs);
         rs.close(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -80,7 +80,7 @@ public class PaymentMethodCRUD {
         while (rs.next()) list.add(mapPaymentMethod(rs));
         rs.close(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -90,7 +90,7 @@ public class PaymentMethodCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<PaymentMethod> list = new ArrayList<>();
         while (rs.next()) list.add(mapPaymentMethod(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -100,7 +100,7 @@ public class PaymentMethodCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<PaymentMethod> list = new ArrayList<>();
         while (rs.next()) list.add(mapPaymentMethod(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

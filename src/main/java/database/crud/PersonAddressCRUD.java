@@ -16,14 +16,14 @@ public class PersonAddressCRUD {
         pstmt.setInt(2, obj.getCountryId());
         pstmt.setString(3, obj.getFullAddress());
         pstmt.setString(4, obj.getPostalCode());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void deletePersonAddress(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Person_Address WHERE person_address_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void unactivatePersonAddress(int id) throws SQLException {
@@ -34,7 +34,7 @@ public class PersonAddressCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activatePersonAddress(int id) throws SQLException {
@@ -45,7 +45,7 @@ public class PersonAddressCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updatePersonAddress(PersonAddress obj) throws SQLException {
@@ -57,7 +57,7 @@ public class PersonAddressCRUD {
         pstmt.setString(4, obj.getFullAddress());
         pstmt.setString(5, obj.getPostalCode());
         pstmt.setInt(6, obj.getPersonAddressId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static PersonAddress getPersonAddressById(int id) throws SQLException {
@@ -67,7 +67,7 @@ public class PersonAddressCRUD {
         ResultSet rs = pstmt.executeQuery();
         PersonAddress obj = null;
         if (rs.next()) obj = mapPersonAddress(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -77,7 +77,7 @@ public class PersonAddressCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<PersonAddress> list = new ArrayList<>();
         while (rs.next()) list.add(mapPersonAddress(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -87,7 +87,7 @@ public class PersonAddressCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<PersonAddress> list = new ArrayList<>();
         while (rs.next()) list.add(mapPersonAddress(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -97,7 +97,7 @@ public class PersonAddressCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<PersonAddress> list = new ArrayList<>();
         while (rs.next()) list.add(mapPersonAddress(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

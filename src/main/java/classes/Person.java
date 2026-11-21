@@ -39,7 +39,7 @@ public class Person {
     }
 
     public void setNationalId(String v) {
-        this.nationalId = v;
+        this.nationalId = (v == null || v.trim().isEmpty()) ? null : v.trim();
     }
 
     public String getPassportNumber() {
@@ -47,7 +47,7 @@ public class Person {
     }
 
     public void setPassportNumber(String v) {
-        this.passportNumber = v;
+        this.passportNumber = (v == null || v.trim().isEmpty()) ? null : v.trim();
     }
 
     public String getFirstName() {

@@ -16,14 +16,14 @@ public class CartItemCRUD {
         pstmt.setInt(3, obj.getCabinId());
         pstmt.setInt(4, obj.getTicketTypeId());
         pstmt.setBigDecimal(5, obj.getUnitPrice());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void deleteCartItem(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Cart_Item WHERE cart_item_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void unactivateCartItem(int id) throws SQLException {
@@ -34,7 +34,7 @@ public class CartItemCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activateCartItem(int id) throws SQLException {
@@ -45,7 +45,7 @@ public class CartItemCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updateCartItem(CartItem obj) throws SQLException {
@@ -57,8 +57,8 @@ public class CartItemCRUD {
         pstmt.setInt(4, obj.getCabinId());
         pstmt.setInt(5, obj.getTicketTypeId());
         pstmt.setBigDecimal(6, obj.getUnitPrice());
-        pstmt.setInt(6, obj.getCartItemId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.setInt(7, obj.getCartItemId());
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static CartItem getCartItemById(int id) throws SQLException {
@@ -68,7 +68,7 @@ public class CartItemCRUD {
         ResultSet rs = pstmt.executeQuery();
         CartItem obj = null;
         if (rs.next()) obj = mapCartItem(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -78,7 +78,7 @@ public class CartItemCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<CartItem> list = new ArrayList<>();
         while (rs.next()) list.add(mapCartItem(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -88,7 +88,7 @@ public class CartItemCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<CartItem> list = new ArrayList<>();
         while (rs.next()) list.add(mapCartItem(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -98,7 +98,7 @@ public class CartItemCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<CartItem> list = new ArrayList<>();
         while (rs.next()) list.add(mapCartItem(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -110,7 +110,7 @@ public class CartItemCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<CartItem> list = new ArrayList<>();
         while (rs.next()) list.add(mapCartItem(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

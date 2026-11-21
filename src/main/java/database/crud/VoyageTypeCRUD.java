@@ -13,14 +13,14 @@ public class VoyageTypeCRUD {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Voyage_Type (type_name) VALUES (?)");
         pstmt.setString(1, obj.getTypeName());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void deleteVoyageType(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Voyage_Type WHERE voyage_type_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void unactivateVoyageType(int id) throws SQLException {
@@ -31,7 +31,7 @@ public class VoyageTypeCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activateVoyageType(int id) throws SQLException {
@@ -42,7 +42,7 @@ public class VoyageTypeCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updateVoyageType(VoyageType obj) throws SQLException {
@@ -51,7 +51,7 @@ public class VoyageTypeCRUD {
         pstmt.setBoolean(1, obj.isActive());
         pstmt.setString(2, obj.getTypeName());
         pstmt.setInt(3, obj.getVoyageTypeId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static VoyageType getVoyageTypeById(int id) throws SQLException {
@@ -61,7 +61,7 @@ public class VoyageTypeCRUD {
         ResultSet rs = pstmt.executeQuery();
         VoyageType obj = null;
         if (rs.next()) obj = mapVoyageType(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -71,7 +71,7 @@ public class VoyageTypeCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<VoyageType> list = new ArrayList<>();
         while (rs.next()) list.add(mapVoyageType(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -81,7 +81,7 @@ public class VoyageTypeCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<VoyageType> list = new ArrayList<>();
         while (rs.next()) list.add(mapVoyageType(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -91,7 +91,7 @@ public class VoyageTypeCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<VoyageType> list = new ArrayList<>();
         while (rs.next()) list.add(mapVoyageType(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

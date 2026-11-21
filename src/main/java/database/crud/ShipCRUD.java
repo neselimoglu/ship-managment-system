@@ -21,7 +21,7 @@ public class ShipCRUD {
         pstmt.setBoolean(4, obj.getIsActive());
         pstmt.executeUpdate(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void deleteShip(int id) throws SQLException {
@@ -30,7 +30,7 @@ public class ShipCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void unactivateShip(int id) throws SQLException {
@@ -41,7 +41,7 @@ public class ShipCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activateShip(int id) throws SQLException {
@@ -52,7 +52,7 @@ public class ShipCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updateShip(Ship obj) throws SQLException {
@@ -66,7 +66,7 @@ public class ShipCRUD {
         pstmt.setInt(5, obj.getShipId());
         pstmt.executeUpdate(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static Ship getShipById(int id) throws SQLException {
@@ -78,7 +78,7 @@ public class ShipCRUD {
         if (rs.next()) obj = mapShip(rs);
         rs.close(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -90,7 +90,7 @@ public class ShipCRUD {
         while (rs.next()) list.add(mapShip(rs));
         rs.close(); 
         pstmt.close(); 
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -100,7 +100,7 @@ public class ShipCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Ship> list = new ArrayList<>();
         while (rs.next()) list.add(mapShip(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -110,7 +110,7 @@ public class ShipCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<Ship> list = new ArrayList<>();
         while (rs.next()) list.add(mapShip(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

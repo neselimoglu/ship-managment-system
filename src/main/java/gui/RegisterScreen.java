@@ -455,10 +455,15 @@ public class RegisterScreen extends javax.swing.JFrame {
         String address = txtAreaAddress.getText().trim();
 
         if (name.isEmpty() || surname.isEmpty() || gender.isEmpty() || birthDate.isEmpty()
-                || nationality.isEmpty() || passportNumber.isEmpty() || nationalityId.isEmpty()
+                || nationality.isEmpty()
                 || email.isEmpty() || password.isEmpty() || lineType.isEmpty()
                 || phoneNumber.isEmpty() || postalCode.isEmpty() || country.isEmpty() || address.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Please fill in all fields!");
+            return;
+        }
+
+        if (passportNumber.isEmpty() && nationalityId.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Please enter a passport number or a national ID!");
             return;
         }
 
@@ -484,12 +489,12 @@ public class RegisterScreen extends javax.swing.JFrame {
             return;
         }
 
-        if (digitCount(passportNumber) <= 10) {
+        if (!passportNumber.isEmpty() && digitCount(passportNumber) <= 10) {
             JOptionPane.showMessageDialog(this, "Passport number must contain more than 10 digits!");
             return;
         }
 
-        if (digitCount(nationalityId) <= 10) {
+        if (!nationalityId.isEmpty() && digitCount(nationalityId) <= 10) {
             JOptionPane.showMessageDialog(this, "Nationality ID must contain more than 10 digits!");
             return;
         }
@@ -505,7 +510,9 @@ public class RegisterScreen extends javax.swing.JFrame {
 
             for (Person existing : pf.getAllPerson()) {
                 if (profileMode && existing.getPersonId() == MainScreen.currentUserId) continue;
-                if (nationalityId.equals(existing.getNationalId()) || passportNumber.equals(existing.getPassportNumber())) {
+                boolean sameNationalId = !nationalityId.isEmpty() && nationalityId.equals(existing.getNationalId());
+                boolean samePassport = !passportNumber.isEmpty() && passportNumber.equals(existing.getPassportNumber());
+                if (sameNationalId || samePassport) {
                     JOptionPane.showMessageDialog(this, "This person is already registered!");
                     return;
                 }
@@ -560,28 +567,35 @@ public class RegisterScreen extends javax.swing.JFrame {
             person.setPassword(password);
             person.setIsActive(true);
 
-            personId = pf.addPerson(person);
-
             Passenger passenger = new Passenger();
-            passenger.setPersonId(personId);
             passenger.setPassengerTypeId(findDefaultPassengerTypeId());
             passenger.setIsActive(true);
-            new PassengerFunctions().addPassenger(passenger);
 
             PersonPhone phone = new PersonPhone();
-            phone.setPersonId(personId);
             phone.setPhoneNumber(phoneNumber);
             phone.setLineType(lineType);
             phone.setIsActive(true);
-            new PersonPhoneFunctions().addPersonPhone(phone);
 
             PersonAddress personAddress = new PersonAddress();
-            personAddress.setPersonId(personId);
             personAddress.setCountryId(addressCountryId);
             personAddress.setFullAddress(address);
             personAddress.setPostalCode(postalCode);
             personAddress.setIsActive(true);
-            new PersonAddressFunctions().addPersonAddress(personAddress);
+
+            database.DatabaseConnection.beginTransaction();
+            try {
+                personId = database.crud.PersonCRUD.addPerson(person);
+                passenger.setPersonId(personId);
+                phone.setPersonId(personId);
+                personAddress.setPersonId(personId);
+                database.crud.PassengerCRUD.addPassenger(passenger);
+                database.crud.PersonPhoneCRUD.addPersonPhone(phone);
+                database.crud.PersonAddressCRUD.addPersonAddress(personAddress);
+                database.DatabaseConnection.commitTransaction();
+            } catch (Exception txEx) {
+                database.DatabaseConnection.rollbackTransaction();
+                throw txEx;
+            }
 
             JOptionPane.showMessageDialog(this, "Registration successful!");
 

@@ -16,14 +16,14 @@ public class ShipModelCRUD {
         pstmt.setInt(2, obj.getProductionYear());
         pstmt.setInt(3, obj.getMaxPassenger());
         pstmt.setInt(4, obj.getMaxCrew());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void deleteShipModel(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Ship_Model WHERE ship_model_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void unactivateShipModel(int id) throws SQLException {
@@ -34,7 +34,7 @@ public class ShipModelCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activateShipModel(int id) throws SQLException {
@@ -45,7 +45,7 @@ public class ShipModelCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updateShipModel(ShipModel obj) throws SQLException {
@@ -57,7 +57,7 @@ public class ShipModelCRUD {
         pstmt.setInt(4, obj.getMaxPassenger());
         pstmt.setInt(5, obj.getMaxCrew());
         pstmt.setInt(6, obj.getShipModelId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static ShipModel getShipModelById(int id) throws SQLException {
@@ -67,7 +67,7 @@ public class ShipModelCRUD {
         ResultSet rs = pstmt.executeQuery();
         ShipModel obj = null;
         if (rs.next()) obj = mapShipModel(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -77,7 +77,7 @@ public class ShipModelCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<ShipModel> list = new ArrayList<>();
         while (rs.next()) list.add(mapShipModel(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -87,7 +87,7 @@ public class ShipModelCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<ShipModel> list = new ArrayList<>();
         while (rs.next()) list.add(mapShipModel(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -97,7 +97,7 @@ public class ShipModelCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<ShipModel> list = new ArrayList<>();
         while (rs.next()) list.add(mapShipModel(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

@@ -13,14 +13,14 @@ public class CabinTypeCRUD {
         PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Cabin_Type (type_name, base_price) VALUES (?, ?)");
         pstmt.setString(1, obj.getTypeName());
         pstmt.setBigDecimal(2, obj.getBasePrice());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void deleteCabinType(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Cabin_Type WHERE cabin_type_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void unactivateCabinType(int id) throws SQLException {
@@ -31,7 +31,7 @@ public class CabinTypeCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activateCabinType(int id) throws SQLException {
@@ -42,7 +42,7 @@ public class CabinTypeCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updateCabinType(CabinType obj) throws SQLException {
@@ -52,7 +52,7 @@ public class CabinTypeCRUD {
         pstmt.setString(2, obj.getTypeName());
         pstmt.setBigDecimal(3, obj.getBasePrice());
         pstmt.setInt(4, obj.getCabinTypeId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static CabinType getCabinTypeById(int id) throws SQLException {
@@ -62,7 +62,7 @@ public class CabinTypeCRUD {
         ResultSet rs = pstmt.executeQuery();
         CabinType obj = null;
         if (rs.next()) obj = mapCabinType(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -72,7 +72,7 @@ public class CabinTypeCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<CabinType> list = new ArrayList<>();
         while (rs.next()) list.add(mapCabinType(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -82,7 +82,7 @@ public class CabinTypeCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<CabinType> list = new ArrayList<>();
         while (rs.next()) list.add(mapCabinType(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -92,7 +92,7 @@ public class CabinTypeCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<CabinType> list = new ArrayList<>();
         while (rs.next()) list.add(mapCabinType(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

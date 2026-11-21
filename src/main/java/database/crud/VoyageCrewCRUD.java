@@ -18,14 +18,14 @@ public class VoyageCrewCRUD {
         pstmt.setInt(1, obj.getVoyageId());
         pstmt.setInt(2, obj.getEmployeeId());
         pstmt.setString(3, obj.getTaskDetails());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void deleteVoyageCrew(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Voyage_Crew WHERE voyage_crew_id = ?");
         pstmt.setInt(1, id);
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static void unactivateVoyageCrew(int id) throws SQLException {
@@ -36,7 +36,7 @@ public class VoyageCrewCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void activateVoyageCrew(int id) throws SQLException {
@@ -47,7 +47,7 @@ public class VoyageCrewCRUD {
         pstmt.setInt(1, id);
         pstmt.executeUpdate();
         pstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
     }
 
     public static void updateVoyageCrew(VoyageCrew obj) throws SQLException {
@@ -58,7 +58,7 @@ public class VoyageCrewCRUD {
         pstmt.setInt(3, obj.getEmployeeId());
         pstmt.setString(4, obj.getTaskDetails());
         pstmt.setInt(5, obj.getVoyageCrewId());
-        pstmt.executeUpdate(); pstmt.close(); conn.close();
+        pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
 
     public static VoyageCrew getVoyageCrewById(int id) throws SQLException {
@@ -68,7 +68,7 @@ public class VoyageCrewCRUD {
         ResultSet rs = pstmt.executeQuery();
         VoyageCrew obj = null;
         if (rs.next()) obj = mapVoyageCrew(rs);
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return obj;
     }
 
@@ -78,7 +78,7 @@ public class VoyageCrewCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<VoyageCrew> list = new ArrayList<>();
         while (rs.next()) list.add(mapVoyageCrew(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -88,7 +88,7 @@ public class VoyageCrewCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<VoyageCrew> list = new ArrayList<>();
         while (rs.next()) list.add(mapVoyageCrew(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 
@@ -98,7 +98,7 @@ public class VoyageCrewCRUD {
         ResultSet rs = pstmt.executeQuery();
         List<VoyageCrew> list = new ArrayList<>();
         while (rs.next()) list.add(mapVoyageCrew(rs));
-        rs.close(); pstmt.close(); conn.close();
+        rs.close(); pstmt.close(); DatabaseConnection.closeConnection(conn);
         return list;
     }
 

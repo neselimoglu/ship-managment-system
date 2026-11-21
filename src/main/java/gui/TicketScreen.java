@@ -8,11 +8,13 @@ import classes.Ticket;
 import classes.Voyage;
 import classes.Route;
 import classes.Cabin;
+import classes.CabinType;
 import classes.TicketType;
 import functions.TicketFunctions;
 import functions.VoyageFunctions;
 import functions.RouteFunctions;
 import functions.CabinFunctions;
+import functions.CabinTypeFunctions;
 import functions.TicketTypeFunctions;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -28,6 +30,7 @@ import javax.swing.table.DefaultTableModel;
 public class TicketScreen extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TicketScreen.class.getName());
+    private List<Ticket> displayedTickets = new ArrayList<>();
 
     /**
      * Creates new form TicketScreen
@@ -44,8 +47,23 @@ public class TicketScreen extends javax.swing.JFrame {
             }
         };
         tableTicket.setModel(tableModel);
-        String[] column = {"Id","PNR","Route","Date","Type","Cabin","Price","Status"};
+        String[] column = {"PNR","Route","Date","Type","Cabin","Cabin Type","Price","Sale Date","Status"};
         tableModel.setColumnIdentifiers(column);
+
+        tableTicket.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                int row = tableTicket.getSelectedRow();
+                if (evt.getClickCount() == 2 && row >= 0 && row < displayedTickets.size()) {
+                    Ticket t = displayedTickets.get(row);
+                    if (t.getVoyageId() != null) {
+                        VoyageScreen screen = new VoyageScreen(t.getVoyageId(), t);
+                        screen.setVisible(true);
+                        dispose();
+                    }
+                }
+            }
+        });
 
         loadTickets();
     }
@@ -71,11 +89,15 @@ public class TicketScreen extends javax.swing.JFrame {
                     .comparing((Ticket t) -> voyageDate(t), Comparator.nullsLast(Comparator.reverseOrder()))
                     .thenComparing(t -> t.getTicketId() != null ? t.getTicketId() : 0, Comparator.reverseOrder()));
 
+            displayedTickets = tickets;
+
             for (Ticket t : tickets) {
                 Voyage voyage = t.getVoyageId() != null ? new VoyageFunctions().getVoyageById(t.getVoyageId()) : null;
                 Route route = voyage != null && voyage.getRouteId() != null ? new RouteFunctions().getRouteById(voyage.getRouteId()) : null;
                 TicketType ticketType = t.getTicketTypeId() != null ? new TicketTypeFunctions().getTicketTypeById(t.getTicketTypeId()) : null;
                 Cabin cabin = t.getCabinId() != null ? new CabinFunctions().getCabinById(t.getCabinId()) : null;
+                CabinType cabinType = cabin != null && cabin.getCabinTypeId() != null
+                        ? new CabinTypeFunctions().getCabinTypeById(cabin.getCabinTypeId()) : null;
 
                 LocalDateTime date = voyage != null ? voyage.getDepartureTime() : t.getSaleDate();
                 LocalDateTime departure = voyage != null ? voyage.getDepartureTime() : null;
@@ -94,13 +116,14 @@ public class TicketScreen extends javax.swing.JFrame {
                 }
 
                 model.addRow(new Object[]{
-                    t.getTicketId(),
                     t.getPnrCode(),
                     route != null ? route.getRouteName() : "-",
                     date != null ? date.toString().replace('T', ' ') : "-",
                     ticketType != null ? ticketType.getTypeName() : "-",
                     cabin != null ? cabin.getDoorNumber() : "-",
+                    cabinType != null ? cabinType.getTypeName() : "-",
                     t.getTicketPrice() != null ? t.getTicketPrice().toPlainString() : "-",
+                    t.getSaleDate() != null ? t.getSaleDate().toString().replace('T', ' ') : "-",
                     status
                 });
             }
