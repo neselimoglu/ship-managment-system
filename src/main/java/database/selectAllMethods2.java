@@ -38,7 +38,7 @@ public class selectAllMethods2 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return userInfo;
     }
@@ -68,7 +68,7 @@ public class selectAllMethods2 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -98,7 +98,7 @@ public class selectAllMethods2 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -123,14 +123,19 @@ public class selectAllMethods2 {
                 rs.getString("ticket_type"),
                 rs.getString("cabin"),
                 rs.getBigDecimal("price"),
-                rs.getString("status")
+                rs.getString("status"),
+                rs.getInt("voyage_id"),
+                rs.getInt("cabin_id"),
+                rs.getTimestamp("sale_date"),
+                rs.getString("cabin_number"),
+                rs.getString("cabin_type")
             };
             list.add(row);
         }
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -169,14 +174,47 @@ public class selectAllMethods2 {
                 rs.getInt("available_cabins"),
                 rs.getBigDecimal("starting_price"),
                 rs.getBigDecimal("max_price"),
-                rs.getInt("min_baggage_kg")
+                rs.getInt("min_baggage_kg"),
+                rs.getInt("route_id"),
+                rs.getInt("ship_id")
             };
         }
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return details;
+    }
+
+    // 6. Kullanıcı Sefer Listeleme (sp_GetVoyageBrowse)
+    public static List<Object[]> getVoyageBrowse() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "{call sp_GetVoyageBrowse()}";
+        CallableStatement cstmt = conn.prepareCall(sql);
+
+        ResultSet rs = cstmt.executeQuery();
+        List<Object[]> list = new ArrayList<>();
+
+        while (rs.next()) {
+            Object[] row = {
+                rs.getInt("voyage_id"),
+                rs.getString("voyage_type"),
+                rs.getString("route_name"),
+                rs.getString("ship_name"),
+                rs.getString("departure_time"),
+                rs.getDate("voyage_date"),
+                rs.getString("status"),
+                rs.getString("destination")
+            };
+            list.add(row);
+        }
+
+        rs.close();
+        cstmt.close();
+        DatabaseConnection.closeConnection(conn);
+
+        return list;
     }
 }

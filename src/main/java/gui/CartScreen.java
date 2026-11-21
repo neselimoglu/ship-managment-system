@@ -90,44 +90,21 @@ public class CartScreen extends javax.swing.JFrame {
         }
 
         try {
-            Set<Integer> cartIds = new HashSet<>();
-            for (Cart cart : new CartFunctions().getAllCart()) {
-                if (cart.isActive() && "Active".equalsIgnoreCase(cart.getStatus())
-                        && cart.getPassengerId() == MainScreen.currentUserId) {
-                    cartIds.add(cart.getCartId());
-                }
-            }
-            if (cartIds.isEmpty()) return;
-
-            List<CartItem> items = new ArrayList<>();
-            for (CartItem item : new CartItemFunctions().getAllCartItem()) {
-                if (item.isActive() && cartIds.contains(item.getCartId())) {
-                    items.add(item);
-                }
-            }
-
-            items.sort(Comparator.comparing((CartItem i) -> voyageDate(i), Comparator.nullsLast(Comparator.reverseOrder()))
-                    .thenComparing(i -> i.getCartItemId(), Comparator.reverseOrder()));
+            List<Object[]> rows = new ArrayList<>(database.selectAllMethodsCRUD.getUserCart(MainScreen.currentUserId));
+            rows.sort((a, b) -> String.valueOf(b[2]).compareTo(String.valueOf(a[2])));
 
             BigDecimal total = BigDecimal.ZERO;
-            for (CartItem item : items) {
-                Voyage voyage = new VoyageFunctions().getVoyageById(item.getVoyageId());
-                Route route = voyage != null && voyage.getRouteId() != null ? new RouteFunctions().getRouteById(voyage.getRouteId()) : null;
-                TicketType ticketType = new TicketTypeFunctions().getTicketTypeById(item.getTicketTypeId());
-                Cabin cabin = new CabinFunctions().getCabinById(item.getCabinId());
-                LocalDateTime date = voyage != null ? voyage.getDepartureTime() : null;
-
-                if (item.getUnitPrice() != null) {
-                    total = total.add(item.getUnitPrice());
+            for (Object[] row : rows) {
+                if (row[5] instanceof BigDecimal) {
+                    total = total.add((BigDecimal) row[5]);
                 }
-
                 model.addRow(new Object[]{
-                    item.getCartItemId(),
-                    route != null ? route.getRouteName() : "-",
-                    date != null ? date.toString().replace('T', ' ') : "-",
-                    ticketType != null ? ticketType.getTypeName() : "-",
-                    cabin != null ? cabin.getDoorNumber() : "-",
-                    item.getUnitPrice() != null ? item.getUnitPrice().toPlainString() : "-"
+                    row[0],
+                    row[1] != null ? row[1] : "-",
+                    row[2] != null ? row[2] : "-",
+                    row[3] != null ? row[3] : "-",
+                    row[4] != null ? row[4] : "-",
+                    row[5] != null ? row[5].toString() : "-"
                 });
             }
             lblTotalPrice.setText(total.setScale(2, java.math.RoundingMode.HALF_UP).toPlainString());

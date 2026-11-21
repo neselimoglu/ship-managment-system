@@ -39,7 +39,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -73,7 +73,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -107,7 +107,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -143,7 +143,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -179,7 +179,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -214,7 +214,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -254,7 +254,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -289,7 +289,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -325,7 +325,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -357,7 +357,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -393,7 +393,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -428,7 +428,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -461,7 +461,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -496,7 +496,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -530,7 +530,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -569,7 +569,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -617,7 +617,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -663,7 +663,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -693,7 +693,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -723,7 +723,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -754,7 +754,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -784,7 +784,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -828,7 +828,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -867,7 +867,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return summary;
     }
@@ -899,7 +899,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -938,7 +938,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }
@@ -973,7 +973,7 @@ public class selectAllMethods1 {
 
         rs.close();
         cstmt.close();
-        conn.close();
+        DatabaseConnection.closeConnection(conn);
 
         return list;
     }

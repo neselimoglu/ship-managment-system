@@ -41,7 +41,7 @@ public class MainScreen extends javax.swing.JFrame {
     private VoyageStopFunctions vsf = new VoyageStopFunctions();
     
     private DefaultListModel listModel = new DefaultListModel();
-    private List<Voyage> voyageCache;
+    private List<Object[]> voyageCache;
     
     public MainScreen() {
         initComponents();
@@ -251,79 +251,21 @@ public class MainScreen extends javax.swing.JFrame {
     private void loadAllData()
     {
         try {
-            java.util.Map<Integer, String> typeNames = new java.util.HashMap<>();
-            for (VoyageType vt : vtf.getAllVoyageType()) {
-                if (vt.isActive()) {
-                    typeNames.put(vt.getVoyageTypeId(), vt.getTypeName());
-                    cBoxVoyageType.addItem(vt.getTypeName());
-                }
-            }
+            List<Object[]> rows = database.selectAllMethodsCRUD.getVoyageBrowse();
 
-            java.util.Map<Integer, String> routeNames = new java.util.HashMap<>();
-            for (classes.Route r : new RouteFunctions().getAllRoute()) {
-                if (r.isActive()) {
-                    routeNames.put(r.getRouteId(), r.getRouteName());
-                }
-            }
-
-            java.util.Map<Integer, String> shipNames = new java.util.HashMap<>();
-            for (classes.Ship sh : new ShipFunctions().getAllShip()) {
-                if (sh.isActive()) {
-                    shipNames.put(sh.getShipId(), sh.getShipName());
-                }
-            }
-
-            java.util.Map<Integer, String> countryNames = new java.util.HashMap<>();
-            for (Country c : cf.getAllCountry()) {
-                if (c.isActive()) {
-                    countryNames.put(c.getCountryId(), c.getCountryName());
-                }
-            }
-
-            java.util.Map<Integer, Integer> lastStopPortByRoute = new java.util.HashMap<>();
-            java.util.Map<Integer, Integer> lastStopOrderByRoute = new java.util.HashMap<>();
-            List<classes.RouteStop> routeStops = new RouteStopFunctions().getAllRouteStop();
-            for (classes.RouteStop rs : routeStops) {
-                if (!rs.isActive() || rs.getRouteId() == null) continue;
-                int order = rs.getStopOrder() != null ? rs.getStopOrder() : 0;
-                Integer current = lastStopOrderByRoute.get(rs.getRouteId());
-                if (current == null || order > current) {
-                    lastStopOrderByRoute.put(rs.getRouteId(), order);
-                    lastStopPortByRoute.put(rs.getRouteId(), rs.getPortId());
-                }
-            }
-            java.util.Map<Integer, Integer> portCountry = new java.util.HashMap<>();
-            for (classes.Port port : new PortFunctions().getAllPort()) {
-                if (port.isActive()) {
-                    portCountry.put(port.getPortId(), port.getCountryId());
-                }
-            }
-
+            java.util.Set<String> types = new java.util.LinkedHashSet<>();
             java.util.Set<String> dates = new java.util.LinkedHashSet<>();
             java.util.Set<String> destinations = new java.util.LinkedHashSet<>();
-            List<Voyage> activeVoyages = new ArrayList<>();
-            for (Voyage v : vf.getAllVoyage()) {
-                if (v == null || !v.isActive()) continue;
-                activeVoyages.add(v);
 
-                Integer typeId = v.getVoyageTypeId();
-                String typeName = typeId != null ? typeNames.get(typeId) : null;
-                if (typeName != null && !typeName.isEmpty()) {
-                    // combo already has all active type names; nothing extra needed
-                }
-
-                if (v.getDepartureTime() != null) {
-                    dates.add(v.getDepartureTime().toLocalDate().toString());
-                }
-
-                Integer portId = v.getRouteId() != null ? lastStopPortByRoute.get(v.getRouteId()) : null;
-                Integer countryId = portId != null ? portCountry.get(portId) : null;
-                String dest = countryId != null ? countryNames.get(countryId) : null;
-                if (dest != null && !dest.isEmpty()) {
-                    destinations.add(dest);
-                }
+            for (Object[] row : rows) {
+                if (row[1] != null) types.add(row[1].toString());
+                if (row[5] != null) dates.add(row[5].toString());
+                if (row[7] != null) destinations.add(row[7].toString());
             }
 
+            for (String t : types) {
+                cBoxVoyageType.addItem(t);
+            }
             for (String d : dates) {
                 cBoxDate.addItem(d);
             }
@@ -331,7 +273,7 @@ public class MainScreen extends javax.swing.JFrame {
                 cBoxDestination.addItem(d);
             }
 
-            voyageCache = activeVoyages;
+            voyageCache = rows;
             refreshVoyageList();
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error loading data: " + e.getMessage());
@@ -347,74 +289,25 @@ public class MainScreen extends javax.swing.JFrame {
         String selDate = cBoxDate.getSelectedItem() != null ? cBoxDate.getSelectedItem().toString() : "All";
         String selDest = cBoxDestination.getSelectedItem() != null ? cBoxDestination.getSelectedItem().toString() : "All";
 
-        for (Voyage v : voyageCache) {
-            String typeName = voyageTypeName(v.getVoyageTypeId());
+        for (Object[] row : voyageCache) {
+            String typeName = row[1] != null ? row[1].toString() : null;
             if (!"All".equals(selType) && !selType.equals(typeName)) continue;
 
-            String date = v.getDepartureTime() != null ? v.getDepartureTime().toLocalDate().toString() : "";
+            String date = row[5] != null ? row[5].toString() : "";
             if (!"All".equals(selDate) && !selDate.equals(date)) continue;
 
-            String dest = voyageDestination(v.getRouteId());
+            String dest = row[7] != null ? row[7].toString() : null;
             if (!"All".equals(selDest) && !selDest.equals(dest)) continue;
 
             StringBuilder sb = new StringBuilder();
-            sb.append("#").append(v.getVoyageId() != null ? v.getVoyageId() : "-");
+            sb.append("#").append(row[0]);
             sb.append("  |  ").append(typeName != null ? typeName : "-");
-            sb.append("  |  ").append(routeName(v.getRouteId()));
-            sb.append("  |  ").append(shipName(v.getShipId()));
-            sb.append("  |  ").append(v.getDepartureTime() != null ? v.getDepartureTime().toString().replace('T', ' ') : "-");
-            sb.append("  |  ").append(v.getStatus() != null ? v.getStatus() : "-");
+            sb.append("  |  ").append(row[2] != null ? row[2] : "-");
+            sb.append("  |  ").append(row[3] != null ? row[3] : "-");
+            sb.append("  |  ").append(row[4] != null ? row[4] : "-");
+            sb.append("  |  ").append(row[6] != null ? row[6] : "-");
             listModel.addElement(sb.toString());
         }
-    }
-
-    private String voyageTypeName(Integer typeId) {
-        if (typeId == null) return null;
-        for (VoyageType vt : vtf.getAllVoyageType()) {
-            if (typeId.equals(vt.getVoyageTypeId())) return vt.getTypeName();
-        }
-        return null;
-    }
-
-    private String routeName(Integer routeId) {
-        if (routeId == null) return "-";
-        for (classes.Route r : new RouteFunctions().getAllRoute()) {
-            if (routeId.equals(r.getRouteId())) return r.getRouteName();
-        }
-        return "-";
-    }
-
-    private String shipName(Integer shipId) {
-        if (shipId == null) return "-";
-        for (classes.Ship sh : new ShipFunctions().getAllShip()) {
-            if (shipId.equals(sh.getShipId())) return sh.getShipName();
-        }
-        return "-";
-    }
-
-    private String voyageDestination(Integer routeId) {
-        if (routeId == null) return null;
-        int bestOrder = -1;
-        Integer bestPortId = null;
-        for (classes.RouteStop rs : new RouteStopFunctions().getAllRouteStop()) {
-            if (!rs.isActive() || !routeId.equals(rs.getRouteId())) continue;
-            int order = rs.getStopOrder() != null ? rs.getStopOrder() : 0;
-            if (order > bestOrder) {
-                bestOrder = order;
-                bestPortId = rs.getPortId();
-            }
-        }
-        if (bestPortId == null) return null;
-        for (classes.Port port : new PortFunctions().getAllPort()) {
-            if (bestPortId.equals(port.getPortId())) {
-                for (Country c : cf.getAllCountry()) {
-                    if (c.getCountryId() != null && c.getCountryId().equals(port.getCountryId())) {
-                        return c.getCountryName();
-                    }
-                }
-            }
-        }
-        return null;
     }
     
     private void listVoyageMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_listVoyageMouseClicked

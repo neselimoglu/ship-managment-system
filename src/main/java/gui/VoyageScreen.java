@@ -154,52 +154,40 @@ public class VoyageScreen extends javax.swing.JFrame {
 
     private void loadVoyageDetails(int voyageId) {
         try {
-            Voyage voyage = new VoyageFunctions().getVoyageById(voyageId);
-            if (voyage == null) {
+            Object[] d = database.selectAllMethodsCRUD.getVoyageDetails(voyageId);
+            if (d == null) {
                 JOptionPane.showMessageDialog(this, "Voyage not found!");
                 return;
             }
             currentVoyageId = voyageId;
-            currentShipId = voyage.getShipId() != null ? voyage.getShipId() : -1;
+            currentShipId = ((Number) d[23]).intValue();
+            int routeId = ((Number) d[22]).intValue();
 
-            lblVoyageId.setText(String.valueOf(voyage.getVoyageId()));
-            lblVoyageStatus.setText(voyage.getStatus() != null ? voyage.getStatus() : "-");
+            lblVoyageId.setText(String.valueOf(d[0]));
+            lblVoyageStatus.setText(str(d[2]));
+            lblVoyageType.setText(str(d[1]));
+            lblDepartureDate.setText(str(d[3]));
+            lblEstimatedArrival.setText(str(d[4]));
+            lblDurationHour.setText(d[5] != null ? d[5] + " h" : "-");
+            lblRouteName.setText(str(d[6]));
+            lblShipName.setText(str(d[14]));
+            lblShipModel.setText(str(d[15]));
+            lblProductionYear.setText(d[16] != null ? d[16].toString() : "-");
+            lblPassangerCapacity.setText(d[17] != null ? d[17].toString() : "-");
+            lblAvailableCabins.setText(d[18] != null ? d[18].toString() : "-");
+            lblStartingPrice.setText(d[19] != null ? d[19].toString() : "-");
+            lblMaxPrice.setText(d[20] != null ? d[20].toString() : "-");
 
-            VoyageType voyageType = voyage.getVoyageTypeId() != null
-                    ? new VoyageTypeFunctions().getVoyageTypeById(voyage.getVoyageTypeId()) : null;
-            lblVoyageType.setText(voyageType != null ? voyageType.getTypeName() : "-");
-
-            if (voyage.getDepartureTime() != null) {
-                lblDepartureDate.setText(voyage.getDepartureTime().toString().replace('T', ' '));
-            }
-            if (voyage.getEstimatedArrival() != null) {
-                lblEstimatedArrival.setText(voyage.getEstimatedArrival().toString().replace('T', ' '));
-                if (voyage.getDepartureTime() != null) {
-                    lblDurationHour.setText(ChronoUnit.HOURS.between(voyage.getDepartureTime(), voyage.getEstimatedArrival()) + " h");
-                }
-            }
-
-            Route route = voyage.getRouteId() != null ? new RouteFunctions().getRouteById(voyage.getRouteId()) : null;
-            if (route != null) {
-                lblRouteName.setText(route.getRouteName());
-                loadRouteStops(route.getRouteId());
-            }
-
-            Ship ship = voyage.getShipId() != null ? new ShipFunctions().getShipById(voyage.getShipId()) : null;
-            if (ship != null) {
-                lblShipName.setText(ship.getShipName());
-                ShipModel model = ship.getShipModelId() != null ? new ShipModelFunctions().getShipModelById(ship.getShipModelId()) : null;
-                if (model != null) {
-                    lblShipModel.setText(model.getModelName());
-                    lblProductionYear.setText(model.getProductionYear() != null ? model.getProductionYear().toString() : "-");
-                    lblPassangerCapacity.setText(model.getMaxPassenger() != null ? model.getMaxPassenger().toString() : "-");
-                }
-                loadCabinAndPriceInfo(ship.getShipId(), voyageId);
-            }
+            loadRouteStops(routeId);
+            loadCabinAndPriceInfo(currentShipId, voyageId);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error loading voyage details: " + e.getMessage());
             logger.log(java.util.logging.Level.SEVERE, null, e);
         }
+    }
+
+    private String str(Object o) {
+        return o != null ? o.toString() : "-";
     }
 
     private void loadRouteStops(int routeId) {

@@ -130,7 +130,12 @@ BEGIN
         tt.type_name AS ticket_type,
         CONCAT(c.door_number, ' (', ct.type_name, ')') AS cabin,
         t.ticket_price AS price,
-        t.status
+        t.status,
+        t.voyage_id,
+        t.cabin_id,
+        t.sale_date,
+        c.door_number AS cabin_number,
+        ct.type_name AS cabin_type
     FROM Ticket t
     INNER JOIN Ticket_Type tt
         ON t.ticket_type_id = tt.ticket_type_id
@@ -206,7 +211,9 @@ BEGIN
          FROM Voyage_Ticket_Quota vtq
          INNER JOIN Ticket_Type tt
              ON vtq.ticket_type_id = tt.ticket_type_id
-         WHERE vtq.voyage_id = v.voyage_id AND vtq.is_active = 1) AS min_baggage_kg
+         WHERE vtq.voyage_id = v.voyage_id AND vtq.is_active = 1) AS min_baggage_kg,
+        v.route_id,
+        v.ship_id
 
     FROM Voyage v
     INNER JOIN Voyage_Type vt
@@ -256,6 +263,42 @@ BEGIN
 
     WHERE v.voyage_id = p_voyage_id
       AND v.is_active = 1;
+END//
+
+-- 6. Kullanıcı Sefer Listeleme (MainScreen)
+DROP PROCEDURE IF EXISTS sp_GetVoyageBrowse//
+CREATE PROCEDURE sp_GetVoyageBrowse()
+BEGIN
+    SELECT
+        v.voyage_id,
+        vt.type_name AS voyage_type,
+        r.route_name,
+        s.ship_name,
+        DATE_FORMAT(v.departure_time, '%Y-%m-%d %H:%i') AS departure_time,
+        DATE(v.departure_time) AS voyage_date,
+        v.status,
+        c_dest.country_name AS destination
+    FROM Voyage v
+    INNER JOIN Voyage_Type vt
+        ON v.voyage_type_id = vt.voyage_type_id
+    INNER JOIN Route r
+        ON v.route_id = r.route_id
+    INNER JOIN Ship s
+        ON v.ship_id = s.ship_id
+    LEFT JOIN Route_Stop rs_last
+        ON r.route_id = rs_last.route_id
+       AND rs_last.is_active = 1
+       AND rs_last.stop_order = (
+           SELECT MAX(stop_order)
+           FROM Route_Stop
+           WHERE route_id = r.route_id AND is_active = 1
+       )
+    LEFT JOIN Port p_dest
+        ON rs_last.port_id = p_dest.port_id
+    LEFT JOIN Country c_dest
+        ON p_dest.country_id = c_dest.country_id
+    WHERE v.is_active = 1
+    ORDER BY v.departure_time DESC;
 END//
 
 DELIMITER ;

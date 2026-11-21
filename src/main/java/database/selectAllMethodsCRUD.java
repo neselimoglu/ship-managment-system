@@ -170,6 +170,11 @@ public class selectAllMethodsCRUD {
         return selectAllMethods2.getVoyageDetails(voyageId);
     }
 
+    // 6. Kullanıcı Sefer Listeleme (sp_GetVoyageBrowse)
+    public static List<Object[]> getVoyageBrowse() throws SQLException {
+        return selectAllMethods2.getVoyageBrowse();
+    }
+
     // 26. screenHumanResources - Person details + Phone/Address IDs + Nationality
     public static List<Object[]> screenHumanResourcesPersonDetails(Boolean isActive) throws SQLException {
         return selectAllMethods1.screenHumanResourcesPersonDetails(isActive);

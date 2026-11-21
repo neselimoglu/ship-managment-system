@@ -30,7 +30,7 @@ import javax.swing.table.DefaultTableModel;
 public class TicketScreen extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(TicketScreen.class.getName());
-    private List<Ticket> displayedTickets = new ArrayList<>();
+    private List<Object[]> displayedRows = new ArrayList<>();
 
     /**
      * Creates new form TicketScreen
@@ -54,12 +54,17 @@ public class TicketScreen extends javax.swing.JFrame {
             @Override
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 int row = tableTicket.getSelectedRow();
-                if (evt.getClickCount() == 2 && row >= 0 && row < displayedTickets.size()) {
-                    Ticket t = displayedTickets.get(row);
-                    if (t.getVoyageId() != null) {
-                        VoyageScreen screen = new VoyageScreen(t.getVoyageId(), t);
-                        screen.setVisible(true);
-                        dispose();
+                if (evt.getClickCount() == 2 && row >= 0 && row < displayedRows.size()) {
+                    try {
+                        int ticketId = ((Number) displayedRows.get(row)[0]).intValue();
+                        Ticket t = new TicketFunctions().getTicketById(ticketId);
+                        if (t != null && t.getVoyageId() != null) {
+                            VoyageScreen screen = new VoyageScreen(t.getVoyageId(), t);
+                            screen.setVisible(true);
+                            dispose();
+                        }
+                    } catch (Exception ex) {
+                        logger.log(java.util.logging.Level.WARNING, "Could not open ticket details", ex);
                     }
                 }
             }
@@ -78,52 +83,41 @@ public class TicketScreen extends javax.swing.JFrame {
         }
 
         try {
-            List<Ticket> tickets = new ArrayList<>();
-            for (Ticket t : new TicketFunctions().getAllTicket()) {
-                if (t.getPassengerId() != null && t.getPassengerId() == MainScreen.currentUserId) {
-                    tickets.add(t);
-                }
-            }
+            List<Object[]> rows = new ArrayList<>(database.selectAllMethodsCRUD.getPastTickets(MainScreen.currentUserId));
+            displayedRows = rows;
 
-            tickets.sort(Comparator
-                    .comparing((Ticket t) -> voyageDate(t), Comparator.nullsLast(Comparator.reverseOrder()))
-                    .thenComparing(t -> t.getTicketId() != null ? t.getTicketId() : 0, Comparator.reverseOrder()));
+            for (Object[] row : rows) {
+                int ticketId = ((Number) row[0]).intValue();
+                String status = row[7] != null ? row[7].toString() : "-";
+                LocalDateTime departure = parseDateTime(row[3]);
 
-            displayedTickets = tickets;
-
-            for (Ticket t : tickets) {
-                Voyage voyage = t.getVoyageId() != null ? new VoyageFunctions().getVoyageById(t.getVoyageId()) : null;
-                Route route = voyage != null && voyage.getRouteId() != null ? new RouteFunctions().getRouteById(voyage.getRouteId()) : null;
-                TicketType ticketType = t.getTicketTypeId() != null ? new TicketTypeFunctions().getTicketTypeById(t.getTicketTypeId()) : null;
-                Cabin cabin = t.getCabinId() != null ? new CabinFunctions().getCabinById(t.getCabinId()) : null;
-                CabinType cabinType = cabin != null && cabin.getCabinTypeId() != null
-                        ? new CabinTypeFunctions().getCabinTypeById(cabin.getCabinTypeId()) : null;
-
-                LocalDateTime date = voyage != null ? voyage.getDepartureTime() : t.getSaleDate();
-                LocalDateTime departure = voyage != null ? voyage.getDepartureTime() : null;
-
-                String status = t.getStatus() != null ? t.getStatus() : "-";
                 if (departure != null && departure.isBefore(LocalDateTime.now())) {
                     status = "Expired";
-                    if ("Active".equalsIgnoreCase(t.getStatus())) {
-                        t.setStatus("Expired");
+                    if ("Active".equalsIgnoreCase(row[7] != null ? row[7].toString() : "")) {
                         try {
-                            new TicketFunctions().updateTicket(t);
+                            Ticket t = new TicketFunctions().getTicketById(ticketId);
+                            if (t != null) {
+                                t.setStatus("Expired");
+                                new TicketFunctions().updateTicket(t);
+                            }
                         } catch (Exception ex) {
                             logger.log(java.util.logging.Level.WARNING, "Could not update ticket status", ex);
                         }
                     }
                 }
 
+                LocalDateTime saleDate = row[10] instanceof java.sql.Timestamp
+                        ? ((java.sql.Timestamp) row[10]).toLocalDateTime() : null;
+
                 model.addRow(new Object[]{
-                    t.getPnrCode(),
-                    route != null ? route.getRouteName() : "-",
-                    date != null ? date.toString().replace('T', ' ') : "-",
-                    ticketType != null ? ticketType.getTypeName() : "-",
-                    cabin != null ? cabin.getDoorNumber() : "-",
-                    cabinType != null ? cabinType.getTypeName() : "-",
-                    t.getTicketPrice() != null ? t.getTicketPrice().toPlainString() : "-",
-                    t.getSaleDate() != null ? t.getSaleDate().toString().replace('T', ' ') : "-",
+                    row[1],
+                    row[2] != null ? row[2] : "-",
+                    row[3] != null ? row[3] : "-",
+                    row[4] != null ? row[4] : "-",
+                    row[11] != null ? row[11] : "-",
+                    row[12] != null ? row[12] : "-",
+                    row[6] != null ? row[6].toString() : "-",
+                    saleDate != null ? saleDate.toString().replace('T', ' ') : "-",
                     status
                 });
             }
@@ -133,10 +127,10 @@ public class TicketScreen extends javax.swing.JFrame {
         }
     }
 
-    private LocalDateTime voyageDate(Ticket t) {
+    private LocalDateTime parseDateTime(Object value) {
+        if (value == null) return null;
         try {
-            Voyage voyage = t.getVoyageId() != null ? new VoyageFunctions().getVoyageById(t.getVoyageId()) : null;
-            return voyage != null ? voyage.getDepartureTime() : null;
+            return LocalDateTime.parse(value.toString().replace(' ', 'T'));
         } catch (Exception e) {
             return null;
         }
