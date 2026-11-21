@@ -18,7 +18,7 @@ public class CityCRUD {
 
     public static void deleteCity(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM City WHERE city_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM City WHERE city_id = ? ORDER BY city_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
@@ -57,7 +57,7 @@ public class CityCRUD {
 
     public static City getCityById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM City WHERE city_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM City WHERE city_id = ? ORDER BY city_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         City obj = null;
@@ -68,7 +68,7 @@ public class CityCRUD {
 
     public static List<City> getAllCity() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM City");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM City ORDER BY city_id");
         ResultSet rs = pstmt.executeQuery();
         List<City> list = new ArrayList<>();
         while (rs.next()) list.add(mapCity(rs));
@@ -78,7 +78,7 @@ public class CityCRUD {
 
     public static List<City> getAllActiveCity() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM City WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM City WHERE is_active = TRUE ORDER BY city_id");
         ResultSet rs = pstmt.executeQuery();
         List<City> list = new ArrayList<>();
         while (rs.next()) list.add(mapCity(rs));
@@ -88,7 +88,7 @@ public class CityCRUD {
 
     public static List<City> getAllInactiveCity() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM City WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM City WHERE is_active = FALSE ORDER BY city_id");
         ResultSet rs = pstmt.executeQuery();
         List<City> list = new ArrayList<>();
         while (rs.next()) list.add(mapCity(rs));

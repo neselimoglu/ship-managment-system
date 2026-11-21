@@ -9,11 +9,6 @@ import classes.VoyageType;
 import classes.Ship;
 import classes.ShipModel;
 import classes.Route;
-import classes.RouteStop;
-import classes.Port;
-import classes.PortType;
-import classes.Region;
-import classes.Country;
 import classes.Cabin;
 import classes.CabinType;
 import classes.Agency;
@@ -28,11 +23,6 @@ import functions.VoyageTypeFunctions;
 import functions.ShipFunctions;
 import functions.ShipModelFunctions;
 import functions.RouteFunctions;
-import functions.RouteStopFunctions;
-import functions.PortFunctions;
-import functions.PortTypeFunctions;
-import functions.RegionFunctions;
-import functions.CountryFunctions;
 import functions.CabinFunctions;
 import functions.CabinTypeFunctions;
 import functions.AgencyFunctions;
@@ -191,65 +181,52 @@ public class VoyageScreen extends javax.swing.JFrame {
     }
 
     private void loadRouteStops(int routeId) {
-        List<RouteStop> stops = new ArrayList<>();
-        for (RouteStop rs : new RouteStopFunctions().getAllRouteStop()) {
-            if (rs.isActive() && rs.getRouteId() != null && rs.getRouteId() == routeId) {
-                stops.add(rs);
-            }
-        }
-        stops.sort(Comparator.comparing(rs -> rs.getStopOrder() != null ? rs.getStopOrder() : 0));
+        try {
+            List<Object[]> stops = database.selectAllMethodsCRUD.getRouteItinerary(routeId);
 
-        lblTotalStops.setText(String.valueOf(stops.size()));
+            lblTotalStops.setText(String.valueOf(stops.size()));
 
-        StringBuilder itinerary = new StringBuilder();
-        int order = 1;
-        for (RouteStop rs : stops) {
-            Port port = rs.getPortId() != null ? new PortFunctions().getPortById(rs.getPortId()) : null;
-            String portName = port != null ? port.getPortName() : "Unknown Port";
-            String location = "";
-            if (port != null) {
-                String city = cityName(port);
-                Country country = port.getCountryId() != null ? new CountryFunctions().getCountryById(port.getCountryId()) : null;
-                String countryName = country != null ? country.getCountryName() : null;
+            StringBuilder itinerary = new StringBuilder();
+            int order = 1;
+            for (Object[] row : stops) {
+                String portName = row[2] != null ? row[2].toString() : "Unknown Port";
+                String city = row[3] != null ? row[3].toString() : null;
+                String countryName = row[4] != null ? row[4].toString() : null;
+                String location = "";
                 if (city != null && !city.isEmpty()) {
                     location = " — " + city + (countryName != null ? ", " + countryName : "");
                 } else if (countryName != null) {
                     location = " — " + countryName;
                 }
-            }
-            itinerary.append(order++).append(". ").append(portName).append(location).append("\n");
+                itinerary.append(order++).append(". ").append(portName).append(location).append("\n");
 
-            if (order == 2) {
-                fillPortLabels(port, true);
+                if (order == 2) {
+                    fillPortLabels(row, true);
+                }
+                if (order == stops.size() + 1) {
+                    fillPortLabels(row, false);
+                }
             }
-            if (order == stops.size() + 1) {
-                fillPortLabels(port, false);
-            }
+            txtAreaDescription.setText(itinerary.length() > 0 ? itinerary.toString() : "No stops defined for this route.");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error loading route stops: " + e.getMessage());
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
-        txtAreaDescription.setText(itinerary.length() > 0 ? itinerary.toString() : "No stops defined for this route.");
     }
 
-    private String cityName(Port port) {
-        if (port == null || port.getCityId() == null) return null;
-        classes.City city = new functions.CityFunctions().getCityById(port.getCityId());
-        return city != null ? city.getCityName() : null;
-    }
-
-    private void fillPortLabels(Port port, boolean departure) {
-        if (port == null) return;
+    private void fillPortLabels(Object[] row, boolean departure) {
         javax.swing.JLabel loc = departure ? lblDepartureLocation : lblDestinationLocation;
         javax.swing.JLabel type = departure ? lblDeparturePortType : lblDestinationPortType;
         javax.swing.JLabel region = departure ? lblDepartureRegion : lblDestinationRegion;
 
-        loc.setText(port.getPortName() + (cityName(port) != null ? " — " + cityName(port) : ""));
+        String portName = row[2] != null ? row[2].toString() : "-";
+        String city = row[3] != null ? row[3].toString() : null;
+        String countryName = row[4] != null ? row[4].toString() : null;
+        String regionName = row[5] != null ? row[5].toString() : null;
 
-        PortType portType = port.getPortTypeId() != null ? new PortTypeFunctions().getPortTypeById(port.getPortTypeId()) : null;
-        type.setText(portType != null ? portType.getTypeName() : "-");
-
-        Country country = port.getCountryId() != null ? new CountryFunctions().getCountryById(port.getCountryId()) : null;
-        String countryName = country != null ? country.getCountryName() : "-";
-        Region regionObj = country != null && country.getRegionId() != null ? new RegionFunctions().getRegionById(country.getRegionId()) : null;
-        region.setText(regionObj != null ? regionObj.getRegionName() : countryName);
+        loc.setText(portName + (city != null && !city.isEmpty() ? " — " + city : ""));
+        type.setText(row[6] != null ? row[6].toString() : "-");
+        region.setText(regionName != null ? regionName : (countryName != null ? countryName : "-"));
     }
 
     private void loadCabinAndPriceInfo(int shipId, int voyageId) {

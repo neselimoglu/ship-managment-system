@@ -19,7 +19,7 @@ public class PassengerCRUD {
 
     public static void deletePassenger(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Passenger WHERE person_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Passenger WHERE person_id = ? ORDER BY person_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
@@ -57,7 +57,7 @@ public class PassengerCRUD {
 
     public static Passenger getPassengerById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Passenger WHERE person_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Passenger WHERE person_id = ? ORDER BY person_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         Passenger obj = null;
@@ -68,7 +68,7 @@ public class PassengerCRUD {
 
     public static List<Passenger> getAllPassenger() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Passenger");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Passenger ORDER BY person_id");
         ResultSet rs = pstmt.executeQuery();
         List<Passenger> list = new ArrayList<>();
         while (rs.next()) list.add(mapPassenger(rs));
@@ -78,7 +78,7 @@ public class PassengerCRUD {
 
     public static List<Passenger> getAllActivePassenger() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Passenger WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Passenger WHERE is_active = TRUE ORDER BY person_id");
         ResultSet rs = pstmt.executeQuery();
         List<Passenger> list = new ArrayList<>();
         while (rs.next()) list.add(mapPassenger(rs));
@@ -88,7 +88,7 @@ public class PassengerCRUD {
 
     public static List<Passenger> getAllInactivePassenger() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Passenger WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Passenger WHERE is_active = FALSE ORDER BY person_id");
         ResultSet rs = pstmt.executeQuery();
         List<Passenger> list = new ArrayList<>();
         while (rs.next()) list.add(mapPassenger(rs));

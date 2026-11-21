@@ -20,7 +20,7 @@ public class RouteStopCRUD {
 
     public static void deleteRouteStop(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Route_Stop WHERE route_stop_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Route_Stop WHERE route_stop_id = ? ORDER BY route_stop_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
@@ -60,7 +60,7 @@ public class RouteStopCRUD {
 
     public static RouteStop getRouteStopById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route_Stop WHERE route_stop_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route_Stop WHERE route_stop_id = ? ORDER BY route_stop_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         RouteStop obj = null;
@@ -71,7 +71,7 @@ public class RouteStopCRUD {
 
     public static List<RouteStop> getAllRouteStop() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route_Stop");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route_Stop ORDER BY route_stop_id");
         ResultSet rs = pstmt.executeQuery();
         List<RouteStop> list = new ArrayList<>();
         while (rs.next()) list.add(mapRouteStop(rs));
@@ -81,7 +81,7 @@ public class RouteStopCRUD {
 
     public static List<RouteStop> getAllActiveRouteStop() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route_Stop WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route_Stop WHERE is_active = TRUE ORDER BY route_stop_id");
         ResultSet rs = pstmt.executeQuery();
         List<RouteStop> list = new ArrayList<>();
         while (rs.next()) list.add(mapRouteStop(rs));
@@ -91,7 +91,7 @@ public class RouteStopCRUD {
 
     public static List<RouteStop> getAllInactiveRouteStop() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route_Stop WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route_Stop WHERE is_active = FALSE ORDER BY route_stop_id");
         ResultSet rs = pstmt.executeQuery();
         List<RouteStop> list = new ArrayList<>();
         while (rs.next()) list.add(mapRouteStop(rs));

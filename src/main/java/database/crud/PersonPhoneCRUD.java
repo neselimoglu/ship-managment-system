@@ -19,7 +19,7 @@ public class PersonPhoneCRUD {
 
     public static void deletePersonPhone(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Person_Phone WHERE person_phone_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Person_Phone WHERE person_phone_id = ? ORDER BY person_phone_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
@@ -59,7 +59,7 @@ public class PersonPhoneCRUD {
 
     public static PersonPhone getPersonPhoneById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Phone WHERE person_phone_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Phone WHERE person_phone_id = ? ORDER BY person_phone_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         PersonPhone obj = null;
@@ -70,7 +70,7 @@ public class PersonPhoneCRUD {
 
     public static List<PersonPhone> getAllPersonPhone() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Phone");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Phone ORDER BY person_phone_id");
         ResultSet rs = pstmt.executeQuery();
         List<PersonPhone> list = new ArrayList<>();
         while (rs.next()) list.add(mapPersonPhone(rs));
@@ -80,7 +80,7 @@ public class PersonPhoneCRUD {
 
     public static List<PersonPhone> getAllActivePersonPhone() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Phone WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Phone WHERE is_active = TRUE ORDER BY person_phone_id");
         ResultSet rs = pstmt.executeQuery();
         List<PersonPhone> list = new ArrayList<>();
         while (rs.next()) list.add(mapPersonPhone(rs));
@@ -90,7 +90,7 @@ public class PersonPhoneCRUD {
 
     public static List<PersonPhone> getAllInactivePersonPhone() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Phone WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Phone WHERE is_active = FALSE ORDER BY person_phone_id");
         ResultSet rs = pstmt.executeQuery();
         List<PersonPhone> list = new ArrayList<>();
         while (rs.next()) list.add(mapPersonPhone(rs));

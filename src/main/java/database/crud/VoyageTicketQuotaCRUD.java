@@ -23,7 +23,7 @@ public class VoyageTicketQuotaCRUD {
 
     public static void deleteVoyageTicketQuota(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Voyage_Ticket_Quota WHERE voyage_ticket_quota_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Voyage_Ticket_Quota WHERE voyage_ticket_quota_id = ? ORDER BY voyage_ticket_quota_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
@@ -63,7 +63,7 @@ public class VoyageTicketQuotaCRUD {
 
     public static VoyageTicketQuota getVoyageTicketQuotaById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Ticket_Quota WHERE voyage_ticket_quota_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Ticket_Quota WHERE voyage_ticket_quota_id = ? ORDER BY voyage_ticket_quota_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         VoyageTicketQuota obj = null;
@@ -74,7 +74,7 @@ public class VoyageTicketQuotaCRUD {
 
     public static List<VoyageTicketQuota> getAllVoyageTicketQuota() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Ticket_Quota");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Ticket_Quota ORDER BY voyage_ticket_quota_id");
         ResultSet rs = pstmt.executeQuery();
         List<VoyageTicketQuota> list = new ArrayList<>();
         while (rs.next()) list.add(mapVoyageTicketQuota(rs));
@@ -84,7 +84,7 @@ public class VoyageTicketQuotaCRUD {
 
     public static List<VoyageTicketQuota> getAllActiveVoyageTicketQuota() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Ticket_Quota WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Ticket_Quota WHERE is_active = TRUE ORDER BY voyage_ticket_quota_id");
         ResultSet rs = pstmt.executeQuery();
         List<VoyageTicketQuota> list = new ArrayList<>();
         while (rs.next()) list.add(mapVoyageTicketQuota(rs));
@@ -94,7 +94,7 @@ public class VoyageTicketQuotaCRUD {
 
     public static List<VoyageTicketQuota> getAllInactiveVoyageTicketQuota() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Ticket_Quota WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Ticket_Quota WHERE is_active = FALSE ORDER BY voyage_ticket_quota_id");
         ResultSet rs = pstmt.executeQuery();
         List<VoyageTicketQuota> list = new ArrayList<>();
         while (rs.next()) list.add(mapVoyageTicketQuota(rs));
@@ -105,7 +105,7 @@ public class VoyageTicketQuotaCRUD {
     // İş kuralı kontrolü için gerekli olan ekstra metodu da senin formatına göre düzenledim
     public static VoyageTicketQuota getQuotaByVoyageAndTicketType(int voyageId, int ticketTypeId) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Ticket_Quota WHERE voyage_id = ? AND ticket_type_id = ? AND is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Ticket_Quota WHERE voyage_id = ? AND ticket_type_id = ? AND is_active = TRUE ORDER BY voyage_ticket_quota_id");
         pstmt.setInt(1, voyageId);
         pstmt.setInt(2, ticketTypeId);
         ResultSet rs = pstmt.executeQuery();

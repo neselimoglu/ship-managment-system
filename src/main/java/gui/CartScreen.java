@@ -363,50 +363,51 @@ public class CartScreen extends javax.swing.JFrame {
             int ticketCount = 0;
             database.DatabaseConnection.beginTransaction();
             try {
-                for (Cart cart : new CartFunctions().getAllCart()) {
-                    if (!cart.isActive() || !"Active".equalsIgnoreCase(cart.getStatus())
-                            || cart.getPassengerId() != MainScreen.currentUserId) {
-                        continue;
-                    }
+                List<Object[]> cartRows = database.selectAllMethodsCRUD.getUserCart(MainScreen.currentUserId);
+                java.util.Set<Integer> completedCartIds = new java.util.HashSet<>();
+                for (Object[] row : cartRows) {
+                    int cartItemId = ((Number) row[0]).intValue();
+                    int cartId = ((Number) row[6]).intValue();
+                    java.math.BigDecimal unitPrice = row[5] instanceof java.math.BigDecimal
+                            ? (java.math.BigDecimal) row[5]
+                            : new java.math.BigDecimal(String.valueOf(row[5]));
 
-                    for (CartItem item : new CartItemFunctions().getAllCartItem()) {
-                        if (!item.isActive() || item.getCartId() != cart.getCartId()) continue;
+                    Ticket ticket = new Ticket();
+                    ticket.setVoyageId(((Number) row[7]).intValue());
+                    ticket.setPassengerId(MainScreen.currentUserId);
+                    ticket.setCabinId(((Number) row[8]).intValue());
+                    ticket.setTicketTypeId(((Number) row[9]).intValue());
+                    ticket.setAgencyId(null);
+                    ticket.setPnrCode(generateUniquePnr(existingPnrs));
+                    ticket.setSaleDate(java.time.LocalDateTime.now());
+                    ticket.setTicketPrice(unitPrice);
+                    ticket.setStatus("Active");
+                    ticket.setIsActive(true);
+                    int ticketId = database.crud.TicketCRUD.addTicket(ticket);
 
-                        Ticket ticket = new Ticket();
-                        ticket.setVoyageId(item.getVoyageId());
-                        ticket.setPassengerId(cart.getPassengerId());
-                        ticket.setCabinId(item.getCabinId());
-                        ticket.setTicketTypeId(item.getTicketTypeId());
-                        ticket.setAgencyId(null);
-                        ticket.setPnrCode(generateUniquePnr(existingPnrs));
-                        ticket.setSaleDate(java.time.LocalDateTime.now());
-                        ticket.setTicketPrice(item.getUnitPrice());
-                        ticket.setStatus("Active");
-                        ticket.setIsActive(true);
-                        int ticketId = database.crud.TicketCRUD.addTicket(ticket);
+                    Invoice invoice = new Invoice();
+                    invoice.setTicketId(ticketId);
+                    invoice.setInvoiceNumber(generateUniqueCode("INV", existingInvoices));
+                    invoice.setTotalAmount(unitPrice);
+                    invoice.setIssueDate(java.time.LocalDateTime.now());
+                    invoice.setIsActive(true);
+                    int invoiceId = database.crud.InvoiceCRUD.addInvoice(invoice);
 
-                        Invoice invoice = new Invoice();
-                        invoice.setTicketId(ticketId);
-                        invoice.setInvoiceNumber(generateUniqueCode("INV", existingInvoices));
-                        invoice.setTotalAmount(item.getUnitPrice());
-                        invoice.setIssueDate(java.time.LocalDateTime.now());
-                        invoice.setIsActive(true);
-                        int invoiceId = database.crud.InvoiceCRUD.addInvoice(invoice);
+                    Payment payment = new Payment();
+                    payment.setInvoiceId(invoiceId);
+                    payment.setPaymentMethodId(paymentMethodId);
+                    payment.setPaymentDate(java.time.LocalDateTime.now());
+                    payment.setAmount(unitPrice);
+                    payment.setTransactionReference(generateUniqueCode("TXN", existingRefs));
+                    payment.setIsActive(true);
+                    database.crud.PaymentCRUD.addPayment(payment);
 
-                        Payment payment = new Payment();
-                        payment.setInvoiceId(invoiceId);
-                        payment.setPaymentMethodId(paymentMethodId);
-                        payment.setPaymentDate(java.time.LocalDateTime.now());
-                        payment.setAmount(item.getUnitPrice());
-                        payment.setTransactionReference(generateUniqueCode("TXN", existingRefs));
-                        payment.setIsActive(true);
-                        database.crud.PaymentCRUD.addPayment(payment);
-
-                        database.crud.CartItemCRUD.unactivateCartItem(item.getCartItemId());
-                        ticketCount++;
-                    }
-
-                    database.crud.CartCRUD.updateCartStatus(cart.getCartId(), "Completed");
+                    database.crud.CartItemCRUD.unactivateCartItem(cartItemId);
+                    completedCartIds.add(cartId);
+                    ticketCount++;
+                }
+                for (int cartId : completedCartIds) {
+                    database.crud.CartCRUD.updateCartStatus(cartId, "Completed");
                 }
                 database.DatabaseConnection.commitTransaction();
             } catch (Exception txEx) {

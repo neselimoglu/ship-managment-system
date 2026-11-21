@@ -17,7 +17,7 @@ public class RouteCRUD {
 
     public static void deleteRoute(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Route WHERE route_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Route WHERE route_id = ? ORDER BY route_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
@@ -55,7 +55,7 @@ public class RouteCRUD {
 
     public static Route getRouteById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route WHERE route_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route WHERE route_id = ? ORDER BY route_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         Route obj = null;
@@ -66,7 +66,7 @@ public class RouteCRUD {
 
     public static List<Route> getAllRoute() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route ORDER BY route_id");
         ResultSet rs = pstmt.executeQuery();
         List<Route> list = new ArrayList<>();
         while (rs.next()) list.add(mapRoute(rs));
@@ -76,7 +76,7 @@ public class RouteCRUD {
 
     public static List<Route> getAllActiveRoute() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route WHERE is_active = TRUE ORDER BY route_id");
         ResultSet rs = pstmt.executeQuery();
         List<Route> list = new ArrayList<>();
         while (rs.next()) list.add(mapRoute(rs));
@@ -86,7 +86,7 @@ public class RouteCRUD {
 
     public static List<Route> getAllInactiveRoute() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route WHERE is_active = FALSE ORDER BY route_id");
         ResultSet rs = pstmt.executeQuery();
         List<Route> list = new ArrayList<>();
         while (rs.next()) list.add(mapRoute(rs));

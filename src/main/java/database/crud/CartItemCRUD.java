@@ -21,7 +21,7 @@ public class CartItemCRUD {
 
     public static void deleteCartItem(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Cart_Item WHERE cart_item_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Cart_Item WHERE cart_item_id = ? ORDER BY cart_item_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
@@ -63,7 +63,7 @@ public class CartItemCRUD {
 
     public static CartItem getCartItemById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart_Item WHERE cart_item_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart_Item WHERE cart_item_id = ? ORDER BY cart_item_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         CartItem obj = null;
@@ -74,7 +74,7 @@ public class CartItemCRUD {
 
     public static List<CartItem> getAllCartItem() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart_Item");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart_Item ORDER BY cart_item_id");
         ResultSet rs = pstmt.executeQuery();
         List<CartItem> list = new ArrayList<>();
         while (rs.next()) list.add(mapCartItem(rs));
@@ -84,7 +84,7 @@ public class CartItemCRUD {
 
     public static List<CartItem> getAllActiveCartItem() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart_Item WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart_Item WHERE is_active = TRUE ORDER BY cart_item_id");
         ResultSet rs = pstmt.executeQuery();
         List<CartItem> list = new ArrayList<>();
         while (rs.next()) list.add(mapCartItem(rs));
@@ -94,7 +94,7 @@ public class CartItemCRUD {
 
     public static List<CartItem> getAllInactiveCartItem() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart_Item WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart_Item WHERE is_active = FALSE ORDER BY cart_item_id");
         ResultSet rs = pstmt.executeQuery();
         List<CartItem> list = new ArrayList<>();
         while (rs.next()) list.add(mapCartItem(rs));
@@ -105,7 +105,7 @@ public class CartItemCRUD {
     // Checkout ekraninda toplam tutari hesaplamak icin: bir sepetin tum kalemleri
     public static List<CartItem> getCartItemsByCartId(int cartId) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart_Item WHERE cart_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart_Item WHERE cart_id = ? ORDER BY cart_item_id");
         pstmt.setInt(1, cartId);
         ResultSet rs = pstmt.executeQuery();
         List<CartItem> list = new ArrayList<>();

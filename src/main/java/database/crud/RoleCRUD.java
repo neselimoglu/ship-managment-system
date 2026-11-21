@@ -18,7 +18,7 @@ public class RoleCRUD {
 
     public static void deleteRole(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Role WHERE role_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Role WHERE role_id = ? ORDER BY role_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
@@ -57,7 +57,7 @@ public class RoleCRUD {
 
     public static Role getRoleById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Role WHERE role_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Role WHERE role_id = ? ORDER BY role_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         Role obj = null;
@@ -68,7 +68,7 @@ public class RoleCRUD {
 
     public static List<Role> getAllRole() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Role");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Role ORDER BY role_id");
         ResultSet rs = pstmt.executeQuery();
         List<Role> list = new ArrayList<>();
         while (rs.next()) list.add(mapRole(rs));
@@ -78,7 +78,7 @@ public class RoleCRUD {
 
     public static List<Role> getAllActiveRole() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Role WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Role WHERE is_active = TRUE ORDER BY role_id");
         ResultSet rs = pstmt.executeQuery();
         List<Role> list = new ArrayList<>();
         while (rs.next()) list.add(mapRole(rs));
@@ -88,7 +88,7 @@ public class RoleCRUD {
 
     public static List<Role> getAllInactiveRole() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Role WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Role WHERE is_active = FALSE ORDER BY role_id");
         ResultSet rs = pstmt.executeQuery();
         List<Role> list = new ArrayList<>();
         while (rs.next()) list.add(mapRole(rs));

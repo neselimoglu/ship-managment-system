@@ -19,7 +19,7 @@ public class PaymentMethodCRUD {
 
     public static void deletePaymentMethod(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Payment_Method WHERE payment_method_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Payment_Method WHERE payment_method_id = ? ORDER BY payment_method_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); 
         pstmt.close(); 
@@ -61,7 +61,7 @@ public class PaymentMethodCRUD {
 
     public static PaymentMethod getPaymentMethodById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Payment_Method WHERE payment_method_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Payment_Method WHERE payment_method_id = ? ORDER BY payment_method_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         PaymentMethod obj = null;
@@ -74,7 +74,7 @@ public class PaymentMethodCRUD {
 
     public static List<PaymentMethod> getAllPaymentMethod() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Payment_Method");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Payment_Method ORDER BY payment_method_id");
         ResultSet rs = pstmt.executeQuery();
         List<PaymentMethod> list = new ArrayList<>();
         while (rs.next()) list.add(mapPaymentMethod(rs));
@@ -86,7 +86,7 @@ public class PaymentMethodCRUD {
 
     public static List<PaymentMethod> getAllActivePaymentMethod() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Payment_Method WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Payment_Method WHERE is_active = TRUE ORDER BY payment_method_id");
         ResultSet rs = pstmt.executeQuery();
         List<PaymentMethod> list = new ArrayList<>();
         while (rs.next()) list.add(mapPaymentMethod(rs));
@@ -96,7 +96,7 @@ public class PaymentMethodCRUD {
 
     public static List<PaymentMethod> getAllInactivePaymentMethod() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Payment_Method WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Payment_Method WHERE is_active = FALSE ORDER BY payment_method_id");
         ResultSet rs = pstmt.executeQuery();
         List<PaymentMethod> list = new ArrayList<>();
         while (rs.next()) list.add(mapPaymentMethod(rs));

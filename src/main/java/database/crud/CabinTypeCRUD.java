@@ -18,7 +18,7 @@ public class CabinTypeCRUD {
 
     public static void deleteCabinType(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Cabin_Type WHERE cabin_type_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Cabin_Type WHERE cabin_type_id = ? ORDER BY cabin_type_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
@@ -57,7 +57,7 @@ public class CabinTypeCRUD {
 
     public static CabinType getCabinTypeById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cabin_Type WHERE cabin_type_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cabin_Type WHERE cabin_type_id = ? ORDER BY cabin_type_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         CabinType obj = null;
@@ -68,7 +68,7 @@ public class CabinTypeCRUD {
 
     public static List<CabinType> getAllCabinType() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cabin_Type");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cabin_Type ORDER BY cabin_type_id");
         ResultSet rs = pstmt.executeQuery();
         List<CabinType> list = new ArrayList<>();
         while (rs.next()) list.add(mapCabinType(rs));
@@ -78,7 +78,7 @@ public class CabinTypeCRUD {
 
     public static List<CabinType> getAllActiveCabinType() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cabin_Type WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cabin_Type WHERE is_active = TRUE ORDER BY cabin_type_id");
         ResultSet rs = pstmt.executeQuery();
         List<CabinType> list = new ArrayList<>();
         while (rs.next()) list.add(mapCabinType(rs));
@@ -88,7 +88,7 @@ public class CabinTypeCRUD {
 
     public static List<CabinType> getAllInactiveCabinType() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cabin_Type WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cabin_Type WHERE is_active = FALSE ORDER BY cabin_type_id");
         ResultSet rs = pstmt.executeQuery();
         List<CabinType> list = new ArrayList<>();
         while (rs.next()) list.add(mapCabinType(rs));

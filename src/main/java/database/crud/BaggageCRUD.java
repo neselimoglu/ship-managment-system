@@ -21,7 +21,7 @@ public class BaggageCRUD {
 
     public static void deleteBaggage(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Baggage WHERE baggage_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Baggage WHERE baggage_id = ? ORDER BY baggage_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); 
         pstmt.close(); 
@@ -65,7 +65,7 @@ public class BaggageCRUD {
 
     public static Baggage getBaggageById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Baggage WHERE baggage_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Baggage WHERE baggage_id = ? ORDER BY baggage_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         Baggage obj = null;
@@ -78,7 +78,7 @@ public class BaggageCRUD {
 
     public static List<Baggage> getAllBaggage() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Baggage");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Baggage ORDER BY baggage_id");
         ResultSet rs = pstmt.executeQuery();
         List<Baggage> list = new ArrayList<>();
         while (rs.next()) list.add(mapBaggage(rs));
@@ -90,7 +90,7 @@ public class BaggageCRUD {
 
     public static List<Baggage> getAllActiveBaggage() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Baggage WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Baggage WHERE is_active = TRUE ORDER BY baggage_id");
         ResultSet rs = pstmt.executeQuery();
         List<Baggage> list = new ArrayList<>();
         while (rs.next()) list.add(mapBaggage(rs));
@@ -100,7 +100,7 @@ public class BaggageCRUD {
 
     public static List<Baggage> getAllInactiveBaggage() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Baggage WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Baggage WHERE is_active = FALSE ORDER BY baggage_id");
         ResultSet rs = pstmt.executeQuery();
         List<Baggage> list = new ArrayList<>();
         while (rs.next()) list.add(mapBaggage(rs));

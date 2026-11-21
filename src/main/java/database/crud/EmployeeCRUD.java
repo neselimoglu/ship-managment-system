@@ -20,7 +20,7 @@ public class EmployeeCRUD {
 
     public static void deleteEmployee(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Employee WHERE person_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Employee WHERE person_id = ? ORDER BY person_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
@@ -60,7 +60,7 @@ public class EmployeeCRUD {
 
     public static Employee getEmployeeById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Employee WHERE person_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Employee WHERE person_id = ? ORDER BY person_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         Employee obj = null;
@@ -71,7 +71,7 @@ public class EmployeeCRUD {
 
     public static List<Employee> getAllEmployee() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Employee");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Employee ORDER BY person_id");
         ResultSet rs = pstmt.executeQuery();
         List<Employee> list = new ArrayList<>();
         while (rs.next()) list.add(mapEmployee(rs));
@@ -81,7 +81,7 @@ public class EmployeeCRUD {
 
     public static List<Employee> getAllActiveEmployee() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Employee WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Employee WHERE is_active = TRUE ORDER BY person_id");
         ResultSet rs = pstmt.executeQuery();
         List<Employee> list = new ArrayList<>();
         while (rs.next()) list.add(mapEmployee(rs));
@@ -91,7 +91,7 @@ public class EmployeeCRUD {
 
     public static List<Employee> getAllInactiveEmployee() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Employee WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Employee WHERE is_active = FALSE ORDER BY person_id");
         ResultSet rs = pstmt.executeQuery();
         List<Employee> list = new ArrayList<>();
         while (rs.next()) list.add(mapEmployee(rs));

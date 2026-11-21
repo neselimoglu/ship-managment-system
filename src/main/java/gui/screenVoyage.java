@@ -9,15 +9,11 @@ import classes.VoyageStop;
 import classes.VoyageType;
 import classes.Route;
 import classes.Ship;
-import classes.RouteStop;
-import classes.Port;
 import functions.VoyageFunctions;
 import functions.VoyageStopFunctions;
 import functions.VoyageTypeFunctions;
 import functions.RouteFunctions;
 import functions.ShipFunctions;
-import functions.PortFunctions;
-import functions.RouteStopFunctions;
 import java.util.List;
 
 /**
@@ -32,8 +28,7 @@ public class screenVoyage extends javax.swing.JFrame {
     private List<VoyageType> voyageTypes;
     private List<Route> routes;
     private List<Ship> ships;
-    private List<RouteStop> routeStops;
-    private List<Port> ports;
+    private java.util.Map<Integer, Integer> routeStopIdByOrder = new java.util.HashMap<>();
     private int selectedVoyageFilterId = -1;
     private int currentSelectedRouteId = -1;
     private javax.swing.JTable lastSelectedTable = null;
@@ -67,12 +62,10 @@ public class screenVoyage extends javax.swing.JFrame {
             VoyageTypeFunctions vtf = new VoyageTypeFunctions();
             RouteFunctions rf = new RouteFunctions();
             ShipFunctions sf = new ShipFunctions();
-            PortFunctions pf = new PortFunctions();
 
             voyageTypes = vtf.getAllVoyageType();
             routes = rf.getAllRoute();
             ships = sf.getAllShip();
-            ports = pf.getAllPort();
 
             comboVoyageType.removeAllItems();
             comboRoute.removeAllItems();
@@ -111,30 +104,16 @@ public class screenVoyage extends javax.swing.JFrame {
     private void loadRouteStopComboBox(int routeId) {
         try {
             comboRouteStop.removeAllItems();
-            RouteStopFunctions rsf = new RouteStopFunctions();
-            routeStops = rsf.getAllRouteStop();
+            routeStopIdByOrder.clear();
 
-            if (routeStops != null) {
-                java.util.List<RouteStop> filteredStops = new java.util.ArrayList<>();
-                for (RouteStop rs : routeStops) {
-                    if (rs.getRouteId() == routeId && rs.isActive()) {
-                        filteredStops.add(rs);
-                    }
-                }
-
-                filteredStops.sort(java.util.Comparator.comparingInt(RouteStop::getStopOrder));
-
-                for (RouteStop rs : filteredStops) {
-                    String portName = "Unknown Port";
-                    if (ports != null) {
-                        for (Port p : ports) {
-                            if (p.getPortId() == rs.getPortId()) {
-                                portName = p.getPortName();
-                                break;
-                            }
-                        }
-                    }
-                    comboRouteStop.addItem(rs.getStopOrder() + " - " + portName);
+            List<Object[]> stops = database.selectAllMethodsCRUD.screenVoyageRouteStops(null, routeId);
+            if (stops != null) {
+                for (Object[] row : stops) {
+                    int routeStopId = ((Number) row[0]).intValue();
+                    int stopOrder = ((Number) row[1]).intValue();
+                    String portName = row[2] != null ? row[2].toString() : "Unknown Port";
+                    routeStopIdByOrder.put(stopOrder, routeStopId);
+                    comboRouteStop.addItem(stopOrder + " - " + portName);
                 }
             }
             comboRouteStop.setSelectedIndex(-1);
@@ -516,14 +495,9 @@ public class screenVoyage extends javax.swing.JFrame {
                     return;
                 }
 
-                int targetRouteStopId = -1;
                 int orderFilter = Integer.parseInt(stopSel.split("-")[0].trim());
-                for (RouteStop rs : routeStops) {
-                    if (rs.getRouteId() == currentSelectedRouteId && rs.getStopOrder() == orderFilter) {
-                        targetRouteStopId = rs.getRouteStopId();
-                        break;
-                    }
-                }
+                Integer resolvedId = routeStopIdByOrder.get(orderFilter);
+                int targetRouteStopId = resolvedId != null ? resolvedId : -1;
 
                 voyageStops = vsf.getAllVoyageStop();
                 if (voyageStops == null) {
@@ -623,14 +597,9 @@ public class screenVoyage extends javax.swing.JFrame {
                 String arrStr = txtStopArrival.getText().trim();
                 String depStr = txtStopDeparture.getText().trim();
 
-                int targetRouteStopId = -1;
                 int orderFilter = Integer.parseInt(stopSel.split("-")[0].trim());
-                for (RouteStop rs : routeStops) {
-                    if (rs.getRouteId() == currentSelectedRouteId && rs.getStopOrder() == orderFilter) {
-                        targetRouteStopId = rs.getRouteStopId();
-                        break;
-                    }
-                }
+                Integer resolvedId = routeStopIdByOrder.get(orderFilter);
+                int targetRouteStopId = resolvedId != null ? resolvedId : -1;
 
                 voyageStops = vsf.getAllVoyageStop();
                 for (VoyageStop vs : voyageStops) {

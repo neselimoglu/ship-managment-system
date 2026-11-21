@@ -97,7 +97,8 @@ BEGIN
         DATE_FORMAT(v.departure_time, '%Y-%m-%d %H:%i') AS voyage_date,
         tt.type_name AS ticket_type,
         CONCAT(cb.door_number, ' (', ct.type_name, ')') AS cabin,
-        ci.unit_price AS price
+        ci.unit_price AS price,
+        c.cart_id, ci.voyage_id, ci.cabin_id, ci.ticket_type_id
     FROM Cart c
     INNER JOIN Cart_Item ci
         ON c.cart_id = ci.cart_id AND ci.is_active = 1
@@ -113,7 +114,8 @@ BEGIN
         ON ci.ticket_type_id = tt.ticket_type_id
     WHERE c.passenger_id = p_passenger_id
       AND c.status = 'Active'
-      AND c.is_active = 1;
+      AND c.is_active = 1
+    ORDER BY ci.cart_item_id;
 END//
 
 -- 4. Geçmiş Biletler Tablosu
@@ -305,6 +307,26 @@ BEGIN
         ON p_dest.country_id = c_dest.country_id
     WHERE v.is_active = 1
     ORDER BY v.departure_time DESC;
+END//
+
+-- 7. Rota durağı detayı - VoyageScreen itinerary (liman + şehir + ülke + bölge + liman tipi)
+DROP PROCEDURE IF EXISTS sp_GetRouteItinerary//
+CREATE PROCEDURE sp_GetRouteItinerary(
+    IN p_route_id INT
+)
+BEGIN
+    SELECT rs.route_stop_id, rs.stop_order, po.port_name,
+           ci.city_name AS city, co.country_name, reg.region_name,
+           pt.type_name AS port_type
+    FROM Route_Stop rs
+    JOIN Port po ON rs.port_id = po.port_id
+    LEFT JOIN City ci ON po.city_id = ci.city_id
+    JOIN Country co ON po.country_id = co.country_id
+    JOIN Region reg ON co.region_id = reg.region_id
+    JOIN Port_Type pt ON po.port_type_id = pt.port_type_id
+    WHERE rs.is_active = 1
+      AND rs.route_id = p_route_id
+    ORDER BY rs.stop_order;
 END//
 
 DELIMITER ;

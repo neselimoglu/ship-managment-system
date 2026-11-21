@@ -253,45 +253,6 @@ public class screenHumanResources extends javax.swing.JFrame {
     }
 
 
-    private String currentShipName(int personId) {
-        Voyage best = null;
-        if (voyageCrews != null && voyages != null && ships != null) {
-            for (VoyageCrew vc : voyageCrews) {
-                if (vc.getEmployeeId() == null || vc.getEmployeeId() != personId || !vc.isActive()) {
-                    continue;
-                }
-                for (Voyage v : voyages) {
-                    if (v.getVoyageId() != vc.getVoyageId() || !v.isActive()) {
-                        continue;
-                    }
-                    if (best == null
-                            || voyageScore(v) > voyageScore(best)
-                            || (voyageScore(v) == voyageScore(best)
-                                && v.getDepartureTime() != null
-                                && (best.getDepartureTime() == null || v.getDepartureTime().isAfter(best.getDepartureTime())))) {
-                        best = v;
-                    }
-                }
-            }
-        }
-        if (best == null) {
-            return "";
-        }
-        for (Ship s : ships) {
-            if (s.getShipId() == best.getShipId()) {
-                return s.getShipName();
-            }
-        }
-        return "";
-    }
-
-    private int voyageScore(Voyage v) {
-        String status = v.getStatus();
-        if ("In Transit".equals(status) || "Boarding".equals(status)) return 2;
-        if ("Scheduled".equals(status)) return 1;
-        return 0;
-    }
-
     private void loadRoleTable() {
         try {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();

@@ -17,7 +17,7 @@ public class PortTypeCRUD {
 
     public static void deletePortType(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Port_Type WHERE port_type_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Port_Type WHERE port_type_id = ? ORDER BY port_type_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
@@ -55,7 +55,7 @@ public class PortTypeCRUD {
 
     public static PortType getPortTypeById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port_Type WHERE port_type_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port_Type WHERE port_type_id = ? ORDER BY port_type_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         PortType obj = null;
@@ -66,7 +66,7 @@ public class PortTypeCRUD {
 
     public static List<PortType> getAllPortType() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port_Type");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port_Type ORDER BY port_type_id");
         ResultSet rs = pstmt.executeQuery();
         List<PortType> list = new ArrayList<>();
         while (rs.next()) list.add(mapPortType(rs));
@@ -76,7 +76,7 @@ public class PortTypeCRUD {
 
     public static List<PortType> getAllActivePortType() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port_Type WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port_Type WHERE is_active = TRUE ORDER BY port_type_id");
         ResultSet rs = pstmt.executeQuery();
         List<PortType> list = new ArrayList<>();
         while (rs.next()) list.add(mapPortType(rs));
@@ -86,7 +86,7 @@ public class PortTypeCRUD {
 
     public static List<PortType> getAllInactivePortType() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port_Type WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port_Type WHERE is_active = FALSE ORDER BY port_type_id");
         ResultSet rs = pstmt.executeQuery();
         List<PortType> list = new ArrayList<>();
         while (rs.next()) list.add(mapPortType(rs));

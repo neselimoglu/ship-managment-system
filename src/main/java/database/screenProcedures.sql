@@ -18,7 +18,8 @@ BEGIN
     SELECT c.country_id, c.country_name, c.is_active, r.region_name
     FROM Country c
     JOIN Region r ON c.region_id = r.region_id
-    WHERE (p_active IS NULL OR c.is_active = p_active);
+    WHERE (p_active IS NULL OR c.is_active = p_active)
+    ORDER BY c.country_id;
 END//
 -- 2. screenPortType - Port ile Country ve Port_Type birleştiren
 DROP PROCEDURE IF EXISTS sp_screenPortType//
@@ -32,7 +33,8 @@ BEGIN
     JOIN Country co ON p.country_id = co.country_id
     JOIN Port_Type pt ON p.port_type_id = pt.port_type_id
     LEFT JOIN City ci ON p.city_id = ci.city_id
-    WHERE (p_active IS NULL OR p.is_active = p_active);
+    WHERE (p_active IS NULL OR p.is_active = p_active)
+    ORDER BY p.port_id;
 END//
 -- 3. screenRoute - Route_Stop ile Route ve Port birleştiren
 DROP PROCEDURE IF EXISTS sp_screenRoute//
@@ -46,7 +48,8 @@ BEGIN
     JOIN Route r ON rs.route_id = r.route_id
     JOIN Port po ON rs.port_id = po.port_id
     LEFT JOIN City ci ON po.city_id = ci.city_id
-    WHERE (p_active IS NULL OR rs.is_active = p_active);
+    WHERE (p_active IS NULL OR rs.is_active = p_active)
+    ORDER BY rs.route_stop_id;
 END//
 -- 4. screenShipModels - Ship ile Ship_Model birleştiren
 DROP PROCEDURE IF EXISTS sp_screenShipModels//
@@ -58,7 +61,8 @@ BEGIN
            sm.model_name, sm.production_year, sm.max_passenger, sm.max_crew
     FROM Ship s
     JOIN Ship_Model sm ON s.ship_model_id = sm.ship_model_id
-    WHERE (p_active IS NULL OR s.is_active = p_active);
+    WHERE (p_active IS NULL OR s.is_active = p_active)
+    ORDER BY s.ship_id;
 END//
 -- 5. screenCabinType - Cabin ile Ship ve Cabin_Type birleştiren
 DROP PROCEDURE IF EXISTS sp_screenCabinType//
@@ -71,7 +75,8 @@ BEGIN
     FROM Cabin c
     JOIN Ship s ON c.ship_id = s.ship_id
     JOIN Cabin_Type ct ON c.cabin_type_id = ct.cabin_type_id
-    WHERE (p_active IS NULL OR c.is_active = p_active);
+    WHERE (p_active IS NULL OR c.is_active = p_active)
+    ORDER BY c.cabin_id;
 END//
 -- 6. screenShipMaintenance - Ship_Maintenance ile Ship birleştiren
 DROP PROCEDURE IF EXISTS sp_screenShipMaintenance//
@@ -83,7 +88,8 @@ BEGIN
            sm.cost, sm.is_active, s.ship_name, sm.ship_id
     FROM Ship_Maintenance sm
     JOIN Ship s ON sm.ship_id = s.ship_id
-    WHERE (p_active IS NULL OR sm.is_active = p_active);
+    WHERE (p_active IS NULL OR sm.is_active = p_active)
+    ORDER BY sm.ship_maintenance_id;
 END//
 -- 7. screenHumanResources (Employee) - Employee -> Person -> Country + Role
 DROP PROCEDURE IF EXISTS sp_screenHumanResources_Employee//
@@ -98,7 +104,8 @@ BEGIN
     JOIN Person p ON e.person_id = p.person_id
     JOIN Country co ON p.nationality_id = co.country_id
     JOIN `Role` r ON e.role_id = r.role_id
-    WHERE (p_active IS NULL OR e.is_active = p_active);
+    WHERE (p_active IS NULL OR e.is_active = p_active)
+    ORDER BY e.person_id;
 END//
 -- 8. screenHumanResources (Contact - Phone) - Person_Phone ile Person
 DROP PROCEDURE IF EXISTS sp_screenHumanResources_ContactPhone//
@@ -110,7 +117,8 @@ BEGIN
            p.first_name, p.last_name, pp.person_id
     FROM Person_Phone pp
     JOIN Person p ON pp.person_id = p.person_id
-    WHERE (p_active IS NULL OR pp.is_active = p_active);
+    WHERE (p_active IS NULL OR pp.is_active = p_active)
+    ORDER BY pp.person_phone_id;
 END//
 -- 9. screenHumanResources (Contact - Address) - Person_Address ile Person + Country
 DROP PROCEDURE IF EXISTS sp_screenHumanResources_ContactAddress//
@@ -123,7 +131,8 @@ BEGIN
     FROM Person_Address pa
     JOIN Person p ON pa.person_id = p.person_id
     JOIN Country co ON pa.country_id = co.country_id
-    WHERE (p_active IS NULL OR pa.is_active = p_active);
+    WHERE (p_active IS NULL OR pa.is_active = p_active)
+    ORDER BY pa.person_address_id;
 END//
 -- 10. screenHumanResources (Current Ship) - Employee -> Voyage_Crew -> Voyage -> Ship
 DROP PROCEDURE IF EXISTS sp_screenHumanResources_CurrentShip//
@@ -158,7 +167,8 @@ BEGIN
     JOIN Route r ON v.route_id = r.route_id
     JOIN Ship s ON v.ship_id = s.ship_id
     JOIN Voyage_Type vt ON v.voyage_type_id = vt.voyage_type_id
-    WHERE (p_active IS NULL OR v.is_active = p_active);
+    WHERE (p_active IS NULL OR v.is_active = p_active)
+    ORDER BY v.voyage_id;
 END//
 -- 12. screenVoyage (Duraklar) - Voyage_Stop ile Route_Stop ve Port
 DROP PROCEDURE IF EXISTS sp_screenVoyage_Stops//
@@ -187,7 +197,8 @@ BEGIN
            t.type_name AS ticket_type, q.voyage_id
     FROM Voyage_Ticket_Quota q
     JOIN Ticket_Type t ON q.ticket_type_id = t.ticket_type_id
-    WHERE (p_active IS NULL OR q.is_active = p_active);
+    WHERE (p_active IS NULL OR q.is_active = p_active)
+    ORDER BY q.voyage_ticket_quota_id;
 END//
 -- 14. screenTicket - Voyage listesi - Voyage ile Route ve Ship
 DROP PROCEDURE IF EXISTS sp_screenTicket_VoyageList//
@@ -200,7 +211,8 @@ BEGIN
     FROM Voyage v
     JOIN Route r ON v.route_id = r.route_id
     JOIN Ship s ON v.ship_id = s.ship_id
-    WHERE (p_active IS NULL OR v.is_active = p_active);
+    WHERE (p_active IS NULL OR v.is_active = p_active)
+    ORDER BY v.voyage_id;
 END//
 -- 15. screenPassanger - Passenger ile Person ve Passenger_Type
 DROP PROCEDURE IF EXISTS sp_screenPassanger//
@@ -213,7 +225,8 @@ BEGIN
     FROM Passenger pa
     JOIN Person p ON pa.person_id = p.person_id
     JOIN Passenger_Type pt ON pa.passenger_type_id = pt.passenger_type_id
-    WHERE (p_active IS NULL OR pa.is_active = p_active);
+    WHERE (p_active IS NULL OR pa.is_active = p_active)
+    ORDER BY pa.person_id;
 END//
 -- 16. screenPassanger (Voyage görünümü) - Ticket -> Voyage -> Route/Ship
 DROP PROCEDURE IF EXISTS sp_screenPassanger_VoyageView//
@@ -229,7 +242,8 @@ BEGIN
     JOIN Route r ON v.route_id = r.route_id
     JOIN Ship s ON v.ship_id = s.ship_id
     WHERE (p_active IS NULL OR t.is_active = p_active)
-      AND t.passenger_id = p_person_id;
+      AND t.passenger_id = p_person_id
+    ORDER BY t.ticket_id;
 END//
 -- 17. screenFinancial (Invoice tarafı) - Invoice -> Ticket -> Voyage -> Route/Ship
 DROP PROCEDURE IF EXISTS sp_screenFinancial_Invoice//
@@ -248,7 +262,8 @@ BEGIN
     JOIN Ship s ON v.ship_id = s.ship_id
     WHERE (p_active IS NULL OR i.is_active = p_active)
       AND (p_start_date IS NULL OR CAST(i.issue_date AS DATE) >= p_start_date)
-      AND (p_end_date IS NULL OR CAST(i.issue_date AS DATE) <= p_end_date);
+      AND (p_end_date IS NULL OR CAST(i.issue_date AS DATE) <= p_end_date)
+    ORDER BY i.invoice_id;
 END//
 -- 18. screenFinancial (Payment tarafı) - Payment -> Invoice -> Payment_Method -> Ticket -> Voyage
 DROP PROCEDURE IF EXISTS sp_screenFinancial_Payment//
@@ -267,7 +282,8 @@ BEGIN
     JOIN Voyage v ON t.voyage_id = v.voyage_id
     WHERE (p_active IS NULL OR p.is_active = p_active)
       AND (p_start_date IS NULL OR CAST(p.payment_date AS DATE) >= p_start_date)
-      AND (p_end_date IS NULL OR CAST(p.payment_date AS DATE) <= p_end_date);
+      AND (p_end_date IS NULL OR CAST(p.payment_date AS DATE) <= p_end_date)
+    ORDER BY p.payment_id;
 END//
 -- ------------------------AGRREGATELER------------------------
 -- 19. screenHumanResources - Phone IDs kolonu (kişi başına telefon ID'leri)
@@ -281,7 +297,8 @@ BEGIN
     FROM Person p
     LEFT JOIN Person_Phone pp ON p.person_id = pp.person_id
     WHERE (p_active IS NULL OR p.is_active = p_active)
-    GROUP BY p.person_id;
+    GROUP BY p.person_id
+    ORDER BY p.person_id;
 END//
 -- 20. screenHumanResources - Address IDs kolonu (kişi başına adres ID'leri)
 DROP PROCEDURE IF EXISTS sp_screenHumanResources_AddressIds//
@@ -294,7 +311,8 @@ BEGIN
     FROM Person p
     LEFT JOIN Person_Address pa ON p.person_id = pa.person_id
     WHERE (p_active IS NULL OR p.is_active = p_active)
-    GROUP BY p.person_id;
+    GROUP BY p.person_id
+    ORDER BY p.person_id;
 END//
 -- 21. screenHumanResources - Employee "Current Ship" (en güncel seferin gemisi)
 DROP PROCEDURE IF EXISTS sp_screenHumanResources_EmployeeCurrentShip//
@@ -325,7 +343,8 @@ BEGIN
     SELECT t.passenger_id, SUM(t.ticket_price) AS total_spent
     FROM Ticket t
     WHERE (p_active IS NULL OR t.is_active = p_active)
-    GROUP BY t.passenger_id;
+    GROUP BY t.passenger_id
+    ORDER BY t.passenger_id;
 END//
 -- 23. screenFinancial - jTable1 sefer bazlı ciro (sefer başına revenue + bilet sayısı)
 DROP PROCEDURE IF EXISTS sp_screenFinancial_VoyageRevenue//
@@ -346,7 +365,8 @@ BEGIN
         AND (p_start_date IS NULL OR CAST(i.issue_date AS DATE) >= p_start_date)
         AND (p_end_date IS NULL OR CAST(i.issue_date AS DATE) <= p_end_date)
     WHERE (p_active IS NULL OR v.is_active = p_active)
-    GROUP BY v.voyage_id, r.route_name, s.ship_name, v.is_active;
+    GROUP BY v.voyage_id, r.route_name, s.ship_name, v.is_active
+    ORDER BY v.voyage_id;
 END//
 -- 24. screenFinancial - Toplam gelir / toplam bilet (tarih filtreli)
 DROP PROCEDURE IF EXISTS sp_screenFinancial_TotalSummary//
@@ -397,7 +417,8 @@ BEGIN
     WHERE (p_active IS NULL OR p.is_active = p_active)
     GROUP BY p.person_id, p.first_name, p.last_name, p.national_id,
              p.passport_number, p.birth_date, p.gender, p.is_active,
-             co.country_name;
+             co.country_name
+    ORDER BY p.person_id;
 END//
 -- 27. screenHumanResources - Voyage Crew list (Person join)
 DROP PROCEDURE IF EXISTS sp_screenHumanResources_Crew//
@@ -410,7 +431,8 @@ BEGIN
            p.first_name, p.last_name
     FROM Voyage_Crew vc
     JOIN Person p ON vc.employee_id = p.person_id
-    WHERE (p_active IS NULL OR vc.is_active = p_active);
+    WHERE (p_active IS NULL OR vc.is_active = p_active)
+    ORDER BY vc.voyage_crew_id;
 END//
 
 DELIMITER ;

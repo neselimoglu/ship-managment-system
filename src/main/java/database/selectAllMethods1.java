@@ -1065,7 +1065,11 @@ public class selectAllMethods1 {
                 rs.getString("voyage_date"),
                 rs.getString("ticket_type"),
                 rs.getString("cabin"),
-                rs.getBigDecimal("price")
+                rs.getBigDecimal("price"),
+                rs.getInt("cart_id"),
+                rs.getInt("voyage_id"),
+                rs.getInt("cabin_id"),
+                rs.getInt("ticket_type_id")
             };
             list.add(row);
         }
@@ -1183,6 +1187,37 @@ public class selectAllMethods1 {
                 rs.getDate("voyage_date"),
                 rs.getString("status"),
                 rs.getString("destination")
+            };
+            list.add(row);
+        }
+
+        rs.close();
+        cstmt.close();
+        DatabaseConnection.closeConnection(conn);
+
+        return list;
+    }
+
+    // 7. Rota durağı detayı (sp_GetRouteItinerary)
+    public static List<Object[]> getRouteItinerary(int routeId) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+
+        String sql = "{call sp_GetRouteItinerary(?)}";
+        CallableStatement cstmt = conn.prepareCall(sql);
+        cstmt.setInt(1, routeId);
+
+        ResultSet rs = cstmt.executeQuery();
+        List<Object[]> list = new ArrayList<>();
+
+        while (rs.next()) {
+            Object[] row = {
+                rs.getInt("route_stop_id"),
+                rs.getInt("stop_order"),
+                rs.getString("port_name"),
+                rs.getString("city"),
+                rs.getString("country_name"),
+                rs.getString("region_name"),
+                rs.getString("port_type")
             };
             list.add(row);
         }

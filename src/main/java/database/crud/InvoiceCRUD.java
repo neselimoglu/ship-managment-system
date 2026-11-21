@@ -24,7 +24,7 @@ public class InvoiceCRUD {
 
     public static void deleteInvoice(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Invoice WHERE invoice_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Invoice WHERE invoice_id = ? ORDER BY invoice_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); 
         pstmt.close(); 
@@ -69,7 +69,7 @@ public class InvoiceCRUD {
 
     public static Invoice getInvoiceById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Invoice WHERE invoice_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Invoice WHERE invoice_id = ? ORDER BY invoice_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         Invoice obj = null;
@@ -82,7 +82,7 @@ public class InvoiceCRUD {
 
     public static List<Invoice> getAllInvoice() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Invoice");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Invoice ORDER BY invoice_id");
         ResultSet rs = pstmt.executeQuery();
         List<Invoice> list = new ArrayList<>();
         while (rs.next()) list.add(mapInvoice(rs));
@@ -94,7 +94,7 @@ public class InvoiceCRUD {
 
     public static List<Invoice> getAllActiveInvoice() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Invoice WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Invoice WHERE is_active = TRUE ORDER BY invoice_id");
         ResultSet rs = pstmt.executeQuery();
         List<Invoice> list = new ArrayList<>();
         while (rs.next()) list.add(mapInvoice(rs));
@@ -104,7 +104,7 @@ public class InvoiceCRUD {
 
     public static List<Invoice> getAllInactiveInvoice() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Invoice WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Invoice WHERE is_active = FALSE ORDER BY invoice_id");
         ResultSet rs = pstmt.executeQuery();
         List<Invoice> list = new ArrayList<>();
         while (rs.next()) list.add(mapInvoice(rs));

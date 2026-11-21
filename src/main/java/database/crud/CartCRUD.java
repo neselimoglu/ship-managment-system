@@ -27,7 +27,7 @@ public class CartCRUD {
 
     public static void deleteCart(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Cart WHERE cart_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Cart WHERE cart_id = ? ORDER BY cart_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
@@ -66,7 +66,7 @@ public class CartCRUD {
 
     public static Cart getCartById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart WHERE cart_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart WHERE cart_id = ? ORDER BY cart_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         Cart obj = null;
@@ -77,7 +77,7 @@ public class CartCRUD {
 
     public static List<Cart> getAllCart() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart ORDER BY cart_id");
         ResultSet rs = pstmt.executeQuery();
         List<Cart> list = new ArrayList<>();
         while (rs.next()) list.add(mapCart(rs));
@@ -87,7 +87,7 @@ public class CartCRUD {
 
     public static List<Cart> getAllActiveCart() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart WHERE is_active = TRUE ORDER BY cart_id");
         ResultSet rs = pstmt.executeQuery();
         List<Cart> list = new ArrayList<>();
         while (rs.next()) list.add(mapCart(rs));
@@ -97,7 +97,7 @@ public class CartCRUD {
 
     public static List<Cart> getAllInactiveCart() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart WHERE is_active = FALSE ORDER BY cart_id");
         ResultSet rs = pstmt.executeQuery();
         List<Cart> list = new ArrayList<>();
         while (rs.next()) list.add(mapCart(rs));

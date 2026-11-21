@@ -22,7 +22,7 @@ public class AdminCRUD {
 
     public static void deleteAdmin(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Admin WHERE person_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Admin WHERE person_id = ? ORDER BY person_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
@@ -60,7 +60,7 @@ public class AdminCRUD {
 
     public static Admin getAdminById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Admin WHERE person_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Admin WHERE person_id = ? ORDER BY person_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         Admin obj = null;
@@ -71,7 +71,7 @@ public class AdminCRUD {
 
     public static List<Admin> getAllAdmin() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Admin");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Admin ORDER BY person_id");
         ResultSet rs = pstmt.executeQuery();
         List<Admin> list = new ArrayList<>();
         while (rs.next()) list.add(mapAdmin(rs));
@@ -81,7 +81,7 @@ public class AdminCRUD {
 
     public static List<Admin> getAllActiveAdmin() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Admin WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Admin WHERE is_active = TRUE ORDER BY person_id");
         ResultSet rs = pstmt.executeQuery();
         List<Admin> list = new ArrayList<>();
         while (rs.next()) list.add(mapAdmin(rs));
@@ -91,7 +91,7 @@ public class AdminCRUD {
 
     public static List<Admin> getAllInactiveAdmin() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Admin WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Admin WHERE is_active = FALSE ORDER BY person_id");
         ResultSet rs = pstmt.executeQuery();
         List<Admin> list = new ArrayList<>();
         while (rs.next()) list.add(mapAdmin(rs));

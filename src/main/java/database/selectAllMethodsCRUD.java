@@ -175,6 +175,11 @@ public class selectAllMethodsCRUD {
         return selectAllMethods1.getVoyageBrowse();
     }
 
+    // 7. Rota durağı detayı (sp_GetRouteItinerary)
+    public static List<Object[]> getRouteItinerary(int routeId) throws SQLException {
+        return selectAllMethods1.getRouteItinerary(routeId);
+    }
+
     // 26. screenHumanResources - Person details + Phone/Address IDs + Nationality
     public static List<Object[]> screenHumanResourcesPersonDetails(Boolean isActive) throws SQLException {
         return selectAllMethods1.screenHumanResourcesPersonDetails(isActive);

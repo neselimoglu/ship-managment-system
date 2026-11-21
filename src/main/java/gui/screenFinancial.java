@@ -4,20 +4,6 @@
  */
 package gui;
 
-import classes.Invoice;
-import classes.Payment;
-import classes.PaymentMethod;
-import classes.Ticket;
-import classes.Voyage;
-import classes.Ship;
-import classes.Route;
-import functions.InvoiceFunctions;
-import functions.PaymentFunctions;
-import functions.PaymentMethodFunctions;
-import functions.TicketFunctions;
-import functions.VoyageFunctions;
-import functions.ShipFunctions;
-import functions.RouteFunctions;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -29,13 +15,6 @@ import java.util.List;
 public class screenFinancial extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(screenFinancial.class.getName());
-    private List<Invoice> invoices;
-    private List<Payment> payments;
-    private List<Ticket> tickets;
-    private List<Voyage> voyages;
-    private List<Ship> ships;
-    private List<Route> routes;
-    private List<PaymentMethod> paymentMethods;
     private LocalDate filterStartDate = null;
     private LocalDate filterEndDate = null;
     private int selectedVoyageFilterId = -1;
@@ -46,7 +25,6 @@ public class screenFinancial extends javax.swing.JFrame {
      */
     public screenFinancial() {
         initComponents();
-        loadData();
         refreshDashboard();
         setupListeners();
         jTable1.setDefaultEditor(Object.class, null);
@@ -55,46 +33,12 @@ public class screenFinancial extends javax.swing.JFrame {
         this.setLocationRelativeTo(null);
     }
 
-    private void loadData() {
-        try {
-            invoices = new InvoiceFunctions().getAllInvoice();
-            payments = new PaymentFunctions().getAllPayment();
-            tickets = new TicketFunctions().getAllTicket();
-            voyages = new VoyageFunctions().getAllVoyage();
-            ships = new ShipFunctions().getAllShip();
-            routes = new RouteFunctions().getAllRoute();
-            paymentMethods = new PaymentMethodFunctions().getAllPaymentMethod();
-        } catch (Exception e) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Error loading data: " + e.getMessage());
-        }
-    }
-
     private boolean inDateRange(LocalDateTime dateTime) {
         if (dateTime == null) return true;
         LocalDate d = dateTime.toLocalDate();
         if (filterStartDate != null && d.isBefore(filterStartDate)) return false;
         if (filterEndDate != null && d.isAfter(filterEndDate)) return false;
         return true;
-    }
-
-    private Integer voyageIdOfTicket(Integer ticketId) {
-        if (tickets == null || ticketId == null) return null;
-        for (Ticket t : tickets) {
-            if (t.getTicketId() == ticketId) return t.getVoyageId();
-        }
-        return null;
-    }
-
-    private Integer voyageIdOfInvoice(Invoice inv) {
-        return voyageIdOfTicket(inv.getTicketId());
-    }
-
-    private Integer voyageIdOfPayment(Payment p) {
-        if (invoices == null || p.getInvoiceId() == null) return null;
-        for (Invoice inv : invoices) {
-            if (inv.getInvoiceId() == p.getInvoiceId()) return voyageIdOfInvoice(inv);
-        }
-        return null;
     }
 
     private String cell(javax.swing.JTable table, int row, int col) {

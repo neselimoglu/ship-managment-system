@@ -18,7 +18,7 @@ public class CountryCRUD {
 
     public static void deleteCountry(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Country WHERE country_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Country WHERE country_id = ? ORDER BY country_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
@@ -57,7 +57,7 @@ public class CountryCRUD {
 
     public static Country getCountryById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Country WHERE country_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Country WHERE country_id = ? ORDER BY country_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         Country obj = null;
@@ -68,7 +68,7 @@ public class CountryCRUD {
 
     public static List<Country> getAllCountry() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Country");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Country ORDER BY country_id");
         ResultSet rs = pstmt.executeQuery();
         List<Country> list = new ArrayList<>();
         while (rs.next()) list.add(mapCountry(rs));
@@ -78,7 +78,7 @@ public class CountryCRUD {
 
     public static List<Country> getAllActiveCountry() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Country WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Country WHERE is_active = TRUE ORDER BY country_id");
         ResultSet rs = pstmt.executeQuery();
         List<Country> list = new ArrayList<>();
         while (rs.next()) list.add(mapCountry(rs));
@@ -88,7 +88,7 @@ public class CountryCRUD {
 
     public static List<Country> getAllInactiveCountry() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Country WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Country WHERE is_active = FALSE ORDER BY country_id");
         ResultSet rs = pstmt.executeQuery();
         List<Country> list = new ArrayList<>();
         while (rs.next()) list.add(mapCountry(rs));

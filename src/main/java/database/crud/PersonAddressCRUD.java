@@ -21,7 +21,7 @@ public class PersonAddressCRUD {
 
     public static void deletePersonAddress(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Person_Address WHERE person_address_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Person_Address WHERE person_address_id = ? ORDER BY person_address_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
@@ -62,7 +62,7 @@ public class PersonAddressCRUD {
 
     public static PersonAddress getPersonAddressById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Address WHERE person_address_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Address WHERE person_address_id = ? ORDER BY person_address_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         PersonAddress obj = null;
@@ -73,7 +73,7 @@ public class PersonAddressCRUD {
 
     public static List<PersonAddress> getAllPersonAddress() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Address");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Address ORDER BY person_address_id");
         ResultSet rs = pstmt.executeQuery();
         List<PersonAddress> list = new ArrayList<>();
         while (rs.next()) list.add(mapPersonAddress(rs));
@@ -83,7 +83,7 @@ public class PersonAddressCRUD {
 
     public static List<PersonAddress> getAllActivePersonAddress() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Address WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Address WHERE is_active = TRUE ORDER BY person_address_id");
         ResultSet rs = pstmt.executeQuery();
         List<PersonAddress> list = new ArrayList<>();
         while (rs.next()) list.add(mapPersonAddress(rs));
@@ -93,7 +93,7 @@ public class PersonAddressCRUD {
 
     public static List<PersonAddress> getAllInactivePersonAddress() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Address WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Address WHERE is_active = FALSE ORDER BY person_address_id");
         ResultSet rs = pstmt.executeQuery();
         List<PersonAddress> list = new ArrayList<>();
         while (rs.next()) list.add(mapPersonAddress(rs));

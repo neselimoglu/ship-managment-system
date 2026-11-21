@@ -29,7 +29,7 @@ public class TicketCRUD {
 
     public static void deleteTicket(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Ticket WHERE ticket_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Ticket WHERE ticket_id = ? ORDER BY ticket_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); 
         pstmt.close(); 
@@ -79,7 +79,7 @@ public class TicketCRUD {
 
     public static Ticket getTicketById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ticket WHERE ticket_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ticket WHERE ticket_id = ? ORDER BY ticket_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         Ticket obj = null;
@@ -92,7 +92,7 @@ public class TicketCRUD {
 
     public static List<Ticket> getAllTicket() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ticket");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ticket ORDER BY ticket_id");
         ResultSet rs = pstmt.executeQuery();
         List<Ticket> list = new ArrayList<>();
         while (rs.next()) list.add(mapTicket(rs));
@@ -104,7 +104,7 @@ public class TicketCRUD {
 
     public static List<Ticket> getAllActiveTicket() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ticket WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ticket WHERE is_active = TRUE ORDER BY ticket_id");
         ResultSet rs = pstmt.executeQuery();
         List<Ticket> list = new ArrayList<>();
         while (rs.next()) list.add(mapTicket(rs));
@@ -114,7 +114,7 @@ public class TicketCRUD {
 
     public static List<Ticket> getAllInactiveTicket() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ticket WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ticket WHERE is_active = FALSE ORDER BY ticket_id");
         ResultSet rs = pstmt.executeQuery();
         List<Ticket> list = new ArrayList<>();
         while (rs.next()) list.add(mapTicket(rs));

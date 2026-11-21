@@ -21,7 +21,7 @@ public class PortCRUD {
 
     public static void deletePort(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Port WHERE port_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Port WHERE port_id = ? ORDER BY port_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
@@ -63,7 +63,7 @@ public class PortCRUD {
 
     public static Port getPortById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port WHERE port_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port WHERE port_id = ? ORDER BY port_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         Port obj = null;
@@ -74,7 +74,7 @@ public class PortCRUD {
 
     public static List<Port> getAllPort() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port ORDER BY port_id");
         ResultSet rs = pstmt.executeQuery();
         List<Port> list = new ArrayList<>();
         while (rs.next()) list.add(mapPort(rs));
@@ -84,7 +84,7 @@ public class PortCRUD {
 
     public static List<Port> getAllActivePort() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port WHERE is_active = TRUE ORDER BY port_id");
         ResultSet rs = pstmt.executeQuery();
         List<Port> list = new ArrayList<>();
         while (rs.next()) list.add(mapPort(rs));
@@ -94,7 +94,7 @@ public class PortCRUD {
 
     public static List<Port> getAllInactivePort() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port WHERE is_active = FALSE ORDER BY port_id");
         ResultSet rs = pstmt.executeQuery();
         List<Port> list = new ArrayList<>();
         while (rs.next()) list.add(mapPort(rs));

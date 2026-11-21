@@ -23,7 +23,7 @@ public class AgencyCRUD {
 
     public static void deleteAgency(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Agency WHERE agency_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Agency WHERE agency_id = ? ORDER BY agency_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
@@ -63,7 +63,7 @@ public class AgencyCRUD {
 
     public static Agency getAgencyById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Agency WHERE agency_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Agency WHERE agency_id = ? ORDER BY agency_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         Agency obj = null;
@@ -74,7 +74,7 @@ public class AgencyCRUD {
 
     public static List<Agency> getAllAgency() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Agency");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Agency ORDER BY agency_id");
         ResultSet rs = pstmt.executeQuery();
         List<Agency> list = new ArrayList<>();
         while (rs.next()) list.add(mapAgency(rs));
@@ -84,7 +84,7 @@ public class AgencyCRUD {
 
     public static List<Agency> getAllActiveAgency() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Agency WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Agency WHERE is_active = TRUE ORDER BY agency_id");
         ResultSet rs = pstmt.executeQuery();
         List<Agency> list = new ArrayList<>();
         while (rs.next()) list.add(mapAgency(rs));
@@ -94,7 +94,7 @@ public class AgencyCRUD {
 
     public static List<Agency> getAllInactiveAgency() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Agency WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Agency WHERE is_active = FALSE ORDER BY agency_id");
         ResultSet rs = pstmt.executeQuery();
         List<Agency> list = new ArrayList<>();
         while (rs.next()) list.add(mapAgency(rs));

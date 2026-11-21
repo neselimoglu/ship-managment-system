@@ -18,7 +18,7 @@ public class VoyageTypeCRUD {
 
     public static void deleteVoyageType(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Voyage_Type WHERE voyage_type_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Voyage_Type WHERE voyage_type_id = ? ORDER BY voyage_type_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
@@ -56,7 +56,7 @@ public class VoyageTypeCRUD {
 
     public static VoyageType getVoyageTypeById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Type WHERE voyage_type_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Type WHERE voyage_type_id = ? ORDER BY voyage_type_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         VoyageType obj = null;
@@ -67,7 +67,7 @@ public class VoyageTypeCRUD {
 
     public static List<VoyageType> getAllVoyageType() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Type");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Type ORDER BY voyage_type_id");
         ResultSet rs = pstmt.executeQuery();
         List<VoyageType> list = new ArrayList<>();
         while (rs.next()) list.add(mapVoyageType(rs));
@@ -77,7 +77,7 @@ public class VoyageTypeCRUD {
 
     public static List<VoyageType> getAllActiveVoyageType() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Type WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Type WHERE is_active = TRUE ORDER BY voyage_type_id");
         ResultSet rs = pstmt.executeQuery();
         List<VoyageType> list = new ArrayList<>();
         while (rs.next()) list.add(mapVoyageType(rs));
@@ -87,7 +87,7 @@ public class VoyageTypeCRUD {
 
     public static List<VoyageType> getAllInactiveVoyageType() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Type WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Type WHERE is_active = FALSE ORDER BY voyage_type_id");
         ResultSet rs = pstmt.executeQuery();
         List<VoyageType> list = new ArrayList<>();
         while (rs.next()) list.add(mapVoyageType(rs));

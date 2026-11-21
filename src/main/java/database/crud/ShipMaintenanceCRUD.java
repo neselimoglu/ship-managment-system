@@ -22,7 +22,7 @@ public class ShipMaintenanceCRUD {
 
     public static void deleteShipMaintenance(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Ship_Maintenance WHERE ship_maintenance_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Ship_Maintenance WHERE ship_maintenance_id = ? ORDER BY ship_maintenance_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); 
         pstmt.close(); 
@@ -67,7 +67,7 @@ public class ShipMaintenanceCRUD {
 
     public static ShipMaintenance getShipMaintenanceById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship_Maintenance WHERE ship_maintenance_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship_Maintenance WHERE ship_maintenance_id = ? ORDER BY ship_maintenance_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         ShipMaintenance obj = null;
@@ -80,7 +80,7 @@ public class ShipMaintenanceCRUD {
 
     public static List<ShipMaintenance> getAllShipMaintenance() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship_Maintenance");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship_Maintenance ORDER BY ship_maintenance_id");
         ResultSet rs = pstmt.executeQuery();
         List<ShipMaintenance> list = new ArrayList<>();
         while (rs.next()) list.add(mapShipMaintenance(rs));
@@ -92,7 +92,7 @@ public class ShipMaintenanceCRUD {
 
     public static List<ShipMaintenance> getAllActiveShipMaintenance() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship_Maintenance WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship_Maintenance WHERE is_active = TRUE ORDER BY ship_maintenance_id");
         ResultSet rs = pstmt.executeQuery();
         List<ShipMaintenance> list = new ArrayList<>();
         while (rs.next()) list.add(mapShipMaintenance(rs));
@@ -102,7 +102,7 @@ public class ShipMaintenanceCRUD {
 
     public static List<ShipMaintenance> getAllInactiveShipMaintenance() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship_Maintenance WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship_Maintenance WHERE is_active = FALSE ORDER BY ship_maintenance_id");
         ResultSet rs = pstmt.executeQuery();
         List<ShipMaintenance> list = new ArrayList<>();
         while (rs.next()) list.add(mapShipMaintenance(rs));

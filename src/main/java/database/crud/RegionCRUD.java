@@ -17,7 +17,7 @@ public class RegionCRUD {
 
     public static void deleteRegion(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Region WHERE region_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Region WHERE region_id = ? ORDER BY region_id");
         pstmt.setInt(1, id);
         pstmt.executeUpdate(); pstmt.close(); DatabaseConnection.closeConnection(conn);
     }
@@ -55,7 +55,7 @@ public class RegionCRUD {
 
     public static Region getRegionById(int id) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Region WHERE region_id = ?");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Region WHERE region_id = ? ORDER BY region_id");
         pstmt.setInt(1, id);
         ResultSet rs = pstmt.executeQuery();
         Region obj = null;
@@ -66,7 +66,7 @@ public class RegionCRUD {
 
     public static List<Region> getAllRegion() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Region");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Region ORDER BY region_id");
         ResultSet rs = pstmt.executeQuery();
         List<Region> list = new ArrayList<>();
         while (rs.next()) list.add(mapRegion(rs));
@@ -76,7 +76,7 @@ public class RegionCRUD {
 
     public static List<Region> getAllActiveRegion() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Region WHERE is_active = TRUE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Region WHERE is_active = TRUE ORDER BY region_id");
         ResultSet rs = pstmt.executeQuery();
         List<Region> list = new ArrayList<>();
         while (rs.next()) list.add(mapRegion(rs));
@@ -86,7 +86,7 @@ public class RegionCRUD {
 
     public static List<Region> getAllInactiveRegion() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
-        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Region WHERE is_active = FALSE");
+        PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Region WHERE is_active = FALSE ORDER BY region_id");
         ResultSet rs = pstmt.executeQuery();
         List<Region> list = new ArrayList<>();
         while (rs.next()) list.add(mapRegion(rs));

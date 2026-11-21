@@ -118,27 +118,48 @@ public class screenRegionCountry extends javax.swing.JFrame {
         javax.swing.table.DefaultTableModel cityModel = new javax.swing.table.DefaultTableModel();
         cityModel.setColumnIdentifiers(new String[]{"City ID", "City Name", "Country", "System Status"});
 
-        if (selectedCityCountryId != null) {
-            try {
-                String countryName = "";
-                CountryFunctions countryF = new CountryFunctions();
-                Country selCountry = countryF.getCountryById(selectedCityCountryId);
-                if (selCountry != null) countryName = selCountry.getCountryName();
+        try {
+            java.util.Map<Integer, String> countryNames = new java.util.HashMap<>();
+            List<Country> allCountries = new CountryFunctions().getAllCountry();
+            for (Country c : allCountries) {
+                countryNames.put(c.getCountryId(), c.getCountryName());
+            }
 
-                for (City c : new CityFunctions().getAllCity()) {
-                    if (c.isActive() && c.getCountryId() != null && c.getCountryId() == selectedCityCountryId
-                            && matchesStatusFilter(c.isActive())) {
-                        cityModel.addRow(new Object[]{
-                            c.getCityId(),
-                            c.getCityName(),
-                            countryName,
-                            c.isActive() ? "Active" : "Inactive"
-                        });
+            // Region seçiliyse o bölgedeki ülkelerin şehirlerini, ülke seçiliyse sadece onun şehirlerini göster
+            java.util.Set<Integer> allowedCountryIds = null;
+            if (selectedCityCountryId != null) {
+                allowedCountryIds = new java.util.HashSet<>();
+                allowedCountryIds.add(selectedCityCountryId);
+            } else if (selectedRegionFilter != null) {
+                allowedCountryIds = new java.util.HashSet<>();
+                List<Region> allRegions = new RegionFunctions().getAllRegion();
+                for (Country c : allCountries) {
+                    if (c.getRegionId() == null) continue;
+                    for (Region r : allRegions) {
+                        if (r.getRegionId() != null && r.getRegionId().intValue() == c.getRegionId().intValue()
+                                && r.getRegionName() != null && r.getRegionName().equalsIgnoreCase(selectedRegionFilter)) {
+                            allowedCountryIds.add(c.getCountryId());
+                            break;
+                        }
                     }
                 }
-            } catch (Exception e) {
-                logger.log(java.util.logging.Level.SEVERE, null, e);
             }
+
+            for (City c : new CityFunctions().getAllCity()) {
+                if (!matchesStatusFilter(c.isActive())) continue;
+                if (allowedCountryIds != null
+                        && (c.getCountryId() == null || !allowedCountryIds.contains(c.getCountryId()))) {
+                    continue;
+                }
+                cityModel.addRow(new Object[]{
+                    c.getCityId(),
+                    c.getCityName(),
+                    c.getCountryId() != null ? countryNames.get(c.getCountryId()) : "",
+                    c.isActive() ? "Active" : "Inactive"
+                });
+            }
+        } catch (Exception e) {
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
         tableCity.setModel(cityModel);
     }
@@ -366,7 +387,7 @@ public class screenRegionCountry extends javax.swing.JFrame {
             try {
                 CityFunctions cityF = new CityFunctions();
                 for (City c : cityF.getAllCity()) {
-                    if (c.getCountryId() != null && c.getCountryId() == selectedCityCountryId
+                    if (c.getCountryId() != null && c.getCountryId().intValue() == selectedCityCountryId.intValue()
                             && c.getCityName() != null && c.getCityName().equalsIgnoreCase(cityText)) {
                         javax.swing.JOptionPane.showMessageDialog(this, "City already exists in this country!");
                         return;
@@ -600,7 +621,7 @@ if (lastSelectedTable == null) {
                 countryF.unactivateCountry(countryId);
                 CityFunctions cityF = new CityFunctions();
                 for (City ct : cityF.getAllCity()) {
-                    if (ct.getCountryId() != null && ct.getCountryId() == countryId) {
+                    if (ct.getCountryId() != null && ct.getCountryId() != null && ct.getCountryId().intValue() == countryId) {
                         cityF.unactivateCity(ct.getCityId());
                     }
                 }
@@ -632,7 +653,7 @@ if (lastSelectedTable == null) {
                 for (Country c : countries) {
                     if (c.getRegionId() == regionId) {
                         for (City ct : cityF.getAllCity()) {
-                            if (ct.getCountryId() != null && ct.getCountryId() == c.getCountryId()) {
+                            if (ct.getCountryId() != null && ct.getCountryId() != null && c.getCountryId() != null && ct.getCountryId().intValue() == c.getCountryId().intValue()) {
                                 cityF.unactivateCity(ct.getCityId());
                             }
                         }
@@ -768,7 +789,7 @@ if (lastSelectedTable == null) {
 
                 for (City c : cityF.getAllCity()) {
                     if (c.getCityId() != cityId && c.getCountryId() != null
-                            && selectedCityCountryId != null && c.getCountryId() == selectedCityCountryId
+                            && selectedCityCountryId != null && c.getCountryId() != null && c.getCountryId().intValue() == selectedCityCountryId.intValue()
                             && c.getCityName() != null && c.getCityName().equalsIgnoreCase(newCityName)) {
                         javax.swing.JOptionPane.showMessageDialog(this, "City already exists in this country!");
                         return;
@@ -867,7 +888,7 @@ if (lastSelectedTable == null) {
                 }
 
                 for (City ct : new CityFunctions().getAllCity()) {
-                    if (ct.getCountryId() != null && ct.getCountryId() == countryId) {
+                    if (ct.getCountryId() != null && ct.getCountryId() != null && ct.getCountryId().intValue() == countryId) {
                         javax.swing.JOptionPane.showMessageDialog(this,
                                 "Cannot delete! This country has cities.");
                         return;
@@ -933,7 +954,7 @@ if (lastSelectedTable == null) {
 
                 java.util.List<classes.Port> ports = new functions.PortFunctions().getAllPort();
                 for (classes.Port p : ports) {
-                    if (p.getCityId() != null && p.getCityId() == cityId) {
+                    if (p.getCityId() != null && p.getCityId() != null && p.getCityId().intValue() == cityId) {
                         javax.swing.JOptionPane.showMessageDialog(this,
                                 "Cannot delete! This city has ports.");
                         return;
