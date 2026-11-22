@@ -737,6 +737,7 @@ public class screenRegionCountry extends javax.swing.JFrame {
                 }
 
                 countryF.deleteCountry(countryId);
+                resetSelectionAndFilters();
                 loadRegionAndCountryTables();
                 txtCountry.setText("");
                 txtRegion.setText("");
@@ -770,6 +771,7 @@ public class screenRegionCountry extends javax.swing.JFrame {
                 }
 
                 regionF.deleteRegion(regionId);
+                resetSelectionAndFilters();
                 loadRegionAndCountryTables();
                 txtRegion.setText("");
                 txtCountry.setText("");
@@ -864,6 +866,7 @@ public class screenRegionCountry extends javax.swing.JFrame {
                 updatedCountry.setRegionId(targetRegion.getRegionId());
 
                 countryF.updateCountry(updatedCountry);
+                resetSelectionAndFilters();
                 loadRegionAndCountryTables();
                 txtCountry.setText("");
                 txtRegion.setText("");
@@ -892,6 +895,7 @@ public class screenRegionCountry extends javax.swing.JFrame {
                 updatedRegion.setRegionName(newRegionName);
 
                 regionF.updateRegion(updatedRegion);
+                resetSelectionAndFilters();
                 loadRegionAndCountryTables();
                 txtRegion.setText("");
                 txtCountry.setText("");
@@ -970,11 +974,8 @@ public class screenRegionCountry extends javax.swing.JFrame {
                         cityF.unactivateCity(ct.getCityId());
                     }
                 }
+                resetSelectionAndFilters();
                 loadRegionAndCountryTables();
-                txtCountry.setText("");
-                txtRegion.setText("");
-                txtCity.setText("");
-                lastSelectedTable = null;
                 javax.swing.JOptionPane.showMessageDialog(this, "Country deactivated successfully!");
 
             } else if (lastSelectedTable == tableRegion) {
@@ -1004,11 +1005,8 @@ public class screenRegionCountry extends javax.swing.JFrame {
                         }
                     }
                 }
+                resetSelectionAndFilters();
                 loadRegionAndCountryTables();
-                txtRegion.setText("");
-                txtCountry.setText("");
-                txtCity.setText("");
-                lastSelectedTable = null;
                 javax.swing.JOptionPane.showMessageDialog(this, "Region and its countries deactivated successfully!");
             } else if (lastSelectedTable == tableCity) {
                 int selectedRow = tableCity.getSelectedRow();

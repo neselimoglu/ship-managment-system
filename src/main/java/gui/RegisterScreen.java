@@ -50,7 +50,7 @@ public class RegisterScreen extends javax.swing.JFrame {
             lblTitle.setText("Register");
             btnRegister.setText("Register");
             
-            JTextComponent[] texts = {txtName, txtSurname, txtBirthDate, txtPassaportNumber, txtEmail, txtPassword, txtPhoneNumber, txtPostalCode, txtCountry, txtAreaAddress, txtNationalityID};
+            JTextComponent[] texts = {txtName, txtSurname, txtBirthDate, txtPassaportNumber, txtEmail, txtPassword, txtPhoneNumber, txtPostalCode, txtAreaAddress, txtNationalityID};
             
             for (JTextComponent text : texts)
             {
@@ -78,7 +78,7 @@ public class RegisterScreen extends javax.swing.JFrame {
             cBoxLineType.setSelectedItem("");
             txtPhoneNumber.setText("");
             txtPostalCode.setText("");
-            txtCountry.setText("");
+            txtCountry.setSelectedIndex(-1);
             txtAreaAddress.setText("");
             txtNationalityID.setText("");
         }
@@ -86,9 +86,75 @@ public class RegisterScreen extends javax.swing.JFrame {
         loadNationalityCombo();
         loadLineTypeCombo();
         attachInputFilters();
+        installPrompts();
 
         if (profileMode) {
             loadProfileData();
+            refreshPromptStyles();
+        }
+    }
+
+    private static final java.awt.Color PROMPT_COLOR = new java.awt.Color(110, 110, 110);
+    private static final java.awt.Color INPUT_COLOR = new java.awt.Color(255, 255, 255);
+
+    private void installPrompts() {
+        installPrompt(txtName, "Enter your first name");
+        installPrompt(txtSurname, "Enter your last name");
+        installPrompt(txtBirthDate, "yyyy-MM-dd (e.g. 2000-01-15)");
+        installPrompt(txtPassaportNumber, "Passport no - more than 10 digits");
+        installPrompt(txtNationalityID, "National ID - more than 10 digits");
+        installPrompt(txtEmail, "example@mail.com");
+        installPrompt(txtPassword, "More than 4 digits");
+        installPrompt(txtPhoneNumber, "Exactly 11 digits (e.g. 05321234567)");
+        installPrompt(txtPostalCode, "Postal code");
+        installPrompt(txtAreaAddress, "Full address");
+    }
+
+    private void installPrompt(JTextComponent field, String prompt) {
+        field.putClientProperty("prompt", prompt);
+        field.setForeground(PROMPT_COLOR);
+        field.setText(prompt);
+        field.addFocusListener(new java.awt.event.FocusAdapter() {
+            @Override
+            public void focusGained(java.awt.event.FocusEvent e) {
+                if (prompt.equals(field.getText())) {
+                    field.setText("");
+                    field.setForeground(INPUT_COLOR);
+                }
+            }
+
+            @Override
+            public void focusLost(java.awt.event.FocusEvent e) {
+                if (field.getText().trim().isEmpty()) {
+                    field.setText(prompt);
+                    field.setForeground(PROMPT_COLOR);
+                }
+            }
+        });
+    }
+
+    private String fieldValue(JTextComponent field) {
+        String text = field.getText();
+        String prompt = (String) field.getClientProperty("prompt");
+        if (prompt != null && prompt.equals(text)) {
+            return "";
+        }
+        return text == null ? "" : text.trim();
+    }
+
+    private void refreshPromptStyles() {
+        JTextComponent[] fields = {txtName, txtSurname, txtBirthDate, txtPassaportNumber,
+            txtNationalityID, txtEmail, txtPassword, txtPhoneNumber, txtPostalCode,
+            txtAreaAddress};
+        for (JTextComponent f : fields) {
+            String prompt = (String) f.getClientProperty("prompt");
+            if (prompt == null) continue;
+            if (f.getText().trim().isEmpty() || prompt.equals(f.getText())) {
+                f.setText(prompt);
+                f.setForeground(PROMPT_COLOR);
+            } else {
+                f.setForeground(INPUT_COLOR);
+            }
         }
     }
 
@@ -133,7 +199,7 @@ public class RegisterScreen extends javax.swing.JFrame {
         btnRegister = new javax.swing.JButton();
         btnBack = new javax.swing.JButton();
         jLabel13 = new javax.swing.JLabel();
-        txtCountry = new javax.swing.JTextField();
+        txtCountry = new javax.swing.JComboBox<>();
         txtNationalityID = new javax.swing.JTextField();
         jLabel14 = new javax.swing.JLabel();
 
@@ -290,11 +356,8 @@ public class RegisterScreen extends javax.swing.JFrame {
         jLabel13.setForeground(new java.awt.Color(0, 100, 148));
         jLabel13.setText("Country :");
 
-        txtCountry.setBackground(new java.awt.Color(255, 255, 255));
         txtCountry.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtCountry.setForeground(new java.awt.Color(19, 41, 61));
-        txtCountry.setText("jTextField1");
-        txtCountry.setBorder(null);
 
         txtNationalityID.setBackground(new java.awt.Color(255, 255, 255));
         txtNationalityID.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
@@ -352,7 +415,7 @@ public class RegisterScreen extends javax.swing.JFrame {
                                 .addComponent(cBoxLineType, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(txtPhoneNumber)
                                 .addComponent(txtPostalCode)
-                                .addComponent(txtCountry)
+                                .addComponent(txtCountry, javax.swing.GroupLayout.PREFERRED_SIZE, 288, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 423, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addContainerGap()
@@ -447,20 +510,20 @@ public class RegisterScreen extends javax.swing.JFrame {
 
     private void btnRegisterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegisterActionPerformed
 
-        String name = txtName.getText().trim();
-        String surname = txtSurname.getText().trim();
+        String name = fieldValue(txtName);
+        String surname = fieldValue(txtSurname);
         String gender = cBoxGender.getSelectedItem() != null ? cBoxGender.getSelectedItem().toString() : "";
-        String birthDate = txtBirthDate.getText().trim();
+        String birthDate = fieldValue(txtBirthDate);
         String nationality = cBoxNationality.getSelectedItem() != null ? cBoxNationality.getSelectedItem().toString() : "";
-        String passportNumber = txtPassaportNumber.getText().trim();
-        String nationalityId = txtNationalityID.getText().trim();
-        String email = txtEmail.getText().trim();
-        String password = txtPassword.getText().trim();
+        String passportNumber = fieldValue(txtPassaportNumber);
+        String nationalityId = fieldValue(txtNationalityID);
+        String email = fieldValue(txtEmail);
+        String password = fieldValue(txtPassword);
         String lineType = cBoxLineType.getSelectedItem() != null ? cBoxLineType.getSelectedItem().toString() : "";
-        String phoneNumber = txtPhoneNumber.getText().trim();
-        String postalCode = txtPostalCode.getText().trim();
-        String country = txtCountry.getText().trim();
-        String address = txtAreaAddress.getText().trim();
+        String phoneNumber = fieldValue(txtPhoneNumber);
+        String postalCode = fieldValue(txtPostalCode);
+        String country = txtCountry.getSelectedItem() != null ? txtCountry.getSelectedItem().toString().trim() : "";
+        String address = fieldValue(txtAreaAddress);
 
         if (name.isEmpty() || surname.isEmpty() || gender.isEmpty() || birthDate.isEmpty()
                 || nationality.isEmpty() || passportNumber.isEmpty() || nationalityId.isEmpty()
@@ -623,6 +686,8 @@ public class RegisterScreen extends javax.swing.JFrame {
             for (Country country : new CountryFunctions().getAllCountry()) {
                 if (country.isActive()) {
                     cBoxNationality.addItem(country.getCountryName());
+                    if (txtCountry.getItemCount() == 0) txtCountry.addItem("");
+                    txtCountry.addItem(country.getCountryName());
                 }
             }
         } catch (Exception e) {
@@ -704,7 +769,7 @@ public class RegisterScreen extends javax.swing.JFrame {
             PersonAddress addr = findPersonAddress(MainScreen.currentUserId);
             if (addr != null) {
                 Country addrCountry = new CountryFunctions().getCountryById(addr.getCountryId());
-                if (addrCountry != null) txtCountry.setText(addrCountry.getCountryName());
+                if (addrCountry != null) txtCountry.setSelectedItem(addrCountry.getCountryName());
                 txtAreaAddress.setText(addr.getFullAddress() != null ? addr.getFullAddress() : "");
                 txtPostalCode.setText(addr.getPostalCode() != null ? addr.getPostalCode() : "");
             }
@@ -878,7 +943,7 @@ public class RegisterScreen extends javax.swing.JFrame {
     private javax.swing.JLabel lblTitle;
     private javax.swing.JTextArea txtAreaAddress;
     private javax.swing.JTextField txtBirthDate;
-    private javax.swing.JTextField txtCountry;
+    private javax.swing.JComboBox<String> txtCountry;
     private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtName;
     private javax.swing.JTextField txtNationalityID;
