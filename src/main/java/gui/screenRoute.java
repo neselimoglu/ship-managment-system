@@ -391,16 +391,9 @@ public class screenRoute extends javax.swing.JFrame {
                 }
 
                 int stopOrder = Integer.parseInt(stopOrderStr);
-                routeStops = stopF.getAllRouteStop();
-                if (routeStops == null) {
-                    routeStops = new java.util.ArrayList<>();
-                }
-
-                for (RouteStop rs : routeStops) {
-                    if (rs.getRouteId() == routeId && rs.getStopOrder() == stopOrder) {
-                        javax.swing.JOptionPane.showMessageDialog(this, "A stop with this order number already exists in this route!");
-                        return;
-                    }
+                if (!stopF.validateStopOrder(routeId, stopOrder, -1)) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "A stop with this order number already exists in this route!");
+                    return;
                 }
 
                 RouteStop newStop = new RouteStop();
@@ -515,12 +508,9 @@ public class screenRoute extends javax.swing.JFrame {
                 }
 
                 int newStopOrder = Integer.parseInt(stopOrderStr);
-                routeStops = stopF.getAllRouteStop();
-                for (RouteStop rs : routeStops) {
-                    if (rs.getRouteId() == routeId && rs.getStopOrder() == newStopOrder && rs.getRouteStopId() != stopId) {
-                        javax.swing.JOptionPane.showMessageDialog(this, "Another stop already uses this order number!");
-                        return;
-                    }
+                if (!stopF.validateStopOrder(routeId, newStopOrder, stopId)) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Another stop already uses this order number!");
+                    return;
                 }
 
                 RouteStop updatedStop = stopF.getRouteStopById(stopId);

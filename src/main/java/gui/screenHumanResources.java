@@ -476,7 +476,12 @@ public class screenHumanResources extends javax.swing.JFrame {
                         txtBirthDate1.setText(datePart(cell(tablePerson, selectedRow, 5)));
                         comboGender1.setSelectedItem(cell(tablePerson, selectedRow, 6));
                         comboNationality1.setSelectedItem(cell(tablePerson, selectedRow, 7));
-                        Person clickedPerson = new PersonFunctions().getPersonById(clickedPersonId);
+                        Person clickedPerson = null;
+                        try {
+                            clickedPerson = new PersonFunctions().getPersonById(clickedPersonId);
+                        } catch (Exception ex) {
+                            javax.swing.JOptionPane.showMessageDialog(screenHumanResources.this, "Error loading person: " + ex.getMessage());
+                        }
                         if (clickedPerson != null) {
                             txtEmail.setText(clickedPerson.getEmail() != null ? clickedPerson.getEmail() : "");
                             txtPassword.setText(clickedPerson.getPassword() != null ? clickedPerson.getPassword() : "");

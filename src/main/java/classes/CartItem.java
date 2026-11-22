@@ -7,6 +7,7 @@ public class CartItem {
     private int voyageId;
     private int cabinId;
     private int ticketTypeId;
+    private int passengerTypeId;
     private java.math.BigDecimal unitPrice;
 
     private boolean isActive = true;
@@ -52,6 +53,14 @@ public class CartItem {
 
     public void setTicketTypeId(int v) {
         this.ticketTypeId = v;
+    }
+
+    public int getPassengerTypeId() {
+        return passengerTypeId;
+    }
+
+    public void setPassengerTypeId(int v) {
+        this.passengerTypeId = v;
     }
 
     public java.math.BigDecimal getUnitPrice() {

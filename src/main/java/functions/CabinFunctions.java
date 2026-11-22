@@ -9,79 +9,39 @@ import java.util.List;
 public class CabinFunctions {
     public CabinFunctions() {}
 
-    public void addCabin(Cabin obj) {
-        try {
-            CabinCRUD.addCabin(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void addCabin(Cabin obj) throws SQLException {
+        CabinCRUD.addCabin(obj);
     }
 
-    public void deleteCabin(int id) {
-        try {
-            CabinCRUD.deleteCabin(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void deleteCabin(int id) throws SQLException {
+        CabinCRUD.deleteCabin(id);
     }
 
-    public void unactivateCabin(int id) {
-        try {
-            CabinCRUD.unactivateCabin(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void unactivateCabin(int id) throws SQLException {
+        CabinCRUD.unactivateCabin(id);
     }
 
-    public void activateCabin(int id) {
-        try {
-            CabinCRUD.activateCabin(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void activateCabin(int id) throws SQLException {
+        CabinCRUD.activateCabin(id);
     }
 
-    public void updateCabin(Cabin obj) {
-        try {
-            CabinCRUD.updateCabin(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void updateCabin(Cabin obj) throws SQLException {
+        CabinCRUD.updateCabin(obj);
     }
 
-    public Cabin getCabinById(int id) {
-        try {
-            return CabinCRUD.getCabinById(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return null;
-        }
+    public Cabin getCabinById(int id) throws SQLException {
+        return CabinCRUD.getCabinById(id);
     }
 
-    public List<Cabin> getAllCabin() {
-        try {
-            return CabinCRUD.getAllCabin();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Cabin> getAllCabin() throws SQLException {
+        return CabinCRUD.getAllCabin();
     }
 
-    public List<Cabin> getAllActiveCabin() {
-        try {
-            return CabinCRUD.getAllActiveCabin();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Cabin> getAllActiveCabin() throws SQLException {
+        return CabinCRUD.getAllActiveCabin();
     }
 
-    public List<Cabin> getAllInactiveCabin() {
-        try {
-            return CabinCRUD.getAllInactiveCabin();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Cabin> getAllInactiveCabin() throws SQLException {
+        return CabinCRUD.getAllInactiveCabin();
     }
 }

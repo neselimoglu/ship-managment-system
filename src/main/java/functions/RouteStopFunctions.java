@@ -9,96 +9,44 @@ import java.util.List;
 public class RouteStopFunctions {
     public RouteStopFunctions() {}
 
-    public void addRouteStop(RouteStop obj) {
-        try {
-            RouteStopCRUD.addRouteStop(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void addRouteStop(RouteStop obj) throws SQLException {
+        RouteStopCRUD.addRouteStop(obj);
     }
 
-    public void deleteRouteStop(int id) {
-        try {
-            RouteStopCRUD.deleteRouteStop(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void deleteRouteStop(int id) throws SQLException {
+        RouteStopCRUD.deleteRouteStop(id);
     }
 
-    public void unactivateRouteStop(int id) {
-        try {
-            RouteStopCRUD.unactivateRouteStop(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void unactivateRouteStop(int id) throws SQLException {
+        RouteStopCRUD.unactivateRouteStop(id);
     }
 
-    public void activateRouteStop(int id) {
-        try {
-            RouteStopCRUD.activateRouteStop(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void activateRouteStop(int id) throws SQLException {
+        RouteStopCRUD.activateRouteStop(id);
     }
 
-    public void updateRouteStop(RouteStop obj) {
-        try {
-            RouteStopCRUD.updateRouteStop(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void updateRouteStop(RouteStop obj) throws SQLException {
+        RouteStopCRUD.updateRouteStop(obj);
     }
 
-    public RouteStop getRouteStopById(int id) {
-        try {
-            return RouteStopCRUD.getRouteStopById(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return null;
-        }
+    public RouteStop getRouteStopById(int id) throws SQLException {
+        return RouteStopCRUD.getRouteStopById(id);
     }
 
-    public List<RouteStop> getAllRouteStop() {
-        try {
-            return RouteStopCRUD.getAllRouteStop();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<RouteStop> getAllRouteStop() throws SQLException {
+        return RouteStopCRUD.getAllRouteStop();
     }
 
-    public List<RouteStop> getAllActiveRouteStop() {
-        try {
-            return RouteStopCRUD.getAllActiveRouteStop();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<RouteStop> getAllActiveRouteStop() throws SQLException {
+        return RouteStopCRUD.getAllActiveRouteStop();
     }
 
-    public List<RouteStop> getAllInactiveRouteStop() {
-        try {
-            return RouteStopCRUD.getAllInactiveRouteStop();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<RouteStop> getAllInactiveRouteStop() throws SQLException {
+        return RouteStopCRUD.getAllInactiveRouteStop();
     }
+
     // Rotaya eklenen yeni duragin sirasinin (stop_order) mevcut duraklarla cakisip cakismadigini dogrular.
-    public boolean validateStopOrder(RouteStop newStop, List<RouteStop> existingStops) {
-        if (newStop == null || newStop.getStopOrder() == null || newStop.getStopOrder() <= 0) {
-            System.out.println("Error: Invalid or missing stop order for the new route stop.");
-            return false;
-        }
-        if (existingStops != null) {
-            for (RouteStop stop : existingStops) {
-                if (stop.getStopOrder().equals(newStop.getStopOrder())) {
-                    System.out.println("Error: Stop order collision! Order " + newStop.getStopOrder() + " is already taken.");
-                    return false;
-                }
-            }
-        }
-        System.out.println("Success: Stop order is valid and available.");
-        return true;
+    public boolean validateStopOrder(int routeId, int stopOrder, int excludeRouteStopId) throws SQLException {
+        return database.selectAllMethodsCRUD.validateStopOrder(routeId, stopOrder, excludeRouteStopId);
     }
 }

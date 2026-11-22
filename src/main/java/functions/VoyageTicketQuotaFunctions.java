@@ -10,88 +10,43 @@ public class VoyageTicketQuotaFunctions {
     
     public VoyageTicketQuotaFunctions() {}
 
-    public void addVoyageTicketQuota(VoyageTicketQuota obj) {
-        try {
-            VoyageTicketQuotaCRUD.addVoyageTicketQuota(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void addVoyageTicketQuota(VoyageTicketQuota obj) throws SQLException {
+        VoyageTicketQuotaCRUD.addVoyageTicketQuota(obj);
     }
 
-    public void deleteVoyageTicketQuota(int id) {
-        try {
-            VoyageTicketQuotaCRUD.deleteVoyageTicketQuota(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void deleteVoyageTicketQuota(int id) throws SQLException {
+        VoyageTicketQuotaCRUD.deleteVoyageTicketQuota(id);
     }
 
-    public void unactivateVoyageTicketQuota(int id) {
-        try {
-            VoyageTicketQuotaCRUD.unactivateVoyageTicketQuota(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void unactivateVoyageTicketQuota(int id) throws SQLException {
+        VoyageTicketQuotaCRUD.unactivateVoyageTicketQuota(id);
     }
 
-    public void activateVoyageTicketQuota(int id) {
-        try {
-            VoyageTicketQuotaCRUD.activateVoyageTicketQuota(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void activateVoyageTicketQuota(int id) throws SQLException {
+        VoyageTicketQuotaCRUD.activateVoyageTicketQuota(id);
     }
 
-    public void updateVoyageTicketQuota(VoyageTicketQuota obj) {
-        try {
-            VoyageTicketQuotaCRUD.updateVoyageTicketQuota(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void updateVoyageTicketQuota(VoyageTicketQuota obj) throws SQLException {
+        VoyageTicketQuotaCRUD.updateVoyageTicketQuota(obj);
     }
 
-    public VoyageTicketQuota getVoyageTicketQuotaById(int id) {
-        try {
-            return VoyageTicketQuotaCRUD.getVoyageTicketQuotaById(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return null;
-        }
+    public VoyageTicketQuota getVoyageTicketQuotaById(int id) throws SQLException {
+        return VoyageTicketQuotaCRUD.getVoyageTicketQuotaById(id);
     }
 
-    public List<VoyageTicketQuota> getAllVoyageTicketQuota() {
-        try {
-            return VoyageTicketQuotaCRUD.getAllVoyageTicketQuota();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<VoyageTicketQuota> getAllVoyageTicketQuota() throws SQLException {
+        return VoyageTicketQuotaCRUD.getAllVoyageTicketQuota();
     }
 
-    public List<VoyageTicketQuota> getAllActiveVoyageTicketQuota() {
-        try {
-            return VoyageTicketQuotaCRUD.getAllActiveVoyageTicketQuota();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<VoyageTicketQuota> getAllActiveVoyageTicketQuota() throws SQLException {
+        return VoyageTicketQuotaCRUD.getAllActiveVoyageTicketQuota();
     }
 
-    public List<VoyageTicketQuota> getAllInactiveVoyageTicketQuota() {
-        try {
-            return VoyageTicketQuotaCRUD.getAllInactiveVoyageTicketQuota();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<VoyageTicketQuota> getAllInactiveVoyageTicketQuota() throws SQLException {
+        return VoyageTicketQuotaCRUD.getAllInactiveVoyageTicketQuota();
     }
     
-    public VoyageTicketQuota getQuotaByVoyageAndTicketType(int voyageId, int ticketTypeId) {
-        try {
-            return VoyageTicketQuotaCRUD.getQuotaByVoyageAndTicketType(voyageId, ticketTypeId);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return null;
-        }
+    public VoyageTicketQuota getQuotaByVoyageAndTicketType(int voyageId, int ticketTypeId) throws SQLException {
+        return VoyageTicketQuotaCRUD.getQuotaByVoyageAndTicketType(voyageId, ticketTypeId);
     }
 }

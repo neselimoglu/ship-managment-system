@@ -9,79 +9,39 @@ import java.util.List;
 public class RoleFunctions {
     public RoleFunctions() {}
 
-    public void addRole(Role obj) {
-        try {
-            RoleCRUD.addRole(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void addRole(Role obj) throws SQLException {
+        RoleCRUD.addRole(obj);
     }
 
-    public void deleteRole(int id) {
-        try {
-            RoleCRUD.deleteRole(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void deleteRole(int id) throws SQLException {
+        RoleCRUD.deleteRole(id);
     }
 
-    public void unactivateRole(int id) {
-        try {
-            RoleCRUD.unactivateRole(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void unactivateRole(int id) throws SQLException {
+        RoleCRUD.unactivateRole(id);
     }
 
-    public void activateRole(int id) {
-        try {
-            RoleCRUD.activateRole(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void activateRole(int id) throws SQLException {
+        RoleCRUD.activateRole(id);
     }
 
-    public void updateRole(Role obj) {
-        try {
-            RoleCRUD.updateRole(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void updateRole(Role obj) throws SQLException {
+        RoleCRUD.updateRole(obj);
     }
 
-    public Role getRoleById(int id) {
-        try {
-            return RoleCRUD.getRoleById(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return null;
-        }
+    public Role getRoleById(int id) throws SQLException {
+        return RoleCRUD.getRoleById(id);
     }
 
-    public List<Role> getAllRole() {
-        try {
-            return RoleCRUD.getAllRole();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Role> getAllRole() throws SQLException {
+        return RoleCRUD.getAllRole();
     }
 
-    public List<Role> getAllActiveRole() {
-        try {
-            return RoleCRUD.getAllActiveRole();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Role> getAllActiveRole() throws SQLException {
+        return RoleCRUD.getAllActiveRole();
     }
 
-    public List<Role> getAllInactiveRole() {
-        try {
-            return RoleCRUD.getAllInactiveRole();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Role> getAllInactiveRole() throws SQLException {
+        return RoleCRUD.getAllInactiveRole();
     }
 }

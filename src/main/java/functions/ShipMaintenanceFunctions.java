@@ -9,79 +9,39 @@ import java.util.List;
 public class ShipMaintenanceFunctions {
     public ShipMaintenanceFunctions() {}
 
-    public void addShipMaintenance(ShipMaintenance obj) {
-        try {
-            ShipMaintenanceCRUD.addShipMaintenance(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void addShipMaintenance(ShipMaintenance obj) throws SQLException {
+        ShipMaintenanceCRUD.addShipMaintenance(obj);
     }
 
-    public void deleteShipMaintenance(int id) {
-        try {
-            ShipMaintenanceCRUD.deleteShipMaintenance(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void deleteShipMaintenance(int id) throws SQLException {
+        ShipMaintenanceCRUD.deleteShipMaintenance(id);
     }
 
-    public void unactivateShipMaintenance(int id) {
-        try {
-            ShipMaintenanceCRUD.unactivateShipMaintenance(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void unactivateShipMaintenance(int id) throws SQLException {
+        ShipMaintenanceCRUD.unactivateShipMaintenance(id);
     }
 
-    public void activateShipMaintenance(int id) {
-        try {
-            ShipMaintenanceCRUD.activateShipMaintenance(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void activateShipMaintenance(int id) throws SQLException {
+        ShipMaintenanceCRUD.activateShipMaintenance(id);
     }
 
-    public void updateShipMaintenance(ShipMaintenance obj) {
-        try {
-            ShipMaintenanceCRUD.updateShipMaintenance(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void updateShipMaintenance(ShipMaintenance obj) throws SQLException {
+        ShipMaintenanceCRUD.updateShipMaintenance(obj);
     }
 
-    public ShipMaintenance getShipMaintenanceById(int id) {
-        try {
-            return ShipMaintenanceCRUD.getShipMaintenanceById(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return null;
-        }
+    public ShipMaintenance getShipMaintenanceById(int id) throws SQLException {
+        return ShipMaintenanceCRUD.getShipMaintenanceById(id);
     }
 
-    public List<ShipMaintenance> getAllShipMaintenance() {
-        try {
-            return ShipMaintenanceCRUD.getAllShipMaintenance();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<ShipMaintenance> getAllShipMaintenance() throws SQLException {
+        return ShipMaintenanceCRUD.getAllShipMaintenance();
     }
 
-    public List<ShipMaintenance> getAllActiveShipMaintenance() {
-        try {
-            return ShipMaintenanceCRUD.getAllActiveShipMaintenance();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<ShipMaintenance> getAllActiveShipMaintenance() throws SQLException {
+        return ShipMaintenanceCRUD.getAllActiveShipMaintenance();
     }
 
-    public List<ShipMaintenance> getAllInactiveShipMaintenance() {
-        try {
-            return ShipMaintenanceCRUD.getAllInactiveShipMaintenance();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<ShipMaintenance> getAllInactiveShipMaintenance() throws SQLException {
+        return ShipMaintenanceCRUD.getAllInactiveShipMaintenance();
     }
 }

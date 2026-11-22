@@ -9,93 +9,45 @@ import java.util.List;
 public class PaymentFunctions {
     public PaymentFunctions() {}
 
-    public void addPayment(Payment obj) {
-        try {
-            PaymentCRUD.addPayment(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void addPayment(Payment obj) throws SQLException {
+        PaymentCRUD.addPayment(obj);
     }
 
-    public void deletePayment(int id) {
-        try {
-            PaymentCRUD.deletePayment(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void deletePayment(int id) throws SQLException {
+        PaymentCRUD.deletePayment(id);
     }
 
-    public void unactivatePayment(int id) {
-        try {
-            PaymentCRUD.unactivatePayment(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void unactivatePayment(int id) throws SQLException {
+        PaymentCRUD.unactivatePayment(id);
     }
 
-    public void activatePayment(int id) {
-        try {
-            PaymentCRUD.activatePayment(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void activatePayment(int id) throws SQLException {
+        PaymentCRUD.activatePayment(id);
     }
 
-    public void updatePayment(Payment obj) {
-        try {
-            PaymentCRUD.updatePayment(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void updatePayment(Payment obj) throws SQLException {
+        PaymentCRUD.updatePayment(obj);
     }
 
-    public Payment getPaymentById(int id) {
-        try {
-            return PaymentCRUD.getPaymentById(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return null;
-        }
+    public Payment getPaymentById(int id) throws SQLException {
+        return PaymentCRUD.getPaymentById(id);
     }
 
-    public List<Payment> getAllPayment() {
-        try {
-            return PaymentCRUD.getAllPayment();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Payment> getAllPayment() throws SQLException {
+        return PaymentCRUD.getAllPayment();
     }
 
-    public List<Payment> getAllActivePayment() {
-        try {
-            return PaymentCRUD.getAllActivePayment();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Payment> getAllActivePayment() throws SQLException {
+        return PaymentCRUD.getAllActivePayment();
     }
 
-    public List<Payment> getAllInactivePayment() {
-        try {
-            return PaymentCRUD.getAllInactivePayment();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Payment> getAllInactivePayment() throws SQLException {
+        return PaymentCRUD.getAllInactivePayment();
     }
+
     // Yapilan odemenin beklenen fatura tutarini tam olarak karsilayip karsilamadigini dogrular.
     public boolean verifyPaymentAmount(Payment payment, double expectedAmount) {
-        if (payment == null || payment.getAmount() == null) {
-            System.out.println("Error: Payment record is missing.");
-            return false;
-        }
-        double actualAmount = payment.getAmount().doubleValue();
-        if (actualAmount < expectedAmount) {
-            System.out.println("Error: Incomplete payment! Expected: " + expectedAmount + ", Received: " + actualAmount);
-            return false;
-        }
-        System.out.println("Success: Payment fully matches the expected amount.");
-        return true;
+        return payment != null && payment.getAmount() != null
+                && Math.abs(payment.getAmount().doubleValue() - expectedAmount) < 0.01;
     }
 }

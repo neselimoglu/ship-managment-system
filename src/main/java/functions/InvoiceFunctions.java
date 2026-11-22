@@ -9,79 +9,39 @@ import java.util.List;
 public class InvoiceFunctions {
     public InvoiceFunctions() {}
 
-    public void addInvoice(Invoice obj) {
-        try {
-            InvoiceCRUD.addInvoice(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public int addInvoice(Invoice obj) throws SQLException {
+        return InvoiceCRUD.addInvoice(obj);
     }
 
-    public void deleteInvoice(int id) {
-        try {
-            InvoiceCRUD.deleteInvoice(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void deleteInvoice(int id) throws SQLException {
+        InvoiceCRUD.deleteInvoice(id);
     }
 
-    public void unactivateInvoice(int id) {
-        try {
-            InvoiceCRUD.unactivateInvoice(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void unactivateInvoice(int id) throws SQLException {
+        InvoiceCRUD.unactivateInvoice(id);
     }
 
-    public void activateInvoice(int id) {
-        try {
-            InvoiceCRUD.activateInvoice(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void activateInvoice(int id) throws SQLException {
+        InvoiceCRUD.activateInvoice(id);
     }
 
-    public void updateInvoice(Invoice obj) {
-        try {
-            InvoiceCRUD.updateInvoice(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void updateInvoice(Invoice obj) throws SQLException {
+        InvoiceCRUD.updateInvoice(obj);
     }
 
-    public Invoice getInvoiceById(int id) {
-        try {
-            return InvoiceCRUD.getInvoiceById(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return null;
-        }
+    public Invoice getInvoiceById(int id) throws SQLException {
+        return InvoiceCRUD.getInvoiceById(id);
     }
 
-    public List<Invoice> getAllInvoice() {
-        try {
-            return InvoiceCRUD.getAllInvoice();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Invoice> getAllInvoice() throws SQLException {
+        return InvoiceCRUD.getAllInvoice();
     }
 
-    public List<Invoice> getAllActiveInvoice() {
-        try {
-            return InvoiceCRUD.getAllActiveInvoice();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Invoice> getAllActiveInvoice() throws SQLException {
+        return InvoiceCRUD.getAllActiveInvoice();
     }
 
-    public List<Invoice> getAllInactiveInvoice() {
-        try {
-            return InvoiceCRUD.getAllInactiveInvoice();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Invoice> getAllInactiveInvoice() throws SQLException {
+        return InvoiceCRUD.getAllInactiveInvoice();
     }
 }

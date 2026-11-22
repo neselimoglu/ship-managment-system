@@ -9,80 +9,40 @@ import java.util.List;
 public class AdminFunctions {
     public AdminFunctions() {}
 
-    public void addAdmin(Admin obj) {
-        try {
-            AdminCRUD.addAdmin(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void addAdmin(Admin obj) throws SQLException {
+        AdminCRUD.addAdmin(obj);
     }
 
-    public void deleteAdmin(int id) {
-        try {
-            AdminCRUD.deleteAdmin(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void deleteAdmin(int id) throws SQLException {
+        AdminCRUD.deleteAdmin(id);
     }
 
-    public void unactivateAdmin(int id) {
-        try {
-            AdminCRUD.unactivateAdmin(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void unactivateAdmin(int id) throws SQLException {
+        AdminCRUD.unactivateAdmin(id);
     }
 
-    public void activateAdmin(int id) {
-        try {
-            AdminCRUD.activateAdmin(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void activateAdmin(int id) throws SQLException {
+        AdminCRUD.activateAdmin(id);
     }
 
-    public void updateAdmin(Admin obj) {
-        try {
-            AdminCRUD.updateAdmin(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void updateAdmin(Admin obj) throws SQLException {
+        AdminCRUD.updateAdmin(obj);
     }
 
-    public Admin getAdminById(int id) {
-        try {
-            return AdminCRUD.getAdminById(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return null;
-        }
+    public Admin getAdminById(int id) throws SQLException {
+        return AdminCRUD.getAdminById(id);
     }
 
-    public List<Admin> getAllAdmin() {
-        try {
-            return AdminCRUD.getAllAdmin();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Admin> getAllAdmin() throws SQLException {
+        return AdminCRUD.getAllAdmin();
     }
 
-    public List<Admin> getAllActiveAdmin() {
-        try {
-            return AdminCRUD.getAllActiveAdmin();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Admin> getAllActiveAdmin() throws SQLException {
+        return AdminCRUD.getAllActiveAdmin();
     }
 
-    public List<Admin> getAllInactiveAdmin() {
-        try {
-            return AdminCRUD.getAllInactiveAdmin();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Admin> getAllInactiveAdmin() throws SQLException {
+        return AdminCRUD.getAllInactiveAdmin();
     }
     
     // TODO: Add specific business logic and prediction functions below

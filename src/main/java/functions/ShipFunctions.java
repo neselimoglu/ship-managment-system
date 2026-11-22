@@ -9,92 +9,45 @@ import java.util.List;
 public class ShipFunctions {
     public ShipFunctions() {}
 
-    public void addShip(Ship obj) {
-        try {
-            ShipCRUD.addShip(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void addShip(Ship obj) throws SQLException {
+        ShipCRUD.addShip(obj);
     }
 
-    public void deleteShip(int id) {
-        try {
-            ShipCRUD.deleteShip(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void deleteShip(int id) throws SQLException {
+        ShipCRUD.deleteShip(id);
     }
 
-    public void unactivateShip(int id) {
-        try {
-            ShipCRUD.unactivateShip(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void unactivateShip(int id) throws SQLException {
+        ShipCRUD.unactivateShip(id);
     }
 
-    public void activateShip(int id) {
-        try {
-            ShipCRUD.activateShip(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void activateShip(int id) throws SQLException {
+        ShipCRUD.activateShip(id);
     }
 
-    public void updateShip(Ship obj) {
-        try {
-            ShipCRUD.updateShip(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void updateShip(Ship obj) throws SQLException {
+        ShipCRUD.updateShip(obj);
     }
 
-    public Ship getShipById(int id) {
-        try {
-            return ShipCRUD.getShipById(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return null;
-        }
+    public Ship getShipById(int id) throws SQLException {
+        return ShipCRUD.getShipById(id);
     }
 
-    public List<Ship> getAllShip() {
-        try {
-            return ShipCRUD.getAllShip();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Ship> getAllShip() throws SQLException {
+        return ShipCRUD.getAllShip();
     }
 
-    public List<Ship> getAllActiveShip() {
-        try {
-            return ShipCRUD.getAllActiveShip();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Ship> getAllActiveShip() throws SQLException {
+        return ShipCRUD.getAllActiveShip();
     }
 
-    public List<Ship> getAllInactiveShip() {
-        try {
-            return ShipCRUD.getAllInactiveShip();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Ship> getAllInactiveShip() throws SQLException {
+        return ShipCRUD.getAllInactiveShip();
     }
-    // Geminin aktif, arizasiz ve yeni bir sefere atanmaya uygun olup olmadigini kontrol eder.
-    public boolean isShipAvailableForVoyage(Ship ship) {
-        if (ship == null) {
-            System.out.println("Error: Ship data is missing.");
-            return false;
-        }
-        if (!ship.getIsActive()) {
-            System.out.println("Warning: Ship is inactive or under maintenance. Cannot assign.");
-            return false;
-        }
-        System.out.println("Success: Ship is active and ready.");
-        return true;
+
+    // Geminin aktif olup olmadigini ve yeni sefere takvim olarak atanip atanamayacagini kontrol eder.
+    public boolean isShipAvailableForVoyage(int shipId, java.time.LocalDateTime departureTime,
+            java.time.LocalDateTime arrivalTime, int excludeVoyageId) throws SQLException {
+        return database.selectAllMethodsCRUD.isShipAvailableForVoyage(shipId, departureTime, arrivalTime, excludeVoyageId);
     }
 }

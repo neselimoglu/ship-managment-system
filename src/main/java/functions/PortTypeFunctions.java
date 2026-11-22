@@ -9,79 +9,39 @@ import java.util.List;
 public class PortTypeFunctions {
     public PortTypeFunctions() {}
 
-    public void addPortType(PortType obj) {
-        try {
-            PortTypeCRUD.addPortType(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void addPortType(PortType obj) throws SQLException {
+        PortTypeCRUD.addPortType(obj);
     }
 
-    public void deletePortType(int id) {
-        try {
-            PortTypeCRUD.deletePortType(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void deletePortType(int id) throws SQLException {
+        PortTypeCRUD.deletePortType(id);
     }
 
-    public void unactivatePortType(int id) {
-        try {
-            PortTypeCRUD.unactivatePortType(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void unactivatePortType(int id) throws SQLException {
+        PortTypeCRUD.unactivatePortType(id);
     }
 
-    public void activatePortType(int id) {
-        try {
-            PortTypeCRUD.activatePortType(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void activatePortType(int id) throws SQLException {
+        PortTypeCRUD.activatePortType(id);
     }
 
-    public void updatePortType(PortType obj) {
-        try {
-            PortTypeCRUD.updatePortType(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void updatePortType(PortType obj) throws SQLException {
+        PortTypeCRUD.updatePortType(obj);
     }
 
-    public PortType getPortTypeById(int id) {
-        try {
-            return PortTypeCRUD.getPortTypeById(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return null;
-        }
+    public PortType getPortTypeById(int id) throws SQLException {
+        return PortTypeCRUD.getPortTypeById(id);
     }
 
-    public List<PortType> getAllPortType() {
-        try {
-            return PortTypeCRUD.getAllPortType();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<PortType> getAllPortType() throws SQLException {
+        return PortTypeCRUD.getAllPortType();
     }
 
-    public List<PortType> getAllActivePortType() {
-        try {
-            return PortTypeCRUD.getAllActivePortType();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<PortType> getAllActivePortType() throws SQLException {
+        return PortTypeCRUD.getAllActivePortType();
     }
 
-    public List<PortType> getAllInactivePortType() {
-        try {
-            return PortTypeCRUD.getAllInactivePortType();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<PortType> getAllInactivePortType() throws SQLException {
+        return PortTypeCRUD.getAllInactivePortType();
     }
 }

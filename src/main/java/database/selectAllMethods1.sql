@@ -98,7 +98,7 @@ BEGIN
         tt.type_name AS ticket_type,
         CONCAT(cb.door_number, ' (', ct.type_name, ')') AS cabin,
         ci.unit_price AS price,
-        c.cart_id, ci.voyage_id, ci.cabin_id, ci.ticket_type_id
+        c.cart_id, ci.voyage_id, ci.cabin_id, ci.ticket_type_id, ci.passenger_type_id
     FROM Cart c
     INNER JOIN Cart_Item ci
         ON c.cart_id = ci.cart_id AND ci.is_active = 1
@@ -327,6 +327,50 @@ BEGIN
     WHERE rs.is_active = 1
       AND rs.route_id = p_route_id
     ORDER BY rs.stop_order;
+END//
+
+-- 8. Durak sırası çakışma kontrolü - screenRoute ADD/UPDATE
+DROP PROCEDURE IF EXISTS sp_ValidateStopOrder//
+CREATE PROCEDURE sp_ValidateStopOrder(
+    IN p_route_id INT,
+    IN p_stop_order INT,
+    IN p_exclude_route_stop_id INT
+)
+BEGIN
+    SELECT NOT EXISTS (
+        SELECT 1
+        FROM Route_Stop rs
+        WHERE rs.route_id = p_route_id
+          AND rs.stop_order = p_stop_order
+          AND (p_exclude_route_stop_id IS NULL
+               OR p_exclude_route_stop_id <= 0
+               OR rs.route_stop_id <> p_exclude_route_stop_id)
+    ) AS is_valid;
+END//
+
+-- 9. Gemi uygunluk kontrolü - screenVoyage ADD/UPDATE (aktiflik + takvim çakışması)
+DROP PROCEDURE IF EXISTS sp_IsShipAvailableForVoyage//
+CREATE PROCEDURE sp_IsShipAvailableForVoyage(
+    IN p_ship_id INT,
+    IN p_departure_time DATETIME,
+    IN p_arrival_time DATETIME,
+    IN p_exclude_voyage_id INT
+)
+BEGIN
+    SELECT EXISTS (
+        SELECT 1 FROM Ship s
+        WHERE s.ship_id = p_ship_id AND s.is_active = TRUE
+    ) AND NOT EXISTS (
+        SELECT 1 FROM Voyage v
+        WHERE v.ship_id = p_ship_id
+          AND v.is_active = TRUE
+          AND UPPER(v.status) NOT IN ('CANCELLED', 'COMPLETED')
+          AND (p_exclude_voyage_id IS NULL
+               OR p_exclude_voyage_id <= 0
+               OR v.voyage_id <> p_exclude_voyage_id)
+          AND v.departure_time < p_arrival_time
+          AND v.estimated_arrival > p_departure_time
+    ) AS is_available;
 END//
 
 DELIMITER ;

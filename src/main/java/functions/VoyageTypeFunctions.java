@@ -9,79 +9,39 @@ import java.util.List;
 public class VoyageTypeFunctions {
     public VoyageTypeFunctions() {}
 
-    public void addVoyageType(VoyageType obj) {
-        try {
-            VoyageTypeCRUD.addVoyageType(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void addVoyageType(VoyageType obj) throws SQLException {
+        VoyageTypeCRUD.addVoyageType(obj);
     }
 
-    public void deleteVoyageType(int id) {
-        try {
-            VoyageTypeCRUD.deleteVoyageType(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void deleteVoyageType(int id) throws SQLException {
+        VoyageTypeCRUD.deleteVoyageType(id);
     }
 
-    public void unactivateVoyageType(int id) {
-        try {
-            VoyageTypeCRUD.unactivateVoyageType(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void unactivateVoyageType(int id) throws SQLException {
+        VoyageTypeCRUD.unactivateVoyageType(id);
     }
 
-    public void activateVoyageType(int id) {
-        try {
-            VoyageTypeCRUD.activateVoyageType(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void activateVoyageType(int id) throws SQLException {
+        VoyageTypeCRUD.activateVoyageType(id);
     }
 
-    public void updateVoyageType(VoyageType obj) {
-        try {
-            VoyageTypeCRUD.updateVoyageType(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void updateVoyageType(VoyageType obj) throws SQLException {
+        VoyageTypeCRUD.updateVoyageType(obj);
     }
 
-    public VoyageType getVoyageTypeById(int id) {
-        try {
-            return VoyageTypeCRUD.getVoyageTypeById(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return null;
-        }
+    public VoyageType getVoyageTypeById(int id) throws SQLException {
+        return VoyageTypeCRUD.getVoyageTypeById(id);
     }
 
-    public List<VoyageType> getAllVoyageType() {
-        try {
-            return VoyageTypeCRUD.getAllVoyageType();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<VoyageType> getAllVoyageType() throws SQLException {
+        return VoyageTypeCRUD.getAllVoyageType();
     }
 
-    public List<VoyageType> getAllActiveVoyageType() {
-        try {
-            return VoyageTypeCRUD.getAllActiveVoyageType();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<VoyageType> getAllActiveVoyageType() throws SQLException {
+        return VoyageTypeCRUD.getAllActiveVoyageType();
     }
 
-    public List<VoyageType> getAllInactiveVoyageType() {
-        try {
-            return VoyageTypeCRUD.getAllInactiveVoyageType();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<VoyageType> getAllInactiveVoyageType() throws SQLException {
+        return VoyageTypeCRUD.getAllInactiveVoyageType();
     }
 }

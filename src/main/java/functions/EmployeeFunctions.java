@@ -9,80 +9,40 @@ import java.util.List;
 public class EmployeeFunctions {
     public EmployeeFunctions() {}
 
-    public void addEmployee(Employee obj) {
-        try {
-            EmployeeCRUD.addEmployee(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void addEmployee(Employee obj) throws SQLException {
+        EmployeeCRUD.addEmployee(obj);
     }
 
-    public void deleteEmployee(int id) {
-        try {
-            EmployeeCRUD.deleteEmployee(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void deleteEmployee(int id) throws SQLException {
+        EmployeeCRUD.deleteEmployee(id);
     }
 
-    public void unactivateEmployee(int id) {
-        try {
-            EmployeeCRUD.unactivateEmployee(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void unactivateEmployee(int id) throws SQLException {
+        EmployeeCRUD.unactivateEmployee(id);
     }
 
-    public void activateEmployee(int id) {
-        try {
-            EmployeeCRUD.activateEmployee(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void activateEmployee(int id) throws SQLException {
+        EmployeeCRUD.activateEmployee(id);
     }
 
-    public void updateEmployee(Employee obj) {
-        try {
-            EmployeeCRUD.updateEmployee(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void updateEmployee(Employee obj) throws SQLException {
+        EmployeeCRUD.updateEmployee(obj);
     }
 
-    public Employee getEmployeeById(int id) {
-        try {
-            return EmployeeCRUD.getEmployeeById(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return null;
-        }
+    public Employee getEmployeeById(int id) throws SQLException {
+        return EmployeeCRUD.getEmployeeById(id);
     }
 
-    public List<Employee> getAllEmployee() {
-        try {
-            return EmployeeCRUD.getAllEmployee();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Employee> getAllEmployee() throws SQLException {
+        return EmployeeCRUD.getAllEmployee();
     }
 
-    public List<Employee> getAllActiveEmployee() {
-        try {
-            return EmployeeCRUD.getAllActiveEmployee();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Employee> getAllActiveEmployee() throws SQLException {
+        return EmployeeCRUD.getAllActiveEmployee();
     }
 
-    public List<Employee> getAllInactiveEmployee() {
-        try {
-            return EmployeeCRUD.getAllInactiveEmployee();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Employee> getAllInactiveEmployee() throws SQLException {
+        return EmployeeCRUD.getAllInactiveEmployee();
     }
     
     // TODO: Add specific business logic and prediction functions below

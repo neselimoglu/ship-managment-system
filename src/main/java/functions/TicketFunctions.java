@@ -9,88 +9,51 @@ import java.util.List;
 public class TicketFunctions {
     public TicketFunctions() {}
 
-    public void addTicket(Ticket obj) {
-        try {
-            TicketCRUD.addTicket(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public int addTicket(Ticket obj) throws SQLException {
+        return TicketCRUD.addTicket(obj);
     }
 
-    public void deleteTicket(int id) {
-        try {
-            TicketCRUD.deleteTicket(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void deleteTicket(int id) throws SQLException {
+        TicketCRUD.deleteTicket(id);
     }
 
-    public void unactivateTicket(int id) {
-        try {
-            TicketCRUD.unactivateTicket(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void unactivateTicket(int id) throws SQLException {
+        TicketCRUD.unactivateTicket(id);
     }
 
-    public void activateTicket(int id) {
-        try {
-            TicketCRUD.activateTicket(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void activateTicket(int id) throws SQLException {
+        TicketCRUD.activateTicket(id);
     }
 
-    public void updateTicket(Ticket obj) {
-        try {
-            TicketCRUD.updateTicket(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void updateTicket(Ticket obj) throws SQLException {
+        TicketCRUD.updateTicket(obj);
     }
 
-    public Ticket getTicketById(int id) {
-        try {
-            return TicketCRUD.getTicketById(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return null;
-        }
+    public Ticket getTicketById(int id) throws SQLException {
+        return TicketCRUD.getTicketById(id);
     }
 
-    public List<Ticket> getAllTicket() {
-        try {
-            return TicketCRUD.getAllTicket();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Ticket> getAllTicket() throws SQLException {
+        return TicketCRUD.getAllTicket();
     }
 
-    public List<Ticket> getAllActiveTicket() {
-        try {
-            return TicketCRUD.getAllActiveTicket();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Ticket> getAllActiveTicket() throws SQLException {
+        return TicketCRUD.getAllActiveTicket();
     }
 
-    public List<Ticket> getAllInactiveTicket() {
-        try {
-            return TicketCRUD.getAllInactiveTicket();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Ticket> getAllInactiveTicket() throws SQLException {
+        return TicketCRUD.getAllInactiveTicket();
     }
+
     // Bilet satisi gerceklesmeden once girilen bilgilerin dogru ve eksiksiz oldugunu denetler.
     public boolean validateTicketForSale(Ticket ticket) {
         if (ticket == null) {
             System.out.println("Error: Ticket data is missing.");
             return false;
         }
-        if (ticket.getPassengerId() <= 0 || ticket.getVoyageId() <= 0 || ticket.getCabinId() <= 0) {
+        if (ticket.getPassengerId() == null || ticket.getPassengerId() <= 0
+                || ticket.getVoyageId() == null || ticket.getVoyageId() <= 0
+                || ticket.getCabinId() == null || ticket.getCabinId() <= 0) {
             System.out.println("Error: Ticket must have a valid passenger, voyage, and cabin ID.");
             return false;
         }

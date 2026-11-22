@@ -9,79 +9,39 @@ import java.util.List;
 public class CityFunctions {
     public CityFunctions() {}
 
-    public void addCity(City obj) {
-        try {
-            CityCRUD.addCity(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void addCity(City obj) throws SQLException {
+        CityCRUD.addCity(obj);
     }
 
-    public void deleteCity(int id) {
-        try {
-            CityCRUD.deleteCity(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void deleteCity(int id) throws SQLException {
+        CityCRUD.deleteCity(id);
     }
 
-    public void unactivateCity(int id) {
-        try {
-            CityCRUD.unactivateCity(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void unactivateCity(int id) throws SQLException {
+        CityCRUD.unactivateCity(id);
     }
 
-    public void activateCity(int id) {
-        try {
-            CityCRUD.activateCity(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void activateCity(int id) throws SQLException {
+        CityCRUD.activateCity(id);
     }
 
-    public void updateCity(City obj) {
-        try {
-            CityCRUD.updateCity(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void updateCity(City obj) throws SQLException {
+        CityCRUD.updateCity(obj);
     }
 
-    public City getCityById(int id) {
-        try {
-            return CityCRUD.getCityById(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return null;
-        }
+    public City getCityById(int id) throws SQLException {
+        return CityCRUD.getCityById(id);
     }
 
-    public List<City> getAllCity() {
-        try {
-            return CityCRUD.getAllCity();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<City> getAllCity() throws SQLException {
+        return CityCRUD.getAllCity();
     }
 
-    public List<City> getAllActiveCity() {
-        try {
-            return CityCRUD.getAllActiveCity();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<City> getAllActiveCity() throws SQLException {
+        return CityCRUD.getAllActiveCity();
     }
 
-    public List<City> getAllInactiveCity() {
-        try {
-            return CityCRUD.getAllInactiveCity();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<City> getAllInactiveCity() throws SQLException {
+        return CityCRUD.getAllInactiveCity();
     }
 }

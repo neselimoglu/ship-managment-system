@@ -184,7 +184,12 @@ public class screenTicket extends javax.swing.JFrame {
                         txtMaxQuantity.setText(cell(jTable2, selectedRow, 2));
 
                         int voyageId = -1;
-                        quotas = new VoyageTicketQuotaFunctions().getAllVoyageTicketQuota();
+                        try {
+                            quotas = new VoyageTicketQuotaFunctions().getAllVoyageTicketQuota();
+                        } catch (Exception ex) {
+                            javax.swing.JOptionPane.showMessageDialog(screenTicket.this, "Error loading quotas: " + ex.getMessage());
+                            quotas = null;
+                        }
                         if (quotas != null) {
                             for (VoyageTicketQuota q : quotas) {
                                 if (q.getVoyageTicketQuotaId() == clickedQuotaId) {

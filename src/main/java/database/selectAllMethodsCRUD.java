@@ -189,4 +189,20 @@ public class selectAllMethodsCRUD {
     public static List<Object[]> screenHumanResourcesCrew(Boolean isActive) throws SQLException {
         return selectAllMethods1.screenHumanResourcesCrew(isActive);
     }
+
+    // 8. Durak sırası çakışma kontrolü (sp_ValidateStopOrder)
+    public static boolean validateStopOrder(int routeId, int stopOrder, int excludeRouteStopId) throws SQLException {
+        return selectAllMethods1.validateStopOrder(routeId, stopOrder, excludeRouteStopId);
+    }
+
+    // 9. Gemi uygunluk kontrolü (sp_IsShipAvailableForVoyage)
+    public static boolean isShipAvailableForVoyage(int shipId, java.time.LocalDateTime departureTime,
+            java.time.LocalDateTime arrivalTime, int excludeVoyageId) throws SQLException {
+        return selectAllMethods1.isShipAvailableForVoyage(shipId, departureTime, arrivalTime, excludeVoyageId);
+    }
+
+    // 10. screenAdminAdder - Admin listesi (sp_screenAdmin)
+    public static List<Object[]> screenAdminAdmins(Boolean isActive) throws SQLException {
+        return selectAllMethods1.screenAdminAdmins(isActive);
+    }
 }

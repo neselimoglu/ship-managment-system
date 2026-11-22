@@ -12,6 +12,8 @@ import classes.Ship;
 import functions.VoyageFunctions;
 import functions.VoyageStopFunctions;
 import functions.VoyageTypeFunctions;
+import functions.TicketFunctions;
+import classes.Ticket;
 import functions.RouteFunctions;
 import functions.ShipFunctions;
 import java.util.List;
@@ -465,13 +467,28 @@ public class screenVoyage extends javax.swing.JFrame {
                         sId = s.getShipId();
                     }
                 }
+                if (tId <= 0 || rId <= 0 || sId <= 0) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please select valid voyage type, route and ship!");
+                    return;
+                }
+
+                java.time.LocalDateTime depDateTime = java.time.LocalDateTime.parse(depStr, formatter);
+                java.time.LocalDateTime arrDateTime = java.time.LocalDateTime.parse(arrStr, formatter);
+                if (!arrDateTime.isAfter(depDateTime)) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Estimated arrival time must be after departure time!");
+                    return;
+                }
+                if (!new ShipFunctions().isShipAvailableForVoyage(sId, depDateTime, arrDateTime, 0)) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Selected ship is not available for this voyage schedule!");
+                    return;
+                }
 
                 Voyage newV = new Voyage();
                 newV.setVoyageTypeId(tId);
                 newV.setRouteId(rId);
                 newV.setShipId(sId);
-                newV.setDepartureTime(java.time.LocalDateTime.parse(depStr, formatter));
-                newV.setEstimatedArrival(java.time.LocalDateTime.parse(arrStr, formatter));
+                newV.setDepartureTime(depDateTime);
+                newV.setEstimatedArrival(arrDateTime);
                 newV.setStatus(statusSel);
                 newV.setIsActive(true);
 
@@ -548,12 +565,22 @@ public class screenVoyage extends javax.swing.JFrame {
 
                 int vId = Integer.parseInt(tableVoyage.getValueAt(selectedRow, 0).toString());
 
-                String typeSel = comboVoyageType.getSelectedItem().toString();
-                String routeSel = comboRoute.getSelectedItem().toString();
-                String shipSel = comboShip.getSelectedItem().toString();
-                String statusSel = comboStatus.getSelectedItem().toString();
+                Object typeObj = comboVoyageType.getSelectedItem();
+                Object routeObj = comboRoute.getSelectedItem();
+                Object shipObj = comboShip.getSelectedItem();
+                Object statusObj = comboStatus.getSelectedItem();
+                String typeSel = typeObj != null ? typeObj.toString() : "";
+                String routeSel = routeObj != null ? routeObj.toString() : "";
+                String shipSel = shipObj != null ? shipObj.toString() : "";
+                String statusSel = statusObj != null ? statusObj.toString() : "";
                 String depStr = txtDepartureTime.getText().trim();
                 String arrStr = txtEstimatedArrival.getText().trim();
+
+                if (typeSel.isEmpty() || routeSel.isEmpty() || shipSel.isEmpty()
+                        || statusSel.isEmpty() || depStr.isEmpty() || arrStr.isEmpty()) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please fill all Voyage fields!");
+                    return;
+                }
 
                 int tId = -1, rId = -1, sId = -1;
                 for (VoyageType vt : voyageTypes) {
@@ -571,13 +598,42 @@ public class screenVoyage extends javax.swing.JFrame {
                         sId = s.getShipId();
                     }
                 }
+                if (tId <= 0 || rId <= 0 || sId <= 0) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please select valid voyage type, route and ship!");
+                    return;
+                }
+
+                java.time.LocalDateTime depDateTime = java.time.LocalDateTime.parse(depStr, formatter);
+                java.time.LocalDateTime arrDateTime = java.time.LocalDateTime.parse(arrStr, formatter);
+                if (!arrDateTime.isAfter(depDateTime)) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Estimated arrival time must be after departure time!");
+                    return;
+                }
 
                 Voyage updatedV = vf.getVoyageById(vId);
+                if (updatedV == null) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Voyage not found!");
+                    return;
+                }
+                if (updatedV.getShipId() != null && updatedV.getShipId().intValue() != sId) {
+                    for (Ticket t : new TicketFunctions().getAllTicket()) {
+                        if (t.isActive() && t.getVoyageId() != null && t.getVoyageId() == vId
+                                && !"Cancelled".equalsIgnoreCase(t.getStatus())) {
+                            javax.swing.JOptionPane.showMessageDialog(this,
+                                    "Cannot change ship! This voyage already has active tickets.");
+                            return;
+                        }
+                    }
+                }
+                if (!new ShipFunctions().isShipAvailableForVoyage(sId, depDateTime, arrDateTime, vId)) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Selected ship is not available for this voyage schedule!");
+                    return;
+                }
                 updatedV.setVoyageTypeId(tId);
                 updatedV.setRouteId(rId);
                 updatedV.setShipId(sId);
-                updatedV.setDepartureTime(java.time.LocalDateTime.parse(depStr, formatter));
-                updatedV.setEstimatedArrival(java.time.LocalDateTime.parse(arrStr, formatter));
+                updatedV.setDepartureTime(depDateTime);
+                updatedV.setEstimatedArrival(arrDateTime);
                 updatedV.setStatus(statusSel);
 
                 vf.updateVoyage(updatedV);
@@ -593,9 +649,21 @@ public class screenVoyage extends javax.swing.JFrame {
                 }
 
                 int vsId = Integer.parseInt(tableVoyageStop.getValueAt(selectedRow, 0).toString());
-                String stopSel = comboRouteStop.getSelectedItem().toString();
+                Object stopObj = comboRouteStop.getSelectedItem();
+                String stopSel = stopObj != null ? stopObj.toString() : "";
                 String arrStr = txtStopArrival.getText().trim();
                 String depStr = txtStopDeparture.getText().trim();
+
+                if (stopSel.isEmpty() || arrStr.isEmpty() || depStr.isEmpty()) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please select a stop and fill Arrival and Departure times!");
+                    return;
+                }
+                java.time.LocalDateTime stopArr = java.time.LocalDateTime.parse(arrStr, formatter);
+                java.time.LocalDateTime stopDep = java.time.LocalDateTime.parse(depStr, formatter);
+                if (stopDep.isBefore(stopArr)) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Stop departure time must be after arrival time!");
+                    return;
+                }
 
                 int orderFilter = Integer.parseInt(stopSel.split("-")[0].trim());
                 Integer resolvedId = routeStopIdByOrder.get(orderFilter);

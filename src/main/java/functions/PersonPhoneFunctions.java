@@ -9,80 +9,40 @@ import java.util.List;
 public class PersonPhoneFunctions {
     public PersonPhoneFunctions() {}
 
-    public void addPersonPhone(PersonPhone obj) {
-        try {
-            PersonPhoneCRUD.addPersonPhone(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void addPersonPhone(PersonPhone obj) throws SQLException {
+        PersonPhoneCRUD.addPersonPhone(obj);
     }
 
-    public void deletePersonPhone(int id) {
-        try {
-            PersonPhoneCRUD.deletePersonPhone(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void deletePersonPhone(int id) throws SQLException {
+        PersonPhoneCRUD.deletePersonPhone(id);
     }
 
-    public void unactivatePersonPhone(int id) {
-        try {
-            PersonPhoneCRUD.unactivatePersonPhone(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void unactivatePersonPhone(int id) throws SQLException {
+        PersonPhoneCRUD.unactivatePersonPhone(id);
     }
 
-    public void activatePersonPhone(int id) {
-        try {
-            PersonPhoneCRUD.activatePersonPhone(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void activatePersonPhone(int id) throws SQLException {
+        PersonPhoneCRUD.activatePersonPhone(id);
     }
 
-    public void updatePersonPhone(PersonPhone obj) {
-        try {
-            PersonPhoneCRUD.updatePersonPhone(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void updatePersonPhone(PersonPhone obj) throws SQLException {
+        PersonPhoneCRUD.updatePersonPhone(obj);
     }
 
-    public PersonPhone getPersonPhoneById(int id) {
-        try {
-            return PersonPhoneCRUD.getPersonPhoneById(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return null;
-        }
+    public PersonPhone getPersonPhoneById(int id) throws SQLException {
+        return PersonPhoneCRUD.getPersonPhoneById(id);
     }
 
-    public List<PersonPhone> getAllPersonPhone() {
-        try {
-            return PersonPhoneCRUD.getAllPersonPhone();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<PersonPhone> getAllPersonPhone() throws SQLException {
+        return PersonPhoneCRUD.getAllPersonPhone();
     }
 
-    public List<PersonPhone> getAllActivePersonPhone() {
-        try {
-            return PersonPhoneCRUD.getAllActivePersonPhone();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<PersonPhone> getAllActivePersonPhone() throws SQLException {
+        return PersonPhoneCRUD.getAllActivePersonPhone();
     }
 
-    public List<PersonPhone> getAllInactivePersonPhone() {
-        try {
-            return PersonPhoneCRUD.getAllInactivePersonPhone();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<PersonPhone> getAllInactivePersonPhone() throws SQLException {
+        return PersonPhoneCRUD.getAllInactivePersonPhone();
     }
     
     // TODO: Add specific business logic and prediction functions below

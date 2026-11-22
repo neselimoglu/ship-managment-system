@@ -112,7 +112,8 @@ public class screenPortType extends javax.swing.JFrame {
                     String countryName = tablePort.getValueAt(selectedRow, 2).toString();
                     String portTypeName = tablePort.getValueAt(selectedRow, 3).toString();
                     String capacityVal = tablePort.getValueAt(selectedRow, 4).toString(); // 5. sütun Kapasite
-                    String cityVal = tablePort.getValueAt(selectedRow, 5).toString();
+                    Object cityObj = tablePort.getValueAt(selectedRow, 5);
+                    String cityVal = cityObj != null ? cityObj.toString() : "";
 
                     if (tablePort.isRowSelected(selectedRow) && portName.equals(txtPort.getText())) {
                         tablePort.clearSelection();

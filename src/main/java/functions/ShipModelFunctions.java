@@ -9,79 +9,39 @@ import java.util.List;
 public class ShipModelFunctions {
     public ShipModelFunctions() {}
 
-    public void addShipModel(ShipModel obj) {
-        try {
-            ShipModelCRUD.addShipModel(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void addShipModel(ShipModel obj) throws SQLException {
+        ShipModelCRUD.addShipModel(obj);
     }
 
-    public void deleteShipModel(int id) {
-        try {
-            ShipModelCRUD.deleteShipModel(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void deleteShipModel(int id) throws SQLException {
+        ShipModelCRUD.deleteShipModel(id);
     }
 
-    public void unactivateShipModel(int id) {
-        try {
-            ShipModelCRUD.unactivateShipModel(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void unactivateShipModel(int id) throws SQLException {
+        ShipModelCRUD.unactivateShipModel(id);
     }
 
-    public void activateShipModel(int id) {
-        try {
-            ShipModelCRUD.activateShipModel(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void activateShipModel(int id) throws SQLException {
+        ShipModelCRUD.activateShipModel(id);
     }
 
-    public void updateShipModel(ShipModel obj) {
-        try {
-            ShipModelCRUD.updateShipModel(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void updateShipModel(ShipModel obj) throws SQLException {
+        ShipModelCRUD.updateShipModel(obj);
     }
 
-    public ShipModel getShipModelById(int id) {
-        try {
-            return ShipModelCRUD.getShipModelById(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return null;
-        }
+    public ShipModel getShipModelById(int id) throws SQLException {
+        return ShipModelCRUD.getShipModelById(id);
     }
 
-    public List<ShipModel> getAllShipModel() {
-        try {
-            return ShipModelCRUD.getAllShipModel();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<ShipModel> getAllShipModel() throws SQLException {
+        return ShipModelCRUD.getAllShipModel();
     }
 
-    public List<ShipModel> getAllActiveShipModel() {
-        try {
-            return ShipModelCRUD.getAllActiveShipModel();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<ShipModel> getAllActiveShipModel() throws SQLException {
+        return ShipModelCRUD.getAllActiveShipModel();
     }
 
-    public List<ShipModel> getAllInactiveShipModel() {
-        try {
-            return ShipModelCRUD.getAllInactiveShipModel();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<ShipModel> getAllInactiveShipModel() throws SQLException {
+        return ShipModelCRUD.getAllInactiveShipModel();
     }
 }

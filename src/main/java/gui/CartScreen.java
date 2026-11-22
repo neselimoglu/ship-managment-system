@@ -299,6 +299,7 @@ public class CartScreen extends javax.swing.JFrame {
 
     private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
         // TODO add your handling code here:
+        MainScreen.currentUserId = -1;
         LoginScreen screen = new LoginScreen();
         screen.setVisible(true);
         this.dispose();
@@ -360,10 +361,25 @@ public class CartScreen extends javax.swing.JFrame {
                 if (inv.getInvoiceNumber() != null) existingInvoices.add(inv.getInvoiceNumber());
             }
 
+            List<Object[]> cartRows = database.selectAllMethodsCRUD.getUserCart(MainScreen.currentUserId);
+
+            java.util.Set<Integer> checkedVoyageIds = new java.util.HashSet<>();
+            for (Object[] row : cartRows) {
+                int voyageId = ((Number) row[7]).intValue();
+                if (!checkedVoyageIds.add(voyageId)) continue;
+                classes.Voyage voyage = new functions.VoyageFunctions().getVoyageById(voyageId);
+                if (voyage == null || !voyage.isActive()
+                        || !"Scheduled".equalsIgnoreCase(voyage.getStatus())
+                        || voyage.getDepartureTime() == null
+                        || voyage.getDepartureTime().isBefore(java.time.LocalDateTime.now())) {
+                    JOptionPane.showMessageDialog(this, "One or more voyages in your cart are no longer available for booking!");
+                    return;
+                }
+            }
+
             int ticketCount = 0;
             database.DatabaseConnection.beginTransaction();
             try {
-                List<Object[]> cartRows = database.selectAllMethodsCRUD.getUserCart(MainScreen.currentUserId);
                 java.util.Set<Integer> completedCartIds = new java.util.HashSet<>();
                 for (Object[] row : cartRows) {
                     int cartItemId = ((Number) row[0]).intValue();
@@ -383,7 +399,10 @@ public class CartScreen extends javax.swing.JFrame {
                     ticket.setTicketPrice(unitPrice);
                     ticket.setStatus("Active");
                     ticket.setIsActive(true);
-                    int ticketId = database.crud.TicketCRUD.addTicket(ticket);
+                    if (!new TicketFunctions().validateTicketForSale(ticket)) {
+                        throw new java.sql.SQLException("Ticket validation failed for cart item " + cartItemId);
+                    }
+                    int ticketId = new TicketFunctions().addTicket(ticket);
 
                     Invoice invoice = new Invoice();
                     invoice.setTicketId(ticketId);
@@ -391,7 +410,15 @@ public class CartScreen extends javax.swing.JFrame {
                     invoice.setTotalAmount(unitPrice);
                     invoice.setIssueDate(java.time.LocalDateTime.now());
                     invoice.setIsActive(true);
-                    int invoiceId = database.crud.InvoiceCRUD.addInvoice(invoice);
+                    int invoiceId = new functions.InvoiceFunctions().addInvoice(invoice);
+
+                    java.math.BigDecimal expectedPrice = recomputeItemPrice(
+                            ((Number) row[8]).intValue(),
+                            ((Number) row[9]).intValue(),
+                            ((Number) row[10]).intValue());
+                    if (expectedPrice == null) {
+                        throw new java.sql.SQLException("Could not verify item price for cart item " + cartItemId);
+                    }
 
                     Payment payment = new Payment();
                     payment.setInvoiceId(invoiceId);
@@ -400,14 +427,17 @@ public class CartScreen extends javax.swing.JFrame {
                     payment.setAmount(unitPrice);
                     payment.setTransactionReference(generateUniqueCode("TXN", existingRefs));
                     payment.setIsActive(true);
-                    database.crud.PaymentCRUD.addPayment(payment);
+                    if (!new functions.PaymentFunctions().verifyPaymentAmount(payment, expectedPrice.doubleValue())) {
+                        throw new java.sql.SQLException("Payment amount does not match current item price for cart item " + cartItemId);
+                    }
+                    new functions.PaymentFunctions().addPayment(payment);
 
-                    database.crud.CartItemCRUD.unactivateCartItem(cartItemId);
+                    new CartItemFunctions().unactivateCartItem(cartItemId);
                     completedCartIds.add(cartId);
                     ticketCount++;
                 }
                 for (int cartId : completedCartIds) {
-                    database.crud.CartCRUD.updateCartStatus(cartId, "Completed");
+                    new CartFunctions().updateCartStatus(cartId, "Completed");
                 }
                 database.DatabaseConnection.commitTransaction();
             } catch (Exception txEx) {
@@ -426,6 +456,24 @@ public class CartScreen extends javax.swing.JFrame {
             logger.log(java.util.logging.Level.SEVERE, null, e);
         }
     }//GEN-LAST:event_btnPayment1ActionPerformed
+
+    private java.math.BigDecimal recomputeItemPrice(int cabinId, int ticketTypeId, int passengerTypeId) throws java.sql.SQLException {
+        classes.Cabin cabin = new functions.CabinFunctions().getCabinById(cabinId);
+        classes.CabinType cabinType = (cabin != null && cabin.getCabinTypeId() != null)
+                ? new functions.CabinTypeFunctions().getCabinTypeById(cabin.getCabinTypeId()) : null;
+        classes.TicketType ticketType = new functions.TicketTypeFunctions().getTicketTypeById(ticketTypeId);
+        classes.PassengerType paxType = new functions.PassengerTypeFunctions().getPassengerTypeById(passengerTypeId);
+        if (cabinType == null || ticketType == null || paxType == null
+                || cabinType.getBasePrice() == null || ticketType.getPriceMultiplier() == null
+                || paxType.getDiscountRate() == null) {
+            return null;
+        }
+        return cabinType.getBasePrice()
+                .multiply(ticketType.getPriceMultiplier())
+                .multiply(java.math.BigDecimal.ONE.subtract(
+                        paxType.getDiscountRate().divide(java.math.BigDecimal.valueOf(100))))
+                .setScale(2, java.math.RoundingMode.HALF_UP);
+    }
 
     private String generateUniquePnr(java.util.Set<String> existing) {
         java.util.Random random = new java.util.Random();

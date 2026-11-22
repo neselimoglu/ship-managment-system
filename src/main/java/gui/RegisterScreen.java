@@ -105,7 +105,7 @@ public class RegisterScreen extends javax.swing.JFrame {
         installPrompt(txtNationalityID, "National ID - more than 10 digits");
         installPrompt(txtEmail, "example@mail.com");
         installPrompt(txtPassword, "More than 4 digits");
-        installPrompt(txtPhoneNumber, "Exactly 11 digits (e.g. 5321234567)");
+        installPrompt(txtPhoneNumber, "Exactly 11 digits (e.g. 05321234567)");
         installPrompt(txtPostalCode, "Postal code");
         installPrompt(txtAreaAddress, "Full address");
     }
@@ -607,11 +607,18 @@ public class RegisterScreen extends javax.swing.JFrame {
                 person.setEmail(email);
                 person.setPassword(password);
                 person.setIsActive(true);
-                pf.updatePerson(person);
-                personId = person.getPersonId();
 
-                updateOrCreatePhone(personId, phoneNumber, lineType);
-                updateOrCreateAddress(personId, addressCountryId, address, postalCode);
+                database.DatabaseConnection.beginTransaction();
+                try {
+                    pf.updatePerson(person);
+                    personId = person.getPersonId();
+                    updateOrCreatePhone(personId, phoneNumber, lineType);
+                    updateOrCreateAddress(personId, addressCountryId, address, postalCode);
+                    database.DatabaseConnection.commitTransaction();
+                } catch (Exception txEx) {
+                    database.DatabaseConnection.rollbackTransaction();
+                    throw txEx;
+                }
 
                 JOptionPane.showMessageDialog(this, "Profile updated!");
                 MainScreen screen = new MainScreen();
@@ -649,13 +656,13 @@ public class RegisterScreen extends javax.swing.JFrame {
 
             database.DatabaseConnection.beginTransaction();
             try {
-                personId = database.crud.PersonCRUD.addPerson(person);
+                personId = new PersonFunctions().addPerson(person);
                 passenger.setPersonId(personId);
                 phone.setPersonId(personId);
                 personAddress.setPersonId(personId);
-                database.crud.PassengerCRUD.addPassenger(passenger);
-                database.crud.PersonPhoneCRUD.addPersonPhone(phone);
-                database.crud.PersonAddressCRUD.addPersonAddress(personAddress);
+                new PassengerFunctions().addPassenger(passenger);
+                new PersonPhoneFunctions().addPersonPhone(phone);
+                new PersonAddressFunctions().addPersonAddress(personAddress);
                 database.DatabaseConnection.commitTransaction();
             } catch (Exception txEx) {
                 database.DatabaseConnection.rollbackTransaction();
@@ -668,7 +675,8 @@ public class RegisterScreen extends javax.swing.JFrame {
             screen.setVisible(true);
             this.dispose();
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Registration failed: " + e.getMessage());
+            JOptionPane.showMessageDialog(this,
+                    (profileMode ? "Update failed: " : "Registration failed: ") + e.getMessage());
             logger.log(java.util.logging.Level.SEVERE, null, e);
         }
     }//GEN-LAST:event_btnRegisterActionPerformed
@@ -793,47 +801,39 @@ public class RegisterScreen extends javax.swing.JFrame {
         return null;
     }
 
-    private void updateOrCreatePhone(int personId, String phoneNumber, String lineType) {
-        try {
-            PersonPhone phone = findPersonPhone(personId);
-            if (phone != null) {
-                phone.setPhoneNumber(phoneNumber);
-                phone.setLineType(lineType);
-                phone.setIsActive(true);
-                new PersonPhoneFunctions().updatePersonPhone(phone);
-            } else {
-                phone = new PersonPhone();
-                phone.setPersonId(personId);
-                phone.setPhoneNumber(phoneNumber);
-                phone.setLineType(lineType);
-                phone.setIsActive(true);
-                new PersonPhoneFunctions().addPersonPhone(phone);
-            }
-        } catch (Exception e) {
-            logger.log(java.util.logging.Level.SEVERE, null, e);
+    private void updateOrCreatePhone(int personId, String phoneNumber, String lineType) throws java.sql.SQLException {
+        PersonPhone phone = findPersonPhone(personId);
+        if (phone != null) {
+            phone.setPhoneNumber(phoneNumber);
+            phone.setLineType(lineType);
+            phone.setIsActive(true);
+            new PersonPhoneFunctions().updatePersonPhone(phone);
+        } else {
+            phone = new PersonPhone();
+            phone.setPersonId(personId);
+            phone.setPhoneNumber(phoneNumber);
+            phone.setLineType(lineType);
+            phone.setIsActive(true);
+            new PersonPhoneFunctions().addPersonPhone(phone);
         }
     }
 
-    private void updateOrCreateAddress(int personId, int countryId, String fullAddress, String postalCode) {
-        try {
-            PersonAddress addr = findPersonAddress(personId);
-            if (addr != null) {
-                addr.setCountryId(countryId);
-                addr.setFullAddress(fullAddress);
-                addr.setPostalCode(postalCode);
-                addr.setIsActive(true);
-                new PersonAddressFunctions().updatePersonAddress(addr);
-            } else {
-                addr = new PersonAddress();
-                addr.setPersonId(personId);
-                addr.setCountryId(countryId);
-                addr.setFullAddress(fullAddress);
-                addr.setPostalCode(postalCode);
-                addr.setIsActive(true);
-                new PersonAddressFunctions().addPersonAddress(addr);
-            }
-        } catch (Exception e) {
-            logger.log(java.util.logging.Level.SEVERE, null, e);
+    private void updateOrCreateAddress(int personId, int countryId, String fullAddress, String postalCode) throws java.sql.SQLException {
+        PersonAddress addr = findPersonAddress(personId);
+        if (addr != null) {
+            addr.setCountryId(countryId);
+            addr.setFullAddress(fullAddress);
+            addr.setPostalCode(postalCode);
+            addr.setIsActive(true);
+            new PersonAddressFunctions().updatePersonAddress(addr);
+        } else {
+            addr = new PersonAddress();
+            addr.setPersonId(personId);
+            addr.setCountryId(countryId);
+            addr.setFullAddress(fullAddress);
+            addr.setPostalCode(postalCode);
+            addr.setIsActive(true);
+            new PersonAddressFunctions().addPersonAddress(addr);
         }
     }
 

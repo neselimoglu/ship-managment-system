@@ -9,79 +9,39 @@ import java.util.List;
 public class VoyageStopFunctions {
     public VoyageStopFunctions() {}
 
-    public void addVoyageStop(VoyageStop obj) {
-        try {
-            VoyageStopCRUD.addVoyageStop(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void addVoyageStop(VoyageStop obj) throws SQLException {
+        VoyageStopCRUD.addVoyageStop(obj);
     }
 
-    public void deleteVoyageStop(int id) {
-        try {
-            VoyageStopCRUD.deleteVoyageStop(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void deleteVoyageStop(int id) throws SQLException {
+        VoyageStopCRUD.deleteVoyageStop(id);
     }
 
-    public void unactivateVoyageStop(int id) {
-        try {
-            VoyageStopCRUD.unactivateVoyageStop(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void unactivateVoyageStop(int id) throws SQLException {
+        VoyageStopCRUD.unactivateVoyageStop(id);
     }
 
-    public void activateVoyageStop(int id) {
-        try {
-            VoyageStopCRUD.activateVoyageStop(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void activateVoyageStop(int id) throws SQLException {
+        VoyageStopCRUD.activateVoyageStop(id);
     }
 
-    public void updateVoyageStop(VoyageStop obj) {
-        try {
-            VoyageStopCRUD.updateVoyageStop(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void updateVoyageStop(VoyageStop obj) throws SQLException {
+        VoyageStopCRUD.updateVoyageStop(obj);
     }
 
-    public VoyageStop getVoyageStopById(int id) {
-        try {
-            return VoyageStopCRUD.getVoyageStopById(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return null;
-        }
+    public VoyageStop getVoyageStopById(int id) throws SQLException {
+        return VoyageStopCRUD.getVoyageStopById(id);
     }
 
-    public List<VoyageStop> getAllVoyageStop() {
-        try {
-            return VoyageStopCRUD.getAllVoyageStop();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<VoyageStop> getAllVoyageStop() throws SQLException {
+        return VoyageStopCRUD.getAllVoyageStop();
     }
 
-    public List<VoyageStop> getAllActiveVoyageStop() {
-        try {
-            return VoyageStopCRUD.getAllActiveVoyageStop();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<VoyageStop> getAllActiveVoyageStop() throws SQLException {
+        return VoyageStopCRUD.getAllActiveVoyageStop();
     }
 
-    public List<VoyageStop> getAllInactiveVoyageStop() {
-        try {
-            return VoyageStopCRUD.getAllInactiveVoyageStop();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<VoyageStop> getAllInactiveVoyageStop() throws SQLException {
+        return VoyageStopCRUD.getAllInactiveVoyageStop();
     }
 }

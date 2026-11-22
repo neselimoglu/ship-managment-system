@@ -9,80 +9,40 @@ import java.util.List;
 public class CartItemFunctions {
     public CartItemFunctions() {}
 
-    public void addCartItem(CartItem obj) {
-        try {
-            CartItemCRUD.addCartItem(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void addCartItem(CartItem obj) throws SQLException {
+        CartItemCRUD.addCartItem(obj);
     }
 
-    public void deleteCartItem(int id) {
-        try {
-            CartItemCRUD.deleteCartItem(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void deleteCartItem(int id) throws SQLException {
+        CartItemCRUD.deleteCartItem(id);
     }
 
-    public void unactivateCartItem(int id) {
-        try {
-            CartItemCRUD.unactivateCartItem(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void unactivateCartItem(int id) throws SQLException {
+        CartItemCRUD.unactivateCartItem(id);
     }
 
-    public void activateCartItem(int id) {
-        try {
-            CartItemCRUD.activateCartItem(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void activateCartItem(int id) throws SQLException {
+        CartItemCRUD.activateCartItem(id);
     }
 
-    public void updateCartItem(CartItem obj) {
-        try {
-            CartItemCRUD.updateCartItem(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void updateCartItem(CartItem obj) throws SQLException {
+        CartItemCRUD.updateCartItem(obj);
     }
 
-    public CartItem getCartItemById(int id) {
-        try {
-            return CartItemCRUD.getCartItemById(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return null;
-        }
+    public CartItem getCartItemById(int id) throws SQLException {
+        return CartItemCRUD.getCartItemById(id);
     }
 
-    public List<CartItem> getAllCartItem() {
-        try {
-            return CartItemCRUD.getAllCartItem();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<CartItem> getAllCartItem() throws SQLException {
+        return CartItemCRUD.getAllCartItem();
     }
 
-    public List<CartItem> getAllActiveCartItem() {
-        try {
-            return CartItemCRUD.getAllActiveCartItem();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<CartItem> getAllActiveCartItem() throws SQLException {
+        return CartItemCRUD.getAllActiveCartItem();
     }
 
-    public List<CartItem> getAllInactiveCartItem() {
-        try {
-            return CartItemCRUD.getAllInactiveCartItem();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<CartItem> getAllInactiveCartItem() throws SQLException {
+        return CartItemCRUD.getAllInactiveCartItem();
     }
     
     // TODO: Add specific business logic and prediction functions below

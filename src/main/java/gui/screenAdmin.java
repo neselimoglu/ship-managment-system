@@ -58,6 +58,8 @@ public class screenAdmin extends javax.swing.JFrame {
         btnVoyageQuotaandnventoryManagement = new javax.swing.JButton();
         btnPricingRules = new javax.swing.JButton();
         btnAgencyandPaymentManagement = new javax.swing.JButton();
+        jLabel7 = new javax.swing.JLabel();
+        btnAdminADD = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -86,8 +88,8 @@ public class screenAdmin extends javax.swing.JFrame {
         jLabel4.setText("Route & Voyage");
         jPanel2.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 180, -1, 30));
 
-        jLabel5.setText("Human Resources");
-        jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 380, -1, -1));
+        jLabel5.setText("Admin Adder");
+        jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(920, 380, -1, -1));
 
         jLabel6.setText("Customer & Operations");
         jPanel2.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 190, -1, -1));
@@ -126,7 +128,7 @@ public class screenAdmin extends javax.swing.JFrame {
 
         btnPersonnelandCrewManagement.setText("Personnel & Crew Management");
         btnPersonnelandCrewManagement.addActionListener(this::btnPersonnelandCrewManagementActionPerformed);
-        jPanel2.add(btnPersonnelandCrewManagement, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 420, -1, -1));
+        jPanel2.add(btnPersonnelandCrewManagement, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 420, -1, -1));
 
         btnCustomerRelations.setText("Customer Relations");
         btnCustomerRelations.addActionListener(this::btnCustomerRelationsActionPerformed);
@@ -143,6 +145,13 @@ public class screenAdmin extends javax.swing.JFrame {
         btnAgencyandPaymentManagement.setText("Agency & Payment Management");
         btnAgencyandPaymentManagement.addActionListener(this::btnAgencyandPaymentManagementActionPerformed);
         jPanel2.add(btnAgencyandPaymentManagement, new org.netbeans.lib.awtextra.AbsoluteConstraints(960, 250, -1, -1));
+
+        jLabel7.setText("Human Resources");
+        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 380, -1, -1));
+
+        btnAdminADD.setText("Admin Add Screen");
+        btnAdminADD.addActionListener(this::btnAdminADDActionPerformed);
+        jPanel2.add(btnAdminADD, new org.netbeans.lib.awtextra.AbsoluteConstraints(890, 420, -1, -1));
 
         jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
@@ -222,6 +231,10 @@ public class screenAdmin extends javax.swing.JFrame {
         openScreen(new screenFinancial());
     }//GEN-LAST:event_btnFinancialReportingandSummaryActionPerformed
 
+    private void btnAdminADDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAdminADDActionPerformed
+        openScreen(new screenAdminAdder());
+    }//GEN-LAST:event_btnAdminADDActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -248,6 +261,7 @@ public class screenAdmin extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAdminADD;
     private javax.swing.JButton btnAgencyandPaymentManagement;
     private javax.swing.JButton btnCabinandCapacityManagement;
     private javax.swing.JButton btnCustomerRelations;
@@ -267,6 +281,7 @@ public class screenAdmin extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JLabel labelHeader;

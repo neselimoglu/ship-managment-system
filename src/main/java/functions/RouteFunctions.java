@@ -9,79 +9,39 @@ import java.util.List;
 public class RouteFunctions {
     public RouteFunctions() {}
 
-    public void addRoute(Route obj) {
-        try {
-            RouteCRUD.addRoute(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void addRoute(Route obj) throws SQLException {
+        RouteCRUD.addRoute(obj);
     }
 
-    public void deleteRoute(int id) {
-        try {
-            RouteCRUD.deleteRoute(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void deleteRoute(int id) throws SQLException {
+        RouteCRUD.deleteRoute(id);
     }
 
-    public void unactivateRoute(int id) {
-        try {
-            RouteCRUD.unactivateRoute(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void unactivateRoute(int id) throws SQLException {
+        RouteCRUD.unactivateRoute(id);
     }
 
-    public void activateRoute(int id) {
-        try {
-            RouteCRUD.activateRoute(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void activateRoute(int id) throws SQLException {
+        RouteCRUD.activateRoute(id);
     }
 
-    public void updateRoute(Route obj) {
-        try {
-            RouteCRUD.updateRoute(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void updateRoute(Route obj) throws SQLException {
+        RouteCRUD.updateRoute(obj);
     }
 
-    public Route getRouteById(int id) {
-        try {
-            return RouteCRUD.getRouteById(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return null;
-        }
+    public Route getRouteById(int id) throws SQLException {
+        return RouteCRUD.getRouteById(id);
     }
 
-    public List<Route> getAllRoute() {
-        try {
-            return RouteCRUD.getAllRoute();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Route> getAllRoute() throws SQLException {
+        return RouteCRUD.getAllRoute();
     }
 
-    public List<Route> getAllActiveRoute() {
-        try {
-            return RouteCRUD.getAllActiveRoute();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Route> getAllActiveRoute() throws SQLException {
+        return RouteCRUD.getAllActiveRoute();
     }
 
-    public List<Route> getAllInactiveRoute() {
-        try {
-            return RouteCRUD.getAllInactiveRoute();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Route> getAllInactiveRoute() throws SQLException {
+        return RouteCRUD.getAllInactiveRoute();
     }
 }

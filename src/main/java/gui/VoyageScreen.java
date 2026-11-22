@@ -134,8 +134,13 @@ public class VoyageScreen extends javax.swing.JFrame {
         jButton1.setVisible(false);
 
         btnCabinNumber.removeAllItems();
-        Cabin booked = viewTicket.getCabinId() != null
-                ? new CabinFunctions().getCabinById(viewTicket.getCabinId()) : null;
+        Cabin booked = null;
+        try {
+            booked = viewTicket.getCabinId() != null
+                    ? new CabinFunctions().getCabinById(viewTicket.getCabinId()) : null;
+        } catch (Exception e) {
+            logger.log(java.util.logging.Level.SEVERE, null, e);
+        }
         if (booked != null) {
             btnCabinNumber.addItem(booked.getDoorNumber());
             btnCabinNumber.setSelectedIndex(0);
@@ -230,6 +235,15 @@ public class VoyageScreen extends javax.swing.JFrame {
     }
 
     private void loadCabinAndPriceInfo(int shipId, int voyageId) {
+        try {
+        loadCabinAndPriceInfoInternal(shipId, voyageId);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error loading cabin and price info: " + e.getMessage());
+            logger.log(java.util.logging.Level.SEVERE, null, e);
+        }
+    }
+
+    private void loadCabinAndPriceInfoInternal(int shipId, int voyageId) throws java.sql.SQLException {
         int cabinCount = 0;
         List<Integer> cabinTypeIds = new ArrayList<>();
         List<Cabin> shipCabins = new ArrayList<>();
@@ -933,6 +947,7 @@ public class VoyageScreen extends javax.swing.JFrame {
 
     private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
         // TODO add your handling code here:
+        MainScreen.currentUserId = -1;
         LoginScreen screen = new LoginScreen();
         screen.setVisible(true);
         this.dispose();
@@ -946,6 +961,15 @@ public class VoyageScreen extends javax.swing.JFrame {
             }
             if (currentVoyageId <= 0) {
                 JOptionPane.showMessageDialog(this, "No voyage selected!");
+                return;
+            }
+
+            classes.Voyage voyage = new VoyageFunctions().getVoyageById(currentVoyageId);
+            if (voyage == null || !voyage.isActive()
+                    || !"Scheduled".equalsIgnoreCase(voyage.getStatus())
+                    || voyage.getDepartureTime() == null
+                    || voyage.getDepartureTime().isBefore(java.time.LocalDateTime.now())) {
+                JOptionPane.showMessageDialog(this, "This voyage is not available for booking!");
                 return;
             }
 
@@ -1062,6 +1086,7 @@ public class VoyageScreen extends javax.swing.JFrame {
             cartItem.setVoyageId(currentVoyageId);
             cartItem.setCabinId(cabin.getCabinId());
             cartItem.setTicketTypeId(ticketType.getTicketTypeId());
+            cartItem.setPassengerTypeId(paxType.getPassengerTypeId());
             cartItem.setUnitPrice(unitPrice);
             cartItem.setIsActive(true);
             new functions.CartItemFunctions().addCartItem(cartItem);

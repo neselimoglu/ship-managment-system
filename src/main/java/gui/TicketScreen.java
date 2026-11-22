@@ -274,6 +274,7 @@ public class TicketScreen extends javax.swing.JFrame {
 
     private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
         // TODO add your handling code here:
+        MainScreen.currentUserId = -1;
         LoginScreen screen = new LoginScreen();
         screen.setVisible(true);
         this.dispose();

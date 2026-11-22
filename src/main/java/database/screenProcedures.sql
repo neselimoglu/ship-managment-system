@@ -434,5 +434,20 @@ BEGIN
     WHERE (p_active IS NULL OR vc.is_active = p_active)
     ORDER BY vc.voyage_crew_id;
 END//
+-- 28. screenAdminAdder - Admin ile Person ve Country (milliyet) birleştiren
+DROP PROCEDURE IF EXISTS sp_screenAdmin//
+CREATE PROCEDURE sp_screenAdmin(
+    IN p_active BOOLEAN
+)
+BEGIN
+    SELECT a.person_id, p.first_name, p.last_name, p.email,
+           p.national_id, p.passport_number, p.gender, p.birth_date,
+           co.country_name AS nationality, a.admin_level, a.is_active
+    FROM Admin a
+    JOIN Person p ON a.person_id = p.person_id
+    JOIN Country co ON p.nationality_id = co.country_id
+    WHERE (p_active IS NULL OR a.is_active = p_active)
+    ORDER BY a.person_id;
+END//
 
 DELIMITER ;

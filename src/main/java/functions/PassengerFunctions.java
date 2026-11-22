@@ -9,80 +9,40 @@ import java.util.List;
 public class PassengerFunctions {
     public PassengerFunctions() {}
 
-    public void addPassenger(Passenger obj) {
-        try {
-            PassengerCRUD.addPassenger(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void addPassenger(Passenger obj) throws SQLException {
+        PassengerCRUD.addPassenger(obj);
     }
 
-    public void deletePassenger(int id) {
-        try {
-            PassengerCRUD.deletePassenger(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void deletePassenger(int id) throws SQLException {
+        PassengerCRUD.deletePassenger(id);
     }
 
-    public void unactivatePassenger(int id) {
-        try {
-            PassengerCRUD.unactivatePassenger(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void unactivatePassenger(int id) throws SQLException {
+        PassengerCRUD.unactivatePassenger(id);
     }
 
-    public void activatePassenger(int id) {
-        try {
-            PassengerCRUD.activatePassenger(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void activatePassenger(int id) throws SQLException {
+        PassengerCRUD.activatePassenger(id);
     }
 
-    public void updatePassenger(Passenger obj) {
-        try {
-            PassengerCRUD.updatePassenger(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void updatePassenger(Passenger obj) throws SQLException {
+        PassengerCRUD.updatePassenger(obj);
     }
 
-    public Passenger getPassengerById(int id) {
-        try {
-            return PassengerCRUD.getPassengerById(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return null;
-        }
+    public Passenger getPassengerById(int id) throws SQLException {
+        return PassengerCRUD.getPassengerById(id);
     }
 
-    public List<Passenger> getAllPassenger() {
-        try {
-            return PassengerCRUD.getAllPassenger();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Passenger> getAllPassenger() throws SQLException {
+        return PassengerCRUD.getAllPassenger();
     }
 
-    public List<Passenger> getAllActivePassenger() {
-        try {
-            return PassengerCRUD.getAllActivePassenger();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Passenger> getAllActivePassenger() throws SQLException {
+        return PassengerCRUD.getAllActivePassenger();
     }
 
-    public List<Passenger> getAllInactivePassenger() {
-        try {
-            return PassengerCRUD.getAllInactivePassenger();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Passenger> getAllInactivePassenger() throws SQLException {
+        return PassengerCRUD.getAllInactivePassenger();
     }
     
     // TODO: Add specific business logic and prediction functions below

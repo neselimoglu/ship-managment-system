@@ -9,79 +9,39 @@ import java.util.List;
 public class RegionFunctions {
     public RegionFunctions() {}
 
-    public  void addRegion(Region obj) {
-        try {
-            RegionCRUD.addRegion(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public  void addRegion(Region obj) throws SQLException {
+        RegionCRUD.addRegion(obj);
     }
 
-    public void deleteRegion(int id) {
-        try {
-            RegionCRUD.deleteRegion(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void deleteRegion(int id) throws SQLException {
+        RegionCRUD.deleteRegion(id);
     }
 
-    public void unactivateRegion(int id) {
-        try {
-            RegionCRUD.unactivateRegion(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void unactivateRegion(int id) throws SQLException {
+        RegionCRUD.unactivateRegion(id);
     }
 
-    public void activateRegion(int id) {
-        try {
-            RegionCRUD.activateRegion(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void activateRegion(int id) throws SQLException {
+        RegionCRUD.activateRegion(id);
     }
 
-    public void updateRegion(Region obj) {
-        try {
-            RegionCRUD.updateRegion(obj);
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+    public void updateRegion(Region obj) throws SQLException {
+        RegionCRUD.updateRegion(obj);
     }
 
-    public Region getRegionById(int id) {
-        try {
-            return RegionCRUD.getRegionById(id);
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return null;
-        }
+    public Region getRegionById(int id) throws SQLException {
+        return RegionCRUD.getRegionById(id);
     }
 
-    public List<Region> getAllRegion() {
-        try {
-            return RegionCRUD.getAllRegion();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Region> getAllRegion() throws SQLException {
+        return RegionCRUD.getAllRegion();
     }
 
-    public List<Region> getAllActiveRegion() {
-        try {
-            return RegionCRUD.getAllActiveRegion();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Region> getAllActiveRegion() throws SQLException {
+        return RegionCRUD.getAllActiveRegion();
     }
 
-    public List<Region> getAllInactiveRegion() {
-        try {
-            return RegionCRUD.getAllInactiveRegion();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<>();
-        }
+    public List<Region> getAllInactiveRegion() throws SQLException {
+        return RegionCRUD.getAllInactiveRegion();
     }
 }
