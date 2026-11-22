@@ -46,50 +46,57 @@ public class LoginScreen extends javax.swing.JFrame {
         btnRegister = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(1200, 730));
 
-        jPanel1.setBackground(new java.awt.Color(51, 51, 51));
+        jPanel1.setBackground(new java.awt.Color(19, 41, 61));
+        jPanel1.setMaximumSize(new java.awt.Dimension(1200, 700));
+        jPanel1.setMinimumSize(new java.awt.Dimension(1200, 700));
+        jPanel1.setPreferredSize(new java.awt.Dimension(1200, 700));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel2.setBackground(new java.awt.Color(38, 38, 38));
+        jPanel2.setBackground(new java.awt.Color(232, 241, 242));
+        jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(36, 123, 160)));
         jPanel2.setPreferredSize(new java.awt.Dimension(500, 700));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 3, 36)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(0, 102, 153));
+        jLabel1.setForeground(new java.awt.Color(19, 41, 61));
         jLabel1.setText("Login");
         jLabel1.setVerticalAlignment(javax.swing.SwingConstants.TOP);
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setForeground(new java.awt.Color(0, 100, 148));
         jLabel2.setText("Email :");
 
-        txtEmail.setBackground(new java.awt.Color(51, 51, 51));
+        txtEmail.setBackground(new java.awt.Color(255, 255, 255));
         txtEmail.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtEmail.setForeground(new java.awt.Color(19, 41, 61));
+        txtEmail.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(36, 123, 160)));
 
         txtErrorEmail.setFont(new java.awt.Font("Segoe UI", 2, 18)); // NOI18N
-        txtErrorEmail.setForeground(new java.awt.Color(255, 51, 51));
+        txtErrorEmail.setForeground(new java.awt.Color(200, 35, 51));
         txtErrorEmail.setText("Error");
 
         txtErrorPassword.setFont(new java.awt.Font("Segoe UI", 2, 18)); // NOI18N
-        txtErrorPassword.setForeground(new java.awt.Color(255, 51, 51));
+        txtErrorPassword.setForeground(new java.awt.Color(200, 35, 51));
         txtErrorPassword.setText("Error");
 
-        txtEmail1.setBackground(new java.awt.Color(51, 51, 51));
+        txtEmail1.setBackground(new java.awt.Color(255, 255, 255));
         txtEmail1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtEmail1.setForeground(new java.awt.Color(19, 41, 61));
+        txtEmail1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(36, 123, 160)));
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel3.setForeground(new java.awt.Color(0, 100, 148));
         jLabel3.setText("Password :");
 
-        btnLogin.setBackground(new java.awt.Color(0, 102, 153));
+        btnLogin.setBackground(new java.awt.Color(27, 152, 224));
         btnLogin.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnLogin.setForeground(new java.awt.Color(255, 255, 255));
         btnLogin.setText("Login");
         btnLogin.addActionListener(this::btnLoginActionPerformed);
 
-        btnRegister.setBackground(new java.awt.Color(51, 51, 51));
+        btnRegister.setBackground(new java.awt.Color(255, 255, 255));
         btnRegister.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        btnRegister.setForeground(new java.awt.Color(0, 102, 153));
+        btnRegister.setForeground(new java.awt.Color(27, 152, 224));
         btnRegister.setText("Register");
         btnRegister.addActionListener(this::btnRegisterActionPerformed);
 
@@ -98,7 +105,7 @@ public class LoginScreen extends javax.swing.JFrame {
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                .addContainerGap(209, Short.MAX_VALUE)
+                .addContainerGap(207, Short.MAX_VALUE)
                 .addComponent(jLabel1)
                 .addGap(198, 198, 198))
             .addGroup(jPanel2Layout.createSequentialGroup()
@@ -133,7 +140,7 @@ public class LoginScreen extends javax.swing.JFrame {
                 .addComponent(txtErrorPassword)
                 .addGap(73, 73, 73)
                 .addComponent(btnLogin)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 98, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 104, Short.MAX_VALUE)
                 .addComponent(btnRegister)
                 .addGap(72, 72, 72))
         );
@@ -144,7 +151,7 @@ public class LoginScreen extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 1200, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

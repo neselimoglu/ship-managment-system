@@ -72,7 +72,6 @@ public class MainScreen extends javax.swing.JFrame {
         btnProfile = new javax.swing.JButton();
         btnTicket = new javax.swing.JButton();
         btnCart = new javax.swing.JButton();
-        jButton1 = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         cBoxVoyageType = new javax.swing.JComboBox<>();
@@ -85,139 +84,130 @@ public class MainScreen extends javax.swing.JFrame {
         listVoyage = new javax.swing.JList<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setMaximumSize(new java.awt.Dimension(1200, 730));
-        setMinimumSize(new java.awt.Dimension(1200, 730));
-        setPreferredSize(new java.awt.Dimension(1200, 730));
         setResizable(false);
-        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.setBackground(new java.awt.Color(51, 51, 51));
+        jPanel1.setBackground(new java.awt.Color(232, 241, 242));
         jPanel1.setMaximumSize(new java.awt.Dimension(1200, 700));
         jPanel1.setMinimumSize(new java.awt.Dimension(1200, 700));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel2.setBackground(new java.awt.Color(36, 36, 36));
+        jPanel2.setBackground(new java.awt.Color(19, 41, 61));
+        jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(19, 41, 61)));
         jPanel2.setMaximumSize(new java.awt.Dimension(200, 700));
         jPanel2.setMinimumSize(new java.awt.Dimension(200, 700));
         jPanel2.setPreferredSize(new java.awt.Dimension(200, 700));
 
-        btnLogout.setBackground(new java.awt.Color(153, 0, 0));
-        btnLogout.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnLogout.setBackground(new java.awt.Color(165, 42, 52));
+        btnLogout.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnLogout.setForeground(new java.awt.Color(255, 255, 255));
-        btnLogout.setText("Logout");
+        btnLogout.setText("🚪 Logout");
         btnLogout.addActionListener(this::btnLogoutActionPerformed);
 
-        btnProfile.setBackground(new java.awt.Color(51, 51, 51));
-        btnProfile.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        btnProfile.setForeground(new java.awt.Color(0, 102, 204));
-        btnProfile.setText("Profile");
+        btnProfile.setBackground(new java.awt.Color(19, 41, 61));
+        btnProfile.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
+        btnProfile.setForeground(new java.awt.Color(232, 241, 242));
+        btnProfile.setText("👤 Profile");
         btnProfile.addActionListener(this::btnProfileActionPerformed);
 
-        btnTicket.setBackground(new java.awt.Color(0, 102, 153));
-        btnTicket.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnTicket.setBackground(new java.awt.Color(0, 100, 148));
+        btnTicket.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnTicket.setForeground(new java.awt.Color(255, 255, 255));
-        btnTicket.setText("Ticket");
+        btnTicket.setText("🎟 Tickets");
         btnTicket.addActionListener(this::btnTicketActionPerformed);
 
-        btnCart.setBackground(new java.awt.Color(0, 153, 153));
-        btnCart.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnCart.setBackground(new java.awt.Color(0, 100, 148));
+        btnCart.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnCart.setForeground(new java.awt.Color(255, 255, 255));
-        btnCart.setText("Cart");
+        btnCart.setText("🛒 Cart");
         btnCart.addActionListener(this::btnCartActionPerformed);
-
-        jButton1.setText("voyage");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(27, 27, 27)
+                .addGap(32, 32, 32)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jButton1)
                     .addComponent(btnTicket, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnCart, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnProfile, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnLogout, javax.swing.GroupLayout.DEFAULT_SIZE, 124, Short.MAX_VALUE))
-                .addContainerGap(49, Short.MAX_VALUE))
+                    .addComponent(btnLogout, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(42, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(152, 152, 152)
+                .addGap(23, 23, 23)
                 .addComponent(btnTicket)
-                .addGap(27, 27, 27)
+                .addGap(18, 18, 18)
                 .addComponent(btnCart)
-                .addGap(62, 62, 62)
-                .addComponent(jButton1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 239, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 484, Short.MAX_VALUE)
                 .addComponent(btnProfile)
-                .addGap(26, 26, 26)
+                .addGap(18, 18, 18)
                 .addComponent(btnLogout)
-                .addGap(43, 43, 43))
+                .addGap(27, 27, 27))
         );
 
         jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 200, 700));
 
-        jPanel3.setBackground(new java.awt.Color(41, 41, 41));
+        jPanel3.setBackground(new java.awt.Color(202, 225, 226));
+        jPanel3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)));
         jPanel3.setMaximumSize(new java.awt.Dimension(1000, 100));
         jPanel3.setMinimumSize(new java.awt.Dimension(1000, 100));
         jPanel3.setPreferredSize(new java.awt.Dimension(1000, 100));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setForeground(new java.awt.Color(19, 41, 61));
         jLabel1.setText("Voyage Type :");
 
-        cBoxVoyageType.setBackground(new java.awt.Color(0, 0, 0));
         cBoxVoyageType.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        cBoxVoyageType.setForeground(new java.awt.Color(255, 255, 255));
+        cBoxVoyageType.setForeground(new java.awt.Color(19, 41, 61));
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setForeground(new java.awt.Color(19, 41, 61));
         jLabel2.setText("Date :");
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel3.setForeground(new java.awt.Color(19, 41, 61));
         jLabel3.setText("Destination :");
 
-        cBoxDestination.setBackground(new java.awt.Color(0, 0, 0));
         cBoxDestination.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        cBoxDestination.setForeground(new java.awt.Color(255, 255, 255));
+        cBoxDestination.setForeground(new java.awt.Color(19, 41, 61));
 
-        btnSearch.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnSearch.setText("Search");
+        btnSearch.setBackground(new java.awt.Color(19, 41, 61));
+        btnSearch.setFont(new java.awt.Font("Segoe UI Symbol", 0, 18)); // NOI18N
+        btnSearch.setForeground(new java.awt.Color(255, 255, 255));
+        btnSearch.setText("🔍");
         btnSearch.addActionListener(this::btnSearchActionPerformed);
 
-        cBoxDate.setBackground(new java.awt.Color(51, 51, 51));
         cBoxDate.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        cBoxDate.setForeground(new java.awt.Color(255, 255, 255));
+        cBoxDate.setForeground(new java.awt.Color(19, 41, 61));
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap(31, Short.MAX_VALUE)
                 .addComponent(jLabel1)
-                .addGap(18, 18, 18)
-                .addComponent(cBoxVoyageType, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cBoxVoyageType, javax.swing.GroupLayout.PREFERRED_SIZE, 196, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(cBoxDate, javax.swing.GroupLayout.PREFERRED_SIZE, 204, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(cBoxDate, javax.swing.GroupLayout.PREFERRED_SIZE, 178, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jLabel3)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(cBoxDestination, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(30, 30, 30)
                 .addComponent(btnSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(42, 42, 42))
+                .addGap(27, 27, 27))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                .addContainerGap(35, Short.MAX_VALUE)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGap(31, 31, 31)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1)
                     .addComponent(cBoxVoyageType, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -226,14 +216,12 @@ public class MainScreen extends javax.swing.JFrame {
                     .addComponent(cBoxDestination, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnSearch)
                     .addComponent(cBoxDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(33, 33, 33))
+                .addContainerGap(35, Short.MAX_VALUE))
         );
 
-        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 0, 1000, -1));
+        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 0, 1000, 100));
 
-        listVoyage.setBackground(new java.awt.Color(51, 51, 51));
         listVoyage.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        listVoyage.setForeground(new java.awt.Color(255, 255, 255));
         listVoyage.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 listVoyageMouseClicked(evt);
@@ -241,9 +229,18 @@ public class MainScreen extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(listVoyage);
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 140, 900, 510));
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 130, 940, 540));
 
-        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1200, 700));
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+        );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -365,13 +362,6 @@ public class MainScreen extends javax.swing.JFrame {
         refreshVoyageList();
     }//GEN-LAST:event_btnSearchActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-        VoyageScreen screen = new VoyageScreen();
-        screen.setVisible(true);
-        this.dispose();
-    }//GEN-LAST:event_jButton1ActionPerformed
-
     /**
      * @param args the command line arguments
      */
@@ -406,7 +396,6 @@ public class MainScreen extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> cBoxDate;
     private javax.swing.JComboBox<String> cBoxDestination;
     private javax.swing.JComboBox<String> cBoxVoyageType;
-    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

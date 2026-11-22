@@ -43,6 +43,7 @@ public class screenPassanger extends javax.swing.JFrame {
      */
     public screenPassanger() {
         initComponents();
+        this.setLocationRelativeTo(null);
         loadData();
         loadPassengerTable();
         setupListeners();
@@ -271,20 +272,108 @@ public class screenPassanger extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel3 = new javax.swing.JPanel();
+        jPanel2 = new javax.swing.JPanel();
+        btnGoBack = new javax.swing.JButton();
+        checkInactive = new javax.swing.JCheckBox();
+        checkActive = new javax.swing.JCheckBox();
+        checkAll = new javax.swing.JCheckBox();
+        jLabel7 = new javax.swing.JLabel();
+        btnBack = new javax.swing.JButton();
+        btnDelete = new javax.swing.JButton();
+        jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tablePassanger = new javax.swing.JTable();
         jLabel1 = new javax.swing.JLabel();
-        btnDelete = new javax.swing.JButton();
-        btnBack = new javax.swing.JButton();
-        jLabel7 = new javax.swing.JLabel();
-        checkAll = new javax.swing.JCheckBox();
-        checkActive = new javax.swing.JCheckBox();
-        checkInactive = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(1200, 700));
-        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        jPanel3.setPreferredSize(new java.awt.Dimension(1200, 700));
+        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jPanel2.setBackground(new java.awt.Color(19, 41, 61));
+        jPanel2.setPreferredSize(new java.awt.Dimension(200, 700));
+
+        btnGoBack.setBackground(new java.awt.Color(19, 41, 61));
+        btnGoBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
+        btnGoBack.setForeground(new java.awt.Color(255, 255, 255));
+        btnGoBack.setText("↩");
+        btnGoBack.addActionListener(this::btnGoBackActionPerformed);
+
+        checkInactive.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        checkInactive.setForeground(new java.awt.Color(255, 255, 255));
+        checkInactive.setText("INACTIVE");
+        checkInactive.addActionListener(this::checkInactiveActionPerformed);
+
+        checkActive.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        checkActive.setForeground(new java.awt.Color(255, 255, 255));
+        checkActive.setText("ACTIVE");
+        checkActive.addActionListener(this::checkActiveActionPerformed);
+
+        checkAll.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        checkAll.setForeground(new java.awt.Color(255, 255, 255));
+        checkAll.setText("ALL");
+        checkAll.addActionListener(this::checkAllActionPerformed);
+
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel7.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel7.setText("FILTER");
+
+        btnBack.setBackground(new java.awt.Color(36, 123, 160));
+        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
+        btnBack.setForeground(new java.awt.Color(255, 255, 255));
+        btnBack.setText("◀  Back");
+        btnBack.addActionListener(this::btnBackActionPerformed);
+
+        btnDelete.setBackground(new java.awt.Color(205, 65, 75));
+        btnDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
+        btnDelete.setForeground(new java.awt.Color(255, 255, 255));
+        btnDelete.setText("✖ Delete");
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(39, 39, 39)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(checkAll)
+                    .addComponent(checkActive)
+                    .addComponent(checkInactive)
+                    .addComponent(btnBack, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnDelete, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnGoBack, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(45, Short.MAX_VALUE))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(28, 28, 28)
+                .addComponent(btnGoBack)
+                .addGap(75, 75, 75)
+                .addComponent(jLabel7)
+                .addGap(14, 14, 14)
+                .addComponent(checkAll)
+                .addGap(20, 20, 20)
+                .addComponent(checkActive)
+                .addGap(20, 20, 20)
+                .addComponent(checkInactive)
+                .addGap(61, 61, 61)
+                .addComponent(btnBack)
+                .addGap(18, 18, 18)
+                .addComponent(btnDelete)
+                .addContainerGap(256, Short.MAX_VALUE))
+        );
+
+        jPanel3.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+
+        jPanel1.setBackground(new java.awt.Color(232, 241, 242));
+        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        tablePassanger.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        tablePassanger.setForeground(new java.awt.Color(19, 41, 61));
         tablePassanger.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -298,32 +387,25 @@ public class screenPassanger extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tablePassanger);
 
-        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(31, 58, 1130, -1));
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, 950, 570));
 
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(19, 41, 61));
         jLabel1.setText("Passanger");
-        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 20, -1, -1));
+        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 30, -1, -1));
 
-        btnDelete.setText("DELETE");
-        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 570, -1, -1));
+        jPanel3.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 0, 1010, 700));
 
-        btnBack.setText("BACK");
-        btnBack.addActionListener(this::btnBackActionPerformed);
-        getContentPane().add(btnBack, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 570, -1, -1));
-
-        jLabel7.setText("FILTER");
-        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 510, 90, -1));
-
-        checkAll.setText("ALL");
-        checkAll.addActionListener(this::checkAllActionPerformed);
-        getContentPane().add(checkAll, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 540, -1, -1));
-
-        checkActive.setText("ACTIVE");
-        checkActive.addActionListener(this::checkActiveActionPerformed);
-        getContentPane().add(checkActive, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 580, -1, -1));
-
-        checkInactive.setText("INACTIVE");
-        checkInactive.addActionListener(this::checkInactiveActionPerformed);
-        getContentPane().add(checkInactive, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 620, -1, -1));
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+        );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -381,6 +463,13 @@ public class screenPassanger extends javax.swing.JFrame {
         reloadFilteredTables();
     }//GEN-LAST:event_checkInactiveActionPerformed
 
+    private void btnGoBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGoBackActionPerformed
+        // TODO add your handling code here:
+        screenAdmin screen = new screenAdmin();
+        screen.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnGoBackActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -409,11 +498,15 @@ public class screenPassanger extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBack;
     private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnGoBack;
     private javax.swing.JCheckBox checkActive;
     private javax.swing.JCheckBox checkAll;
     private javax.swing.JCheckBox checkInactive;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel7;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable tablePassanger;
     // End of variables declaration//GEN-END:variables

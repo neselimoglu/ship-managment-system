@@ -29,6 +29,7 @@ public class screenShipModels extends javax.swing.JFrame {
      */
     public screenShipModels() {
         initComponents();
+        this.setLocationRelativeTo(null);
 
         jTable1.setDefaultEditor(Object.class, null);
         jTable2.setDefaultEditor(Object.class, null);
@@ -186,6 +187,18 @@ public class screenShipModels extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel1 = new javax.swing.JPanel();
+        jPanel2 = new javax.swing.JPanel();
+        btnSoftDelete = new javax.swing.JButton();
+        btnDelete = new javax.swing.JButton();
+        btnUpdate = new javax.swing.JButton();
+        btnAdd = new javax.swing.JButton();
+        checkInactive = new javax.swing.JCheckBox();
+        checkActive = new javax.swing.JCheckBox();
+        checkAll = new javax.swing.JCheckBox();
+        jLabel10 = new javax.swing.JLabel();
+        btnBack = new javax.swing.JButton();
+        jPanel3 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
         jScrollPane2 = new javax.swing.JScrollPane();
@@ -206,18 +219,115 @@ public class screenShipModels extends javax.swing.JFrame {
         txtRegisteryNumber = new javax.swing.JTextField();
         txtShipName = new javax.swing.JTextField();
         comboShipModel = new javax.swing.JComboBox<>();
-        btnAdd = new javax.swing.JButton();
-        btnUpdate = new javax.swing.JButton();
-        btnSoftDelete = new javax.swing.JButton();
-        btnDelete = new javax.swing.JButton();
-        jLabel10 = new javax.swing.JLabel();
-        checkAll = new javax.swing.JCheckBox();
-        checkActive = new javax.swing.JCheckBox();
-        checkInactive = new javax.swing.JCheckBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        jPanel1.setPreferredSize(new java.awt.Dimension(1200, 700));
+        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jPanel2.setBackground(new java.awt.Color(19, 41, 61));
+        jPanel2.setPreferredSize(new java.awt.Dimension(200, 700));
+
+        btnSoftDelete.setBackground(new java.awt.Color(210, 130, 40));
+        btnSoftDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
+        btnSoftDelete.setForeground(new java.awt.Color(255, 255, 255));
+        btnSoftDelete.setText("<html><center>⊘ Soft<br>Delete</center></html>");
+        btnSoftDelete.addActionListener(this::btnSoftDeleteActionPerformed);
+
+        btnDelete.setBackground(new java.awt.Color(205, 65, 75));
+        btnDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
+        btnDelete.setForeground(new java.awt.Color(255, 255, 255));
+        btnDelete.setText("✖ Delete");
+        btnDelete.addActionListener(this::btnDeleteActionPerformed);
+
+        btnUpdate.setBackground(new java.awt.Color(36, 123, 160));
+        btnUpdate.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
+        btnUpdate.setForeground(new java.awt.Color(255, 255, 255));
+        btnUpdate.setText("✎ Update");
+        btnUpdate.addActionListener(this::btnUpdateActionPerformed);
+
+        btnAdd.setBackground(new java.awt.Color(32, 150, 95));
+        btnAdd.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
+        btnAdd.setForeground(new java.awt.Color(255, 255, 255));
+        btnAdd.setText("✚ Add");
+        btnAdd.addActionListener(this::btnAddActionPerformed);
+
+        checkInactive.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        checkInactive.setForeground(new java.awt.Color(255, 255, 255));
+        checkInactive.setText("INACTIVE");
+        checkInactive.addActionListener(this::checkInactiveActionPerformed);
+
+        checkActive.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        checkActive.setForeground(new java.awt.Color(255, 255, 255));
+        checkActive.setText("ACTIVE");
+        checkActive.addActionListener(this::checkActiveActionPerformed);
+
+        checkAll.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        checkAll.setForeground(new java.awt.Color(255, 255, 255));
+        checkAll.setText("ALL");
+        checkAll.addActionListener(this::checkAllActionPerformed);
+
+        jLabel10.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel10.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel10.setText("FILTER");
+
+        btnBack.setBackground(new java.awt.Color(19, 41, 61));
+        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
+        btnBack.setForeground(new java.awt.Color(255, 255, 255));
+        btnBack.setText("↩");
+        btnBack.addActionListener(this::btnBackActionPerformed);
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(41, 41, 41)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(checkAll)
+                    .addComponent(checkActive)
+                    .addComponent(checkInactive)
+                    .addComponent(btnUpdate, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnAdd, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnSoftDelete)
+                    .addComponent(btnDelete, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(44, Short.MAX_VALUE))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(34, 34, 34)
+                .addComponent(btnBack)
+                .addGap(54, 54, 54)
+                .addComponent(jLabel10)
+                .addGap(5, 5, 5)
+                .addComponent(checkAll)
+                .addGap(11, 11, 11)
+                .addComponent(checkActive)
+                .addGap(11, 11, 11)
+                .addComponent(checkInactive)
+                .addGap(68, 68, 68)
+                .addComponent(btnAdd)
+                .addGap(18, 18, 18)
+                .addComponent(btnUpdate)
+                .addGap(18, 18, 18)
+                .addComponent(btnSoftDelete, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btnDelete)
+                .addContainerGap(166, Short.MAX_VALUE))
+        );
+
+        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
+
+        jPanel3.setBackground(new java.awt.Color(232, 241, 242));
+        jPanel3.setPreferredSize(new java.awt.Dimension(1000, 700));
+        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jScrollPane1.setForeground(new java.awt.Color(19, 41, 61));
+
+        jTable1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -231,8 +341,11 @@ public class screenShipModels extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(jTable1);
 
-        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 80, -1, -1));
+        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 60, 450, 450));
 
+        jScrollPane2.setForeground(new java.awt.Color(19, 41, 61));
+
+        jTable2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -246,109 +359,123 @@ public class screenShipModels extends javax.swing.JFrame {
         ));
         jScrollPane2.setViewportView(jTable2);
 
-        getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 80, -1, -1));
+        jPanel3.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 60, 480, 450));
 
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(19, 41, 61));
         jLabel1.setText("Ship Model");
-        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 30, -1, -1));
+        jPanel3.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
 
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(19, 41, 61));
         jLabel2.setText("Ships");
-        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(690, 30, -1, -1));
+        jPanel3.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 20, -1, -1));
 
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(19, 41, 61));
         jLabel3.setText("Max Crew:");
-        getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 650, 80, -1));
+        jPanel3.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 650, 90, 30));
 
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(19, 41, 61));
         jLabel4.setText("Model Name:");
-        getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 550, 80, -1));
+        jPanel3.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 530, 110, 30));
 
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(19, 41, 61));
         jLabel5.setText("Production Year:");
-        getContentPane().add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 580, 160, -1));
+        jPanel3.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 570, 130, 30));
 
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(19, 41, 61));
         jLabel6.setText("Max Passanger:");
-        getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 610, 160, -1));
+        jPanel3.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 610, 130, 30));
 
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel7.setForeground(new java.awt.Color(19, 41, 61));
         jLabel7.setText("Ship Name:");
-        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 550, 120, -1));
+        jPanel3.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 530, 120, -1));
 
+        jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel8.setForeground(new java.awt.Color(19, 41, 61));
         jLabel8.setText("Ship Model:");
-        getContentPane().add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 640, -1, -1));
+        jPanel3.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 610, -1, -1));
 
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel9.setForeground(new java.awt.Color(19, 41, 61));
         jLabel9.setText("Registiry Number: ");
-        getContentPane().add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 590, -1, -1));
+        jPanel3.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 570, -1, -1));
 
+        txtMaxCrew.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtMaxCrew.setForeground(new java.awt.Color(19, 41, 61));
         txtMaxCrew.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtMaxCrewKeyReleased(evt);
             }
         });
-        getContentPane().add(txtMaxCrew, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 640, 110, -1));
+        jPanel3.add(txtMaxCrew, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 650, 180, 30));
 
+        txtModelName.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtModelName.setForeground(new java.awt.Color(19, 41, 61));
         txtModelName.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtModelNameKeyReleased(evt);
             }
         });
-        getContentPane().add(txtModelName, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 540, 110, -1));
+        jPanel3.add(txtModelName, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 530, 180, 30));
 
+        txtProductionYear.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtProductionYear.setForeground(new java.awt.Color(19, 41, 61));
         txtProductionYear.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtProductionYearKeyReleased(evt);
             }
         });
-        getContentPane().add(txtProductionYear, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 580, 110, -1));
+        jPanel3.add(txtProductionYear, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 570, 180, 30));
 
+        txtMaxPassanger.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtMaxPassanger.setForeground(new java.awt.Color(19, 41, 61));
         txtMaxPassanger.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtMaxPassangerKeyReleased(evt);
             }
         });
-        getContentPane().add(txtMaxPassanger, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 610, 110, -1));
+        jPanel3.add(txtMaxPassanger, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 610, 180, 30));
 
+        txtRegisteryNumber.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtRegisteryNumber.setForeground(new java.awt.Color(19, 41, 61));
         txtRegisteryNumber.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtRegisteryNumberKeyReleased(evt);
             }
         });
-        getContentPane().add(txtRegisteryNumber, new org.netbeans.lib.awtextra.AbsoluteConstraints(810, 590, 160, -1));
+        jPanel3.add(txtRegisteryNumber, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 570, 190, -1));
 
+        txtShipName.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtShipName.setForeground(new java.awt.Color(19, 41, 61));
         txtShipName.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtShipNameKeyReleased(evt);
             }
         });
-        getContentPane().add(txtShipName, new org.netbeans.lib.awtextra.AbsoluteConstraints(810, 550, 160, -1));
+        jPanel3.add(txtShipName, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 530, 190, -1));
 
-        getContentPane().add(comboShipModel, new org.netbeans.lib.awtextra.AbsoluteConstraints(810, 640, 160, -1));
+        comboShipModel.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        comboShipModel.setForeground(new java.awt.Color(19, 41, 61));
+        jPanel3.add(comboShipModel, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 610, 190, -1));
 
-        btnAdd.setText("ADD");
-        btnAdd.addActionListener(this::btnAddActionPerformed);
-        getContentPane().add(btnAdd, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 550, -1, -1));
+        jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 0, -1, -1));
 
-        btnUpdate.setText("UPDATE");
-        btnUpdate.addActionListener(this::btnUpdateActionPerformed);
-        getContentPane().add(btnUpdate, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 600, -1, -1));
-
-        btnSoftDelete.setText("SOFT DELETE");
-        btnSoftDelete.addActionListener(this::btnSoftDeleteActionPerformed);
-        getContentPane().add(btnSoftDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 650, -1, -1));
-
-        btnDelete.setText("DELETE");
-        btnDelete.addActionListener(this::btnDeleteActionPerformed);
-        getContentPane().add(btnDelete, new org.netbeans.lib.awtextra.AbsoluteConstraints(580, 650, -1, -1));
-
-        jLabel10.setText("FILTER");
-        getContentPane().add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 180, 90, -1));
-
-        checkAll.setText("ALL");
-        checkAll.addActionListener(this::checkAllActionPerformed);
-        getContentPane().add(checkAll, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 210, -1, -1));
-
-        checkActive.setText("ACTIVE");
-        checkActive.addActionListener(this::checkActiveActionPerformed);
-        getContentPane().add(checkActive, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 250, -1, -1));
-
-        checkInactive.setText("INACTIVE");
-        checkInactive.addActionListener(this::checkInactiveActionPerformed);
-        getContentPane().add(checkInactive, new org.netbeans.lib.awtextra.AbsoluteConstraints(550, 290, -1, -1));
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -947,6 +1074,13 @@ if (lastSelectedTable == null) {
         loadTables();
     }//GEN-LAST:event_checkInactiveActionPerformed
 
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        // TODO add your handling code here:
+        screenAdmin screen = new screenAdmin();
+        screen.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnBackActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -974,6 +1108,7 @@ if (lastSelectedTable == null) {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdd;
+    private javax.swing.JButton btnBack;
     private javax.swing.JButton btnDelete;
     private javax.swing.JButton btnSoftDelete;
     private javax.swing.JButton btnUpdate;
@@ -991,6 +1126,9 @@ if (lastSelectedTable == null) {
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable jTable1;

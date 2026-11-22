@@ -50,7 +50,7 @@ public class RegisterScreen extends javax.swing.JFrame {
             lblTitle.setText("Register");
             btnRegister.setText("Register");
             
-            JTextComponent[] texts = {txtName, txtSurname, txtBirthDate, txtPassaportNumber, txtEmail, txtPassword, txtPhoneNumber, txtPostalCode, txtAreaAddress, txtNationalityID};
+            JTextComponent[] texts = {txtName, txtSurname, txtBirthDate, txtPassaportNumber, txtEmail, txtPassword, txtPhoneNumber, txtPostalCode, txtCountry, txtAreaAddress, txtNationalityID};
             
             for (JTextComponent text : texts)
             {
@@ -78,7 +78,7 @@ public class RegisterScreen extends javax.swing.JFrame {
             cBoxLineType.setSelectedItem("");
             txtPhoneNumber.setText("");
             txtPostalCode.setText("");
-            txtCountry.setSelectedIndex(-1);
+            txtCountry.setText("");
             txtAreaAddress.setText("");
             txtNationalityID.setText("");
         }
@@ -86,75 +86,9 @@ public class RegisterScreen extends javax.swing.JFrame {
         loadNationalityCombo();
         loadLineTypeCombo();
         attachInputFilters();
-        installPrompts();
 
         if (profileMode) {
             loadProfileData();
-            refreshPromptStyles();
-        }
-    }
-
-    private static final java.awt.Color PROMPT_COLOR = new java.awt.Color(110, 110, 110);
-    private static final java.awt.Color INPUT_COLOR = new java.awt.Color(255, 255, 255);
-
-    private void installPrompts() {
-        installPrompt(txtName, "Enter your first name");
-        installPrompt(txtSurname, "Enter your last name");
-        installPrompt(txtBirthDate, "yyyy-MM-dd (e.g. 2000-01-15)");
-        installPrompt(txtPassaportNumber, "Passport no - more than 10 digits");
-        installPrompt(txtNationalityID, "National ID - more than 10 digits");
-        installPrompt(txtEmail, "example@mail.com");
-        installPrompt(txtPassword, "More than 4 digits");
-        installPrompt(txtPhoneNumber, "Exactly 11 digits (e.g. 05321234567)");
-        installPrompt(txtPostalCode, "Postal code");
-        installPrompt(txtAreaAddress, "Full address");
-    }
-
-    private void installPrompt(JTextComponent field, String prompt) {
-        field.putClientProperty("prompt", prompt);
-        field.setForeground(PROMPT_COLOR);
-        field.setText(prompt);
-        field.addFocusListener(new java.awt.event.FocusAdapter() {
-            @Override
-            public void focusGained(java.awt.event.FocusEvent e) {
-                if (prompt.equals(field.getText())) {
-                    field.setText("");
-                    field.setForeground(INPUT_COLOR);
-                }
-            }
-
-            @Override
-            public void focusLost(java.awt.event.FocusEvent e) {
-                if (field.getText().trim().isEmpty()) {
-                    field.setText(prompt);
-                    field.setForeground(PROMPT_COLOR);
-                }
-            }
-        });
-    }
-
-    private String fieldValue(JTextComponent field) {
-        String text = field.getText();
-        String prompt = (String) field.getClientProperty("prompt");
-        if (prompt != null && prompt.equals(text)) {
-            return "";
-        }
-        return text == null ? "" : text.trim();
-    }
-
-    private void refreshPromptStyles() {
-        JTextComponent[] fields = {txtName, txtSurname, txtBirthDate, txtPassaportNumber,
-            txtNationalityID, txtEmail, txtPassword, txtPhoneNumber, txtPostalCode,
-            txtAreaAddress};
-        for (JTextComponent f : fields) {
-            String prompt = (String) f.getClientProperty("prompt");
-            if (prompt == null) continue;
-            if (f.getText().trim().isEmpty() || prompt.equals(f.getText())) {
-                f.setText(prompt);
-                f.setForeground(PROMPT_COLOR);
-            } else {
-                f.setForeground(INPUT_COLOR);
-            }
         }
     }
 
@@ -168,6 +102,7 @@ public class RegisterScreen extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
+        jScrollPane3 = new javax.swing.JScrollPane();
         jPanel2 = new javax.swing.JPanel();
         lblTitle = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
@@ -198,305 +133,313 @@ public class RegisterScreen extends javax.swing.JFrame {
         btnRegister = new javax.swing.JButton();
         btnBack = new javax.swing.JButton();
         jLabel13 = new javax.swing.JLabel();
-        txtCountry = new javax.swing.JComboBox<>();
+        txtCountry = new javax.swing.JTextField();
         txtNationalityID = new javax.swing.JTextField();
+        jLabel14 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(1200, 730));
 
-        jPanel1.setBackground(new java.awt.Color(51, 51, 51));
+        jPanel1.setBackground(new java.awt.Color(19, 41, 61));
+        jPanel1.setMinimumSize(new java.awt.Dimension(1200, 700));
+        jPanel1.setPreferredSize(new java.awt.Dimension(1200, 700));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel2.setBackground(new java.awt.Color(38, 38, 38));
-        jPanel2.setPreferredSize(new java.awt.Dimension(600, 700));
+        jScrollPane3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(232, 241, 242)));
+        jScrollPane3.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+
+        jPanel2.setBackground(new java.awt.Color(232, 241, 242));
+        jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(232, 241, 242)));
 
         lblTitle.setFont(new java.awt.Font("Segoe UI", 3, 36)); // NOI18N
-        lblTitle.setForeground(new java.awt.Color(0, 102, 153));
+        lblTitle.setForeground(new java.awt.Color(19, 41, 61));
         lblTitle.setText("Register");
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setForeground(new java.awt.Color(0, 100, 148));
         jLabel1.setText("Name :");
 
-        txtPhoneNumber.setBackground(new java.awt.Color(51, 51, 51));
+        txtPhoneNumber.setBackground(new java.awt.Color(255, 255, 255));
         txtPhoneNumber.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        txtPhoneNumber.setForeground(new java.awt.Color(255, 255, 255));
+        txtPhoneNumber.setForeground(new java.awt.Color(19, 41, 61));
         txtPhoneNumber.setText("jTextField1");
+        txtPhoneNumber.setBorder(null);
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setForeground(new java.awt.Color(0, 100, 148));
         jLabel2.setText("Surname :");
 
-        txtSurname.setBackground(new java.awt.Color(51, 51, 51));
+        txtSurname.setBackground(new java.awt.Color(255, 255, 255));
         txtSurname.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        txtSurname.setForeground(new java.awt.Color(255, 255, 255));
+        txtSurname.setForeground(new java.awt.Color(19, 41, 61));
         txtSurname.setText("jTextField1");
+        txtSurname.setBorder(null);
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel3.setForeground(new java.awt.Color(0, 100, 148));
         jLabel3.setText("Gender :");
 
-        cBoxGender.setBackground(new java.awt.Color(51, 51, 51));
+        cBoxGender.setBackground(new java.awt.Color(255, 255, 255));
         cBoxGender.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        cBoxGender.setForeground(new java.awt.Color(255, 255, 255));
+        cBoxGender.setForeground(new java.awt.Color(19, 41, 61));
         cBoxGender.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Male", "Female" }));
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel4.setForeground(new java.awt.Color(0, 100, 148));
         jLabel4.setText("Birth Date :");
 
-        txtBirthDate.setBackground(new java.awt.Color(51, 51, 51));
+        txtBirthDate.setBackground(new java.awt.Color(255, 255, 255));
         txtBirthDate.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        txtBirthDate.setForeground(new java.awt.Color(255, 255, 255));
+        txtBirthDate.setForeground(new java.awt.Color(19, 41, 61));
         txtBirthDate.setText("jTextField1");
+        txtBirthDate.setBorder(null);
+        txtBirthDate.addActionListener(this::txtBirthDateActionPerformed);
 
-        cBoxNationality.setBackground(new java.awt.Color(51, 51, 51));
+        cBoxNationality.setBackground(new java.awt.Color(255, 255, 255));
         cBoxNationality.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        cBoxNationality.setForeground(new java.awt.Color(255, 255, 255));
+        cBoxNationality.setForeground(new java.awt.Color(19, 41, 61));
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel5.setForeground(new java.awt.Color(0, 100, 148));
         jLabel5.setText("Nationality :");
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel6.setForeground(new java.awt.Color(0, 100, 148));
         jLabel6.setText("Passaport Number :");
 
-        txtPassaportNumber.setBackground(new java.awt.Color(51, 51, 51));
+        txtPassaportNumber.setBackground(new java.awt.Color(255, 255, 255));
         txtPassaportNumber.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        txtPassaportNumber.setForeground(new java.awt.Color(255, 255, 255));
+        txtPassaportNumber.setForeground(new java.awt.Color(19, 41, 61));
         txtPassaportNumber.setText("jTextField1");
+        txtPassaportNumber.setBorder(null);
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel7.setForeground(new java.awt.Color(0, 100, 148));
         jLabel7.setText("Email :");
 
-        txtEmail.setBackground(new java.awt.Color(51, 51, 51));
+        txtEmail.setBackground(new java.awt.Color(255, 255, 255));
         txtEmail.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        txtEmail.setForeground(new java.awt.Color(255, 255, 255));
+        txtEmail.setForeground(new java.awt.Color(19, 41, 61));
         txtEmail.setText("jTextField1");
+        txtEmail.setBorder(null);
 
-        txtPassword.setBackground(new java.awt.Color(51, 51, 51));
+        txtPassword.setBackground(new java.awt.Color(255, 255, 255));
         txtPassword.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        txtPassword.setForeground(new java.awt.Color(255, 255, 255));
+        txtPassword.setForeground(new java.awt.Color(19, 41, 61));
         txtPassword.setText("jTextField1");
+        txtPassword.setBorder(null);
 
         jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel8.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel8.setForeground(new java.awt.Color(0, 100, 148));
         jLabel8.setText("Password :");
 
         jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel9.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel9.setForeground(new java.awt.Color(0, 100, 148));
         jLabel9.setText("Line Type :");
 
-        cBoxLineType.setBackground(new java.awt.Color(51, 51, 51));
+        cBoxLineType.setBackground(new java.awt.Color(255, 255, 255));
         cBoxLineType.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        cBoxLineType.setForeground(new java.awt.Color(255, 255, 255));
+        cBoxLineType.setForeground(new java.awt.Color(19, 41, 61));
 
         jLabel10.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel10.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel10.setForeground(new java.awt.Color(0, 100, 148));
         jLabel10.setText("Phone Number :");
 
-        txtName.setBackground(new java.awt.Color(51, 51, 51));
+        txtName.setBackground(new java.awt.Color(255, 255, 255));
         txtName.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        txtName.setForeground(new java.awt.Color(255, 255, 255));
+        txtName.setForeground(new java.awt.Color(19, 41, 61));
         txtName.setText("jTextField1");
+        txtName.setBorder(null);
 
         jLabel11.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel11.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel11.setForeground(new java.awt.Color(0, 100, 148));
         jLabel11.setText("Postal Code :");
 
-        txtPostalCode.setBackground(new java.awt.Color(51, 51, 51));
+        txtPostalCode.setBackground(new java.awt.Color(255, 255, 255));
         txtPostalCode.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        txtPostalCode.setForeground(new java.awt.Color(255, 255, 255));
+        txtPostalCode.setForeground(new java.awt.Color(19, 41, 61));
         txtPostalCode.setText("jTextField1");
+        txtPostalCode.setBorder(null);
 
         jLabel12.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel12.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel12.setForeground(new java.awt.Color(0, 100, 148));
         jLabel12.setText("Address :");
 
-        txtAreaAddress.setBackground(new java.awt.Color(51, 51, 51));
+        txtAreaAddress.setBackground(new java.awt.Color(255, 255, 255));
         txtAreaAddress.setColumns(20);
         txtAreaAddress.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        txtAreaAddress.setForeground(new java.awt.Color(255, 255, 255));
+        txtAreaAddress.setForeground(new java.awt.Color(19, 41, 61));
         txtAreaAddress.setLineWrap(true);
         txtAreaAddress.setRows(5);
         txtAreaAddress.setWrapStyleWord(true);
+        txtAreaAddress.setBorder(null);
         jScrollPane2.setViewportView(txtAreaAddress);
 
-        btnRegister.setBackground(new java.awt.Color(0, 102, 153));
+        btnRegister.setBackground(new java.awt.Color(27, 152, 224));
         btnRegister.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnRegister.setForeground(new java.awt.Color(255, 255, 255));
         btnRegister.setText("Register");
         btnRegister.addActionListener(this::btnRegisterActionPerformed);
 
-        btnBack.setText("Back");
+        btnBack.setBackground(new java.awt.Color(27, 152, 224));
+        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
+        btnBack.setForeground(new java.awt.Color(255, 255, 255));
+        btnBack.setText("↩");
         btnBack.addActionListener(this::btnBackActionPerformed);
 
         jLabel13.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel13.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel13.setForeground(new java.awt.Color(0, 100, 148));
         jLabel13.setText("Country :");
 
-        txtCountry.setBackground(new java.awt.Color(51, 51, 51));
+        txtCountry.setBackground(new java.awt.Color(255, 255, 255));
         txtCountry.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        txtCountry.setForeground(new java.awt.Color(255, 255, 255));
+        txtCountry.setForeground(new java.awt.Color(19, 41, 61));
+        txtCountry.setText("jTextField1");
+        txtCountry.setBorder(null);
 
+        txtNationalityID.setBackground(new java.awt.Color(255, 255, 255));
+        txtNationalityID.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtNationalityID.setForeground(new java.awt.Color(19, 41, 61));
         txtNationalityID.setText("jTextField1");
+        txtNationalityID.setBorder(null);
+
+        jLabel14.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel14.setForeground(new java.awt.Color(0, 100, 148));
+        jLabel14.setText("Nationality Number :");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(btnBack)
-                        .addGap(114, 114, 114)
-                        .addComponent(lblTitle)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                        .addGap(0, 35, Short.MAX_VALUE)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addComponent(jLabel13)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(txtCountry, javax.swing.GroupLayout.PREFERRED_SIZE, 288, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(btnRegister, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGap(215, 215, 215)
+                        .addComponent(lblTitle))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(85, 85, 85)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                                .addComponent(jLabel1)
+                                .addGap(367, 367, 367))
+                            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(jLabel12)
                                 .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                                    .addComponent(jLabel1)
-                                    .addGap(25, 25, 25)
-                                    .addComponent(txtName, javax.swing.GroupLayout.PREFERRED_SIZE, 342, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGroup(jPanel2Layout.createSequentialGroup()
-                                    .addComponent(jLabel5)
-                                    .addGap(18, 18, 18)
-                                    .addComponent(cBoxNationality, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel2Layout.createSequentialGroup()
-                                        .addComponent(jLabel12)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(jPanel2Layout.createSequentialGroup()
-                                        .addComponent(jLabel7)
-                                        .addGap(63, 63, 63)
-                                        .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 309, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel2Layout.createSequentialGroup()
-                                        .addComponent(jLabel6)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(txtPassaportNumber))
-                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel2Layout.createSequentialGroup()
-                                        .addComponent(jLabel2)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(txtSurname, javax.swing.GroupLayout.PREFERRED_SIZE, 338, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel2Layout.createSequentialGroup()
-                                        .addComponent(jLabel3)
-                                        .addGap(18, 18, 18)
-                                        .addComponent(cBoxGender, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel2Layout.createSequentialGroup()
-                                        .addComponent(jLabel4)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                        .addComponent(txtBirthDate, javax.swing.GroupLayout.PREFERRED_SIZE, 330, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(jPanel2Layout.createSequentialGroup()
-                                        .addComponent(jLabel8)
-                                        .addGap(29, 29, 29)
-                                        .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 309, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                        .addGroup(jPanel2Layout.createSequentialGroup()
-                                            .addComponent(jLabel9)
-                                            .addGap(18, 18, 18)
-                                            .addComponent(cBoxLineType, javax.swing.GroupLayout.PREFERRED_SIZE, 149, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                        .addGroup(jPanel2Layout.createSequentialGroup()
-                                            .addComponent(jLabel10)
-                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                            .addComponent(txtPhoneNumber, javax.swing.GroupLayout.PREFERRED_SIZE, 288, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                    .addGroup(jPanel2Layout.createSequentialGroup()
-                                        .addComponent(jLabel11)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                        .addComponent(txtPostalCode, javax.swing.GroupLayout.PREFERRED_SIZE, 288, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                        .addGap(48, 48, 48))))
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(185, 185, 185)
-                .addComponent(txtNationalityID, javax.swing.GroupLayout.PREFERRED_SIZE, 283, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, Short.MAX_VALUE))
+                                    .addComponent(jLabel7)
+                                    .addGap(372, 372, 372))
+                                .addComponent(jLabel4)
+                                .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                                    .addComponent(jLabel8)
+                                    .addGap(338, 338, 338))
+                                .addComponent(jLabel11)
+                                .addComponent(btnRegister, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(jLabel2)
+                                .addComponent(jLabel3)
+                                .addComponent(jLabel5)
+                                .addComponent(jLabel14)
+                                .addComponent(jLabel6)
+                                .addComponent(jLabel9)
+                                .addComponent(jLabel10)
+                                .addComponent(jLabel13)
+                                .addComponent(txtName)
+                                .addComponent(txtSurname)
+                                .addComponent(cBoxGender, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(txtBirthDate)
+                                .addComponent(cBoxNationality, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(txtNationalityID)
+                                .addComponent(txtPassaportNumber)
+                                .addComponent(txtEmail)
+                                .addComponent(txtPassword)
+                                .addComponent(cBoxLineType, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(txtPhoneNumber)
+                                .addComponent(txtPostalCode)
+                                .addComponent(txtCountry)
+                                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 423, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(92, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(11, 11, 11)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnBack)
-                    .addComponent(lblTitle))
+                .addComponent(btnBack)
+                .addGap(21, 21, 21)
+                .addComponent(lblTitle)
+                .addGap(62, 62, 62)
+                .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel1)
-                    .addComponent(txtName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(txtName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(txtSurname, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel3)
-                    .addComponent(cBoxGender, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(txtSurname, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel4)
-                    .addComponent(txtBirthDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jLabel3)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel5)
-                    .addComponent(cBoxNationality, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(cBoxGender, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel6)
-                    .addComponent(txtPassaportNumber, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jLabel4)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel7)
-                    .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(txtBirthDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel8)
-                    .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jLabel5)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel9)
-                    .addComponent(cBoxLineType, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(cBoxNationality, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel10)
-                    .addComponent(txtPhoneNumber, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jLabel14)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel11)
-                    .addComponent(txtPostalCode, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel13)
-                    .addComponent(txtCountry, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 21, Short.MAX_VALUE)
                 .addComponent(txtNationalityID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel12)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(32, 32, 32)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel6)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtPassaportNumber, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel7)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel8)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel9)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cBoxLineType, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel10)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtPhoneNumber, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel11)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtPostalCode, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel13)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtCountry, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel12)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(48, 48, 48)
                 .addComponent(btnRegister)
-                .addGap(40, 40, 40))
+                .addContainerGap(118, Short.MAX_VALUE))
         );
 
-        jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 0, 530, -1));
+        jScrollPane3.setViewportView(jPanel2);
+
+        jPanel1.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 0, 610, 700));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 1200, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
@@ -504,31 +447,26 @@ public class RegisterScreen extends javax.swing.JFrame {
 
     private void btnRegisterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegisterActionPerformed
 
-        String name = fieldValue(txtName);
-        String surname = fieldValue(txtSurname);
+        String name = txtName.getText().trim();
+        String surname = txtSurname.getText().trim();
         String gender = cBoxGender.getSelectedItem() != null ? cBoxGender.getSelectedItem().toString() : "";
-        String birthDate = fieldValue(txtBirthDate);
+        String birthDate = txtBirthDate.getText().trim();
         String nationality = cBoxNationality.getSelectedItem() != null ? cBoxNationality.getSelectedItem().toString() : "";
-        String passportNumber = fieldValue(txtPassaportNumber);
-        String nationalityId = fieldValue(txtNationalityID);
-        String email = fieldValue(txtEmail);
-        String password = fieldValue(txtPassword);
+        String passportNumber = txtPassaportNumber.getText().trim();
+        String nationalityId = txtNationalityID.getText().trim();
+        String email = txtEmail.getText().trim();
+        String password = txtPassword.getText().trim();
         String lineType = cBoxLineType.getSelectedItem() != null ? cBoxLineType.getSelectedItem().toString() : "";
-        String phoneNumber = fieldValue(txtPhoneNumber);
-        String postalCode = fieldValue(txtPostalCode);
-        String country = txtCountry.getSelectedItem() != null ? txtCountry.getSelectedItem().toString().trim() : "";
-        String address = fieldValue(txtAreaAddress);
+        String phoneNumber = txtPhoneNumber.getText().trim();
+        String postalCode = txtPostalCode.getText().trim();
+        String country = txtCountry.getText().trim();
+        String address = txtAreaAddress.getText().trim();
 
         if (name.isEmpty() || surname.isEmpty() || gender.isEmpty() || birthDate.isEmpty()
-                || nationality.isEmpty()
+                || nationality.isEmpty() || passportNumber.isEmpty() || nationalityId.isEmpty()
                 || email.isEmpty() || password.isEmpty() || lineType.isEmpty()
                 || phoneNumber.isEmpty() || postalCode.isEmpty() || country.isEmpty() || address.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Please fill in all fields!");
-            return;
-        }
-
-        if (passportNumber.isEmpty() && nationalityId.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Please enter a passport number or a national ID!");
             return;
         }
 
@@ -554,12 +492,12 @@ public class RegisterScreen extends javax.swing.JFrame {
             return;
         }
 
-        if (!passportNumber.isEmpty() && digitCount(passportNumber) <= 10) {
+        if (digitCount(passportNumber) <= 10) {
             JOptionPane.showMessageDialog(this, "Passport number must contain more than 10 digits!");
             return;
         }
 
-        if (!nationalityId.isEmpty() && digitCount(nationalityId) <= 10) {
+        if (digitCount(nationalityId) <= 10) {
             JOptionPane.showMessageDialog(this, "Nationality ID must contain more than 10 digits!");
             return;
         }
@@ -575,9 +513,7 @@ public class RegisterScreen extends javax.swing.JFrame {
 
             for (Person existing : pf.getAllPerson()) {
                 if (profileMode && existing.getPersonId() == MainScreen.currentUserId) continue;
-                boolean sameNationalId = !nationalityId.isEmpty() && nationalityId.equals(existing.getNationalId());
-                boolean samePassport = !passportNumber.isEmpty() && passportNumber.equals(existing.getPassportNumber());
-                if (sameNationalId || samePassport) {
+                if (nationalityId.equals(existing.getNationalId()) || passportNumber.equals(existing.getPassportNumber())) {
                     JOptionPane.showMessageDialog(this, "This person is already registered!");
                     return;
                 }
@@ -639,6 +575,7 @@ public class RegisterScreen extends javax.swing.JFrame {
             person.setPassword(password);
             person.setIsActive(true);
 
+
             Passenger passenger = new Passenger();
             passenger.setPassengerTypeId(findDefaultPassengerTypeId());
             passenger.setIsActive(true);
@@ -686,8 +623,6 @@ public class RegisterScreen extends javax.swing.JFrame {
             for (Country country : new CountryFunctions().getAllCountry()) {
                 if (country.isActive()) {
                     cBoxNationality.addItem(country.getCountryName());
-                    if (txtCountry.getItemCount() == 0) txtCountry.addItem("");
-                    txtCountry.addItem(country.getCountryName());
                 }
             }
         } catch (Exception e) {
@@ -769,7 +704,7 @@ public class RegisterScreen extends javax.swing.JFrame {
             PersonAddress addr = findPersonAddress(MainScreen.currentUserId);
             if (addr != null) {
                 Country addrCountry = new CountryFunctions().getCountryById(addr.getCountryId());
-                if (addrCountry != null) txtCountry.setSelectedItem(addrCountry.getCountryName());
+                if (addrCountry != null) txtCountry.setText(addrCountry.getCountryName());
                 txtAreaAddress.setText(addr.getFullAddress() != null ? addr.getFullAddress() : "");
                 txtPostalCode.setText(addr.getPostalCode() != null ? addr.getPostalCode() : "");
             }
@@ -887,6 +822,10 @@ public class RegisterScreen extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnBackActionPerformed
 
+    private void txtBirthDateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtBirthDateActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtBirthDateActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -923,6 +862,7 @@ public class RegisterScreen extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -934,10 +874,11 @@ public class RegisterScreen extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JLabel lblTitle;
     private javax.swing.JTextArea txtAreaAddress;
     private javax.swing.JTextField txtBirthDate;
-    private javax.swing.JComboBox<String> txtCountry;
+    private javax.swing.JTextField txtCountry;
     private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtName;
     private javax.swing.JTextField txtNationalityID;

@@ -148,38 +148,41 @@ public class CartScreen extends javax.swing.JFrame {
         btnPayment1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(1200, 730));
 
-        jPanel1.setBackground(new java.awt.Color(51, 51, 51));
+        jPanel1.setBackground(new java.awt.Color(232, 241, 242));
+        jPanel1.setMaximumSize(new java.awt.Dimension(1200, 700));
+        jPanel1.setMinimumSize(new java.awt.Dimension(1200, 700));
+        jPanel1.setPreferredSize(new java.awt.Dimension(1200, 700));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel2.setBackground(new java.awt.Color(38, 38, 38));
+        jPanel2.setBackground(new java.awt.Color(19, 41, 61));
+        jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(19, 41, 61)));
         jPanel2.setMaximumSize(new java.awt.Dimension(200, 700));
         jPanel2.setMinimumSize(new java.awt.Dimension(200, 700));
         jPanel2.setPreferredSize(new java.awt.Dimension(200, 700));
 
-        btnHome.setBackground(new java.awt.Color(0, 51, 153));
-        btnHome.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        btnHome.setForeground(new java.awt.Color(255, 255, 255));
-        btnHome.setText("Home");
+        btnHome.setBackground(new java.awt.Color(0, 100, 148));
+        btnHome.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
+        btnHome.setForeground(new java.awt.Color(232, 241, 242));
+        btnHome.setText("🏠 Home");
         btnHome.addActionListener(this::btnHomeActionPerformed);
 
-        btnTicket.setBackground(new java.awt.Color(0, 102, 153));
-        btnTicket.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        btnTicket.setForeground(new java.awt.Color(255, 255, 255));
-        btnTicket.setText("Ticket");
+        btnTicket.setBackground(new java.awt.Color(0, 100, 148));
+        btnTicket.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
+        btnTicket.setForeground(new java.awt.Color(232, 241, 242));
+        btnTicket.setText("🎟 Tickets");
         btnTicket.addActionListener(this::btnTicketActionPerformed);
 
-        btnProfile.setBackground(new java.awt.Color(51, 51, 51));
-        btnProfile.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        btnProfile.setForeground(new java.awt.Color(0, 102, 153));
-        btnProfile.setText("Profile");
+        btnProfile.setBackground(new java.awt.Color(19, 41, 61));
+        btnProfile.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
+        btnProfile.setForeground(new java.awt.Color(232, 241, 242));
+        btnProfile.setText("👤 Profile");
         btnProfile.addActionListener(this::btnProfileActionPerformed);
 
-        btnLogout.setBackground(new java.awt.Color(153, 0, 0));
-        btnLogout.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnLogout.setBackground(new java.awt.Color(165, 42, 52));
+        btnLogout.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnLogout.setForeground(new java.awt.Color(255, 255, 255));
-        btnLogout.setText("Logout");
+        btnLogout.setText("🚪 Logout");
         btnLogout.addActionListener(this::btnLogoutActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -187,33 +190,31 @@ public class CartScreen extends javax.swing.JFrame {
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(36, 36, 36)
+                .addGap(32, 32, 32)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                     .addComponent(btnLogout, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnProfile, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnHome, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnTicket, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(36, Short.MAX_VALUE))
+                .addContainerGap(38, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(130, 130, 130)
+                .addGap(25, 25, 25)
                 .addComponent(btnHome)
-                .addGap(48, 48, 48)
+                .addGap(18, 18, 18)
                 .addComponent(btnTicket)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 316, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 484, Short.MAX_VALUE)
                 .addComponent(btnProfile)
-                .addGap(35, 35, 35)
+                .addGap(18, 18, 18)
                 .addComponent(btnLogout)
-                .addGap(43, 43, 43))
+                .addGap(25, 25, 25))
         );
 
         jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 200, -1));
 
-        tableTicket.setBackground(new java.awt.Color(51, 51, 51));
         tableTicket.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        tableTicket.setForeground(new java.awt.Color(255, 255, 255));
         tableTicket.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -230,34 +231,34 @@ public class CartScreen extends javax.swing.JFrame {
         jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 50, 900, -1));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setForeground(new java.awt.Color(19, 41, 61));
         jLabel1.setText("Total Price :");
         jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 560, -1, -1));
 
-        lblTotalPrice.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        lblTotalPrice.setForeground(new java.awt.Color(102, 255, 102));
-        lblTotalPrice.setText("jLabel2");
+        lblTotalPrice.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblTotalPrice.setForeground(new java.awt.Color(0, 100, 148));
+        lblTotalPrice.setText("2300");
         jPanel1.add(lblTotalPrice, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 560, -1, -1));
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel3.setForeground(new java.awt.Color(19, 41, 61));
         jLabel3.setText("Payment Method :");
         jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 560, -1, -1));
 
-        cBoxPaymentMethod.setBackground(new java.awt.Color(51, 51, 51));
         cBoxPaymentMethod.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        cBoxPaymentMethod.setForeground(new java.awt.Color(19, 41, 61));
         jPanel1.add(cBoxPaymentMethod, new org.netbeans.lib.awtextra.AbsoluteConstraints(760, 560, 160, -1));
 
-        btnDecline.setBackground(new java.awt.Color(255, 0, 0));
-        btnDecline.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnDecline.setForeground(new java.awt.Color(51, 51, 51));
+        btnDecline.setBackground(new java.awt.Color(214, 56, 68));
+        btnDecline.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnDecline.setForeground(new java.awt.Color(255, 255, 255));
         btnDecline.setText("Decline");
         btnDecline.addActionListener(this::btnDeclineActionPerformed);
-        jPanel1.add(btnDecline, new org.netbeans.lib.awtextra.AbsoluteConstraints(970, 490, 180, -1));
+        jPanel1.add(btnDecline, new org.netbeans.lib.awtextra.AbsoluteConstraints(970, 610, 180, -1));
 
-        btnPayment1.setBackground(new java.awt.Color(0, 204, 0));
-        btnPayment1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnPayment1.setForeground(new java.awt.Color(51, 51, 51));
+        btnPayment1.setBackground(new java.awt.Color(16, 145, 105));
+        btnPayment1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnPayment1.setForeground(new java.awt.Color(255, 255, 255));
         btnPayment1.setText("Confirm Payment");
         btnPayment1.addActionListener(this::btnPayment1ActionPerformed);
         jPanel1.add(btnPayment1, new org.netbeans.lib.awtextra.AbsoluteConstraints(970, 560, -1, -1));
@@ -266,7 +267,7 @@ public class CartScreen extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, 1200, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

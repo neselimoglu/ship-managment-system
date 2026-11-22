@@ -29,6 +29,7 @@ public class screenAdminAdder extends javax.swing.JFrame {
      */
     public screenAdminAdder() {
         initComponents();
+        checkAll.setSelected(true);
         loadCombos();
         loadAdminTable();
         tableAdmin.setDefaultEditor(Object.class, null);
