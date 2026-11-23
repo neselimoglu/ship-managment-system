@@ -48,7 +48,7 @@ public class screenPortType extends javax.swing.JFrame {
             }
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error loading countries: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
 
         comboCountry.addActionListener(e -> loadCityCombo());
@@ -226,7 +226,7 @@ public class screenPortType extends javax.swing.JFrame {
             tablePortType.setModel(portTypeModel);
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error loading port types: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
     }
 
@@ -255,7 +255,7 @@ public class screenPortType extends javax.swing.JFrame {
             tablePort.setModel(portModel);
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error loading ports: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
     }
 
@@ -661,7 +661,7 @@ public class screenPortType extends javax.swing.JFrame {
             }
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
 
 
@@ -794,7 +794,7 @@ public class screenPortType extends javax.swing.JFrame {
 
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
 
     }//GEN-LAST:event_btnUpdateActionPerformed
@@ -852,7 +852,7 @@ public class screenPortType extends javax.swing.JFrame {
 
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
     }//GEN-LAST:event_btnSoftDeleteActionPerformed
 
@@ -1078,7 +1078,7 @@ public class screenPortType extends javax.swing.JFrame {
 
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
     }//GEN-LAST:event_btnDeleteActionPerformed
 

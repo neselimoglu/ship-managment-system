@@ -178,7 +178,8 @@ public class screenHumanResources extends javax.swing.JFrame {
                 map.putIfAbsent(empId, String.valueOf(row[1]));
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
+            javax.swing.JOptionPane.showMessageDialog(this, "Error loading employee ship info: " + e.getMessage());
         }
         return map;
     }
@@ -1646,7 +1647,7 @@ public class screenHumanResources extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Date format error! Please use YYYY-MM-DD");
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
     }//GEN-LAST:event_btnAddActionPerformed
 
@@ -1929,7 +1930,7 @@ public class screenHumanResources extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Date format error! Please use YYYY-MM-DD");
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
     }//GEN-LAST:event_btnUpdateActionPerformed
 
@@ -2095,7 +2096,7 @@ public class screenHumanResources extends javax.swing.JFrame {
             }
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
     }//GEN-LAST:event_btnSoftDeleteActionPerformed
 
@@ -2340,7 +2341,7 @@ public class screenHumanResources extends javax.swing.JFrame {
             }
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
     }//GEN-LAST:event_btnDeleteActionPerformed
 

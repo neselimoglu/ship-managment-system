@@ -274,7 +274,7 @@ public class MainScreen extends javax.swing.JFrame {
             refreshVoyageList();
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error loading data: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
     }
 

@@ -174,7 +174,7 @@ public class screenShipModels extends javax.swing.JFrame {
 
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error loading tables: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
     }
 
@@ -755,7 +755,7 @@ public class screenShipModels extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Year, Passenger, and Crew must be valid numbers!");
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
 
     }//GEN-LAST:event_btnAddActionPerformed
@@ -868,7 +868,7 @@ public class screenShipModels extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Year, Passenger, and Crew must be valid numbers!");
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
     }//GEN-LAST:event_btnUpdateActionPerformed
 
@@ -929,7 +929,7 @@ if (lastSelectedTable == null) {
 
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
     }//GEN-LAST:event_btnSoftDeleteActionPerformed
 
@@ -1049,7 +1049,7 @@ if (lastSelectedTable == null) {
 
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
     }//GEN-LAST:event_btnDeleteActionPerformed
 

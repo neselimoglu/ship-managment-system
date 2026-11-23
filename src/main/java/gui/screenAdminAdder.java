@@ -23,12 +23,20 @@ public class screenAdminAdder extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(screenAdminAdder.class.getName());
     private List<Country> countries;
     private int selectedAdminId = -1;
+    private boolean accessDenied = false;
 
     /**
      * Creates new form screenAdminAdder
      */
     public screenAdminAdder() {
         initComponents();
+        if (!isSuperAdmin()) {
+            accessDenied = true;
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "Access denied! Only Super admins can access this screen.");
+            dispose();
+            return;
+        }
         checkAll.setSelected(true);
         loadCombos();
         loadAdminTable();
@@ -48,6 +56,14 @@ public class screenAdminAdder extends javax.swing.JFrame {
                 }
             }
         });
+    }
+
+    @Override
+    public void setVisible(boolean visible) {
+        if (accessDenied) {
+            return;
+        }
+        super.setVisible(visible);
     }
 
     private void fillFormFromRow(int row) {
@@ -176,10 +192,20 @@ public class screenAdminAdder extends javax.swing.JFrame {
     private boolean isSuperAdmin() {
         try {
             Admin me = new AdminFunctions().getAdminById(MainScreen.currentUserId);
-            return me != null && "Super".equalsIgnoreCase(me.getAdminLevel());
+            return me != null && me.isActive() && "Super".equalsIgnoreCase(me.getAdminLevel());
         } catch (Exception e) {
             return false;
         }
+    }
+
+    private int countActiveSuperAdmins() throws Exception {
+        int count = 0;
+        for (Admin a : new AdminFunctions().getAllAdmin()) {
+            if (a.isActive() && "Super".equalsIgnoreCase(a.getAdminLevel())) {
+                count++;
+            }
+        }
+        return count;
     }
 
     private void requireSuperAdmin() {
@@ -273,7 +299,7 @@ public class screenAdminAdder extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Please enter a passport number or a national ID!");
             return false;
         }
-        if (!email.contains("@")) {
+        if (!functions.InputValidator.isValidEmail(email)) {
             javax.swing.JOptionPane.showMessageDialog(this, "Please enter a valid email address!");
             return false;
         }
@@ -406,15 +432,30 @@ public class screenAdminAdder extends javax.swing.JFrame {
             if (!f[5].isEmpty()) {
                 person.setPassword(f[5]);
             }
-            person.setIsActive(true);
 
             Admin admin = new AdminFunctions().getAdminById(selectedAdminId);
             if (admin == null) {
                 javax.swing.JOptionPane.showMessageDialog(this, "Admin record not found!");
                 return;
             }
+
+            // Task 3: kendi level/status degisikligini engelle + son Super admini koru
+            if (selectedAdminId == MainScreen.currentUserId
+                    && !f[9].equalsIgnoreCase(admin.getAdminLevel())) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "You cannot update your own status or admin level!");
+                return;
+            }
+            boolean demotingSuper = admin.isActive()
+                    && "Super".equalsIgnoreCase(admin.getAdminLevel())
+                    && !"Super".equalsIgnoreCase(f[9]);
+            if (demotingSuper && countActiveSuperAdmins() <= 1) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Cannot demote the last active Super admin!");
+                return;
+            }
+
             admin.setAdminLevel(f[9]);
-            admin.setIsActive(true);
 
             database.DatabaseConnection.beginTransaction();
             try {
@@ -457,6 +498,12 @@ public class screenAdminAdder extends javax.swing.JFrame {
                 javax.swing.JOptionPane.showMessageDialog(this, "Admin not found!");
                 return;
             }
+            if (admin.isActive() && "Super".equalsIgnoreCase(admin.getAdminLevel())
+                    && countActiveSuperAdmins() <= 1) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Cannot deactivate the last active Super admin!");
+                return;
+            }
 
             database.DatabaseConnection.beginTransaction();
             try {
@@ -492,6 +539,15 @@ public class screenAdminAdder extends javax.swing.JFrame {
         try {
             if (selectedAdminId == MainScreen.currentUserId) {
                 javax.swing.JOptionPane.showMessageDialog(this, "You cannot delete your own admin account!");
+                return;
+            }
+
+            Admin targetAdmin = new AdminFunctions().getAdminById(selectedAdminId);
+            if (targetAdmin != null && targetAdmin.isActive()
+                    && "Super".equalsIgnoreCase(targetAdmin.getAdminLevel())
+                    && countActiveSuperAdmins() <= 1) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "Cannot delete the last active Super admin!");
                 return;
             }
 

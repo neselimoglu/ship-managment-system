@@ -66,7 +66,7 @@ public class screenCabinType extends javax.swing.JFrame {
             tableCabinType.setModel(typeModel);
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error loading cabin types: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
     }
 
@@ -102,7 +102,7 @@ public class screenCabinType extends javax.swing.JFrame {
             tableCabin.setModel(cabinModel);
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error loading cabins: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
     }
 
@@ -752,7 +752,7 @@ public class screenCabinType extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Price, Floor, and Bed Count must be valid numbers!");
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
 
     }//GEN-LAST:event_btnUpdateActionPerformed
@@ -874,7 +874,7 @@ public class screenCabinType extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Price, Floor, and Bed Count must be valid numbers!");
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
 
     }//GEN-LAST:event_btnAddActionPerformed
@@ -934,7 +934,7 @@ public class screenCabinType extends javax.swing.JFrame {
             }
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
 
     }//GEN-LAST:event_btnSoftDeleteActionPerformed
@@ -1042,7 +1042,7 @@ public class screenCabinType extends javax.swing.JFrame {
             }
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
     }//GEN-LAST:event_btnDeleteActionPerformed
 

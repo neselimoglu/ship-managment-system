@@ -533,7 +533,7 @@ public class RegisterScreen extends javax.swing.JFrame {
             return;
         }
 
-        if (!email.contains("@")) {
+        if (!functions.InputValidator.isValidEmail(email)) {
             JOptionPane.showMessageDialog(this, "Please enter a valid email address!");
             return;
         }

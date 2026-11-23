@@ -38,7 +38,8 @@ public class screenShipMaintenance extends javax.swing.JFrame {
             dateMask.setPlaceholderCharacter('_');
             dateMask.install(txtDate);
         } catch (java.text.ParseException ex) {
-            ex.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
+            javax.swing.JOptionPane.showMessageDialog(this, "Error configuring date field: " + ex.getMessage());
         }
     }
 
@@ -68,7 +69,7 @@ public class screenShipMaintenance extends javax.swing.JFrame {
             tableShip.setModel(shipModel);
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error loading ships: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
     }
 
@@ -94,7 +95,7 @@ public class screenShipMaintenance extends javax.swing.JFrame {
             tableMaintenance.setModel(maintenanceModel);
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error loading maintenance records: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
     }
 
@@ -443,7 +444,7 @@ public class screenShipMaintenance extends javax.swing.JFrame {
         javax.swing.JOptionPane.showMessageDialog(this, "Invalid Date format!");
     } catch (Exception e) {
         javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-        e.printStackTrace();
+        logger.log(java.util.logging.Level.SEVERE, null, e);
     }
 
     }//GEN-LAST:event_btnAddActionPerformed
@@ -510,7 +511,7 @@ public class screenShipMaintenance extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Invalid Date! Please use YYYY-MM-DD format.");
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
 
         }    }//GEN-LAST:event_btnUpdateActionPerformed
 
@@ -551,7 +552,7 @@ public class screenShipMaintenance extends javax.swing.JFrame {
 
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
 
     }//GEN-LAST:event_btnSoftDeleteActionPerformed
@@ -618,7 +619,7 @@ public class screenShipMaintenance extends javax.swing.JFrame {
 
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
     }//GEN-LAST:event_btnDeleteActionPerformed
 

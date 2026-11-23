@@ -247,46 +247,46 @@ public class DataSeeder {
         passengerTypeIds[3] = passengerType("Student", "10.00");
         
         int[] passengerIds = new int[40];
-        passengerIds[0] = passenger(passengerTypeIds[0], countryIds[3], null, "10000000001", "John", "Smith", "M", "1974-02-27");
-        passengerIds[1] = passenger(passengerTypeIds[0], countryIds[6], null, "10000000002", "Maria", "Garcia", "F", "1971-09-07");
-        passengerIds[2] = passenger(passengerTypeIds[0], countryIds[0], "20000209458", null, "Mustafa", "Koc", "M", "1970-04-03");
-        passengerIds[3] = passenger(passengerTypeIds[0], countryIds[6], null, "10000000003", "Sofia", "Wilson", "F", "1992-02-08");
-        passengerIds[4] = passenger(passengerTypeIds[1], countryIds[9], null, "10000000004", "Luca", "Weber", "M", "2018-01-18");
-        passengerIds[5] = passenger(passengerTypeIds[2], countryIds[8], null, "10000000005", "Emma", "Sato", "F", "1951-09-04");
-        passengerIds[6] = passenger(passengerTypeIds[3], countryIds[7], null, "10000000006", "Pierre", "Rossi", "M", "2003-02-19");
-        passengerIds[7] = passenger(passengerTypeIds[0], countryIds[7], null, "10000000007", "Anna", "Schmidt", "F", "1977-12-03");
-        passengerIds[8] = passenger(passengerTypeIds[2], countryIds[7], null, "10000000008", "Carlos", "Brown", "M", "1952-07-25");
-        passengerIds[9] = passenger(passengerTypeIds[0], countryIds[3], null, "10000000009", "Yuki", "Lopez", "F", "1994-04-26");
-        passengerIds[10] = passenger(passengerTypeIds[0], countryIds[0], "20001047290", null, "Can", "Bulut", "M", "1980-09-16");
-        passengerIds[11] = passenger(passengerTypeIds[0], countryIds[3], null, "10000000010", "Olga", "Muller", "F", "1993-02-17");
-        passengerIds[12] = passenger(passengerTypeIds[0], countryIds[4], null, "10000000011", "James", "Dubois", "M", "1975-07-02");
-        passengerIds[13] = passenger(passengerTypeIds[0], countryIds[9], null, "10000000012", "Laura", "Tanaka", "F", "1969-06-23");
-        passengerIds[14] = passenger(passengerTypeIds[1], countryIds[3], null, "10000000013", "Marco", "Ferrari", "M", "2019-05-16");
-        passengerIds[15] = passenger(passengerTypeIds[2], countryIds[10], null, "10000000014", "Julia", "Martin", "F", "1956-11-19");
-        passengerIds[16] = passenger(passengerTypeIds[3], countryIds[9], null, "10000000015", "John", "Smith", "M", "2005-11-12");
-        passengerIds[17] = passenger(passengerTypeIds[0], countryIds[0], "20001780393", null, "Derya", "Yavuz", "F", "1994-02-16");
-        passengerIds[18] = passenger(passengerTypeIds[2], countryIds[0], "20001885122", null, "Baris", "Aydin", "M", "1947-07-13");
-        passengerIds[19] = passenger(passengerTypeIds[0], countryIds[8], null, "10000000016", "Sofia", "Wilson", "F", "1996-07-18");
-        passengerIds[20] = passenger(passengerTypeIds[0], countryIds[2], null, "10000000017", "Luca", "Weber", "M", "1973-05-23");
-        passengerIds[21] = passenger(passengerTypeIds[0], countryIds[4], null, "10000000018", "Emma", "Sato", "F", "1987-02-06");
-        passengerIds[22] = passenger(passengerTypeIds[0], countryIds[0], "20002304038", null, "Onur", "Kilic", "M", "1979-10-06");
-        passengerIds[23] = passenger(passengerTypeIds[0], countryIds[2], null, "10000000019", "Anna", "Schmidt", "F", "1983-09-12");
-        passengerIds[24] = passenger(passengerTypeIds[1], countryIds[7], null, "10000000020", "Carlos", "Brown", "M", "2014-10-21");
-        passengerIds[25] = passenger(passengerTypeIds[2], countryIds[9], null, "10000000021", "Yuki", "Lopez", "F", "1958-07-13");
-        passengerIds[26] = passenger(passengerTypeIds[3], countryIds[4], null, "10000000022", "Ahmed", "Costa", "M", "2005-01-07");
-        passengerIds[27] = passenger(passengerTypeIds[0], countryIds[0], "20002827683", null, "Ayse", "Gunes", "F", "1978-06-20");
-        passengerIds[28] = passenger(passengerTypeIds[2], countryIds[0], "20002932412", null, "Fatma", "Sahin", "F", "1954-09-04");
-        passengerIds[29] = passenger(passengerTypeIds[0], countryIds[3], null, "10000000023", "Laura", "Tanaka", "F", "1966-10-13");
-        passengerIds[30] = passenger(passengerTypeIds[0], countryIds[0], "20003141870", null, "Emre", "Tas", "M", "1981-08-04");
-        passengerIds[31] = passenger(passengerTypeIds[0], countryIds[0], "20003246599", null, "Burak", "Kaya", "M", "1996-05-03");
-        passengerIds[32] = passenger(passengerTypeIds[0], countryIds[0], "20003351328", null, "Elif", "Arslan", "F", "1971-08-27");
-        passengerIds[33] = passenger(passengerTypeIds[0], countryIds[10], null, "10000000024", "Maria", "Garcia", "F", "1975-09-12");
-        passengerIds[34] = passenger(passengerTypeIds[1], countryIds[0], "20003560786", null, "Can", "Bulut", "M", "2012-05-21");
-        passengerIds[35] = passenger(passengerTypeIds[2], countryIds[8], null, "10000000025", "Sofia", "Wilson", "F", "1953-03-12");
-        passengerIds[36] = passenger(passengerTypeIds[3], countryIds[11], null, "10000000026", "Luca", "Weber", "M", "2006-06-21");
-        passengerIds[37] = passenger(passengerTypeIds[0], countryIds[1], null, "10000000027", "Emma", "Sato", "F", "1977-12-26");
-        passengerIds[38] = passenger(passengerTypeIds[2], countryIds[1], null, "10000000028", "Pierre", "Rossi", "M", "1952-12-01");
-        passengerIds[39] = passenger(passengerTypeIds[0], countryIds[0], "20004084431", null, "Hakan", "Dogan", "M", "1982-12-20");
+        passengerIds[0] = passenger(passengerTypeIds[0], countryIds[3], null, "10000000001", "John", "Smith", "Male", "1974-02-27");
+        passengerIds[1] = passenger(passengerTypeIds[0], countryIds[6], null, "10000000002", "Maria", "Garcia", "Female", "1971-09-07");
+        passengerIds[2] = passenger(passengerTypeIds[0], countryIds[0], "20000209458", null, "Mustafa", "Koc", "Male", "1970-04-03");
+        passengerIds[3] = passenger(passengerTypeIds[0], countryIds[6], null, "10000000003", "Sofia", "Wilson", "Female", "1992-02-08");
+        passengerIds[4] = passenger(passengerTypeIds[1], countryIds[9], null, "10000000004", "Luca", "Weber", "Male", "2018-01-18");
+        passengerIds[5] = passenger(passengerTypeIds[2], countryIds[8], null, "10000000005", "Emma", "Sato", "Female", "1951-09-04");
+        passengerIds[6] = passenger(passengerTypeIds[3], countryIds[7], null, "10000000006", "Pierre", "Rossi", "Male", "2003-02-19");
+        passengerIds[7] = passenger(passengerTypeIds[0], countryIds[7], null, "10000000007", "Anna", "Schmidt", "Female", "1977-12-03");
+        passengerIds[8] = passenger(passengerTypeIds[2], countryIds[7], null, "10000000008", "Carlos", "Brown", "Male", "1952-07-25");
+        passengerIds[9] = passenger(passengerTypeIds[0], countryIds[3], null, "10000000009", "Yuki", "Lopez", "Female", "1994-04-26");
+        passengerIds[10] = passenger(passengerTypeIds[0], countryIds[0], "20001047290", null, "Can", "Bulut", "Male", "1980-09-16");
+        passengerIds[11] = passenger(passengerTypeIds[0], countryIds[3], null, "10000000010", "Olga", "Muller", "Female", "1993-02-17");
+        passengerIds[12] = passenger(passengerTypeIds[0], countryIds[4], null, "10000000011", "James", "Dubois", "Male", "1975-07-02");
+        passengerIds[13] = passenger(passengerTypeIds[0], countryIds[9], null, "10000000012", "Laura", "Tanaka", "Female", "1969-06-23");
+        passengerIds[14] = passenger(passengerTypeIds[1], countryIds[3], null, "10000000013", "Marco", "Ferrari", "Male", "2019-05-16");
+        passengerIds[15] = passenger(passengerTypeIds[2], countryIds[10], null, "10000000014", "Julia", "Martin", "Female", "1956-11-19");
+        passengerIds[16] = passenger(passengerTypeIds[3], countryIds[9], null, "10000000015", "John", "Smith", "Male", "2005-11-12");
+        passengerIds[17] = passenger(passengerTypeIds[0], countryIds[0], "20001780393", null, "Derya", "Yavuz", "Female", "1994-02-16");
+        passengerIds[18] = passenger(passengerTypeIds[2], countryIds[0], "20001885122", null, "Baris", "Aydin", "Male", "1947-07-13");
+        passengerIds[19] = passenger(passengerTypeIds[0], countryIds[8], null, "10000000016", "Sofia", "Wilson", "Female", "1996-07-18");
+        passengerIds[20] = passenger(passengerTypeIds[0], countryIds[2], null, "10000000017", "Luca", "Weber", "Male", "1973-05-23");
+        passengerIds[21] = passenger(passengerTypeIds[0], countryIds[4], null, "10000000018", "Emma", "Sato", "Female", "1987-02-06");
+        passengerIds[22] = passenger(passengerTypeIds[0], countryIds[0], "20002304038", null, "Onur", "Kilic", "Male", "1979-10-06");
+        passengerIds[23] = passenger(passengerTypeIds[0], countryIds[2], null, "10000000019", "Anna", "Schmidt", "Female", "1983-09-12");
+        passengerIds[24] = passenger(passengerTypeIds[1], countryIds[7], null, "10000000020", "Carlos", "Brown", "Male", "2014-10-21");
+        passengerIds[25] = passenger(passengerTypeIds[2], countryIds[9], null, "10000000021", "Yuki", "Lopez", "Female", "1958-07-13");
+        passengerIds[26] = passenger(passengerTypeIds[3], countryIds[4], null, "10000000022", "Ahmed", "Costa", "Male", "2005-01-07");
+        passengerIds[27] = passenger(passengerTypeIds[0], countryIds[0], "20002827683", null, "Ayse", "Gunes", "Female", "1978-06-20");
+        passengerIds[28] = passenger(passengerTypeIds[2], countryIds[0], "20002932412", null, "Fatma", "Sahin", "Female", "1954-09-04");
+        passengerIds[29] = passenger(passengerTypeIds[0], countryIds[3], null, "10000000023", "Laura", "Tanaka", "Female", "1966-10-13");
+        passengerIds[30] = passenger(passengerTypeIds[0], countryIds[0], "20003141870", null, "Emre", "Tas", "Male", "1981-08-04");
+        passengerIds[31] = passenger(passengerTypeIds[0], countryIds[0], "20003246599", null, "Burak", "Kaya", "Male", "1996-05-03");
+        passengerIds[32] = passenger(passengerTypeIds[0], countryIds[0], "20003351328", null, "Elif", "Arslan", "Female", "1971-08-27");
+        passengerIds[33] = passenger(passengerTypeIds[0], countryIds[10], null, "10000000024", "Maria", "Garcia", "Female", "1975-09-12");
+        passengerIds[34] = passenger(passengerTypeIds[1], countryIds[0], "20003560786", null, "Can", "Bulut", "Male", "2012-05-21");
+        passengerIds[35] = passenger(passengerTypeIds[2], countryIds[8], null, "10000000025", "Sofia", "Wilson", "Female", "1953-03-12");
+        passengerIds[36] = passenger(passengerTypeIds[3], countryIds[11], null, "10000000026", "Luca", "Weber", "Male", "2006-06-21");
+        passengerIds[37] = passenger(passengerTypeIds[0], countryIds[1], null, "10000000027", "Emma", "Sato", "Female", "1977-12-26");
+        passengerIds[38] = passenger(passengerTypeIds[2], countryIds[1], null, "10000000028", "Pierre", "Rossi", "Male", "1952-12-01");
+        passengerIds[39] = passenger(passengerTypeIds[0], countryIds[0], "20004084431", null, "Hakan", "Dogan", "Male", "1982-12-20");
         
         passengerPhone(passengerIds[0], "05412000000", "Mobile");
         passengerAddress(passengerIds[0], countryIds[3], "5 Main Street, Spain", "10000");
@@ -823,7 +823,7 @@ public class DataSeeder {
         PassengerCRUD.addPassenger(captainAsPassenger);
 
         // YENİ EKLENEN: Admin için Email ve Şifre (person metoduna parametre eklendi)
-        int adminPersonId = person(countryIds[0], "30000000000", null, "admin@cruise.com", "admin123", "Admin", "User", "M", "1985-05-05");
+        int adminPersonId = person(countryIds[0], "30000000000", null, "admin@cruise.com", "admin123", "Admin", "User", "Male", "1985-05-05");
         Admin admin = new Admin();
         admin.setPersonId(adminPersonId);
         admin.setAdminLevel("Super");
@@ -1015,7 +1015,7 @@ public class DataSeeder {
 
     // YENİ EKLENEN: Çalışan için otomatik benzersiz email ve şifre oluşturma
     static int employee(int roleId, String nationalId, String firstName, String lastName, String hireDate, String salary) throws Exception {
-        String gender = FEMALE_NAMES.contains(firstName) ? "F" : "M";
+        String gender = FEMALE_NAMES.contains(firstName) ? "Female" : "Male";
         String cleanHireDate = hireDate.trim();
         if(cleanHireDate.length() > 10) cleanHireDate = cleanHireDate.substring(0, 10);
         String birthDate = java.time.LocalDate.parse(cleanHireDate).minusYears(25 + (nationalId.hashCode() & 0x7fffffff) % 15).toString();

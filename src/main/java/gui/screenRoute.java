@@ -538,7 +538,7 @@ public class screenRoute extends javax.swing.JFrame {
             }
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
 
         }    }//GEN-LAST:event_btnAddActionPerformed
 
@@ -655,7 +655,7 @@ public class screenRoute extends javax.swing.JFrame {
             }
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
 
         }    }//GEN-LAST:event_btnUpdateActionPerformed
 
@@ -772,7 +772,7 @@ public class screenRoute extends javax.swing.JFrame {
             }
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
 
         }    }//GEN-LAST:event_btnSoftDeleteActionPerformed
 
@@ -897,7 +897,7 @@ public class screenRoute extends javax.swing.JFrame {
             }
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
 
         }    }//GEN-LAST:event_btnDeleteActionPerformed
 

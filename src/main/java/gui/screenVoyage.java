@@ -121,7 +121,8 @@ public class screenVoyage extends javax.swing.JFrame {
             }
             comboRouteStop.setSelectedIndex(-1);
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
+            javax.swing.JOptionPane.showMessageDialog(this, "Error loading route stops: " + e.getMessage());
         }
     }
 
@@ -168,7 +169,9 @@ public class screenVoyage extends javax.swing.JFrame {
                 for (int i = 0; i < m.getRowCount(); i++) {
                     try {
                         voyageIds.add(Integer.parseInt(String.valueOf(m.getValueAt(i, 0))));
-                    } catch (NumberFormatException ignored) {}
+                    } catch (NumberFormatException ignored) {
+                        logger.log(java.util.logging.Level.FINE, "Invalid voyage id in table", ignored);
+                    }
                 }
             }
 
@@ -682,7 +685,7 @@ public class screenVoyage extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Date format error! Please use YYYY-MM-DD HH:mm:ss");
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
 
         }    }//GEN-LAST:event_btnAddActionPerformed
 
@@ -832,7 +835,7 @@ public class screenVoyage extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Date format error! Please use YYYY-MM-DD HH:mm:ss");
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }    }//GEN-LAST:event_btnUpdateActionPerformed
 
     private void btnSoftDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSoftDeleteActionPerformed
@@ -908,7 +911,7 @@ public class screenVoyage extends javax.swing.JFrame {
             }
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }    }//GEN-LAST:event_btnSoftDeleteActionPerformed
 
     private Boolean activeFilter() {
@@ -1027,7 +1030,7 @@ public class screenVoyage extends javax.swing.JFrame {
             }
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
-            e.printStackTrace();
+            logger.log(java.util.logging.Level.SEVERE, null, e);
         }
     }//GEN-LAST:event_btnDeleteActionPerformed
 
