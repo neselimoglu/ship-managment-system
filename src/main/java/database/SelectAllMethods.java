@@ -11,7 +11,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SelectAllMethods1 {
+public class SelectAllMethods {
 
     public static List<Object[]> screenRegionCountry(Boolean isActive) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
