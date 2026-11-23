@@ -53,8 +53,8 @@ public class AdminScreen extends javax.swing.JFrame {
         btnFinancialReportingandSummary = new javax.swing.JButton();
         jPanel9 = new javax.swing.JPanel();
         btnPersonnelandCrewManagement = new javax.swing.JButton();
-        jLabel5 = new javax.swing.JLabel();
         btnAdminADD = new javax.swing.JButton();
+        jLabel5 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -105,9 +105,9 @@ public class AdminScreen extends javax.swing.JFrame {
 
         jPanel4.setBackground(new java.awt.Color(218, 227, 233));
         jPanel4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(135, 165, 188)));
-        jPanel4.setMaximumSize(new java.awt.Dimension(560, 190));
-        jPanel4.setMinimumSize(new java.awt.Dimension(560, 190));
-        jPanel4.setPreferredSize(new java.awt.Dimension(560, 190));
+        jPanel4.setMaximumSize(new java.awt.Dimension(560, 260));
+        jPanel4.setMinimumSize(new java.awt.Dimension(560, 260));
+        jPanel4.setPreferredSize(new java.awt.Dimension(560, 260));
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18));
 
@@ -156,9 +156,9 @@ public class AdminScreen extends javax.swing.JFrame {
 
         jPanel5.setBackground(new java.awt.Color(218, 227, 233));
         jPanel5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(135, 165, 188)));
-        jPanel5.setMaximumSize(new java.awt.Dimension(560, 190));
-        jPanel5.setMinimumSize(new java.awt.Dimension(560, 190));
-        jPanel5.setPreferredSize(new java.awt.Dimension(560, 190));
+        jPanel5.setMaximumSize(new java.awt.Dimension(560, 260));
+        jPanel5.setMinimumSize(new java.awt.Dimension(560, 260));
+        jPanel5.setPreferredSize(new java.awt.Dimension(560, 260));
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18));
 
@@ -218,9 +218,9 @@ public class AdminScreen extends javax.swing.JFrame {
 
         jPanel6.setBackground(new java.awt.Color(218, 227, 233));
         jPanel6.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(135, 165, 188)));
-        jPanel6.setMaximumSize(new java.awt.Dimension(560, 190));
-        jPanel6.setMinimumSize(new java.awt.Dimension(560, 190));
-        jPanel6.setPreferredSize(new java.awt.Dimension(560, 190));
+        jPanel6.setMaximumSize(new java.awt.Dimension(560, 260));
+        jPanel6.setMinimumSize(new java.awt.Dimension(560, 260));
+        jPanel6.setPreferredSize(new java.awt.Dimension(560, 260));
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18));
 
@@ -280,9 +280,9 @@ public class AdminScreen extends javax.swing.JFrame {
 
         jPanel7.setBackground(new java.awt.Color(218, 227, 233));
         jPanel7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(135, 165, 188)));
-        jPanel7.setMaximumSize(new java.awt.Dimension(560, 190));
-        jPanel7.setMinimumSize(new java.awt.Dimension(560, 190));
-        jPanel7.setPreferredSize(new java.awt.Dimension(560, 190));
+        jPanel7.setMaximumSize(new java.awt.Dimension(560, 260));
+        jPanel7.setMinimumSize(new java.awt.Dimension(560, 260));
+        jPanel7.setPreferredSize(new java.awt.Dimension(560, 260));
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18));
 
@@ -320,9 +320,9 @@ public class AdminScreen extends javax.swing.JFrame {
 
         jPanel8.setBackground(new java.awt.Color(218, 227, 233));
         jPanel8.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(135, 165, 188)));
-        jPanel8.setMaximumSize(new java.awt.Dimension(560, 190));
-        jPanel8.setMinimumSize(new java.awt.Dimension(560, 190));
-        jPanel8.setPreferredSize(new java.awt.Dimension(560, 190));
+        jPanel8.setMaximumSize(new java.awt.Dimension(560, 260));
+        jPanel8.setMinimumSize(new java.awt.Dimension(560, 260));
+        jPanel8.setPreferredSize(new java.awt.Dimension(560, 260));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18));
 
@@ -426,7 +426,7 @@ public class AdminScreen extends javax.swing.JFrame {
                 .addComponent(jLabel5)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnPersonnelandCrewManagement)
-                .addGap(18, 18, 18)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnAdminADD)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
