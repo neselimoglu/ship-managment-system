@@ -47,20 +47,13 @@ public class TicketFunctions {
 
     public boolean validateTicketForSale(Ticket ticket) {
         if (ticket == null) {
-            System.out.println("Error: Ticket data is missing.");
             return false;
         }
         if (ticket.getPassengerId() == null || ticket.getPassengerId() <= 0
                 || ticket.getVoyageId() == null || ticket.getVoyageId() <= 0
                 || ticket.getCabinId() == null || ticket.getCabinId() <= 0) {
-            System.out.println("Error: Ticket must have a valid passenger, voyage, and cabin ID.");
             return false;
         }
-        if (ticket.getTicketPrice() == null || ticket.getTicketPrice().doubleValue() <= 0) {
-            System.out.println("Error: Ticket price must be strictly greater than zero.");
-            return false;
-        }
-        System.out.println("Success: Ticket is valid and ready for sale.");
-        return true;
+        return ticket.getTicketPrice() != null && ticket.getTicketPrice().doubleValue() > 0;
     }
 }

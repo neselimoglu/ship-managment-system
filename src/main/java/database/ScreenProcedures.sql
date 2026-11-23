@@ -1,3 +1,5 @@
+USE CruiseManagement;
+
 DELIMITER //
 DROP PROCEDURE IF EXISTS sp_screenRegionCountry//
 CREATE PROCEDURE sp_screenRegionCountry(

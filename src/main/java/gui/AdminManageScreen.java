@@ -650,8 +650,8 @@ public class AdminManageScreen extends javax.swing.JFrame {
 
         getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 70, 570, -1));
 
-        jLabel1.setText("Voyages");
-        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 30, -1, -1));
+        jLabel1.setText("Admins");
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 30, 60, -1));
 
         btnAdd.setText("ADD");
         btnAdd.addActionListener(this::btnAddActionPerformed);

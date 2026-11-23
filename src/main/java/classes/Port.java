@@ -14,10 +14,15 @@ public class Port {
     public Port() {}
 
     public Port(Integer portId, Integer countryId, Integer portTypeId, String portName, Integer capacity, boolean isActive) {
+        this(portId, countryId, portTypeId, portName, null, capacity, isActive);
+    }
+
+    public Port(Integer portId, Integer countryId, Integer portTypeId, String portName, Integer cityId, Integer capacity, boolean isActive) {
         this.portId = portId;
         this.countryId = countryId;
         this.portTypeId = portTypeId;
         this.portName = portName;
+        this.cityId = cityId;
         this.capacity = capacity;
         this.isActive = isActive;
     }
