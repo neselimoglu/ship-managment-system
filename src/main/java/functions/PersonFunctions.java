@@ -49,5 +49,4 @@ public class PersonFunctions {
         return PersonCRUD.getAllInactivePerson();
     }
     
-    // TODO: Add specific business logic and prediction functions below
 }

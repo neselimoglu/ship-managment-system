@@ -43,7 +43,6 @@ public class PassengerType {
         this.discountRate = discountRate;
     }
 
-
     public boolean isActive() {
         return isActive;
     }

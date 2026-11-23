@@ -41,7 +41,6 @@ public class Role {
         this.department = department;
     }
 
-
     public boolean isActive() {
         return isActive;
     }

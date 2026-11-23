@@ -6,20 +6,12 @@ import java.sql.Timestamp;
 import java.text.SimpleDateFormat;
 import java.util.List;
 
-// Modeller (Entity Siniflari)
 import classes.*;
 
-// Veritabani erisim katmani (CRUD)
 import database.crud.*;
 
-/**
- * Veritabanini ornek verilerle doldurur. SADECE BIR KEZ calistirin
- * (UNIQUE alanlar yuzunden ikinci calistirmada hata verir; tekrar icin once firstCreation.sql'i calistirin).
- * Foreign key id'lerini otomatik bulur, elle id yazmaniz gerekmez.
- */
 public class DataSeeder {
 
-    // Calisanlarin uyrugu icin kullanilir (seed() icinde Turkey id'sine esitlenir)
     static int defaultCountryId;
 
     public static void main(String[] args) {
@@ -54,7 +46,8 @@ public class DataSeeder {
         countryIds[9] = country(regionIds[2], "United States");
         countryIds[10] = country(regionIds[4], "Brazil");
         countryIds[11] = country(regionIds[1], "Japan");
-        defaultCountryId = countryIds[0]; // Turkey
+        defaultCountryId = countryIds[0];
+
         
         int[] portTypeIds = new int[3];
         portTypeIds[0] = portType("Cruise Terminal");
@@ -474,44 +467,37 @@ public class DataSeeder {
         voyageCrew(voyageIds[5], employeeIds[2], "First Officer duties");
         voyageCrew(voyageIds[5], employeeIds[5], "Chief Engineer duties");
         
-        // ==========================================
-        // YENI EKLENEN: Bilet Tipleri Bagaj Haklariyla
-        // ==========================================
         int[] ticketTypeIds = new int[3];
-        ticketTypeIds[0] = ticketType("Economy", "1.00", 20); // 20 Kg bagaj hakkı
-        ticketTypeIds[1] = ticketType("Standard", "1.25", 30); // 30 Kg bagaj hakkı
-        ticketTypeIds[2] = ticketType("Premium", "1.75", 40); // 40 Kg bagaj hakkı
-        
-        // ==========================================
-        // YENI EKLENEN: Gemi kapasitelerine göre özel kotalar
-        // ==========================================
-        
-        // Voyage 0 -> Gemi: Aurora Star (Kapasite: 3000)
-        voyageTicketQuota(voyageIds[0], ticketTypeIds[0], 1800); // Economy
-        voyageTicketQuota(voyageIds[0], ticketTypeIds[1], 800);  // Standard
-        voyageTicketQuota(voyageIds[0], ticketTypeIds[2], 400);  // Premium
+        ticketTypeIds[0] = ticketType("Economy", "1.00", 20);
 
-        // Voyage 1 -> Gemi: Blue Horizon (Kapasite: 4200)
+        ticketTypeIds[1] = ticketType("Standard", "1.25", 30);
+
+        ticketTypeIds[2] = ticketType("Premium", "1.75", 40);
+
+        
+        
+        voyageTicketQuota(voyageIds[0], ticketTypeIds[0], 1800);
+
+        voyageTicketQuota(voyageIds[0], ticketTypeIds[1], 800);
+
+        voyageTicketQuota(voyageIds[0], ticketTypeIds[2], 400);
+
         voyageTicketQuota(voyageIds[1], ticketTypeIds[0], 2500); 
         voyageTicketQuota(voyageIds[1], ticketTypeIds[1], 1200);  
         voyageTicketQuota(voyageIds[1], ticketTypeIds[2], 500);  
 
-        // Voyage 2 -> Gemi: Mediterranean Pearl (Kapasite: 5400)
         voyageTicketQuota(voyageIds[2], ticketTypeIds[0], 3200); 
         voyageTicketQuota(voyageIds[2], ticketTypeIds[1], 1500);  
         voyageTicketQuota(voyageIds[2], ticketTypeIds[2], 700);  
 
-        // Voyage 3 -> Gemi: Aurora Star (Kapasite: 3000, farklı talep dağılımı)
         voyageTicketQuota(voyageIds[3], ticketTypeIds[0], 1750); 
         voyageTicketQuota(voyageIds[3], ticketTypeIds[1], 850);  
         voyageTicketQuota(voyageIds[3], ticketTypeIds[2], 400);  
 
-        // Voyage 4 -> Gemi: Ocean Voyager (Kapasite: 4200)
         voyageTicketQuota(voyageIds[4], ticketTypeIds[0], 2400); 
         voyageTicketQuota(voyageIds[4], ticketTypeIds[1], 1300);  
         voyageTicketQuota(voyageIds[4], ticketTypeIds[2], 500);  
 
-        // Voyage 5 -> Gemi: Blue Horizon (Kapasite: 4200, farklı talep dağılımı)
         voyageTicketQuota(voyageIds[5], ticketTypeIds[0], 2600); 
         voyageTicketQuota(voyageIds[5], ticketTypeIds[1], 1100);  
         voyageTicketQuota(voyageIds[5], ticketTypeIds[2], 500);
@@ -816,13 +802,11 @@ public class DataSeeder {
         payment(invoice48, paymentMethodIds[1], "2027-02-12 10:35:00", "2812.50", "TXN00048A");
         payment(invoice48, paymentMethodIds[2], "2027-02-22 10:35:00", "2812.50", "TXN00048B");
 
-        // YENI MIMARI ORNEKLERI (Person genellestirmesi, Admin, Sepet)
         Passenger captainAsPassenger = new Passenger();
         captainAsPassenger.setPersonId(employeeIds[0]);
         captainAsPassenger.setPassengerTypeId(passengerTypeIds[0]);
         PassengerCRUD.addPassenger(captainAsPassenger);
 
-        // YENİ EKLENEN: Admin için Email ve Şifre (person metoduna parametre eklendi)
         int adminPersonId = person(countryIds[0], "30000000000", null, "admin@cruise.com", "admin123", "Admin", "User", "Male", "1985-05-05");
         Admin admin = new Admin();
         admin.setPersonId(adminPersonId);
@@ -833,15 +817,13 @@ public class DataSeeder {
         Cart cart = new Cart();
         cart.setPassengerId(passengerIds[0]);
         cart.setStatus("Active");
-        int cartId = CartCRUD.addCart(cart);   // addCart yeni cart_id'yi dondurur
+        int cartId = CartCRUD.addCart(cart);
+
         
         cartItem(cartId, voyageIds[2], cabinIds[2][3], ticketTypeIds[1], passengerTypeIds[0], "875.00");
         cartItem(cartId, voyageIds[2], cabinIds[2][6], ticketTypeIds[2], passengerTypeIds[0], "1750.00");
     }
 
-    // =========================================================================================
-    // YARDIMCI METOTLAR: kaydi CRUD katmani ile ekler ve yeni kaydin id'sini dondurur
-    // =========================================================================================
     
     private static java.sql.Date parseDate(String dateString) {
         if (dateString == null || dateString.trim().isEmpty()) {
@@ -995,7 +977,6 @@ public class DataSeeder {
         return list.get(list.size() - 1).getRoleId();
     }
 
-    // YENİ EKLENEN: email ve password parametreleri eklendi, Entity set edildi.
     static int person(int nationalityId, String nationalId, String passportNumber, String email, String password, String firstName, String lastName, String gender, String birthDate) throws Exception {
         Person p = new Person();
         p.setNationalityId(nationalityId);
@@ -1013,16 +994,15 @@ public class DataSeeder {
     static final java.util.Set<String> FEMALE_NAMES = new java.util.HashSet<>(
             java.util.Arrays.asList("Ayse", "Fatma", "Zeynep", "Elif", "Selin", "Ozge", "Derya", "Gizem", "Merve", "Seda"));
 
-    // YENİ EKLENEN: Çalışan için otomatik benzersiz email ve şifre oluşturma
     static int employee(int roleId, String nationalId, String firstName, String lastName, String hireDate, String salary) throws Exception {
         String gender = FEMALE_NAMES.contains(firstName) ? "Female" : "Male";
         String cleanHireDate = hireDate.trim();
         if(cleanHireDate.length() > 10) cleanHireDate = cleanHireDate.substring(0, 10);
         String birthDate = java.time.LocalDate.parse(cleanHireDate).minusYears(25 + (nationalId.hashCode() & 0x7fffffff) % 15).toString();
         
-        // Benzersiz email oluşturmak için nationalId'nin son 4 hanesi eklendi. Örn: mehmet.yilmaz_0000@cruise.com
         String email = firstName.toLowerCase() + "." + lastName.toLowerCase() + "_" + nationalId.substring(nationalId.length()-4) + "@cruise.com";
-        String password = "emp" + nationalId.substring(nationalId.length()-4); // Örnek şifre: emp0000
+        String password = "emp" + nationalId.substring(nationalId.length()-4);
+
         
         int personId = person(defaultCountryId, nationalId, null, email, password, firstName, lastName, gender, birthDate);
         
@@ -1070,12 +1050,11 @@ public class DataSeeder {
         return list.get(list.size() - 1).getPassengerTypeId();
     }
 
-    // YENİ EKLENEN: Yolcular için otomatik benzersiz email ve şifre oluşturma
     static int passenger(int passengerTypeId, int nationalityId, String nationalId, String passportNumber, String firstName, String lastName, String gender, String birthDate) throws Exception {
-        // P1000000 formatında gelen ID'leri kullanarak benzersiz mail
         String idPart = (nationalId != null) ? nationalId : passportNumber;
         String email = firstName.toLowerCase() + "." + lastName.toLowerCase() + "_" + idPart + "@passenger.com";
-        String password = "pass12345"; // Her yolcuya standart test şifresi
+        String password = "pass12345";
+
         
         int personId = person(nationalityId, nationalId, passportNumber, email, password, firstName, lastName, gender, birthDate);
         

@@ -31,7 +31,6 @@ public class Route {
         this.routeName = routeName;
     }
 
-
     public boolean isActive() {
         return isActive;
     }

@@ -45,9 +45,8 @@ public class ShipFunctions {
         return ShipCRUD.getAllInactiveShip();
     }
 
-    // Geminin aktif olup olmadigini ve yeni sefere takvim olarak atanip atanamayacagini kontrol eder.
     public boolean isShipAvailableForVoyage(int shipId, java.time.LocalDateTime departureTime,
             java.time.LocalDateTime arrivalTime, int excludeVoyageId) throws SQLException {
-        return database.selectAllMethodsCRUD.isShipAvailableForVoyage(shipId, departureTime, arrivalTime, excludeVoyageId);
+        return database.SelectAllMethodsCRUD.isShipAvailableForVoyage(shipId, departureTime, arrivalTime, excludeVoyageId);
     }
 }

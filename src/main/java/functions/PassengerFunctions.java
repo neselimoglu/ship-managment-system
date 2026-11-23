@@ -45,5 +45,4 @@ public class PassengerFunctions {
         return PassengerCRUD.getAllInactivePassenger();
     }
     
-    // TODO: Add specific business logic and prediction functions below
 }

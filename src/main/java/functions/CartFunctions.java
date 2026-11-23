@@ -49,5 +49,4 @@ public class CartFunctions {
         return CartCRUD.getAllInactiveCart();
     }
     
-    // TODO: Add specific business logic and prediction functions below
 }

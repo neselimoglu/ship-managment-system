@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
+
 package gui;
 
 import classes.Role;
@@ -24,13 +21,9 @@ import functions.VoyageFunctions;
 import functions.ShipFunctions;
 import java.util.List;
 
-/**
- *
- * @author erens
- */
-public class screenHumanResources extends javax.swing.JFrame {
+public class HumanResourcesScreen extends javax.swing.JFrame {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(screenHumanResources.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(HumanResourcesScreen.class.getName());
     private List<Role> roles;
     private List<Person> persons;
     private List<PersonPhone> personPhones;
@@ -49,10 +42,8 @@ public class screenHumanResources extends javax.swing.JFrame {
     private int selectedCrewId = -1;
     private javax.swing.JTable lastSelectedTable = null;
 
-    /**
-     * Creates new form screenHumanResources
-     */
-    public screenHumanResources() {
+    
+    public HumanResourcesScreen() {
         initComponents();
         this.setLocationRelativeTo(null);
         loadStaticComboBoxes();
@@ -172,7 +163,7 @@ public class screenHumanResources extends javax.swing.JFrame {
     private java.util.Map<Integer, String> currentShipMap() {
         java.util.Map<Integer, String> map = new java.util.HashMap<>();
         try {
-            List<Object[]> rows = database.selectAllMethodsCRUD.screenHumanResourcesEmployeeCurrentShip(employeeFilter());
+            List<Object[]> rows = database.SelectAllMethodsCRUD.screenHumanResourcesEmployeeCurrentShip(employeeFilter());
             for (Object[] row : rows) {
                 int empId = ((Number) row[0]).intValue();
                 map.putIfAbsent(empId, String.valueOf(row[1]));
@@ -189,7 +180,7 @@ public class screenHumanResources extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"Voyage ID", "Ship", "Departure", "Arrival", "Status", "System Status"});
 
-            List<Object[]> voyageRows = database.selectAllMethodsCRUD.screenVoyageList(null);
+            List<Object[]> voyageRows = database.SelectAllMethodsCRUD.screenVoyageList(null);
             for (Object[] row : voyageRows) {
                 if (!Boolean.TRUE.equals(row[4])) continue;
                 String status = row[3] != null ? row[3].toString() : "";
@@ -210,7 +201,7 @@ public class screenHumanResources extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"Crew ID", "Voyage ID", "Person ID", "Name", "Task", "System Status"});
 
-            List<Object[]> crewRows = database.selectAllMethodsCRUD.screenHumanResourcesCrew(crewFilter());
+            List<Object[]> crewRows = database.SelectAllMethodsCRUD.screenHumanResourcesCrew(crewFilter());
             for (Object[] row : crewRows) {
                 int voyageId = ((Number) row[1]).intValue();
                 if (filterVoyageId != -1 && voyageId != filterVoyageId) continue;
@@ -235,7 +226,7 @@ public class screenHumanResources extends javax.swing.JFrame {
 
             java.util.Map<Integer, String> shipMap = currentShipMap();
 
-            List<Object[]> empRows = database.selectAllMethodsCRUD.screenHumanResourcesEmployee(employeeFilter());
+            List<Object[]> empRows = database.SelectAllMethodsCRUD.screenHumanResourcesEmployee(employeeFilter());
             for (Object[] row : empRows) {
                 int personId = ((Number) row[0]).intValue();
                 model.addRow(new Object[]{
@@ -253,7 +244,6 @@ public class screenHumanResources extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Error loading employees: " + e.getMessage());
         }
     }
-
 
     private void loadRoleTable() {
         try {
@@ -285,7 +275,7 @@ public class screenHumanResources extends javax.swing.JFrame {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"Person ID", "First Name", "Last Name", "National ID", "Passport No", "Birth Date", "Gender", "Nationality", "Phone IDs", "Address IDs", "System Status"});
 
-            List<Object[]> personRows = database.selectAllMethodsCRUD.screenHumanResourcesPersonDetails(personFilter());
+            List<Object[]> personRows = database.SelectAllMethodsCRUD.screenHumanResourcesPersonDetails(personFilter());
             for (Object[] row : personRows) {
                 model.addRow(new Object[]{
                     row[0], row[1], row[2], row[3], row[4],
@@ -302,13 +292,12 @@ public class screenHumanResources extends javax.swing.JFrame {
         }
     }
 
-
     private void loadPhoneTable(int filterPersonId) {
         try {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"Phone ID", "Person ID", "Phone Number", "Line Type", "System Status"});
 
-            List<Object[]> phoneRows = database.selectAllMethodsCRUD.screenHumanResourcesContactPhone(contactFilter());
+            List<Object[]> phoneRows = database.SelectAllMethodsCRUD.screenHumanResourcesContactPhone(contactFilter());
             for (Object[] row : phoneRows) {
                 int personId = ((Number) row[6]).intValue();
                 if (filterPersonId != -1 && personId != filterPersonId) continue;
@@ -324,13 +313,12 @@ public class screenHumanResources extends javax.swing.JFrame {
         }
     }
 
-
     private void loadAddressTable(int filterPersonId) {
         try {
             javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel();
             model.setColumnIdentifiers(new String[]{"Address ID", "Person ID", "Country", "Postal Code", "Full Address", "System Status"});
 
-            List<Object[]> addressRows = database.selectAllMethodsCRUD.screenHumanResourcesContactAddress(contactFilter());
+            List<Object[]> addressRows = database.SelectAllMethodsCRUD.screenHumanResourcesContactAddress(contactFilter());
             for (Object[] row : addressRows) {
                 int personId = ((Number) row[7]).intValue();
                 if (filterPersonId != -1 && personId != filterPersonId) continue;
@@ -345,7 +333,6 @@ public class screenHumanResources extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Error loading addresses: " + e.getMessage());
         }
     }
-
 
     private void setupInputFilters() {
         txtHireDate.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -482,7 +469,7 @@ public class screenHumanResources extends javax.swing.JFrame {
                         try {
                             clickedPerson = new PersonFunctions().getPersonById(clickedPersonId);
                         } catch (Exception ex) {
-                            javax.swing.JOptionPane.showMessageDialog(screenHumanResources.this, "Error loading person: " + ex.getMessage());
+                            javax.swing.JOptionPane.showMessageDialog(HumanResourcesScreen.this, "Error loading person: " + ex.getMessage());
                         }
                         if (clickedPerson != null) {
                             txtEmail.setText(clickedPerson.getEmail() != null ? clickedPerson.getEmail() : "");
@@ -683,11 +670,7 @@ public class screenHumanResources extends javax.swing.JFrame {
         });
     }
 
-    /**
-     * This method is called from within the constructor to initialize the form.
-     * WARNING: Do NOT modify this code. The content of this method is always
-     * regenerated by the Form Editor.
-     */
+    
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -794,31 +777,36 @@ public class screenHumanResources extends javax.swing.JFrame {
         jPanel7.setPreferredSize(new java.awt.Dimension(200, 700));
 
         btnSoftDelete.setBackground(new java.awt.Color(210, 130, 40));
-        btnSoftDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
+        btnSoftDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
+
         btnSoftDelete.setForeground(new java.awt.Color(255, 255, 255));
         btnSoftDelete.setText("<html><center>⊘ Soft<br>Delete</center></html>");
         btnSoftDelete.addActionListener(this::btnSoftDeleteActionPerformed);
 
         btnAdd.setBackground(new java.awt.Color(32, 150, 95));
-        btnAdd.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
+        btnAdd.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
+
         btnAdd.setForeground(new java.awt.Color(255, 255, 255));
         btnAdd.setText("✚ Add");
         btnAdd.addActionListener(this::btnAddActionPerformed);
 
         btnUpdate.setBackground(new java.awt.Color(36, 123, 160));
-        btnUpdate.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
+        btnUpdate.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
+
         btnUpdate.setForeground(new java.awt.Color(255, 255, 255));
         btnUpdate.setText("✎ Update");
         btnUpdate.addActionListener(this::btnUpdateActionPerformed);
 
         btnDelete.setBackground(new java.awt.Color(205, 65, 75));
-        btnDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
+        btnDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
+
         btnDelete.setForeground(new java.awt.Color(255, 255, 255));
         btnDelete.setText("✖ Delete");
         btnDelete.addActionListener(this::btnDeleteActionPerformed);
 
         btnBack.setBackground(new java.awt.Color(19, 41, 61));
-        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
+        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
+
         btnBack.setForeground(new java.awt.Color(255, 255, 255));
         btnBack.setText("↩");
         btnBack.addActionListener(this::btnBackActionPerformed);
@@ -864,7 +852,8 @@ public class screenHumanResources extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(232, 241, 242));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        tableRole.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        tableRole.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         tableRole.setForeground(new java.awt.Color(19, 41, 61));
         tableRole.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -881,42 +870,50 @@ public class screenHumanResources extends javax.swing.JFrame {
 
         jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, 950, -1));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel1.setForeground(new java.awt.Color(19, 41, 61));
         jLabel1.setText("Role Name");
         jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 510, -1, -1));
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel2.setForeground(new java.awt.Color(19, 41, 61));
         jLabel2.setText("Department");
         jPanel1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 580, -1, -1));
 
-        txtRoleName.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtRoleName.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         txtRoleName.setForeground(new java.awt.Color(19, 41, 61));
         jPanel1.add(txtRoleName, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 510, 250, -1));
 
-        txtDepartment.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtDepartment.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         txtDepartment.setForeground(new java.awt.Color(19, 41, 61));
         jPanel1.add(txtDepartment, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 570, 250, -1));
 
-        checkInactive.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        checkInactive.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         checkInactive.setForeground(new java.awt.Color(19, 41, 61));
         checkInactive.setText("INACTIVE");
         checkInactive.addActionListener(this::checkInactiveActionPerformed);
         jPanel1.add(checkInactive, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 610, -1, -1));
 
-        jLabel21.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel21.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel21.setForeground(new java.awt.Color(19, 41, 61));
         jLabel21.setText("FILTER");
         jPanel1.add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 500, 90, -1));
 
-        checkActive.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        checkActive.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         checkActive.setForeground(new java.awt.Color(19, 41, 61));
         checkActive.setText("ACTIVE");
         checkActive.addActionListener(this::checkActiveActionPerformed);
         jPanel1.add(checkActive, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 570, -1, -1));
 
-        checkAll.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        checkAll.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         checkAll.setForeground(new java.awt.Color(19, 41, 61));
         checkAll.setText("ALL");
         checkAll.addActionListener(this::checkAllActionPerformed);
@@ -930,7 +927,8 @@ public class screenHumanResources extends javax.swing.JFrame {
         jPanel4.setBackground(new java.awt.Color(232, 241, 242));
         jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        tablePerson.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        tablePerson.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         tablePerson.setForeground(new java.awt.Color(19, 41, 61));
         tablePerson.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -949,67 +947,80 @@ public class screenHumanResources extends javax.swing.JFrame {
 
         jPanel2.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1000, -1));
 
-        checkInactive1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        checkInactive1.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         checkInactive1.setForeground(new java.awt.Color(19, 41, 61));
         checkInactive1.setText("INACTIVE");
         checkInactive1.addActionListener(this::checkInactive1ActionPerformed);
         jPanel2.add(checkInactive1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 610, -1, -1));
 
-        checkActive1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        checkActive1.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         checkActive1.setForeground(new java.awt.Color(19, 41, 61));
         checkActive1.setText("ACTIVE");
         checkActive1.addActionListener(this::checkActive1ActionPerformed);
         jPanel2.add(checkActive1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 570, -1, -1));
 
-        checkAll1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        checkAll1.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         checkAll1.setForeground(new java.awt.Color(19, 41, 61));
         checkAll1.setText("ALL");
         checkAll1.addActionListener(this::checkAll1ActionPerformed);
         jPanel2.add(checkAll1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 530, -1, -1));
 
-        jLabel22.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel22.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel22.setForeground(new java.awt.Color(19, 41, 61));
         jLabel22.setText("FILTER");
         jPanel2.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 500, 90, 20));
 
-        jLabel10.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel10.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel10.setForeground(new java.awt.Color(19, 41, 61));
         jLabel10.setText("First Name");
         jPanel2.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 490, -1, -1));
 
-        jLabel11.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel11.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel11.setForeground(new java.awt.Color(19, 41, 61));
         jLabel11.setText("Last Name");
         jPanel2.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 530, -1, -1));
 
-        txtFirstName1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtFirstName1.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         txtFirstName1.setForeground(new java.awt.Color(19, 41, 61));
         jPanel2.add(txtFirstName1, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 490, 170, -1));
 
-        txtLastName1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtLastName1.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         txtLastName1.setForeground(new java.awt.Color(19, 41, 61));
         jPanel2.add(txtLastName1, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 530, 170, -1));
 
-        jLabel27.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel27.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel27.setForeground(new java.awt.Color(19, 41, 61));
         jLabel27.setText("Email");
         jPanel2.add(jLabel27, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 570, -1, -1));
 
-        txtEmail.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtEmail.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         txtEmail.setForeground(new java.awt.Color(19, 41, 61));
         jPanel2.add(txtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 570, 170, -1));
 
-        jLabel12.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel12.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel12.setForeground(new java.awt.Color(19, 41, 61));
         jLabel12.setText("National ID");
         jPanel2.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 490, -1, -1));
 
-        jLabel13.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel13.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel13.setForeground(new java.awt.Color(19, 41, 61));
         jLabel13.setText("Password");
         jPanel2.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 570, -1, -1));
 
-        txtNationalId1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtNationalId1.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         txtNationalId1.setForeground(new java.awt.Color(19, 41, 61));
         txtNationalId1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -1018,7 +1029,8 @@ public class screenHumanResources extends javax.swing.JFrame {
         });
         jPanel2.add(txtNationalId1, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 490, 140, -1));
 
-        txtPassportNumber1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtPassportNumber1.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         txtPassportNumber1.setForeground(new java.awt.Color(19, 41, 61));
         txtPassportNumber1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -1027,32 +1039,38 @@ public class screenHumanResources extends javax.swing.JFrame {
         });
         jPanel2.add(txtPassportNumber1, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 530, 140, -1));
 
-        jLabel26.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel26.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel26.setForeground(new java.awt.Color(19, 41, 61));
         jLabel26.setText("Passaport ID");
         jPanel2.add(jLabel26, new org.netbeans.lib.awtextra.AbsoluteConstraints(480, 530, -1, -1));
 
-        txtPassword.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtPassword.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         txtPassword.setForeground(new java.awt.Color(19, 41, 61));
         jPanel2.add(txtPassword, new org.netbeans.lib.awtextra.AbsoluteConstraints(590, 570, 140, -1));
 
-        jLabel14.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel14.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel14.setForeground(new java.awt.Color(19, 41, 61));
         jLabel14.setText("Birth Date");
         jPanel2.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 490, 80, -1));
 
-        jLabel15.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel15.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel15.setForeground(new java.awt.Color(19, 41, 61));
         jLabel15.setText("Gender");
         jPanel2.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 570, 60, -1));
 
-        jLabel16.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel16.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel16.setForeground(new java.awt.Color(19, 41, 61));
         jLabel16.setText("Nationality");
         jPanel2.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(750, 530, 90, -1));
 
         txtBirthDate1.setForeground(new java.awt.Color(19, 41, 61));
-        txtBirthDate1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtBirthDate1.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         txtBirthDate1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtBirthDate1KeyReleased(evt);
@@ -1060,11 +1078,13 @@ public class screenHumanResources extends javax.swing.JFrame {
         });
         jPanel2.add(txtBirthDate1, new org.netbeans.lib.awtextra.AbsoluteConstraints(850, 490, 130, -1));
 
-        comboGender1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        comboGender1.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         comboGender1.setForeground(new java.awt.Color(19, 41, 61));
         jPanel2.add(comboGender1, new org.netbeans.lib.awtextra.AbsoluteConstraints(850, 570, 130, -1));
 
-        comboNationality1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        comboNationality1.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         comboNationality1.setForeground(new java.awt.Color(19, 41, 61));
         jPanel2.add(comboNationality1, new org.netbeans.lib.awtextra.AbsoluteConstraints(850, 530, 130, -1));
 
@@ -1073,7 +1093,8 @@ public class screenHumanResources extends javax.swing.JFrame {
         jPanel5.setBackground(new java.awt.Color(232, 241, 242));
         jPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        tableEmployee.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        tableEmployee.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         tableEmployee.setForeground(new java.awt.Color(19, 41, 61));
         tableEmployee.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -1090,30 +1111,36 @@ public class screenHumanResources extends javax.swing.JFrame {
 
         jPanel5.add(jScrollPane6, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 950, 480));
 
-        jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel8.setForeground(new java.awt.Color(19, 41, 61));
         jLabel8.setText("Role");
         jPanel5.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 520, -1, -1));
 
-        comboRole.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        comboRole.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         comboRole.setForeground(new java.awt.Color(19, 41, 61));
         jPanel5.add(comboRole, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 520, 220, -1));
 
-        jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel9.setForeground(new java.awt.Color(19, 41, 61));
         jLabel9.setText("Hire Date");
         jPanel5.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 560, -1, -1));
 
         txtHireDate.setForeground(new java.awt.Color(19, 41, 61));
-        txtHireDate.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtHireDate.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jPanel5.add(txtHireDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 560, 220, -1));
 
-        jLabel17.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel17.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel17.setForeground(new java.awt.Color(19, 41, 61));
         jLabel17.setText("Salary");
         jPanel5.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 600, -1, -1));
 
-        txtSalary.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtSalary.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         txtSalary.setForeground(new java.awt.Color(19, 41, 61));
         txtSalary.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -1122,24 +1149,28 @@ public class screenHumanResources extends javax.swing.JFrame {
         });
         jPanel5.add(txtSalary, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 600, 220, -1));
 
-        jLabel25.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel25.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel25.setForeground(new java.awt.Color(19, 41, 61));
         jLabel25.setText("FILTER");
         jPanel5.add(jLabel25, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 520, 90, -1));
 
-        checkAll4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        checkAll4.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         checkAll4.setForeground(new java.awt.Color(19, 41, 61));
         checkAll4.setText("ALL");
         checkAll4.addActionListener(this::checkAll4ActionPerformed);
         jPanel5.add(checkAll4, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 550, -1, -1));
 
-        checkActive4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        checkActive4.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         checkActive4.setForeground(new java.awt.Color(19, 41, 61));
         checkActive4.setText("ACTIVE");
         checkActive4.addActionListener(this::checkActive4ActionPerformed);
         jPanel5.add(checkActive4, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 590, -1, -1));
 
-        checkInactive4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        checkInactive4.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         checkInactive4.setForeground(new java.awt.Color(19, 41, 61));
         checkInactive4.setText("INACTIVE");
         checkInactive4.addActionListener(this::checkInactive4ActionPerformed);
@@ -1150,7 +1181,8 @@ public class screenHumanResources extends javax.swing.JFrame {
         jPanel6.setBackground(new java.awt.Color(232, 241, 242));
         jPanel6.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        tableCrewVoyage.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        tableCrewVoyage.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         tableCrewVoyage.setForeground(new java.awt.Color(19, 41, 61));
         tableCrewVoyage.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -1167,7 +1199,8 @@ public class screenHumanResources extends javax.swing.JFrame {
 
         jPanel6.add(jScrollPane7, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 27, 470, 450));
 
-        tableVoyage.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        tableVoyage.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         tableVoyage.setForeground(new java.awt.Color(19, 41, 61));
         tableVoyage.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -1190,33 +1223,39 @@ public class screenHumanResources extends javax.swing.JFrame {
         jLabel19.setText("Crew");
         jPanel6.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 30, -1, -1));
 
-        jLabel20.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel20.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel20.setForeground(new java.awt.Color(19, 41, 61));
         jLabel20.setText("Details");
         jPanel6.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 500, -1, -1));
 
-        jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jTextField1.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jTextField1.setForeground(new java.awt.Color(19, 41, 61));
         jPanel6.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 500, 160, -1));
 
-        jLabel23.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel23.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel23.setForeground(new java.awt.Color(19, 41, 61));
         jLabel23.setText("FILTER");
         jPanel6.add(jLabel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 500, 90, -1));
 
-        checkAll2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        checkAll2.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         checkAll2.setForeground(new java.awt.Color(19, 41, 61));
         checkAll2.setText("ALL");
         checkAll2.addActionListener(this::checkAll2ActionPerformed);
         jPanel6.add(checkAll2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 530, -1, -1));
 
-        checkActive2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        checkActive2.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         checkActive2.setForeground(new java.awt.Color(19, 41, 61));
         checkActive2.setText("ACTIVE");
         checkActive2.addActionListener(this::checkActive2ActionPerformed);
         jPanel6.add(checkActive2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 570, -1, -1));
 
-        checkInactive2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        checkInactive2.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         checkInactive2.setForeground(new java.awt.Color(19, 41, 61));
         checkInactive2.setText("INACTIVE");
         checkInactive2.addActionListener(this::checkInactive2ActionPerformed);
@@ -1227,7 +1266,8 @@ public class screenHumanResources extends javax.swing.JFrame {
         jPanel3.setBackground(new java.awt.Color(232, 241, 242));
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        tableAdress.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        tableAdress.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         tableAdress.setForeground(new java.awt.Color(19, 41, 61));
         tableAdress.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -1244,17 +1284,20 @@ public class screenHumanResources extends javax.swing.JFrame {
 
         jPanel3.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 30, 480, 440));
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel3.setForeground(new java.awt.Color(19, 41, 61));
         jLabel3.setText("Phone Number");
         jPanel3.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 520, -1, -1));
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel4.setForeground(new java.awt.Color(19, 41, 61));
         jLabel4.setText("Line");
         jPanel3.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 560, -1, -1));
 
-        txtPhoneNumber.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtPhoneNumber.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         txtPhoneNumber.setForeground(new java.awt.Color(19, 41, 61));
         txtPhoneNumber.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -1263,17 +1306,20 @@ public class screenHumanResources extends javax.swing.JFrame {
         });
         jPanel3.add(txtPhoneNumber, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 520, 120, -1));
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel5.setForeground(new java.awt.Color(19, 41, 61));
         jLabel5.setText("Country");
         jPanel3.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 520, -1, -1));
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel6.setForeground(new java.awt.Color(19, 41, 61));
         jLabel6.setText("Postal Code");
         jPanel3.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 560, -1, -1));
 
-        txtPassportNumber.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtPassportNumber.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         txtPassportNumber.setForeground(new java.awt.Color(19, 41, 61));
         txtPassportNumber.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -1282,16 +1328,19 @@ public class screenHumanResources extends javax.swing.JFrame {
         });
         jPanel3.add(txtPassportNumber, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 560, 120, -1));
 
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel7.setForeground(new java.awt.Color(19, 41, 61));
         jLabel7.setText("Full Address");
         jPanel3.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 600, -1, -1));
 
-        comboLineType.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        comboLineType.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         comboLineType.setForeground(new java.awt.Color(19, 41, 61));
         jPanel3.add(comboLineType, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 560, 120, -1));
 
-        tablePhone.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        tablePhone.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         tablePhone.setForeground(new java.awt.Color(19, 41, 61));
         tablePhone.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -1308,38 +1357,44 @@ public class screenHumanResources extends javax.swing.JFrame {
 
         jPanel3.add(jScrollPane4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, 440, 440));
 
-        comboAddressCountry.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        comboAddressCountry.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         comboAddressCountry.setForeground(new java.awt.Color(19, 41, 61));
         jPanel3.add(comboAddressCountry, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 520, 120, -1));
 
         jScrollPane5.setForeground(new java.awt.Color(19, 41, 61));
 
         txtFullAddress.setColumns(20);
-        txtFullAddress.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtFullAddress.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         txtFullAddress.setForeground(new java.awt.Color(19, 41, 61));
         txtFullAddress.setRows(5);
         jScrollPane5.setViewportView(txtFullAddress);
 
         jPanel3.add(jScrollPane5, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 600, 300, 50));
 
-        jLabel24.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        jLabel24.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         jLabel24.setForeground(new java.awt.Color(19, 41, 61));
         jLabel24.setText("FILTER");
         jPanel3.add(jLabel24, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 510, 90, 20));
 
-        checkAll3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        checkAll3.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         checkAll3.setForeground(new java.awt.Color(19, 41, 61));
         checkAll3.setText("ALL");
         checkAll3.addActionListener(this::checkAll3ActionPerformed);
         jPanel3.add(checkAll3, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 540, -1, 20));
 
-        checkActive3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        checkActive3.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         checkActive3.setForeground(new java.awt.Color(19, 41, 61));
         checkActive3.setText("ACTIVE");
         checkActive3.addActionListener(this::checkActive3ActionPerformed);
         jPanel3.add(checkActive3, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 580, -1, 20));
 
-        checkInactive3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        checkInactive3.setFont(new java.awt.Font("Segoe UI", 0, 18));
+
         checkInactive3.setForeground(new java.awt.Color(19, 41, 61));
         checkInactive3.setText("INACTIVE");
         checkInactive3.addActionListener(this::checkInactive3ActionPerformed);
@@ -2457,21 +2512,15 @@ public class screenHumanResources extends javax.swing.JFrame {
     }//GEN-LAST:event_checkInactive4ActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
-        // TODO add your handling code here:
-        screenAdmin screen = new screenAdmin();
+        AdminScreen screen = new AdminScreen();
         screen.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnBackActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
+    
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
+        
+        
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {
@@ -2482,10 +2531,9 @@ public class screenHumanResources extends javax.swing.JFrame {
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
-        //</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new screenHumanResources().setVisible(true));
+        
+        java.awt.EventQueue.invokeLater(() -> new HumanResourcesScreen().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

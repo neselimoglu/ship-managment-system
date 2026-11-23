@@ -31,7 +31,6 @@ public class PortType {
         this.typeName = typeName;
     }
 
-
     public boolean isActive() {
         return isActive;
     }

@@ -61,7 +61,6 @@ public class ShipModel {
         this.maxCrew = maxCrew;
     }
 
-
     public boolean isActive() {
         return isActive;
     }

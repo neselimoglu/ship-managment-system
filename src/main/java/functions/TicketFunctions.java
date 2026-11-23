@@ -45,7 +45,6 @@ public class TicketFunctions {
         return TicketCRUD.getAllInactiveTicket();
     }
 
-    // Bilet satisi gerceklesmeden once girilen bilgilerin dogru ve eksiksiz oldugunu denetler.
     public boolean validateTicketForSale(Ticket ticket) {
         if (ticket == null) {
             System.out.println("Error: Ticket data is missing.");

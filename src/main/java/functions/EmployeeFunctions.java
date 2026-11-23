@@ -45,5 +45,4 @@ public class EmployeeFunctions {
         return EmployeeCRUD.getAllInactiveEmployee();
     }
     
-    // TODO: Add specific business logic and prediction functions below
 }

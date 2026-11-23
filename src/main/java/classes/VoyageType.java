@@ -31,7 +31,6 @@ public class VoyageType {
         this.typeName = typeName;
     }
 
-
     public boolean isActive() {
         return isActive;
     }

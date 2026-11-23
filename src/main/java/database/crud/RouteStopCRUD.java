@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 import classes.RouteStop;
 
-
 public class RouteStopCRUD {
 
     public static void addRouteStop(RouteStop obj) throws SQLException {

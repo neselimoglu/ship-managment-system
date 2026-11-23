@@ -82,7 +82,6 @@ public class Voyage {
         this.status = status;
     }
 
-
     public boolean isActive() {
         return isActive;
     }

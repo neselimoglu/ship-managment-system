@@ -1,15 +1,4 @@
--- MySQL 8.0+ uyumlu stored procedure dosyasi
--- Calistirmadan once dogru veritabanini secin: USE veritabani_adi;
--- SQL Server'daki = NULL varsayilanlari MySQL procedure parametrelerinde
--- desteklenmedigi icin parametreler zorunlu tanimlandi.
--- Filtre kullanmak istemiyorsaniz ilgili parametreye NULL gonderin.
--- Ornek: CALL sp_screenRegionCountry(NULL);
--- Ornek: CALL sp_screenVoyage_Stops(NULL, 10);
---
 DELIMITER //
-
--- -----------------JOINLER------------------
--- 1. screenRegionCountry - Country ile Region birleştiren
 DROP PROCEDURE IF EXISTS sp_screenRegionCountry//
 CREATE PROCEDURE sp_screenRegionCountry(
     IN p_active BOOLEAN
@@ -21,7 +10,6 @@ BEGIN
     WHERE (p_active IS NULL OR c.is_active = p_active)
     ORDER BY c.country_id;
 END//
--- 2. screenPortType - Port ile Country ve Port_Type birleştiren
 DROP PROCEDURE IF EXISTS sp_screenPortType//
 CREATE PROCEDURE sp_screenPortType(
     IN p_active BOOLEAN
@@ -36,7 +24,6 @@ BEGIN
     WHERE (p_active IS NULL OR p.is_active = p_active)
     ORDER BY p.port_id;
 END//
--- 3. screenRoute - Route_Stop ile Route ve Port birleştiren
 DROP PROCEDURE IF EXISTS sp_screenRoute//
 CREATE PROCEDURE sp_screenRoute(
     IN p_active BOOLEAN
@@ -51,7 +38,6 @@ BEGIN
     WHERE (p_active IS NULL OR rs.is_active = p_active)
     ORDER BY rs.route_stop_id;
 END//
--- 4. screenShipModels - Ship ile Ship_Model birleştiren
 DROP PROCEDURE IF EXISTS sp_screenShipModels//
 CREATE PROCEDURE sp_screenShipModels(
     IN p_active BOOLEAN
@@ -64,7 +50,6 @@ BEGIN
     WHERE (p_active IS NULL OR s.is_active = p_active)
     ORDER BY s.ship_id;
 END//
--- 5. screenCabinType - Cabin ile Ship ve Cabin_Type birleştiren
 DROP PROCEDURE IF EXISTS sp_screenCabinType//
 CREATE PROCEDURE sp_screenCabinType(
     IN p_active BOOLEAN
@@ -78,7 +63,6 @@ BEGIN
     WHERE (p_active IS NULL OR c.is_active = p_active)
     ORDER BY c.cabin_id;
 END//
--- 6. screenShipMaintenance - Ship_Maintenance ile Ship birleştiren
 DROP PROCEDURE IF EXISTS sp_screenShipMaintenance//
 CREATE PROCEDURE sp_screenShipMaintenance(
     IN p_active BOOLEAN
@@ -91,7 +75,6 @@ BEGIN
     WHERE (p_active IS NULL OR sm.is_active = p_active)
     ORDER BY sm.ship_maintenance_id;
 END//
--- 7. screenHumanResources (Employee) - Employee -> Person -> Country + Role
 DROP PROCEDURE IF EXISTS sp_screenHumanResources_Employee//
 CREATE PROCEDURE sp_screenHumanResources_Employee(
     IN p_active BOOLEAN
@@ -107,7 +90,6 @@ BEGIN
     WHERE (p_active IS NULL OR e.is_active = p_active)
     ORDER BY e.person_id;
 END//
--- 8. screenHumanResources (Contact - Phone) - Person_Phone ile Person
 DROP PROCEDURE IF EXISTS sp_screenHumanResources_ContactPhone//
 CREATE PROCEDURE sp_screenHumanResources_ContactPhone(
     IN p_active BOOLEAN
@@ -120,7 +102,6 @@ BEGIN
     WHERE (p_active IS NULL OR pp.is_active = p_active)
     ORDER BY pp.person_phone_id;
 END//
--- 9. screenHumanResources (Contact - Address) - Person_Address ile Person + Country
 DROP PROCEDURE IF EXISTS sp_screenHumanResources_ContactAddress//
 CREATE PROCEDURE sp_screenHumanResources_ContactAddress(
     IN p_active BOOLEAN
@@ -134,7 +115,6 @@ BEGIN
     WHERE (p_active IS NULL OR pa.is_active = p_active)
     ORDER BY pa.person_address_id;
 END//
--- 10. screenHumanResources (Current Ship) - Employee -> Voyage_Crew -> Voyage -> Ship
 DROP PROCEDURE IF EXISTS sp_screenHumanResources_CurrentShip//
 CREATE PROCEDURE sp_screenHumanResources_CurrentShip(
     IN p_active BOOLEAN
@@ -155,7 +135,6 @@ BEGIN
         END,
         v.departure_time DESC;
 END//
--- 11. screenVoyage (Voyage listesi) - Voyage ile Route, Ship, Voyage_Type
 DROP PROCEDURE IF EXISTS sp_screenVoyage_List//
 CREATE PROCEDURE sp_screenVoyage_List(
     IN p_active BOOLEAN
@@ -170,7 +149,6 @@ BEGIN
     WHERE (p_active IS NULL OR v.is_active = p_active)
     ORDER BY v.voyage_id;
 END//
--- 12. screenVoyage (Duraklar) - Voyage_Stop ile Route_Stop ve Port
 DROP PROCEDURE IF EXISTS sp_screenVoyage_Stops//
 CREATE PROCEDURE sp_screenVoyage_Stops(
     IN p_active BOOLEAN,
@@ -187,7 +165,6 @@ BEGIN
       AND vs.voyage_id = p_voyage_id
     ORDER BY rs.stop_order;
 END//
--- 13. screenTicket - Voyage_Ticket_Quota ile Ticket_Type
 DROP PROCEDURE IF EXISTS sp_screenTicket_Quota//
 CREATE PROCEDURE sp_screenTicket_Quota(
     IN p_active BOOLEAN
@@ -200,7 +177,6 @@ BEGIN
     WHERE (p_active IS NULL OR q.is_active = p_active)
     ORDER BY q.voyage_ticket_quota_id;
 END//
--- 14. screenTicket - Voyage listesi - Voyage ile Route ve Ship
 DROP PROCEDURE IF EXISTS sp_screenTicket_VoyageList//
 CREATE PROCEDURE sp_screenTicket_VoyageList(
     IN p_active BOOLEAN
@@ -214,7 +190,6 @@ BEGIN
     WHERE (p_active IS NULL OR v.is_active = p_active)
     ORDER BY v.voyage_id;
 END//
--- 15. screenPassanger - Passenger ile Person ve Passenger_Type
 DROP PROCEDURE IF EXISTS sp_screenPassanger//
 CREATE PROCEDURE sp_screenPassanger(
     IN p_active BOOLEAN
@@ -228,7 +203,6 @@ BEGIN
     WHERE (p_active IS NULL OR pa.is_active = p_active)
     ORDER BY pa.person_id;
 END//
--- 16. screenPassanger (Voyage görünümü) - Ticket -> Voyage -> Route/Ship
 DROP PROCEDURE IF EXISTS sp_screenPassanger_VoyageView//
 CREATE PROCEDURE sp_screenPassanger_VoyageView(
     IN p_active BOOLEAN,
@@ -245,7 +219,6 @@ BEGIN
       AND t.passenger_id = p_person_id
     ORDER BY t.ticket_id;
 END//
--- 17. screenFinancial (Invoice tarafı) - Invoice -> Ticket -> Voyage -> Route/Ship
 DROP PROCEDURE IF EXISTS sp_screenFinancial_Invoice//
 CREATE PROCEDURE sp_screenFinancial_Invoice(
     IN p_active BOOLEAN,
@@ -265,7 +238,6 @@ BEGIN
       AND (p_end_date IS NULL OR CAST(i.issue_date AS DATE) <= p_end_date)
     ORDER BY i.invoice_id;
 END//
--- 18. screenFinancial (Payment tarafı) - Payment -> Invoice -> Payment_Method -> Ticket -> Voyage
 DROP PROCEDURE IF EXISTS sp_screenFinancial_Payment//
 CREATE PROCEDURE sp_screenFinancial_Payment(
     IN p_active BOOLEAN,
@@ -285,8 +257,6 @@ BEGIN
       AND (p_end_date IS NULL OR CAST(p.payment_date AS DATE) <= p_end_date)
     ORDER BY p.payment_id;
 END//
--- ------------------------AGRREGATELER------------------------
--- 19. screenHumanResources - Phone IDs kolonu (kişi başına telefon ID'leri)
 DROP PROCEDURE IF EXISTS sp_screenHumanResources_PhoneIds//
 CREATE PROCEDURE sp_screenHumanResources_PhoneIds(
     IN p_active BOOLEAN
@@ -300,7 +270,6 @@ BEGIN
     GROUP BY p.person_id
     ORDER BY p.person_id;
 END//
--- 20. screenHumanResources - Address IDs kolonu (kişi başına adres ID'leri)
 DROP PROCEDURE IF EXISTS sp_screenHumanResources_AddressIds//
 CREATE PROCEDURE sp_screenHumanResources_AddressIds(
     IN p_active BOOLEAN
@@ -314,7 +283,6 @@ BEGIN
     GROUP BY p.person_id
     ORDER BY p.person_id;
 END//
--- 21. screenHumanResources - Employee "Current Ship" (en güncel seferin gemisi)
 DROP PROCEDURE IF EXISTS sp_screenHumanResources_EmployeeCurrentShip//
 CREATE PROCEDURE sp_screenHumanResources_EmployeeCurrentShip(
     IN p_active BOOLEAN
@@ -334,7 +302,6 @@ BEGIN
         END,
         v.departure_time DESC;
 END//
--- 22. screenPassanger - Total Spent kolonu (kişi başına harcanan toplam para)
 DROP PROCEDURE IF EXISTS sp_screenPassanger_TotalSpent//
 CREATE PROCEDURE sp_screenPassanger_TotalSpent(
     IN p_active BOOLEAN
@@ -346,7 +313,6 @@ BEGIN
     GROUP BY t.passenger_id
     ORDER BY t.passenger_id;
 END//
--- 23. screenFinancial - jTable1 sefer bazlı ciro (sefer başına revenue + bilet sayısı)
 DROP PROCEDURE IF EXISTS sp_screenFinancial_VoyageRevenue//
 CREATE PROCEDURE sp_screenFinancial_VoyageRevenue(
     IN p_active BOOLEAN,
@@ -368,7 +334,6 @@ BEGIN
     GROUP BY v.voyage_id, r.route_name, s.ship_name, v.is_active
     ORDER BY v.voyage_id;
 END//
--- 24. screenFinancial - Toplam gelir / toplam bilet (tarih filtreli)
 DROP PROCEDURE IF EXISTS sp_screenFinancial_TotalSummary//
 CREATE PROCEDURE sp_screenFinancial_TotalSummary(
     IN p_active BOOLEAN,
@@ -383,7 +348,6 @@ BEGIN
       AND (p_start_date IS NULL OR CAST(i.issue_date AS DATE) >= p_start_date)
       AND (p_end_date IS NULL OR CAST(i.issue_date AS DATE) <= p_end_date);
 END//
--- 25. screenVoyage - Rota durakları (stop_order sıralı)
 DROP PROCEDURE IF EXISTS sp_screenVoyage_RouteStops//
 CREATE PROCEDURE sp_screenVoyage_RouteStops(
     IN p_active BOOLEAN,
@@ -397,7 +361,6 @@ BEGIN
       AND rs.route_id = p_route_id
     ORDER BY rs.stop_order;
 END//
--- 26. screenHumanResources - Person details + Phone/Address IDs + Nationality
 DROP PROCEDURE IF EXISTS sp_screenHumanResources_PersonDetails//
 CREATE PROCEDURE sp_screenHumanResources_PersonDetails(
     IN p_active BOOLEAN
@@ -420,7 +383,6 @@ BEGIN
              co.country_name
     ORDER BY p.person_id;
 END//
--- 27. screenHumanResources - Voyage Crew list (Person join)
 DROP PROCEDURE IF EXISTS sp_screenHumanResources_Crew//
 CREATE PROCEDURE sp_screenHumanResources_Crew(
     IN p_active BOOLEAN
@@ -434,7 +396,6 @@ BEGIN
     WHERE (p_active IS NULL OR vc.is_active = p_active)
     ORDER BY vc.voyage_crew_id;
 END//
--- 28. screenAdminAdder - Admin ile Person ve Country (milliyet) birleştiren
 DROP PROCEDURE IF EXISTS sp_screenAdmin//
 CREATE PROCEDURE sp_screenAdmin(
     IN p_active BOOLEAN
@@ -449,5 +410,4 @@ BEGIN
     WHERE (p_active IS NULL OR a.is_active = p_active)
     ORDER BY a.person_id;
 END//
-
 DELIMITER ;

@@ -31,7 +31,6 @@ public class PaymentMethod {
         this.methodName = methodName;
     }
 
-
     public boolean isActive() {
         return isActive;
     }

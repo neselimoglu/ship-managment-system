@@ -52,7 +52,6 @@ public class Baggage {
         this.isDelivered = isDelivered;
     }
 
-
     public boolean isActive() {
         return isActive;
     }

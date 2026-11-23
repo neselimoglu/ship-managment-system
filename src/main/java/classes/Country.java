@@ -41,7 +41,6 @@ public class Country {
         this.countryName = countryName;
     }
 
-
     public boolean isActive() {
         return isActive;
     }

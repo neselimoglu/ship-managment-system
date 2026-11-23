@@ -70,7 +70,6 @@ public class Port {
         this.capacity = capacity;
     }
 
-
     public boolean isActive() {
         return isActive;
     }

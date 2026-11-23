@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 import classes.PersonAddress;
 
-
 public class PersonAddressCRUD {
 
     public static void addPersonAddress(PersonAddress obj) throws SQLException {

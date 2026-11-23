@@ -44,5 +44,4 @@ public class BaggageFunctions {
     public List<Baggage> getAllInactiveBaggage() throws SQLException {
         return BaggageCRUD.getAllInactiveBaggage();
     }
-    // Yolcuya ait bagajin gemi kurallarindaki agirlik limitini asip asmadigini kontrol eder.
 }

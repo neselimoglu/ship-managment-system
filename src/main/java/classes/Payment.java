@@ -74,7 +74,6 @@ public class Payment {
         this.transactionReference = transactionReference;
     }
 
-
     public boolean isActive() {
         return isActive;
     }

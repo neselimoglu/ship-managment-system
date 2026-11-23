@@ -31,7 +31,6 @@ public class Region {
         this.regionName = regionName;
     }
 
-
     public boolean isActive() {
         return isActive;
     }

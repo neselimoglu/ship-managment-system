@@ -126,7 +126,6 @@ public class CartCRUD {
     }
     }
 
-    // Yolcunun aktif sepetini getirir (yoksa null)
     public static Cart getActiveCartByPassenger(int passengerId) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart WHERE passenger_id = ? AND status = 'Active' ORDER BY cart_id DESC LIMIT 1")) {
@@ -141,7 +140,6 @@ public class CartCRUD {
     }
     }
 
-    // Sepet durumunu gunceller: 'Active', 'Completed', 'Abandoned'
     public static void updateCartStatus(int cartId, String status) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Cart SET status = ? WHERE cart_id = ?")) {

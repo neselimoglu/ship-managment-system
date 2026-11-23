@@ -1,13 +1,5 @@
--- MySQL 8.0+ uyumlu stored procedure dosyasi
--- Veritabani: CruiseManagement (gerekirse USE satirini degistirin)
--- MySQL procedure parametrelerinde varsayilan deger desteklenmedigi icin
--- sp_GetVoyageList cagrilarinda filtre kullanilmiyorsa 'All' gonderin.
-
 USE CruiseManagement;
-
 DELIMITER //
-
--- 1. Kullanıcı Bilgileri
 DROP PROCEDURE IF EXISTS sp_GetUserInfo//
 CREATE PROCEDURE sp_GetUserInfo(
     IN p_person_id INT
@@ -44,8 +36,6 @@ BEGIN
       AND p.is_active = 1
     LIMIT 1;
 END//
-
--- 2. Sefer Tablosu
 DROP PROCEDURE IF EXISTS sp_GetVoyageList//
 CREATE PROCEDURE sp_GetVoyageList(
     IN p_voyage_type VARCHAR(100),
@@ -84,8 +74,6 @@ BEGIN
       AND (p_destination = 'All' OR c.country_name = p_destination)
     ORDER BY v.departure_time ASC;
 END//
-
--- 3. Sepet Tablosu
 DROP PROCEDURE IF EXISTS sp_GetUserCart//
 CREATE PROCEDURE sp_GetUserCart(
     IN p_passenger_id INT
@@ -117,8 +105,6 @@ BEGIN
       AND c.is_active = 1
     ORDER BY ci.cart_item_id;
 END//
-
--- 4. Geçmiş Biletler Tablosu
 DROP PROCEDURE IF EXISTS sp_GetPastTickets//
 CREATE PROCEDURE sp_GetPastTickets(
     IN p_passenger_id INT
@@ -153,23 +139,18 @@ BEGIN
       AND t.is_active = 1
     ORDER BY v.departure_time DESC;
 END//
-
--- 5. Sefer Bilgileri
 DROP PROCEDURE IF EXISTS sp_GetVoyageDetails//
 CREATE PROCEDURE sp_GetVoyageDetails(
     IN p_voyage_id INT
 )
 BEGIN
     SELECT
-        -- Sefer ve Zaman
         v.voyage_id,
         vt.type_name AS voyage_type,
         v.status,
         DATE_FORMAT(v.departure_time, '%Y-%m-%d %H:%i') AS departure_time,
         DATE_FORMAT(v.estimated_arrival, '%Y-%m-%d %H:%i') AS estimated_arrival,
         TIMESTAMPDIFF(HOUR, v.departure_time, v.estimated_arrival) AS duration_hours,
-
-        -- Rota ve Liman Detayları
         r.route_name,
         CONCAT(p_dep.port_name, ', ', c_dep.country_name) AS departure_location,
         pt_dep.type_name AS departure_port_type,
@@ -180,8 +161,6 @@ BEGIN
         (SELECT COUNT(*)
          FROM Route_Stop
          WHERE route_id = r.route_id AND is_active = 1) AS total_stops,
-
-        -- Gemi ve Müsaitlik
         s.ship_name,
         sm.model_name AS ship_model,
         sm.production_year,
@@ -197,8 +176,6 @@ BEGIN
                  AND t.status <> 'Cancelled'
                  AND t.is_active = 1
            )) AS available_cabins,
-
-        -- Fiyat Aralığı ve Bagaj Hakkı
         (SELECT MIN(ct.base_price)
          FROM Cabin cb
          INNER JOIN Cabin_Type ct
@@ -218,7 +195,6 @@ BEGIN
         v.ship_id,
         city_dep.city_name AS departure_city,
         city_arr.city_name AS destination_city
-
     FROM Voyage v
     INNER JOIN Voyage_Type vt
         ON v.voyage_type_id = vt.voyage_type_id
@@ -228,8 +204,6 @@ BEGIN
         ON v.ship_id = s.ship_id
     INNER JOIN Ship_Model sm
         ON s.ship_model_id = sm.ship_model_id
-
-    -- Kalkış Durağı ve Liman Tipi
     LEFT JOIN Route_Stop rs_dep
         ON r.route_id = rs_dep.route_id
        AND rs_dep.is_active = 1
@@ -248,8 +222,6 @@ BEGIN
         ON p_dep.country_id = c_dep.country_id
     LEFT JOIN Region reg_dep
         ON c_dep.region_id = reg_dep.region_id
-
-    -- Varış Durağı ve Liman Tipi
     LEFT JOIN Route_Stop rs_arr
         ON r.route_id = rs_arr.route_id
        AND rs_arr.is_active = 1
@@ -268,12 +240,9 @@ BEGIN
         ON p_arr.country_id = c_arr.country_id
     LEFT JOIN Region reg_arr
         ON c_arr.region_id = reg_arr.region_id
-
     WHERE v.voyage_id = p_voyage_id
       AND v.is_active = 1;
 END//
-
--- 6. Kullanıcı Sefer Listeleme (MainScreen)
 DROP PROCEDURE IF EXISTS sp_GetVoyageBrowse//
 CREATE PROCEDURE sp_GetVoyageBrowse()
 BEGIN
@@ -308,8 +277,6 @@ BEGIN
     WHERE v.is_active = 1
     ORDER BY v.departure_time DESC;
 END//
-
--- 7. Rota durağı detayı - VoyageScreen itinerary (liman + şehir + ülke + bölge + liman tipi)
 DROP PROCEDURE IF EXISTS sp_GetRouteItinerary//
 CREATE PROCEDURE sp_GetRouteItinerary(
     IN p_route_id INT
@@ -328,8 +295,6 @@ BEGIN
       AND rs.route_id = p_route_id
     ORDER BY rs.stop_order;
 END//
-
--- 8. Durak sırası çakışma kontrolü - screenRoute ADD/UPDATE
 DROP PROCEDURE IF EXISTS sp_ValidateStopOrder//
 CREATE PROCEDURE sp_ValidateStopOrder(
     IN p_route_id INT,
@@ -347,8 +312,6 @@ BEGIN
                OR rs.route_stop_id <> p_exclude_route_stop_id)
     ) AS is_valid;
 END//
-
--- 9. Gemi uygunluk kontrolü - screenVoyage ADD/UPDATE (aktiflik + takvim çakışması)
 DROP PROCEDURE IF EXISTS sp_IsShipAvailableForVoyage//
 CREATE PROCEDURE sp_IsShipAvailableForVoyage(
     IN p_ship_id INT,
@@ -372,13 +335,4 @@ BEGIN
           AND v.estimated_arrival > p_departure_time
     ) AS is_available;
 END//
-
 DELIMITER ;
-
--- Örnek çağrılar (isterseniz ayrı ayrı çalıştırın):
--- CALL sp_GetUserInfo(1);
--- CALL sp_GetVoyageList('All', 'All', 'All');
--- CALL sp_GetVoyageList('Cruise', '2026-12-01', 'Türkiye');
--- CALL sp_GetUserCart(1);
--- CALL sp_GetPastTickets(1);
--- CALL sp_GetVoyageDetails(1);

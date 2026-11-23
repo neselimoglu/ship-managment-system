@@ -11,9 +11,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-public class selectAllMethods1 {
+public class SelectAllMethods1 {
 
-    // 1. screenRegionCountry - Country ile Region birleştiren
     public static List<Object[]> screenRegionCountry(Boolean isActive) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenRegionCountry(?)}";
@@ -41,7 +40,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 2. screenPortType - Port ile Country ve Port_Type birleştiren
     public static List<Object[]> screenPortType(Boolean isActive) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenPortType(?)}";
@@ -72,7 +70,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 3. screenRoute - Route_Stop ile Route ve Port birleştiren
     public static List<Object[]> screenRoute(Boolean isActive) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenRoute(?)}";
@@ -103,7 +100,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 4. screenShipModels - Ship ile Ship_Model birleştiren
     public static List<Object[]> screenShipModels(Boolean isActive) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenShipModels(?)}";
@@ -135,7 +131,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 5. screenCabinType - Cabin ile Ship ve Cabin_Type birleştiren
     public static List<Object[]> screenCabinType(Boolean isActive) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenCabinType(?)}";
@@ -167,7 +162,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 6. screenShipMaintenance - Ship_Maintenance ile Ship birleştiren
     public static List<Object[]> screenShipMaintenance(Boolean isActive) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenShipMaintenance(?)}";
@@ -198,7 +192,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 7. screenHumanResources (Employee) - Employee -> Person -> Country + Role
     public static List<Object[]> screenHumanResourcesEmployee(Boolean isActive) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenHumanResources_Employee(?)}";
@@ -234,7 +227,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 8. screenHumanResources (Contact - Phone) - Person_Phone ile Person
     public static List<Object[]> screenHumanResourcesContactPhone(Boolean isActive) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenHumanResources_ContactPhone(?)}";
@@ -265,7 +257,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 9. screenHumanResources (Contact - Address) - Person_Address ile Person + Country
     public static List<Object[]> screenHumanResourcesContactAddress(Boolean isActive) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenHumanResources_ContactAddress(?)}";
@@ -297,7 +288,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 10. screenHumanResources (Current Ship) - Employee -> Voyage_Crew -> Voyage -> Ship
     public static List<Object[]> screenHumanResourcesCurrentShip(Boolean isActive) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenHumanResources_CurrentShip(?)}";
@@ -325,7 +315,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 11. screenVoyage (Voyage listesi) - Voyage ile Route, Ship, Voyage_Type
     public static List<Object[]> screenVoyageList(Boolean isActive) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenVoyage_List(?)}";
@@ -357,7 +346,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 12. screenVoyage (Duraklar) - Voyage_Stop ile Route_Stop ve Port
     public static List<Object[]> screenVoyageStops(Boolean isActive, int voyageId) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenVoyage_Stops(?, ?)}";
@@ -389,7 +377,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 13. screenTicket - Voyage_Ticket_Quota ile Ticket_Type
     public static List<Object[]> screenTicketQuota(Boolean isActive) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenTicket_Quota(?)}";
@@ -418,7 +405,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 14. screenTicket - Voyage listesi - Voyage ile Route ve Ship
     public static List<Object[]> screenTicketVoyageList(Boolean isActive) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenTicket_VoyageList(?)}";
@@ -449,7 +435,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 15. screenPassanger - Passenger ile Person ve Passenger_Type
     public static List<Object[]> screenPassanger(Boolean isActive) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenPassanger(?)}";
@@ -479,7 +464,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 16. screenPassanger (Voyage görünümü) - Ticket -> Voyage -> Route/Ship
     public static List<Object[]> screenPassangerVoyageView(Boolean isActive, int personId) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenPassanger_VoyageView(?, ?)}";
@@ -514,7 +498,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 17. screenFinancial (Invoice tarafı) - Invoice -> Ticket -> Voyage -> Route/Ship
     public static List<Object[]> screenFinancialInvoice(Boolean isActive, LocalDate startDate, LocalDate endDate) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenFinancial_Invoice(?, ?, ?)}";
@@ -558,7 +541,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 18. screenFinancial (Payment tarafı) - Payment -> Invoice -> Payment_Method -> Ticket -> Voyage
     public static List<Object[]> screenFinancialPayment(Boolean isActive, LocalDate startDate, LocalDate endDate) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenFinancial_Payment(?, ?, ?)}";
@@ -600,7 +582,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 19. screenHumanResources - Phone IDs kolonu (kişi başına telefon ID'leri)
     public static List<Object[]> screenHumanResourcesPhoneIds(Boolean isActive) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenHumanResources_PhoneIds(?)}";
@@ -626,7 +607,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 20. screenHumanResources - Address IDs kolonu (kişi başına adres ID'leri)
     public static List<Object[]> screenHumanResourcesAddressIds(Boolean isActive) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenHumanResources_AddressIds(?)}";
@@ -652,7 +632,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 21. screenHumanResources - Employee "Current Ship" (en güncel seferin gemisi)
     public static List<Object[]> screenHumanResourcesEmployeeCurrentShip(Boolean isActive) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenHumanResources_EmployeeCurrentShip(?)}";
@@ -679,7 +658,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 22. screenPassanger - Total Spent kolonu (kişi başına harcanan toplam para)
     public static List<Object[]> screenPassangerTotalSpent(Boolean isActive) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenPassanger_TotalSpent(?)}";
@@ -705,7 +683,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 23. screenFinancial - jTable1 sefer bazlı ciro (sefer başına revenue + bilet sayısı)
     public static List<Object[]> screenFinancialVoyageRevenue(Boolean isActive, LocalDate startDate, LocalDate endDate) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenFinancial_VoyageRevenue(?, ?, ?)}";
@@ -745,7 +722,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 24. screenFinancial - Toplam gelir / toplam bilet (tarih filtreli)
     public static Object[] screenFinancialTotalSummary(Boolean isActive, LocalDate startDate, LocalDate endDate) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenFinancial_TotalSummary(?, ?, ?)}";
@@ -780,7 +756,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 25. screenVoyage - Rota durakları (stop_order sıralı)
     public static List<Object[]> screenVoyageRouteStops(Boolean isActive, int routeId) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenVoyage_RouteStops(?, ?)}";
@@ -808,7 +783,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 26. screenHumanResources - Person details + Phone/Address IDs + Nationality
     public static List<Object[]> screenHumanResourcesPersonDetails(Boolean isActive) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenHumanResources_PersonDetails(?)}";
@@ -843,7 +817,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 27. screenHumanResources - Voyage Crew list (Person join)
     public static List<Object[]> screenHumanResourcesCrew(Boolean isActive) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenHumanResources_Crew(?)}";
@@ -874,9 +847,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // ==================== Kullanıcı SP'leri (sp_Get*) ====================
-
-    // 1. Kullanıcı Bilgileri (sp_GetUserInfo)
     public static Object[] getUserInfo(int personId) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_GetUserInfo(?)}";
@@ -906,7 +876,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 2. Sefer Tablosu (sp_GetVoyageList)
     public static List<Object[]> getVoyageList(String voyageType, String voyageDate, String destination) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_GetVoyageList(?, ?, ?)}";
@@ -932,7 +901,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 3. Sepet Tablosu (sp_GetUserCart)
     public static List<Object[]> getUserCart(int passengerId) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_GetUserCart(?)}";
@@ -963,7 +931,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 4. Geçmiş Biletler Tablosu (sp_GetPastTickets)
     public static List<Object[]> getPastTickets(int passengerId) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_GetPastTickets(?)}";
@@ -996,7 +963,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 5. Sefer Bilgileri (sp_GetVoyageDetails)
     public static Object[] getVoyageDetails(int voyageId) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_GetVoyageDetails(?)}";
@@ -1041,7 +1007,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 6. Kullanıcı Sefer Listeleme (sp_GetVoyageBrowse)
     public static List<Object[]> getVoyageBrowse() throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_GetVoyageBrowse()}";
@@ -1068,7 +1033,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 7. Rota durağı detayı (sp_GetRouteItinerary)
     public static List<Object[]> getRouteItinerary(int routeId) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_GetRouteItinerary(?)}";
@@ -1095,7 +1059,6 @@ public class selectAllMethods1 {
     }
     }
 
-    // 8. Durak sırası çakışma kontrolü (sp_ValidateStopOrder)
     public static boolean validateStopOrder(int routeId, int stopOrder, int excludeRouteStopId) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_ValidateStopOrder(?,?,?)}";
@@ -1111,7 +1074,6 @@ public class selectAllMethods1 {
         }
     }
 
-    // 9. Gemi uygunluk kontrolü (sp_IsShipAvailableForVoyage)
     public static boolean isShipAvailableForVoyage(int shipId, java.time.LocalDateTime departureTime,
             java.time.LocalDateTime arrivalTime, int excludeVoyageId) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
@@ -1129,7 +1091,6 @@ public class selectAllMethods1 {
         }
     }
 
-    // 10. screenAdminAdder - Admin listesi (Person + Country join)
     public static List<Object[]> screenAdminAdmins(Boolean isActive) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         String sql = "{call sp_screenAdmin(?)}";

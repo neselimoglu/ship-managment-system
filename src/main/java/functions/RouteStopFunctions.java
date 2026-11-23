@@ -45,8 +45,7 @@ public class RouteStopFunctions {
         return RouteStopCRUD.getAllInactiveRouteStop();
     }
 
-    // Rotaya eklenen yeni duragin sirasinin (stop_order) mevcut duraklarla cakisip cakismadigini dogrular.
     public boolean validateStopOrder(int routeId, int stopOrder, int excludeRouteStopId) throws SQLException {
-        return database.selectAllMethodsCRUD.validateStopOrder(routeId, stopOrder, excludeRouteStopId);
+        return database.SelectAllMethodsCRUD.validateStopOrder(routeId, stopOrder, excludeRouteStopId);
     }
 }

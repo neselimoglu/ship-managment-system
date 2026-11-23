@@ -44,5 +44,4 @@ public class AgencyFunctions {
     public List<Agency> getAllInactiveAgency() throws SQLException {
         return AgencyCRUD.getAllInactiveAgency();
     }
-    // Acentenin sattigi bilet uzerinden yuzdelik oranla ne kadar komisyon kazanacagini hesaplar.
 }

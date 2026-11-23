@@ -64,7 +64,6 @@ public class Invoice {
         this.issueDate = issueDate;
     }
 
-
     public boolean isActive() {
         return isActive;
     }

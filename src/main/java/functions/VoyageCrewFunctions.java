@@ -44,5 +44,4 @@ public class VoyageCrewFunctions {
     public List<VoyageCrew> getAllInactiveVoyageCrew() throws SQLException {
         return VoyageCrewCRUD.getAllInactiveVoyageCrew();
     }
-    // Sefere atanan murettebat sayisinin, geminin guvenli kalkisi icin gereken asgari sayiyi karsilayip karsilamadigini denetler.
 }

@@ -64,7 +64,6 @@ public class ShipMaintenance {
         this.cost = cost;
     }
 
-
     public boolean isActive() {
         return isActive;
     }

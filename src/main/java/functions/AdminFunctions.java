@@ -45,5 +45,4 @@ public class AdminFunctions {
         return AdminCRUD.getAllInactiveAdmin();
     }
     
-    // TODO: Add specific business logic and prediction functions below
 }

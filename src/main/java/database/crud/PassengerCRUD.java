@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 import classes.Passenger;
 
-
 public class PassengerCRUD {
 
     public static void addPassenger(Passenger obj) throws SQLException {

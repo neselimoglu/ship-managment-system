@@ -53,7 +53,6 @@ public class TicketType {
         this.baggageAllowanceKg = baggageAllowanceKg;
     }
 
-
     public boolean isActive() {
         return isActive;
     }

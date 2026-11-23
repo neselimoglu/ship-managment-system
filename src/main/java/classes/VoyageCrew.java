@@ -51,7 +51,6 @@ public class VoyageCrew {
         this.taskDetails = taskDetails;
     }
 
-
     public boolean isActive() {
         return isActive;
     }

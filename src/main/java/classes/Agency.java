@@ -53,7 +53,6 @@ public class Agency {
         this.commissionRate = commissionRate;
     }
 
-
     public boolean isActive() {
         return isActive;
     }

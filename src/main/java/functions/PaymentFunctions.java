@@ -45,7 +45,6 @@ public class PaymentFunctions {
         return PaymentCRUD.getAllInactivePayment();
     }
 
-    // Yapilan odemenin beklenen fatura tutarini tam olarak karsilayip karsilamadigini dogrular.
     public boolean verifyPaymentAmount(Payment payment, double expectedAmount) {
         return payment != null && payment.getAmount() != null
                 && Math.abs(payment.getAmount().doubleValue() - expectedAmount) < 0.01;

@@ -44,5 +44,4 @@ public class PassengerTypeFunctions {
     public List<PassengerType> getAllInactivePassengerType() throws SQLException {
         return PassengerTypeCRUD.getAllInactivePassengerType();
     }
-    // Yolcu tipine gore bilet fiyati uzerinden yapilacak indirimi hesaplar.
 }

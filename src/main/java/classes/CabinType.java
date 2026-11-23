@@ -43,7 +43,6 @@ public class CabinType {
         this.basePrice = basePrice;
     }
 
-
     public boolean isActive() {
         return isActive;
     }

@@ -63,7 +63,6 @@ public class VoyageStop {
         this.departureTime = departureTime;
     }
 
-
     public boolean isActive() {
         return isActive;
     }

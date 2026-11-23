@@ -123,7 +123,6 @@ public class VoyageTicketQuotaCRUD {
     }
     }
 
-    // İş kuralı kontrolü için gerekli olan ekstra metodu da senin formatına göre düzenledim
     public static VoyageTicketQuota getQuotaByVoyageAndTicketType(int voyageId, int ticketTypeId) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Ticket_Quota WHERE voyage_id = ? AND ticket_type_id = ? AND is_active = TRUE ORDER BY voyage_ticket_quota_id")) {

@@ -125,7 +125,6 @@ public class CartItemCRUD {
     }
     }
 
-    // Checkout ekraninda toplam tutari hesaplamak icin: bir sepetin tum kalemleri
     public static List<CartItem> getCartItemsByCartId(int cartId) throws SQLException {
         Connection conn = DatabaseConnection.getConnection();
         try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart_Item WHERE cart_id = ? ORDER BY cart_item_id")) {

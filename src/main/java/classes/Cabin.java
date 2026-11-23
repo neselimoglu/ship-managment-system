@@ -71,7 +71,6 @@ public class Cabin {
         this.bedCount = bedCount;
     }
 
-
     public boolean isActive() {
         return isActive;
     }

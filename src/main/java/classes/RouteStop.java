@@ -51,7 +51,6 @@ public class RouteStop {
         this.stopOrder = stopOrder;
     }
 
-
     public boolean isActive() {
         return isActive;
     }

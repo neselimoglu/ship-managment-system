@@ -44,6 +44,4 @@ public class VoyageFunctions {
     public List<Voyage> getAllInactiveVoyage() throws SQLException {
         return VoyageCRUD.getAllInactiveVoyage();
     }
-    // Guncel bilet satislarina gore seferin baslatilmaya hazir olup olmadigini tahmin eder.
-    // Beklenen yeni satislarin geminin maksimum kapasitesini asip asmayacagini tahmin eder.
 }

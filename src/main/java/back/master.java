@@ -12,9 +12,6 @@ public class master {
 
     public static void main(String[] args) {
 
-        // Verileri ön yüklemek isterseniz alttakini açın;
-        // DataSeeder.main(args);
-
         LoginScreen screen = new LoginScreen();
 
         screen.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
