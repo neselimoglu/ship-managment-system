@@ -1,0 +1,2269 @@
+===== src/main/java/classes/Admin.java =====
+package classes;
+
+public class Admin {
+
+    private int personId;
+    private String adminLevel;
+
+    private boolean isActive = true;
+
+    public Admin() {
+    }
+
+    public int getPersonId() {
+        return personId;
+    }
+
+    public void setPersonId(int v) {
+        this.personId = v;
+    }
+
+    public String getAdminLevel() {
+        return adminLevel;
+    }
+
+    public void setAdminLevel(String v) {
+        this.adminLevel = v;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/Agency.java =====
+package classes;
+
+import java.math.BigDecimal;
+
+public class Agency {
+
+    private Integer agencyId;
+    private String agencyName;
+    private String contactPerson;
+    private BigDecimal commissionRate;
+
+    private boolean isActive = true;
+
+    public Agency() {}
+
+    public Agency(Integer agencyId, String agencyName, String contactPerson, BigDecimal commissionRate, boolean isActive) {
+        this.agencyId = agencyId;
+        this.agencyName = agencyName;
+        this.contactPerson = contactPerson;
+        this.commissionRate = commissionRate;
+        this.isActive = isActive;
+    }
+
+    public Integer getAgencyId() {
+        return agencyId;
+    }
+
+    public void setAgencyId(Integer agencyId) {
+        this.agencyId = agencyId;
+    }
+
+    public String getAgencyName() {
+        return agencyName;
+    }
+
+    public void setAgencyName(String agencyName) {
+        this.agencyName = agencyName;
+    }
+
+    public String getContactPerson() {
+        return contactPerson;
+    }
+
+    public void setContactPerson(String contactPerson) {
+        this.contactPerson = contactPerson;
+    }
+
+    public BigDecimal getCommissionRate() {
+        return commissionRate;
+    }
+
+    public void setCommissionRate(BigDecimal commissionRate) {
+        this.commissionRate = commissionRate;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/Baggage.java =====
+package classes;
+import java.math.BigDecimal;
+
+public class Baggage {
+
+    private Integer baggageId;
+    private Integer ticketId;
+    private BigDecimal weightKg;
+    private Boolean isDelivered;
+
+    private boolean isActive = true;
+
+    public Baggage() {}
+
+    public Baggage(Integer baggageId, Integer ticketId, BigDecimal weightKg, Boolean isDelivered, boolean isActive) {
+        this.baggageId = baggageId;
+        this.ticketId = ticketId;
+        this.weightKg = weightKg;
+        this.isDelivered = isDelivered;
+        this.isActive = isActive;
+    }
+
+    public Integer getBaggageId() {
+        return baggageId;
+    }
+
+    public void setBaggageId(Integer baggageId) {
+        this.baggageId = baggageId;
+    }
+
+    public Integer getTicketId() {
+        return ticketId;
+    }
+
+    public void setTicketId(Integer ticketId) {
+        this.ticketId = ticketId;
+    }
+
+    public BigDecimal getWeightKg() {
+        return weightKg;
+    }
+
+    public void setWeightKg(BigDecimal weightKg) {
+        this.weightKg = weightKg;
+    }
+
+    public Boolean getIsDelivered() {
+        return isDelivered;
+    }
+
+    public void setIsDelivered(Boolean isDelivered) {
+        this.isDelivered = isDelivered;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/Cabin.java =====
+package classes;
+
+public class Cabin {
+
+    private Integer cabinId;
+    private Integer shipId;
+    private Integer cabinTypeId;
+    private String doorNumber;
+    private Integer floor;
+    private Integer bedCount;
+
+    private boolean isActive = true;
+
+    public Cabin() {}
+
+    public Cabin(Integer cabinId, Integer shipId, Integer cabinTypeId, String doorNumber, Integer floor, Integer bedCount, boolean isActive) {
+        this.cabinId = cabinId;
+        this.shipId = shipId;
+        this.cabinTypeId = cabinTypeId;
+        this.doorNumber = doorNumber;
+        this.floor = floor;
+        this.bedCount = bedCount;
+        this.isActive = isActive;
+    }
+
+    public Integer getCabinId() {
+        return cabinId;
+    }
+
+    public void setCabinId(Integer cabinId) {
+        this.cabinId = cabinId;
+    }
+
+    public Integer getShipId() {
+        return shipId;
+    }
+
+    public void setShipId(Integer shipId) {
+        this.shipId = shipId;
+    }
+
+    public Integer getCabinTypeId() {
+        return cabinTypeId;
+    }
+
+    public void setCabinTypeId(Integer cabinTypeId) {
+        this.cabinTypeId = cabinTypeId;
+    }
+
+    public String getDoorNumber() {
+        return doorNumber;
+    }
+
+    public void setDoorNumber(String doorNumber) {
+        this.doorNumber = doorNumber;
+    }
+
+    public Integer getFloor() {
+        return floor;
+    }
+
+    public void setFloor(Integer floor) {
+        this.floor = floor;
+    }
+
+    public Integer getBedCount() {
+        return bedCount;
+    }
+
+    public void setBedCount(Integer bedCount) {
+        this.bedCount = bedCount;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/CabinType.java =====
+package classes; 
+
+import java.math.BigDecimal;
+
+public class CabinType {
+
+    private Integer cabinTypeId;
+    private String typeName;
+    private BigDecimal basePrice;
+
+    private boolean isActive = true;
+
+    public CabinType() {}
+
+    public CabinType(Integer cabinTypeId, String typeName, BigDecimal basePrice, boolean isActive) {
+        this.cabinTypeId = cabinTypeId;
+        this.typeName = typeName;
+        this.basePrice = basePrice;
+        this.isActive = isActive;
+    }
+
+    public Integer getCabinTypeId() {
+        return cabinTypeId;
+    }
+
+    public void setCabinTypeId(Integer cabinTypeId) {
+        this.cabinTypeId = cabinTypeId;
+    }
+
+    public String getTypeName() {
+        return typeName;
+    }
+
+    public void setTypeName(String typeName) {
+        this.typeName = typeName;
+    }
+
+    public BigDecimal getBasePrice() {
+        return basePrice;
+    }
+
+    public void setBasePrice(BigDecimal basePrice) {
+        this.basePrice = basePrice;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/Cart.java =====
+package classes;
+
+public class Cart {
+
+    private int cartId;
+    private int passengerId;
+    private java.sql.Timestamp createdDate;
+    private String status = "Active";
+
+    private boolean isActive = true;
+
+    public Cart() {
+    }
+
+    public int getCartId() {
+        return cartId;
+    }
+
+    public void setCartId(int v) {
+        this.cartId = v;
+    }
+
+    public int getPassengerId() {
+        return passengerId;
+    }
+
+    public void setPassengerId(int v) {
+        this.passengerId = v;
+    }
+
+    public java.sql.Timestamp getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(java.sql.Timestamp v) {
+        this.createdDate = v;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String v) {
+        this.status = v;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/CartItem.java =====
+package classes;
+
+public class CartItem {
+
+    private int cartItemId;
+    private int cartId;
+    private int voyageId;
+    private int cabinId;
+    private int ticketTypeId;
+    private int passengerTypeId;
+    private java.math.BigDecimal unitPrice;
+
+    private boolean isActive = true;
+
+    public CartItem() {
+    }
+
+    public int getCartItemId() {
+        return cartItemId;
+    }
+
+    public void setCartItemId(int v) {
+        this.cartItemId = v;
+    }
+
+    public int getCartId() {
+        return cartId;
+    }
+
+    public void setCartId(int v) {
+        this.cartId = v;
+    }
+
+    public int getVoyageId() {
+        return voyageId;
+    }
+
+    public void setVoyageId(int v) {
+        this.voyageId = v;
+    }
+
+    public int getCabinId() {
+        return cabinId;
+    }
+
+    public void setCabinId(int v) {
+        this.cabinId = v;
+    }
+
+    public int getTicketTypeId() {
+        return ticketTypeId;
+    }
+
+    public void setTicketTypeId(int v) {
+        this.ticketTypeId = v;
+    }
+
+    public int getPassengerTypeId() {
+        return passengerTypeId;
+    }
+
+    public void setPassengerTypeId(int v) {
+        this.passengerTypeId = v;
+    }
+
+    public java.math.BigDecimal getUnitPrice() {
+        return unitPrice;
+    }
+
+    public void setUnitPrice(java.math.BigDecimal v) {
+        this.unitPrice = v;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/City.java =====
+package classes;
+
+public class City {
+
+    private Integer cityId;
+    private Integer countryId;
+    private String cityName;
+
+    private boolean isActive = true;
+
+    public City() {}
+
+    public City(Integer cityId, Integer countryId, String cityName, boolean isActive) {
+        this.cityId = cityId;
+        this.countryId = countryId;
+        this.cityName = cityName;
+        this.isActive = isActive;
+    }
+
+    public Integer getCityId() {
+        return cityId;
+    }
+
+    public void setCityId(Integer cityId) {
+        this.cityId = cityId;
+    }
+
+    public Integer getCountryId() {
+        return countryId;
+    }
+
+    public void setCountryId(Integer countryId) {
+        this.countryId = countryId;
+    }
+
+    public String getCityName() {
+        return cityName;
+    }
+
+    public void setCityName(String cityName) {
+        this.cityName = cityName;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/Country.java =====
+package classes;
+
+public class Country {
+
+    private Integer countryId;
+    private Integer regionId;
+    private String countryName;
+
+    private boolean isActive = true;
+
+    public Country() {}
+
+    public Country(Integer countryId, Integer regionId, String countryName, boolean isActive) {
+        this.countryId = countryId;
+        this.regionId = regionId;
+        this.countryName = countryName;
+        this.isActive = isActive;
+    }
+
+    public Integer getCountryId() {
+        return countryId;
+    }
+
+    public void setCountryId(Integer countryId) {
+        this.countryId = countryId;
+    }
+
+    public Integer getRegionId() {
+        return regionId;
+    }
+
+    public void setRegionId(Integer regionId) {
+        this.regionId = regionId;
+    }
+
+    public String getCountryName() {
+        return countryName;
+    }
+
+    public void setCountryName(String countryName) {
+        this.countryName = countryName;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/Employee.java =====
+package classes;
+
+public class Employee {
+
+    private int personId;
+    private int roleId;
+    private java.sql.Date hireDate;
+    private java.math.BigDecimal salary;
+
+    private boolean isActive = true;
+
+    public Employee() {
+    }
+
+    public int getPersonId() {
+        return personId;
+    }
+
+    public void setPersonId(int v) {
+        this.personId = v;
+    }
+
+    public int getRoleId() {
+        return roleId;
+    }
+
+    public void setRoleId(int v) {
+        this.roleId = v;
+    }
+
+    public java.sql.Date getHireDate() {
+        return hireDate;
+    }
+
+    public void setHireDate(java.sql.Date v) {
+        this.hireDate = v;
+    }
+
+    public java.math.BigDecimal getSalary() {
+        return salary;
+    }
+
+    public void setSalary(java.math.BigDecimal v) {
+        this.salary = v;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/Invoice.java =====
+package classes;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+public class Invoice {
+
+    private Integer invoiceId;
+    private Integer ticketId;
+    private String invoiceNumber;
+    private BigDecimal totalAmount;
+    private LocalDateTime issueDate;
+
+    private boolean isActive = true;
+
+    public Invoice() {}
+
+    public Invoice(Integer invoiceId, Integer ticketId, String invoiceNumber, BigDecimal totalAmount, LocalDateTime issueDate, boolean isActive) {
+        this.invoiceId = invoiceId;
+        this.ticketId = ticketId;
+        this.invoiceNumber = invoiceNumber;
+        this.totalAmount = totalAmount;
+        this.issueDate = issueDate;
+        this.isActive = isActive;
+    }
+
+    public Integer getInvoiceId() {
+        return invoiceId;
+    }
+
+    public void setInvoiceId(Integer invoiceId) {
+        this.invoiceId = invoiceId;
+    }
+
+    public Integer getTicketId() {
+        return ticketId;
+    }
+
+    public void setTicketId(Integer ticketId) {
+        this.ticketId = ticketId;
+    }
+
+    public String getInvoiceNumber() {
+        return invoiceNumber;
+    }
+
+    public void setInvoiceNumber(String invoiceNumber) {
+        this.invoiceNumber = invoiceNumber;
+    }
+
+    public BigDecimal getTotalAmount() {
+        return totalAmount;
+    }
+
+    public void setTotalAmount(BigDecimal totalAmount) {
+        this.totalAmount = totalAmount;
+    }
+
+    public LocalDateTime getIssueDate() {
+        return issueDate;
+    }
+
+    public void setIssueDate(LocalDateTime issueDate) {
+        this.issueDate = issueDate;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/Passenger.java =====
+package classes;
+
+public class Passenger {
+
+    private int personId;
+    private int passengerTypeId;
+
+    private boolean isActive = true;
+
+    public Passenger() {
+    }
+
+    public int getPersonId() {
+        return personId;
+    }
+
+    public void setPersonId(int v) {
+        this.personId = v;
+    }
+
+    public int getPassengerTypeId() {
+        return passengerTypeId;
+    }
+
+    public void setPassengerTypeId(int v) {
+        this.passengerTypeId = v;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/PassengerType.java =====
+package classes;
+
+import java.math.BigDecimal;
+
+public class PassengerType {
+
+    private Integer passengerTypeId;
+    private String typeName;
+    private BigDecimal discountRate;
+
+    private boolean isActive = true;
+
+    public PassengerType() {}
+
+    public PassengerType(Integer passengerTypeId, String typeName, BigDecimal discountRate, boolean isActive) {
+        this.passengerTypeId = passengerTypeId;
+        this.typeName = typeName;
+        this.discountRate = discountRate;
+        this.isActive = isActive;
+    }
+
+    public Integer getPassengerTypeId() {
+        return passengerTypeId;
+    }
+
+    public void setPassengerTypeId(Integer passengerTypeId) {
+        this.passengerTypeId = passengerTypeId;
+    }
+
+    public String getTypeName() {
+        return typeName;
+    }
+
+    public void setTypeName(String typeName) {
+        this.typeName = typeName;
+    }
+
+    public BigDecimal getDiscountRate() {
+        return discountRate;
+    }
+
+    public void setDiscountRate(BigDecimal discountRate) {
+        this.discountRate = discountRate;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/Payment.java =====
+package classes;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+public class Payment {
+
+    private Integer paymentId;
+    private Integer invoiceId;
+    private Integer paymentMethodId;
+    private LocalDateTime paymentDate;
+    private BigDecimal amount;
+    private String transactionReference;
+
+    private boolean isActive = true;
+
+    public Payment() {}
+
+    public Payment(Integer paymentId, Integer invoiceId, Integer paymentMethodId, LocalDateTime paymentDate, BigDecimal amount, String transactionReference, boolean isActive) {
+        this.paymentId = paymentId;
+        this.invoiceId = invoiceId;
+        this.paymentMethodId = paymentMethodId;
+        this.paymentDate = paymentDate;
+        this.amount = amount;
+        this.transactionReference = transactionReference;
+        this.isActive = isActive;
+    }
+
+    public Integer getPaymentId() {
+        return paymentId;
+    }
+
+    public void setPaymentId(Integer paymentId) {
+        this.paymentId = paymentId;
+    }
+
+    public Integer getInvoiceId() {
+        return invoiceId;
+    }
+
+    public void setInvoiceId(Integer invoiceId) {
+        this.invoiceId = invoiceId;
+    }
+
+    public Integer getPaymentMethodId() {
+        return paymentMethodId;
+    }
+
+    public void setPaymentMethodId(Integer paymentMethodId) {
+        this.paymentMethodId = paymentMethodId;
+    }
+
+    public LocalDateTime getPaymentDate() {
+        return paymentDate;
+    }
+
+    public void setPaymentDate(LocalDateTime paymentDate) {
+        this.paymentDate = paymentDate;
+    }
+
+    public BigDecimal getAmount() {
+        return amount;
+    }
+
+    public void setAmount(BigDecimal amount) {
+        this.amount = amount;
+    }
+
+    public String getTransactionReference() {
+        return transactionReference;
+    }
+
+    public void setTransactionReference(String transactionReference) {
+        this.transactionReference = transactionReference;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/PaymentMethod.java =====
+package classes;
+
+public class PaymentMethod {
+
+    private Integer paymentMethodId;
+    private String methodName;
+
+    private boolean isActive = true;
+
+    public PaymentMethod() {}
+
+    public PaymentMethod(Integer paymentMethodId, String methodName, boolean isActive) {
+        this.paymentMethodId = paymentMethodId;
+        this.methodName = methodName;
+        this.isActive = isActive;
+    }
+
+    public Integer getPaymentMethodId() {
+        return paymentMethodId;
+    }
+
+    public void setPaymentMethodId(Integer paymentMethodId) {
+        this.paymentMethodId = paymentMethodId;
+    }
+
+    public String getMethodName() {
+        return methodName;
+    }
+
+    public void setMethodName(String methodName) {
+        this.methodName = methodName;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/Person.java =====
+package classes;
+
+public class Person {
+
+    private int personId;
+    private int nationalityId;
+    private String nationalId;
+    private String passportNumber;
+    private String firstName;
+    private String lastName;
+    private String gender;
+    private java.sql.Date birthDate;
+    private String email;
+    private String password;
+
+    private boolean isActive = true;
+
+    public Person() {
+    }
+
+    public int getPersonId() {
+        return personId;
+    }
+
+    public void setPersonId(int v) {
+        this.personId = v;
+    }
+
+    public int getNationalityId() {
+        return nationalityId;
+    }
+
+    public void setNationalityId(int v) {
+        this.nationalityId = v;
+    }
+
+    public String getNationalId() {
+        return nationalId;
+    }
+
+    public void setNationalId(String v) {
+        this.nationalId = (v == null || v.trim().isEmpty()) ? null : v.trim();
+    }
+
+    public String getPassportNumber() {
+        return passportNumber;
+    }
+
+    public void setPassportNumber(String v) {
+        this.passportNumber = (v == null || v.trim().isEmpty()) ? null : v.trim();
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String v) {
+        this.firstName = v;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String v) {
+        this.lastName = v;
+    }
+
+    public String getGender() {
+        return gender;
+    }
+
+    public void setGender(String v) {
+        this.gender = v;
+    }
+
+    public java.sql.Date getBirthDate() {
+        return birthDate;
+    }
+
+    public void setBirthDate(java.sql.Date v) {
+        this.birthDate = v;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String v) {
+        this.email = v;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String v) {
+        this.password = v;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/PersonAddress.java =====
+package classes;
+
+public class PersonAddress {
+
+    private int personAddressId;
+    private int personId;
+    private int countryId;
+    private String fullAddress;
+    private String postalCode;
+
+    private boolean isActive = true;
+
+    public PersonAddress() {
+    }
+
+    public int getPersonAddressId() {
+        return personAddressId;
+    }
+
+    public void setPersonAddressId(int v) {
+        this.personAddressId = v;
+    }
+
+    public int getPersonId() {
+        return personId;
+    }
+
+    public void setPersonId(int v) {
+        this.personId = v;
+    }
+
+    public int getCountryId() {
+        return countryId;
+    }
+
+    public void setCountryId(int v) {
+        this.countryId = v;
+    }
+
+    public String getFullAddress() {
+        return fullAddress;
+    }
+
+    public void setFullAddress(String v) {
+        this.fullAddress = v;
+    }
+
+    public String getPostalCode() {
+        return postalCode;
+    }
+
+    public void setPostalCode(String v) {
+        this.postalCode = v;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/PersonPhone.java =====
+package classes;
+
+public class PersonPhone {
+
+    private int personPhoneId;
+    private int personId;
+    private String phoneNumber;
+    private String lineType;
+
+    private boolean isActive = true;
+
+    public PersonPhone() {
+    }
+
+    public int getPersonPhoneId() {
+        return personPhoneId;
+    }
+
+    public void setPersonPhoneId(int v) {
+        this.personPhoneId = v;
+    }
+
+    public int getPersonId() {
+        return personId;
+    }
+
+    public void setPersonId(int v) {
+        this.personId = v;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String v) {
+        this.phoneNumber = v;
+    }
+
+    public String getLineType() {
+        return lineType;
+    }
+
+    public void setLineType(String v) {
+        this.lineType = v;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/Port.java =====
+package classes;
+
+public class Port {
+
+    private Integer portId;
+    private Integer countryId;
+    private Integer portTypeId;
+    private String portName;
+    private Integer cityId;
+    private Integer capacity;
+
+    private boolean isActive = true;
+
+    public Port() {}
+
+    public Port(Integer portId, Integer countryId, Integer portTypeId, String portName, Integer capacity, boolean isActive) {
+        this(portId, countryId, portTypeId, portName, null, capacity, isActive);
+    }
+
+    public Port(Integer portId, Integer countryId, Integer portTypeId, String portName, Integer cityId, Integer capacity, boolean isActive) {
+        this.portId = portId;
+        this.countryId = countryId;
+        this.portTypeId = portTypeId;
+        this.portName = portName;
+        this.cityId = cityId;
+        this.capacity = capacity;
+        this.isActive = isActive;
+    }
+
+    public Integer getPortId() {
+        return portId;
+    }
+
+    public void setPortId(Integer portId) {
+        this.portId = portId;
+    }
+
+    public Integer getCountryId() {
+        return countryId;
+    }
+
+    public void setCountryId(Integer countryId) {
+        this.countryId = countryId;
+    }
+
+    public Integer getPortTypeId() {
+        return portTypeId;
+    }
+
+    public void setPortTypeId(Integer portTypeId) {
+        this.portTypeId = portTypeId;
+    }
+
+    public String getPortName() {
+        return portName;
+    }
+
+    public void setPortName(String portName) {
+        this.portName = portName;
+    }
+
+    public Integer getCityId() {
+        return cityId;
+    }
+
+    public void setCityId(Integer cityId) {
+        this.cityId = cityId;
+    }
+
+    public Integer getCapacity() {
+        return capacity;
+    }
+
+    public void setCapacity(Integer capacity) {
+        this.capacity = capacity;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/PortType.java =====
+package classes;
+
+public class PortType {
+
+    private Integer portTypeId;
+    private String typeName;
+
+    private boolean isActive = true;
+
+    public PortType() {}
+
+    public PortType(Integer portTypeId, String typeName, boolean isActive) {
+        this.portTypeId = portTypeId;
+        this.typeName = typeName;
+        this.isActive = isActive;
+    }
+
+    public Integer getPortTypeId() {
+        return portTypeId;
+    }
+
+    public void setPortTypeId(Integer portTypeId) {
+        this.portTypeId = portTypeId;
+    }
+
+    public String getTypeName() {
+        return typeName;
+    }
+
+    public void setTypeName(String typeName) {
+        this.typeName = typeName;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/Region.java =====
+package classes;
+
+public class Region {
+
+    private Integer regionId;
+    private String regionName;
+
+    private boolean isActive = true;
+
+    public Region() {}
+
+    public Region(Integer regionId, String regionName, boolean isActive) {
+        this.regionId = regionId;
+        this.regionName = regionName;
+        this.isActive = isActive;
+    }
+
+    public Integer getRegionId() {
+        return regionId;
+    }
+
+    public void setRegionId(Integer regionId) {
+        this.regionId = regionId;
+    }
+
+    public String getRegionName() {
+        return regionName;
+    }
+
+    public void setRegionName(String regionName) {
+        this.regionName = regionName;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/Role.java =====
+package classes;
+
+public class Role {
+
+    private Integer roleId;
+    private String roleName;
+    private String department;
+
+    private boolean isActive = true;
+
+    public Role() {}
+
+    public Role(Integer roleId, String roleName, String department, boolean isActive) {
+        this.roleId = roleId;
+        this.roleName = roleName;
+        this.department = department;
+        this.isActive = isActive;
+    }
+
+    public Integer getRoleId() {
+        return roleId;
+    }
+
+    public void setRoleId(Integer roleId) {
+        this.roleId = roleId;
+    }
+
+    public String getRoleName() {
+        return roleName;
+    }
+
+    public void setRoleName(String roleName) {
+        this.roleName = roleName;
+    }
+
+    public String getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(String department) {
+        this.department = department;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/Route.java =====
+package classes;
+
+public class Route {
+
+    private Integer routeId;
+    private String routeName;
+
+    private boolean isActive = true;
+
+    public Route() {}
+
+    public Route(Integer routeId, String routeName, boolean isActive) {
+        this.routeId = routeId;
+        this.routeName = routeName;
+        this.isActive = isActive;
+    }
+
+    public Integer getRouteId() {
+        return routeId;
+    }
+
+    public void setRouteId(Integer routeId) {
+        this.routeId = routeId;
+    }
+
+    public String getRouteName() {
+        return routeName;
+    }
+
+    public void setRouteName(String routeName) {
+        this.routeName = routeName;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/RouteStop.java =====
+package classes;
+
+public class RouteStop {
+
+    private Integer routeStopId;
+    private Integer routeId;
+    private Integer portId;
+    private Integer stopOrder;
+
+    private boolean isActive = true;
+
+    public RouteStop() {}
+
+    public RouteStop(Integer routeStopId, Integer routeId, Integer portId, Integer stopOrder, boolean isActive) {
+        this.routeStopId = routeStopId;
+        this.routeId = routeId;
+        this.portId = portId;
+        this.stopOrder = stopOrder;
+        this.isActive = isActive;
+    }
+
+    public Integer getRouteStopId() {
+        return routeStopId;
+    }
+
+    public void setRouteStopId(Integer routeStopId) {
+        this.routeStopId = routeStopId;
+    }
+
+    public Integer getRouteId() {
+        return routeId;
+    }
+
+    public void setRouteId(Integer routeId) {
+        this.routeId = routeId;
+    }
+
+    public Integer getPortId() {
+        return portId;
+    }
+
+    public void setPortId(Integer portId) {
+        this.portId = portId;
+    }
+
+    public Integer getStopOrder() {
+        return stopOrder;
+    }
+
+    public void setStopOrder(Integer stopOrder) {
+        this.stopOrder = stopOrder;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/Ship.java =====
+package classes;
+
+public class Ship {
+
+    private Integer shipId;
+    private Integer shipModelId;
+    private String shipName;
+    private String registryNumber;
+    private boolean isActive = true;
+
+    public Ship() {}
+
+    public Ship(Integer shipId, Integer shipModelId, String shipName, String registryNumber, boolean isActive) {
+        this.shipId = shipId;
+        this.shipModelId = shipModelId;
+        this.shipName = shipName;
+        this.registryNumber = registryNumber;
+        this.isActive = isActive;
+    }
+
+    public Integer getShipId() {
+        return shipId;
+    }
+
+    public void setShipId(Integer shipId) {
+        this.shipId = shipId;
+    }
+
+    public Integer getShipModelId() {
+        return shipModelId;
+    }
+
+    public void setShipModelId(Integer shipModelId) {
+        this.shipModelId = shipModelId;
+    }
+
+    public String getShipName() {
+        return shipName;
+    }
+
+    public void setShipName(String shipName) {
+        this.shipName = shipName;
+    }
+
+    public String getRegistryNumber() {
+        return registryNumber;
+    }
+
+    public void setRegistryNumber(String registryNumber) {
+        this.registryNumber = registryNumber;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public boolean getIsActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/ShipMaintenance.java =====
+package classes;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+public class ShipMaintenance {
+
+    private Integer shipMaintenanceId;
+    private Integer shipId;
+    private LocalDate maintenanceDate;
+    private String description;
+    private BigDecimal cost;
+
+    private boolean isActive = true;
+
+    public ShipMaintenance() {}
+
+    public ShipMaintenance(Integer shipMaintenanceId, Integer shipId, LocalDate maintenanceDate, String description, BigDecimal cost, boolean isActive) {
+        this.shipMaintenanceId = shipMaintenanceId;
+        this.shipId = shipId;
+        this.maintenanceDate = maintenanceDate;
+        this.description = description;
+        this.cost = cost;
+        this.isActive = isActive;
+    }
+
+    public Integer getShipMaintenanceId() {
+        return shipMaintenanceId;
+    }
+
+    public void setShipMaintenanceId(Integer shipMaintenanceId) {
+        this.shipMaintenanceId = shipMaintenanceId;
+    }
+
+    public Integer getShipId() {
+        return shipId;
+    }
+
+    public void setShipId(Integer shipId) {
+        this.shipId = shipId;
+    }
+
+    public LocalDate getMaintenanceDate() {
+        return maintenanceDate;
+    }
+
+    public void setMaintenanceDate(LocalDate maintenanceDate) {
+        this.maintenanceDate = maintenanceDate;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public BigDecimal getCost() {
+        return cost;
+    }
+
+    public void setCost(BigDecimal cost) {
+        this.cost = cost;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/ShipModel.java =====
+package classes;
+
+public class ShipModel {
+
+    private Integer shipModelId;
+    private String modelName;
+    private Integer productionYear;
+    private Integer maxPassenger;
+    private Integer maxCrew;
+
+    private boolean isActive = true;
+
+    public ShipModel() {}
+
+    public ShipModel(Integer shipModelId, String modelName, Integer productionYear, Integer maxPassenger, Integer maxCrew, boolean isActive) {
+        this.shipModelId = shipModelId;
+        this.modelName = modelName;
+        this.productionYear = productionYear;
+        this.maxPassenger = maxPassenger;
+        this.maxCrew = maxCrew;
+        this.isActive = isActive;
+    }
+
+    public Integer getShipModelId() {
+        return shipModelId;
+    }
+
+    public void setShipModelId(Integer shipModelId) {
+        this.shipModelId = shipModelId;
+    }
+
+    public String getModelName() {
+        return modelName;
+    }
+
+    public void setModelName(String modelName) {
+        this.modelName = modelName;
+    }
+
+    public Integer getProductionYear() {
+        return productionYear;
+    }
+
+    public void setProductionYear(Integer productionYear) {
+        this.productionYear = productionYear;
+    }
+
+    public Integer getMaxPassenger() {
+        return maxPassenger;
+    }
+
+    public void setMaxPassenger(Integer maxPassenger) {
+        this.maxPassenger = maxPassenger;
+    }
+
+    public Integer getMaxCrew() {
+        return maxCrew;
+    }
+
+    public void setMaxCrew(Integer maxCrew) {
+        this.maxCrew = maxCrew;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/Ticket.java =====
+package classes;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+public class Ticket {
+
+    private Integer ticketId;
+    private Integer voyageId;
+    private Integer passengerId;
+    private Integer cabinId;
+    private Integer ticketTypeId;
+    private Integer agencyId;
+    private String pnrCode;
+    private LocalDateTime saleDate;
+    private BigDecimal ticketPrice;
+    private String status;
+
+    private boolean isActive = true;
+
+    public Ticket() {}
+
+    public Ticket(Integer ticketId, Integer voyageId, Integer passengerId, Integer cabinId, Integer ticketTypeId, Integer agencyId, String pnrCode, LocalDateTime saleDate, BigDecimal ticketPrice, String status, boolean isActive) {
+        this.ticketId = ticketId;
+        this.voyageId = voyageId;
+        this.passengerId = passengerId;
+        this.cabinId = cabinId;
+        this.ticketTypeId = ticketTypeId;
+        this.agencyId = agencyId;
+        this.pnrCode = pnrCode;
+        this.saleDate = saleDate;
+        this.ticketPrice = ticketPrice;
+        this.status = status;
+        this.isActive = isActive;
+    }
+
+    public Integer getTicketId() {
+        return ticketId;
+    }
+
+    public void setTicketId(Integer ticketId) {
+        this.ticketId = ticketId;
+    }
+
+    public Integer getVoyageId() {
+        return voyageId;
+    }
+
+    public void setVoyageId(Integer voyageId) {
+        this.voyageId = voyageId;
+    }
+
+    public Integer getPassengerId() {
+        return passengerId;
+    }
+
+    public void setPassengerId(Integer passengerId) {
+        this.passengerId = passengerId;
+    }
+
+    public Integer getCabinId() {
+        return cabinId;
+    }
+
+    public void setCabinId(Integer cabinId) {
+        this.cabinId = cabinId;
+    }
+
+    public Integer getTicketTypeId() {
+        return ticketTypeId;
+    }
+
+    public void setTicketTypeId(Integer ticketTypeId) {
+        this.ticketTypeId = ticketTypeId;
+    }
+
+    public Integer getAgencyId() {
+        return agencyId;
+    }
+
+    public void setAgencyId(Integer agencyId) {
+        this.agencyId = agencyId;
+    }
+
+    public String getPnrCode() {
+        return pnrCode;
+    }
+
+    public void setPnrCode(String pnrCode) {
+        this.pnrCode = pnrCode;
+    }
+
+    public LocalDateTime getSaleDate() {
+        return saleDate;
+    }
+
+    public void setSaleDate(LocalDateTime saleDate) {
+        this.saleDate = saleDate;
+    }
+
+    public BigDecimal getTicketPrice() {
+        return ticketPrice;
+    }
+
+    public void setTicketPrice(BigDecimal ticketPrice) {
+        this.ticketPrice = ticketPrice;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/TicketType.java =====
+package classes;
+
+import java.math.BigDecimal;
+
+public class TicketType {
+
+    private Integer ticketTypeId;
+    private String typeName;
+    private BigDecimal priceMultiplier;
+    private int baggageAllowanceKg;
+
+    private boolean isActive = true;
+
+    public TicketType() {}
+
+    public TicketType(Integer ticketTypeId, String typeName, BigDecimal priceMultiplier, int baggageAllowanceKg, boolean isActive) {
+        this.ticketTypeId = ticketTypeId;
+        this.typeName = typeName;
+        this.priceMultiplier = priceMultiplier;
+        this.baggageAllowanceKg = baggageAllowanceKg;
+        this.isActive = isActive;
+    }
+
+    public Integer getTicketTypeId() {
+        return ticketTypeId;
+    }
+
+    public void setTicketTypeId(Integer ticketTypeId) {
+        this.ticketTypeId = ticketTypeId;
+    }
+
+    public String getTypeName() {
+        return typeName;
+    }
+
+    public void setTypeName(String typeName) {
+        this.typeName = typeName;
+    }
+
+    public BigDecimal getPriceMultiplier() {
+        return priceMultiplier;
+    }
+
+    public void setPriceMultiplier(BigDecimal priceMultiplier) {
+        this.priceMultiplier = priceMultiplier;
+    }
+
+    public int getBaggageAllowanceKg() {
+        return baggageAllowanceKg;
+    }
+
+    public void setBaggageAllowanceKg(int baggageAllowanceKg) {
+        this.baggageAllowanceKg = baggageAllowanceKg;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/Voyage.java =====
+package classes;
+import java.time.LocalDateTime;
+
+public class Voyage {
+
+    private Integer voyageId;
+    private Integer voyageTypeId;
+    private Integer routeId;
+    private Integer shipId;
+    private LocalDateTime departureTime;
+    private LocalDateTime estimatedArrival;
+    private String status;
+
+    private boolean isActive = true;
+
+    public Voyage() {}
+
+    public Voyage(Integer voyageId, Integer voyageTypeId, Integer routeId, Integer shipId, LocalDateTime departureTime, LocalDateTime estimatedArrival, String status, boolean isActive) {
+        this.voyageId = voyageId;
+        this.voyageTypeId = voyageTypeId;
+        this.routeId = routeId;
+        this.shipId = shipId;
+        this.departureTime = departureTime;
+        this.estimatedArrival = estimatedArrival;
+        this.status = status;
+        this.isActive = isActive;
+    }
+
+    public Integer getVoyageId() {
+        return voyageId;
+    }
+
+    public void setVoyageId(Integer voyageId) {
+        this.voyageId = voyageId;
+    }
+
+    public Integer getVoyageTypeId() {
+        return voyageTypeId;
+    }
+
+    public void setVoyageTypeId(Integer voyageTypeId) {
+        this.voyageTypeId = voyageTypeId;
+    }
+
+    public Integer getRouteId() {
+        return routeId;
+    }
+
+    public void setRouteId(Integer routeId) {
+        this.routeId = routeId;
+    }
+
+    public Integer getShipId() {
+        return shipId;
+    }
+
+    public void setShipId(Integer shipId) {
+        this.shipId = shipId;
+    }
+
+    public LocalDateTime getDepartureTime() {
+        return departureTime;
+    }
+
+    public void setDepartureTime(LocalDateTime departureTime) {
+        this.departureTime = departureTime;
+    }
+
+    public LocalDateTime getEstimatedArrival() {
+        return estimatedArrival;
+    }
+
+    public void setEstimatedArrival(LocalDateTime estimatedArrival) {
+        this.estimatedArrival = estimatedArrival;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/VoyageCrew.java =====
+package classes;
+
+public class VoyageCrew {
+
+    private Integer voyageCrewId;
+    private Integer voyageId;
+    private Integer employeeId;
+    private String taskDetails;
+
+    private boolean isActive = true;
+
+    public VoyageCrew() {}
+
+    public VoyageCrew(Integer voyageCrewId, Integer voyageId, Integer employeeId, String taskDetails, boolean isActive) {
+        this.voyageCrewId = voyageCrewId;
+        this.voyageId = voyageId;
+        this.employeeId = employeeId;
+        this.taskDetails = taskDetails;
+        this.isActive = isActive;
+    }
+
+    public Integer getVoyageCrewId() {
+        return voyageCrewId;
+    }
+
+    public void setVoyageCrewId(Integer voyageCrewId) {
+        this.voyageCrewId = voyageCrewId;
+    }
+
+    public Integer getVoyageId() {
+        return voyageId;
+    }
+
+    public void setVoyageId(Integer voyageId) {
+        this.voyageId = voyageId;
+    }
+
+    public Integer getEmployeeId() {
+        return employeeId;
+    }
+
+    public void setEmployeeId(Integer employeeId) {
+        this.employeeId = employeeId;
+    }
+
+    public String getTaskDetails() {
+        return taskDetails;
+    }
+
+    public void setTaskDetails(String taskDetails) {
+        this.taskDetails = taskDetails;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/VoyageStop.java =====
+package classes;
+
+import java.time.LocalDateTime;
+
+public class VoyageStop {
+
+    private Integer voyageStopId;
+    private Integer voyageId;
+    private Integer routeStopId;
+    private LocalDateTime arrivalTime;
+    private LocalDateTime departureTime;
+
+    private boolean isActive = true;
+
+    public VoyageStop() {}
+
+    public VoyageStop(Integer voyageStopId, Integer voyageId, Integer routeStopId, LocalDateTime arrivalTime, LocalDateTime departureTime, boolean isActive) {
+        this.voyageStopId = voyageStopId;
+        this.voyageId = voyageId;
+        this.routeStopId = routeStopId;
+        this.arrivalTime = arrivalTime;
+        this.departureTime = departureTime;
+        this.isActive = isActive;
+    }
+
+    public Integer getVoyageStopId() {
+        return voyageStopId;
+    }
+
+    public void setVoyageStopId(Integer voyageStopId) {
+        this.voyageStopId = voyageStopId;
+    }
+
+    public Integer getVoyageId() {
+        return voyageId;
+    }
+
+    public void setVoyageId(Integer voyageId) {
+        this.voyageId = voyageId;
+    }
+
+    public Integer getRouteStopId() {
+        return routeStopId;
+    }
+
+    public void setRouteStopId(Integer routeStopId) {
+        this.routeStopId = routeStopId;
+    }
+
+    public LocalDateTime getArrivalTime() {
+        return arrivalTime;
+    }
+
+    public void setArrivalTime(LocalDateTime arrivalTime) {
+        this.arrivalTime = arrivalTime;
+    }
+
+    public LocalDateTime getDepartureTime() {
+        return departureTime;
+    }
+
+    public void setDepartureTime(LocalDateTime departureTime) {
+        this.departureTime = departureTime;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+
+===== src/main/java/classes/VoyageTicketQuota.java =====
+package classes;
+
+public class VoyageTicketQuota {
+
+    private int voyageTicketQuotaId;
+    private int voyageId;
+    private int ticketTypeId;
+    private int maxQuantity;
+    private boolean isActive = true;
+
+    public VoyageTicketQuota() {
+    }
+
+    public int getVoyageTicketQuotaId() {
+        return voyageTicketQuotaId;
+    }
+
+    public void setVoyageTicketQuotaId(int voyageTicketQuotaId) {
+        this.voyageTicketQuotaId = voyageTicketQuotaId;
+    }
+
+    public int getVoyageId() {
+        return voyageId;
+    }
+
+    public void setVoyageId(int voyageId) {
+        this.voyageId = voyageId;
+    }
+
+    public int getTicketTypeId() {
+        return ticketTypeId;
+    }
+
+    public void setTicketTypeId(int ticketTypeId) {
+        this.ticketTypeId = ticketTypeId;
+    }
+
+    public int getMaxQuantity() {
+        return maxQuantity;
+    }
+
+    public void setMaxQuantity(int maxQuantity) {
+        this.maxQuantity = maxQuantity;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+}
+
+===== src/main/java/classes/VoyageType.java =====
+package classes;
+
+public class VoyageType {
+
+    private Integer voyageTypeId;
+    private String typeName;
+
+    private boolean isActive = true;
+
+    public VoyageType() {}
+
+    public VoyageType(Integer voyageTypeId, String typeName, boolean isActive) {
+        this.voyageTypeId = voyageTypeId;
+        this.typeName = typeName;
+        this.isActive = isActive;
+    }
+
+    public Integer getVoyageTypeId() {
+        return voyageTypeId;
+    }
+
+    public void setVoyageTypeId(Integer voyageTypeId) {
+        this.voyageTypeId = voyageTypeId;
+    }
+
+    public String getTypeName() {
+        return typeName;
+    }
+
+    public void setTypeName(String typeName) {
+        this.typeName = typeName;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setIsActive(boolean isActive) {
+        this.isActive = isActive;
+    }
+
+}
+
+

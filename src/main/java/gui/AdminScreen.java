@@ -16,7 +16,9 @@ public class AdminScreen extends javax.swing.JFrame {
         screen.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         screen.setLocationRelativeTo(this);
         screen.setVisible(true);
-        this.dispose();
+        if (screen.isDisplayable()) {
+            this.dispose();
+        }
     }
 
     
@@ -550,6 +552,7 @@ public class AdminScreen extends javax.swing.JFrame {
         openScreen(new AdminManageScreen());
     }//GEN-LAST:event_btnAdminADDActionPerformed
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        MainScreen.currentUserId = -1;
         LoginScreen screen = new LoginScreen();
         screen.setVisible(true);
         this.dispose();

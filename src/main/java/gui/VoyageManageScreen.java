@@ -124,8 +124,10 @@ public class VoyageManageScreen extends javax.swing.JFrame {
 
     private String fmtTs(Object o) {
         if (o == null) return "";
-        if (o instanceof java.sql.Timestamp ts) return ts.toLocalDateTime().toString();
-        if (o instanceof java.time.LocalDateTime ldt) return ldt.toString();
+        java.time.LocalDateTime ldt = null;
+        if (o instanceof java.sql.Timestamp ts) ldt = ts.toLocalDateTime();
+        else if (o instanceof java.time.LocalDateTime l) ldt = l;
+        if (ldt != null) return ldt.format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
         return o.toString();
     }
 
@@ -1036,7 +1038,7 @@ public class VoyageManageScreen extends javax.swing.JFrame {
                         "Are you sure you want to permanently delete this voyage stop?",
                         "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION,
                         javax.swing.JOptionPane.WARNING_MESSAGE);
-                if (confirm != javax.swing.JOptionPane.YES_NO_OPTION) {
+                if (confirm != javax.swing.JOptionPane.YES_OPTION) {
                     return;
                 }
 

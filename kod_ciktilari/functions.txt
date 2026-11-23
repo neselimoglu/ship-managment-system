@@ -1,0 +1,1740 @@
+===== src/main/java/functions/AdminFunctions.java =====
+package functions;
+
+import classes.Admin;
+import database.crud.AdminCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class AdminFunctions {
+    public AdminFunctions() {}
+
+    public void addAdmin(Admin obj) throws SQLException {
+        AdminCRUD.addAdmin(obj);
+    }
+
+    public void deleteAdmin(int id) throws SQLException {
+        AdminCRUD.deleteAdmin(id);
+    }
+
+    public void unactivateAdmin(int id) throws SQLException {
+        AdminCRUD.unactivateAdmin(id);
+    }
+
+    public void activateAdmin(int id) throws SQLException {
+        AdminCRUD.activateAdmin(id);
+    }
+
+    public void updateAdmin(Admin obj) throws SQLException {
+        AdminCRUD.updateAdmin(obj);
+    }
+
+    public Admin getAdminById(int id) throws SQLException {
+        return AdminCRUD.getAdminById(id);
+    }
+
+    public List<Admin> getAllAdmin() throws SQLException {
+        return AdminCRUD.getAllAdmin();
+    }
+
+    public List<Admin> getAllActiveAdmin() throws SQLException {
+        return AdminCRUD.getAllActiveAdmin();
+    }
+
+    public List<Admin> getAllInactiveAdmin() throws SQLException {
+        return AdminCRUD.getAllInactiveAdmin();
+    }
+    
+}
+
+
+===== src/main/java/functions/AgencyFunctions.java =====
+package functions;
+
+import classes.Agency;
+import database.crud.AgencyCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class AgencyFunctions {
+    public AgencyFunctions() {}
+
+    public void addAgency(Agency obj) throws SQLException {
+        AgencyCRUD.addAgency(obj);
+    }
+
+    public void deleteAgency(int id) throws SQLException {
+        AgencyCRUD.deleteAgency(id);
+    }
+
+    public void unactivateAgency(int id) throws SQLException {
+        AgencyCRUD.unactivateAgency(id);
+    }
+
+    public void activateAgency(int id) throws SQLException {
+        AgencyCRUD.activateAgency(id);
+    }
+
+    public void updateAgency(Agency obj) throws SQLException {
+        AgencyCRUD.updateAgency(obj);
+    }
+
+    public Agency getAgencyById(int id) throws SQLException {
+        return AgencyCRUD.getAgencyById(id);
+    }
+
+    public List<Agency> getAllAgency() throws SQLException {
+        return AgencyCRUD.getAllAgency();
+    }
+
+    public List<Agency> getAllActiveAgency() throws SQLException {
+        return AgencyCRUD.getAllActiveAgency();
+    }
+
+    public List<Agency> getAllInactiveAgency() throws SQLException {
+        return AgencyCRUD.getAllInactiveAgency();
+    }
+}
+
+===== src/main/java/functions/BaggageFunctions.java =====
+package functions;
+
+import classes.Baggage;
+import database.crud.BaggageCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class BaggageFunctions {
+    public BaggageFunctions() {}
+
+    public void addBaggage(Baggage obj) throws SQLException {
+        BaggageCRUD.addBaggage(obj);
+    }
+
+    public void deleteBaggage(int id) throws SQLException {
+        BaggageCRUD.deleteBaggage(id);
+    }
+
+    public void unactivateBaggage(int id) throws SQLException {
+        BaggageCRUD.unactivateBaggage(id);
+    }
+
+    public void activateBaggage(int id) throws SQLException {
+        BaggageCRUD.activateBaggage(id);
+    }
+
+    public void updateBaggage(Baggage obj) throws SQLException {
+        BaggageCRUD.updateBaggage(obj);
+    }
+
+    public Baggage getBaggageById(int id) throws SQLException {
+        return BaggageCRUD.getBaggageById(id);
+    }
+
+    public List<Baggage> getAllBaggage() throws SQLException {
+        return BaggageCRUD.getAllBaggage();
+    }
+
+    public List<Baggage> getAllActiveBaggage() throws SQLException {
+        return BaggageCRUD.getAllActiveBaggage();
+    }
+
+    public List<Baggage> getAllInactiveBaggage() throws SQLException {
+        return BaggageCRUD.getAllInactiveBaggage();
+    }
+}
+
+===== src/main/java/functions/CabinFunctions.java =====
+package functions;
+
+import classes.Cabin;
+import database.crud.CabinCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class CabinFunctions {
+    public CabinFunctions() {}
+
+    public void addCabin(Cabin obj) throws SQLException {
+        CabinCRUD.addCabin(obj);
+    }
+
+    public void deleteCabin(int id) throws SQLException {
+        CabinCRUD.deleteCabin(id);
+    }
+
+    public void unactivateCabin(int id) throws SQLException {
+        CabinCRUD.unactivateCabin(id);
+    }
+
+    public void activateCabin(int id) throws SQLException {
+        CabinCRUD.activateCabin(id);
+    }
+
+    public void updateCabin(Cabin obj) throws SQLException {
+        CabinCRUD.updateCabin(obj);
+    }
+
+    public Cabin getCabinById(int id) throws SQLException {
+        return CabinCRUD.getCabinById(id);
+    }
+
+    public List<Cabin> getAllCabin() throws SQLException {
+        return CabinCRUD.getAllCabin();
+    }
+
+    public List<Cabin> getAllActiveCabin() throws SQLException {
+        return CabinCRUD.getAllActiveCabin();
+    }
+
+    public List<Cabin> getAllInactiveCabin() throws SQLException {
+        return CabinCRUD.getAllInactiveCabin();
+    }
+}
+
+===== src/main/java/functions/CabinTypeFunctions.java =====
+package functions;
+
+import classes.CabinType;
+import database.crud.CabinTypeCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class CabinTypeFunctions {
+    public CabinTypeFunctions() {}
+
+    public void addCabinType(CabinType obj) throws SQLException {
+        CabinTypeCRUD.addCabinType(obj);
+    }
+
+    public void deleteCabinType(int id) throws SQLException {
+        CabinTypeCRUD.deleteCabinType(id);
+    }
+
+    public void unactivateCabinType(int id) throws SQLException {
+        CabinTypeCRUD.unactivateCabinType(id);
+    }
+
+    public void activateCabinType(int id) throws SQLException {
+        CabinTypeCRUD.activateCabinType(id);
+    }
+
+    public void updateCabinType(CabinType obj) throws SQLException {
+        CabinTypeCRUD.updateCabinType(obj);
+    }
+
+    public CabinType getCabinTypeById(int id) throws SQLException {
+        return CabinTypeCRUD.getCabinTypeById(id);
+    }
+
+    public List<CabinType> getAllCabinType() throws SQLException {
+        return CabinTypeCRUD.getAllCabinType();
+    }
+
+    public List<CabinType> getAllActiveCabinType() throws SQLException {
+        return CabinTypeCRUD.getAllActiveCabinType();
+    }
+
+    public List<CabinType> getAllInactiveCabinType() throws SQLException {
+        return CabinTypeCRUD.getAllInactiveCabinType();
+    }
+}
+
+===== src/main/java/functions/CartFunctions.java =====
+package functions;
+
+import classes.Cart;
+import database.crud.CartCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class CartFunctions {
+    public CartFunctions() {}
+
+    public int addCart(Cart obj) throws SQLException {
+        return CartCRUD.addCart(obj);
+    }
+
+    public void deleteCart(int id) throws SQLException {
+        CartCRUD.deleteCart(id);
+    }
+
+    public void unactivateCart(int id) throws SQLException {
+        CartCRUD.unactivateCart(id);
+    }
+
+    public void activateCart(int id) throws SQLException {
+        CartCRUD.activateCart(id);
+    }
+
+    public void updateCart(Cart obj) throws SQLException {
+        CartCRUD.updateCart(obj);
+    }
+
+    public void updateCartStatus(int cartId, String status) throws SQLException {
+        CartCRUD.updateCartStatus(cartId, status);
+    }
+
+    public Cart getCartById(int id) throws SQLException {
+        return CartCRUD.getCartById(id);
+    }
+
+    public List<Cart> getAllCart() throws SQLException {
+        return CartCRUD.getAllCart();
+    }
+
+    public List<Cart> getAllActiveCart() throws SQLException {
+        return CartCRUD.getAllActiveCart();
+    }
+
+    public List<Cart> getAllInactiveCart() throws SQLException {
+        return CartCRUD.getAllInactiveCart();
+    }
+    
+}
+
+
+===== src/main/java/functions/CartItemFunctions.java =====
+package functions;
+
+import classes.CartItem;
+import database.crud.CartItemCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class CartItemFunctions {
+    public CartItemFunctions() {}
+
+    public void addCartItem(CartItem obj) throws SQLException {
+        CartItemCRUD.addCartItem(obj);
+    }
+
+    public void deleteCartItem(int id) throws SQLException {
+        CartItemCRUD.deleteCartItem(id);
+    }
+
+    public void unactivateCartItem(int id) throws SQLException {
+        CartItemCRUD.unactivateCartItem(id);
+    }
+
+    public void activateCartItem(int id) throws SQLException {
+        CartItemCRUD.activateCartItem(id);
+    }
+
+    public void updateCartItem(CartItem obj) throws SQLException {
+        CartItemCRUD.updateCartItem(obj);
+    }
+
+    public CartItem getCartItemById(int id) throws SQLException {
+        return CartItemCRUD.getCartItemById(id);
+    }
+
+    public List<CartItem> getAllCartItem() throws SQLException {
+        return CartItemCRUD.getAllCartItem();
+    }
+
+    public List<CartItem> getAllActiveCartItem() throws SQLException {
+        return CartItemCRUD.getAllActiveCartItem();
+    }
+
+    public List<CartItem> getAllInactiveCartItem() throws SQLException {
+        return CartItemCRUD.getAllInactiveCartItem();
+    }
+    
+}
+
+
+===== src/main/java/functions/CityFunctions.java =====
+package functions;
+
+import classes.City;
+import database.crud.CityCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class CityFunctions {
+    public CityFunctions() {}
+
+    public void addCity(City obj) throws SQLException {
+        CityCRUD.addCity(obj);
+    }
+
+    public void deleteCity(int id) throws SQLException {
+        CityCRUD.deleteCity(id);
+    }
+
+    public void unactivateCity(int id) throws SQLException {
+        CityCRUD.unactivateCity(id);
+    }
+
+    public void activateCity(int id) throws SQLException {
+        CityCRUD.activateCity(id);
+    }
+
+    public void updateCity(City obj) throws SQLException {
+        CityCRUD.updateCity(obj);
+    }
+
+    public City getCityById(int id) throws SQLException {
+        return CityCRUD.getCityById(id);
+    }
+
+    public List<City> getAllCity() throws SQLException {
+        return CityCRUD.getAllCity();
+    }
+
+    public List<City> getAllActiveCity() throws SQLException {
+        return CityCRUD.getAllActiveCity();
+    }
+
+    public List<City> getAllInactiveCity() throws SQLException {
+        return CityCRUD.getAllInactiveCity();
+    }
+}
+
+===== src/main/java/functions/CountryFunctions.java =====
+package functions;
+
+import classes.Country;
+import database.crud.CountryCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class CountryFunctions {
+    public CountryFunctions() {}
+
+    public void addCountry(Country obj) throws SQLException {
+        CountryCRUD.addCountry(obj);
+    }
+
+    public void deleteCountry(int id) throws SQLException {
+        CountryCRUD.deleteCountry(id);
+    }
+
+    public void unactivateCountry(int id) throws SQLException {
+        CountryCRUD.unactivateCountry(id);
+    }
+
+    public void activateCountry(int id) throws SQLException {
+        CountryCRUD.activateCountry(id);
+    }
+
+    public void updateCountry(Country obj) throws SQLException {
+        CountryCRUD.updateCountry(obj);
+    }
+
+    public Country getCountryById(int id) throws SQLException {
+        return CountryCRUD.getCountryById(id);
+    }
+
+    public List<Country> getAllCountry() throws SQLException {
+        return CountryCRUD.getAllCountry();
+    }
+
+    public List<Country> getAllActiveCountry() throws SQLException {
+        return CountryCRUD.getAllActiveCountry();
+    }
+
+    public List<Country> getAllInactiveCountry() throws SQLException {
+        return CountryCRUD.getAllInactiveCountry();
+    }
+}
+
+===== src/main/java/functions/EmployeeFunctions.java =====
+package functions;
+
+import classes.Employee;
+import database.crud.EmployeeCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class EmployeeFunctions {
+    public EmployeeFunctions() {}
+
+    public void addEmployee(Employee obj) throws SQLException {
+        EmployeeCRUD.addEmployee(obj);
+    }
+
+    public void deleteEmployee(int id) throws SQLException {
+        EmployeeCRUD.deleteEmployee(id);
+    }
+
+    public void unactivateEmployee(int id) throws SQLException {
+        EmployeeCRUD.unactivateEmployee(id);
+    }
+
+    public void activateEmployee(int id) throws SQLException {
+        EmployeeCRUD.activateEmployee(id);
+    }
+
+    public void updateEmployee(Employee obj) throws SQLException {
+        EmployeeCRUD.updateEmployee(obj);
+    }
+
+    public Employee getEmployeeById(int id) throws SQLException {
+        return EmployeeCRUD.getEmployeeById(id);
+    }
+
+    public List<Employee> getAllEmployee() throws SQLException {
+        return EmployeeCRUD.getAllEmployee();
+    }
+
+    public List<Employee> getAllActiveEmployee() throws SQLException {
+        return EmployeeCRUD.getAllActiveEmployee();
+    }
+
+    public List<Employee> getAllInactiveEmployee() throws SQLException {
+        return EmployeeCRUD.getAllInactiveEmployee();
+    }
+    
+}
+
+
+===== src/main/java/functions/InputValidator.java =====
+package functions;
+
+import java.util.regex.Pattern;
+
+public final class InputValidator {
+
+    private static final Pattern EMAIL_PATTERN =
+            Pattern.compile("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
+
+    private InputValidator() {
+    }
+
+    public static boolean isValidEmail(String email) {
+        return email != null && EMAIL_PATTERN.matcher(email.trim()).matches();
+    }
+}
+
+
+===== src/main/java/functions/InvoiceFunctions.java =====
+package functions;
+
+import classes.Invoice;
+import database.crud.InvoiceCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class InvoiceFunctions {
+    public InvoiceFunctions() {}
+
+    public int addInvoice(Invoice obj) throws SQLException {
+        return InvoiceCRUD.addInvoice(obj);
+    }
+
+    public void deleteInvoice(int id) throws SQLException {
+        InvoiceCRUD.deleteInvoice(id);
+    }
+
+    public void unactivateInvoice(int id) throws SQLException {
+        InvoiceCRUD.unactivateInvoice(id);
+    }
+
+    public void activateInvoice(int id) throws SQLException {
+        InvoiceCRUD.activateInvoice(id);
+    }
+
+    public void updateInvoice(Invoice obj) throws SQLException {
+        InvoiceCRUD.updateInvoice(obj);
+    }
+
+    public Invoice getInvoiceById(int id) throws SQLException {
+        return InvoiceCRUD.getInvoiceById(id);
+    }
+
+    public List<Invoice> getAllInvoice() throws SQLException {
+        return InvoiceCRUD.getAllInvoice();
+    }
+
+    public List<Invoice> getAllActiveInvoice() throws SQLException {
+        return InvoiceCRUD.getAllActiveInvoice();
+    }
+
+    public List<Invoice> getAllInactiveInvoice() throws SQLException {
+        return InvoiceCRUD.getAllInactiveInvoice();
+    }
+}
+
+===== src/main/java/functions/PassengerFunctions.java =====
+package functions;
+
+import classes.Passenger;
+import database.crud.PassengerCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class PassengerFunctions {
+    public PassengerFunctions() {}
+
+    public void addPassenger(Passenger obj) throws SQLException {
+        PassengerCRUD.addPassenger(obj);
+    }
+
+    public void deletePassenger(int id) throws SQLException {
+        PassengerCRUD.deletePassenger(id);
+    }
+
+    public void unactivatePassenger(int id) throws SQLException {
+        PassengerCRUD.unactivatePassenger(id);
+    }
+
+    public void activatePassenger(int id) throws SQLException {
+        PassengerCRUD.activatePassenger(id);
+    }
+
+    public void updatePassenger(Passenger obj) throws SQLException {
+        PassengerCRUD.updatePassenger(obj);
+    }
+
+    public Passenger getPassengerById(int id) throws SQLException {
+        return PassengerCRUD.getPassengerById(id);
+    }
+
+    public List<Passenger> getAllPassenger() throws SQLException {
+        return PassengerCRUD.getAllPassenger();
+    }
+
+    public List<Passenger> getAllActivePassenger() throws SQLException {
+        return PassengerCRUD.getAllActivePassenger();
+    }
+
+    public List<Passenger> getAllInactivePassenger() throws SQLException {
+        return PassengerCRUD.getAllInactivePassenger();
+    }
+    
+}
+
+
+===== src/main/java/functions/PassengerTypeFunctions.java =====
+package functions;
+
+import classes.PassengerType;
+import database.crud.PassengerTypeCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class PassengerTypeFunctions {
+    public PassengerTypeFunctions() {}
+
+    public void addPassengerType(PassengerType obj) throws SQLException {
+        PassengerTypeCRUD.addPassengerType(obj);
+    }
+
+    public void deletePassengerType(int id) throws SQLException {
+        PassengerTypeCRUD.deletePassengerType(id);
+    }
+
+    public void unactivatePassengerType(int id) throws SQLException {
+        PassengerTypeCRUD.unactivatePassengerType(id);
+    }
+
+    public void activatePassengerType(int id) throws SQLException {
+        PassengerTypeCRUD.activatePassengerType(id);
+    }
+
+    public void updatePassengerType(PassengerType obj) throws SQLException {
+        PassengerTypeCRUD.updatePassengerType(obj);
+    }
+
+    public PassengerType getPassengerTypeById(int id) throws SQLException {
+        return PassengerTypeCRUD.getPassengerTypeById(id);
+    }
+
+    public List<PassengerType> getAllPassengerType() throws SQLException {
+        return PassengerTypeCRUD.getAllPassengerType();
+    }
+
+    public List<PassengerType> getAllActivePassengerType() throws SQLException {
+        return PassengerTypeCRUD.getAllActivePassengerType();
+    }
+
+    public List<PassengerType> getAllInactivePassengerType() throws SQLException {
+        return PassengerTypeCRUD.getAllInactivePassengerType();
+    }
+}
+
+===== src/main/java/functions/PaymentFunctions.java =====
+package functions;
+
+import classes.Payment;
+import database.crud.PaymentCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class PaymentFunctions {
+    public PaymentFunctions() {}
+
+    public void addPayment(Payment obj) throws SQLException {
+        PaymentCRUD.addPayment(obj);
+    }
+
+    public void deletePayment(int id) throws SQLException {
+        PaymentCRUD.deletePayment(id);
+    }
+
+    public void unactivatePayment(int id) throws SQLException {
+        PaymentCRUD.unactivatePayment(id);
+    }
+
+    public void activatePayment(int id) throws SQLException {
+        PaymentCRUD.activatePayment(id);
+    }
+
+    public void updatePayment(Payment obj) throws SQLException {
+        PaymentCRUD.updatePayment(obj);
+    }
+
+    public Payment getPaymentById(int id) throws SQLException {
+        return PaymentCRUD.getPaymentById(id);
+    }
+
+    public List<Payment> getAllPayment() throws SQLException {
+        return PaymentCRUD.getAllPayment();
+    }
+
+    public List<Payment> getAllActivePayment() throws SQLException {
+        return PaymentCRUD.getAllActivePayment();
+    }
+
+    public List<Payment> getAllInactivePayment() throws SQLException {
+        return PaymentCRUD.getAllInactivePayment();
+    }
+
+    public boolean verifyPaymentAmount(Payment payment, double expectedAmount) {
+        return payment != null && payment.getAmount() != null
+                && Math.abs(payment.getAmount().doubleValue() - expectedAmount) < 0.01;
+    }
+}
+
+===== src/main/java/functions/PaymentMethodFunctions.java =====
+package functions;
+
+import classes.PaymentMethod;
+import database.crud.PaymentMethodCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class PaymentMethodFunctions {
+    public PaymentMethodFunctions() {}
+
+    public void addPaymentMethod(PaymentMethod obj) throws SQLException {
+        PaymentMethodCRUD.addPaymentMethod(obj);
+    }
+
+    public void deletePaymentMethod(int id) throws SQLException {
+        PaymentMethodCRUD.deletePaymentMethod(id);
+    }
+
+    public void unactivatePaymentMethod(int id) throws SQLException {
+        PaymentMethodCRUD.unactivatePaymentMethod(id);
+    }
+
+    public void activatePaymentMethod(int id) throws SQLException {
+        PaymentMethodCRUD.activatePaymentMethod(id);
+    }
+
+    public void updatePaymentMethod(PaymentMethod obj) throws SQLException {
+        PaymentMethodCRUD.updatePaymentMethod(obj);
+    }
+
+    public PaymentMethod getPaymentMethodById(int id) throws SQLException {
+        return PaymentMethodCRUD.getPaymentMethodById(id);
+    }
+
+    public List<PaymentMethod> getAllPaymentMethod() throws SQLException {
+        return PaymentMethodCRUD.getAllPaymentMethod();
+    }
+
+    public List<PaymentMethod> getAllActivePaymentMethod() throws SQLException {
+        return PaymentMethodCRUD.getAllActivePaymentMethod();
+    }
+
+    public List<PaymentMethod> getAllInactivePaymentMethod() throws SQLException {
+        return PaymentMethodCRUD.getAllInactivePaymentMethod();
+    }
+}
+
+===== src/main/java/functions/PersonAddressFunctions.java =====
+package functions;
+
+import classes.PersonAddress;
+import database.crud.PersonAddressCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class PersonAddressFunctions {
+    public PersonAddressFunctions() {}
+
+    public void addPersonAddress(PersonAddress obj) throws SQLException {
+        PersonAddressCRUD.addPersonAddress(obj);
+    }
+
+    public void deletePersonAddress(int id) throws SQLException {
+        PersonAddressCRUD.deletePersonAddress(id);
+    }
+
+    public void unactivatePersonAddress(int id) throws SQLException {
+        PersonAddressCRUD.unactivatePersonAddress(id);
+    }
+
+    public void activatePersonAddress(int id) throws SQLException {
+        PersonAddressCRUD.activatePersonAddress(id);
+    }
+
+    public void updatePersonAddress(PersonAddress obj) throws SQLException {
+        PersonAddressCRUD.updatePersonAddress(obj);
+    }
+
+    public PersonAddress getPersonAddressById(int id) throws SQLException {
+        return PersonAddressCRUD.getPersonAddressById(id);
+    }
+
+    public List<PersonAddress> getAllPersonAddress() throws SQLException {
+        return PersonAddressCRUD.getAllPersonAddress();
+    }
+
+    public List<PersonAddress> getAllActivePersonAddress() throws SQLException {
+        return PersonAddressCRUD.getAllActivePersonAddress();
+    }
+
+    public List<PersonAddress> getAllInactivePersonAddress() throws SQLException {
+        return PersonAddressCRUD.getAllInactivePersonAddress();
+    }
+    
+}
+
+
+===== src/main/java/functions/PersonFunctions.java =====
+package functions;
+
+import classes.Person;
+import database.crud.PersonCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class PersonFunctions {
+    public PersonFunctions() {}
+
+    public int addPerson(Person obj) throws SQLException {
+        return PersonCRUD.addPerson(obj);
+    }
+
+    public void deletePerson(int id) throws SQLException {
+        PersonCRUD.deletePerson(id);
+    }
+
+    public void unactivatePerson(int id) throws SQLException {
+        PersonCRUD.unactivatePerson(id);
+    }
+
+    public void activatePerson(int id) throws SQLException {
+        PersonCRUD.activatePerson(id);
+    }
+
+    public void updatePerson(Person obj) throws SQLException {
+        PersonCRUD.updatePerson(obj);
+    }
+
+    public Person getPersonByEmail(String email) throws SQLException {
+        return PersonCRUD.getPersonByEmail(email);
+    }
+
+    public Person getPersonById(int id) throws SQLException {
+        return PersonCRUD.getPersonById(id);
+    }
+
+    public List<Person> getAllPerson() throws SQLException {
+        return PersonCRUD.getAllPerson();
+    }
+
+    public List<Person> getAllActivePerson() throws SQLException {
+        return PersonCRUD.getAllActivePerson();
+    }
+
+    public List<Person> getAllInactivePerson() throws SQLException {
+        return PersonCRUD.getAllInactivePerson();
+    }
+    
+}
+
+
+===== src/main/java/functions/PersonPhoneFunctions.java =====
+package functions;
+
+import classes.PersonPhone;
+import database.crud.PersonPhoneCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class PersonPhoneFunctions {
+    public PersonPhoneFunctions() {}
+
+    public void addPersonPhone(PersonPhone obj) throws SQLException {
+        PersonPhoneCRUD.addPersonPhone(obj);
+    }
+
+    public void deletePersonPhone(int id) throws SQLException {
+        PersonPhoneCRUD.deletePersonPhone(id);
+    }
+
+    public void unactivatePersonPhone(int id) throws SQLException {
+        PersonPhoneCRUD.unactivatePersonPhone(id);
+    }
+
+    public void activatePersonPhone(int id) throws SQLException {
+        PersonPhoneCRUD.activatePersonPhone(id);
+    }
+
+    public void updatePersonPhone(PersonPhone obj) throws SQLException {
+        PersonPhoneCRUD.updatePersonPhone(obj);
+    }
+
+    public PersonPhone getPersonPhoneById(int id) throws SQLException {
+        return PersonPhoneCRUD.getPersonPhoneById(id);
+    }
+
+    public List<PersonPhone> getAllPersonPhone() throws SQLException {
+        return PersonPhoneCRUD.getAllPersonPhone();
+    }
+
+    public List<PersonPhone> getAllActivePersonPhone() throws SQLException {
+        return PersonPhoneCRUD.getAllActivePersonPhone();
+    }
+
+    public List<PersonPhone> getAllInactivePersonPhone() throws SQLException {
+        return PersonPhoneCRUD.getAllInactivePersonPhone();
+    }
+    
+}
+
+
+===== src/main/java/functions/PortFunctions.java =====
+package functions;
+
+import classes.Port;
+import database.crud.PortCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class PortFunctions {
+    public PortFunctions() {}
+
+    public void addPort(Port obj) throws SQLException {
+        PortCRUD.addPort(obj);
+    }
+
+    public void deletePort(int id) throws SQLException {
+        PortCRUD.deletePort(id);
+    }
+
+    public void unactivatePort(int id) throws SQLException {
+        PortCRUD.unactivatePort(id);
+    }
+
+    public void activatePort(int id) throws SQLException {
+        PortCRUD.activatePort(id);
+    }
+
+    public void updatePort(Port obj) throws SQLException {
+        PortCRUD.updatePort(obj);
+    }
+
+    public Port getPortById(int id) throws SQLException {
+        return PortCRUD.getPortById(id);
+    }
+
+    public List<Port> getAllPort() throws SQLException {
+        return PortCRUD.getAllPort();
+    }
+
+    public List<Port> getAllActivePort() throws SQLException {
+        return PortCRUD.getAllActivePort();
+    }
+
+    public List<Port> getAllInactivePort() throws SQLException {
+        return PortCRUD.getAllInactivePort();
+    }
+}
+
+===== src/main/java/functions/PortTypeFunctions.java =====
+package functions;
+
+import classes.PortType;
+import database.crud.PortTypeCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class PortTypeFunctions {
+    public PortTypeFunctions() {}
+
+    public void addPortType(PortType obj) throws SQLException {
+        PortTypeCRUD.addPortType(obj);
+    }
+
+    public void deletePortType(int id) throws SQLException {
+        PortTypeCRUD.deletePortType(id);
+    }
+
+    public void unactivatePortType(int id) throws SQLException {
+        PortTypeCRUD.unactivatePortType(id);
+    }
+
+    public void activatePortType(int id) throws SQLException {
+        PortTypeCRUD.activatePortType(id);
+    }
+
+    public void updatePortType(PortType obj) throws SQLException {
+        PortTypeCRUD.updatePortType(obj);
+    }
+
+    public PortType getPortTypeById(int id) throws SQLException {
+        return PortTypeCRUD.getPortTypeById(id);
+    }
+
+    public List<PortType> getAllPortType() throws SQLException {
+        return PortTypeCRUD.getAllPortType();
+    }
+
+    public List<PortType> getAllActivePortType() throws SQLException {
+        return PortTypeCRUD.getAllActivePortType();
+    }
+
+    public List<PortType> getAllInactivePortType() throws SQLException {
+        return PortTypeCRUD.getAllInactivePortType();
+    }
+}
+
+===== src/main/java/functions/RegionFunctions.java =====
+package functions;
+
+import classes.Region;
+import database.crud.RegionCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class RegionFunctions {
+    public RegionFunctions() {}
+
+    public  void addRegion(Region obj) throws SQLException {
+        RegionCRUD.addRegion(obj);
+    }
+
+    public void deleteRegion(int id) throws SQLException {
+        RegionCRUD.deleteRegion(id);
+    }
+
+    public void unactivateRegion(int id) throws SQLException {
+        RegionCRUD.unactivateRegion(id);
+    }
+
+    public void activateRegion(int id) throws SQLException {
+        RegionCRUD.activateRegion(id);
+    }
+
+    public void updateRegion(Region obj) throws SQLException {
+        RegionCRUD.updateRegion(obj);
+    }
+
+    public Region getRegionById(int id) throws SQLException {
+        return RegionCRUD.getRegionById(id);
+    }
+
+    public List<Region> getAllRegion() throws SQLException {
+        return RegionCRUD.getAllRegion();
+    }
+
+    public List<Region> getAllActiveRegion() throws SQLException {
+        return RegionCRUD.getAllActiveRegion();
+    }
+
+    public List<Region> getAllInactiveRegion() throws SQLException {
+        return RegionCRUD.getAllInactiveRegion();
+    }
+}
+
+===== src/main/java/functions/RoleFunctions.java =====
+package functions;
+
+import classes.Role;
+import database.crud.RoleCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class RoleFunctions {
+    public RoleFunctions() {}
+
+    public void addRole(Role obj) throws SQLException {
+        RoleCRUD.addRole(obj);
+    }
+
+    public void deleteRole(int id) throws SQLException {
+        RoleCRUD.deleteRole(id);
+    }
+
+    public void unactivateRole(int id) throws SQLException {
+        RoleCRUD.unactivateRole(id);
+    }
+
+    public void activateRole(int id) throws SQLException {
+        RoleCRUD.activateRole(id);
+    }
+
+    public void updateRole(Role obj) throws SQLException {
+        RoleCRUD.updateRole(obj);
+    }
+
+    public Role getRoleById(int id) throws SQLException {
+        return RoleCRUD.getRoleById(id);
+    }
+
+    public List<Role> getAllRole() throws SQLException {
+        return RoleCRUD.getAllRole();
+    }
+
+    public List<Role> getAllActiveRole() throws SQLException {
+        return RoleCRUD.getAllActiveRole();
+    }
+
+    public List<Role> getAllInactiveRole() throws SQLException {
+        return RoleCRUD.getAllInactiveRole();
+    }
+}
+
+===== src/main/java/functions/RouteFunctions.java =====
+package functions;
+
+import classes.Route;
+import database.crud.RouteCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class RouteFunctions {
+    public RouteFunctions() {}
+
+    public void addRoute(Route obj) throws SQLException {
+        RouteCRUD.addRoute(obj);
+    }
+
+    public void deleteRoute(int id) throws SQLException {
+        RouteCRUD.deleteRoute(id);
+    }
+
+    public void unactivateRoute(int id) throws SQLException {
+        RouteCRUD.unactivateRoute(id);
+    }
+
+    public void activateRoute(int id) throws SQLException {
+        RouteCRUD.activateRoute(id);
+    }
+
+    public void updateRoute(Route obj) throws SQLException {
+        RouteCRUD.updateRoute(obj);
+    }
+
+    public Route getRouteById(int id) throws SQLException {
+        return RouteCRUD.getRouteById(id);
+    }
+
+    public List<Route> getAllRoute() throws SQLException {
+        return RouteCRUD.getAllRoute();
+    }
+
+    public List<Route> getAllActiveRoute() throws SQLException {
+        return RouteCRUD.getAllActiveRoute();
+    }
+
+    public List<Route> getAllInactiveRoute() throws SQLException {
+        return RouteCRUD.getAllInactiveRoute();
+    }
+}
+
+===== src/main/java/functions/RouteStopFunctions.java =====
+package functions;
+
+import classes.RouteStop;
+import database.crud.RouteStopCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class RouteStopFunctions {
+    public RouteStopFunctions() {}
+
+    public void addRouteStop(RouteStop obj) throws SQLException {
+        RouteStopCRUD.addRouteStop(obj);
+    }
+
+    public void deleteRouteStop(int id) throws SQLException {
+        RouteStopCRUD.deleteRouteStop(id);
+    }
+
+    public void unactivateRouteStop(int id) throws SQLException {
+        RouteStopCRUD.unactivateRouteStop(id);
+    }
+
+    public void activateRouteStop(int id) throws SQLException {
+        RouteStopCRUD.activateRouteStop(id);
+    }
+
+    public void updateRouteStop(RouteStop obj) throws SQLException {
+        RouteStopCRUD.updateRouteStop(obj);
+    }
+
+    public RouteStop getRouteStopById(int id) throws SQLException {
+        return RouteStopCRUD.getRouteStopById(id);
+    }
+
+    public List<RouteStop> getAllRouteStop() throws SQLException {
+        return RouteStopCRUD.getAllRouteStop();
+    }
+
+    public List<RouteStop> getAllActiveRouteStop() throws SQLException {
+        return RouteStopCRUD.getAllActiveRouteStop();
+    }
+
+    public List<RouteStop> getAllInactiveRouteStop() throws SQLException {
+        return RouteStopCRUD.getAllInactiveRouteStop();
+    }
+
+    public boolean validateStopOrder(int routeId, int stopOrder, int excludeRouteStopId) throws SQLException {
+        return database.SelectAllMethodsCRUD.validateStopOrder(routeId, stopOrder, excludeRouteStopId);
+    }
+}
+
+===== src/main/java/functions/ShipFunctions.java =====
+package functions;
+
+import classes.Ship;
+import database.crud.ShipCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class ShipFunctions {
+    public ShipFunctions() {}
+
+    public void addShip(Ship obj) throws SQLException {
+        ShipCRUD.addShip(obj);
+    }
+
+    public void deleteShip(int id) throws SQLException {
+        ShipCRUD.deleteShip(id);
+    }
+
+    public void unactivateShip(int id) throws SQLException {
+        ShipCRUD.unactivateShip(id);
+    }
+
+    public void activateShip(int id) throws SQLException {
+        ShipCRUD.activateShip(id);
+    }
+
+    public void updateShip(Ship obj) throws SQLException {
+        ShipCRUD.updateShip(obj);
+    }
+
+    public Ship getShipById(int id) throws SQLException {
+        return ShipCRUD.getShipById(id);
+    }
+
+    public List<Ship> getAllShip() throws SQLException {
+        return ShipCRUD.getAllShip();
+    }
+
+    public List<Ship> getAllActiveShip() throws SQLException {
+        return ShipCRUD.getAllActiveShip();
+    }
+
+    public List<Ship> getAllInactiveShip() throws SQLException {
+        return ShipCRUD.getAllInactiveShip();
+    }
+
+    public boolean isShipAvailableForVoyage(int shipId, java.time.LocalDateTime departureTime,
+            java.time.LocalDateTime arrivalTime, int excludeVoyageId) throws SQLException {
+        return database.SelectAllMethodsCRUD.isShipAvailableForVoyage(shipId, departureTime, arrivalTime, excludeVoyageId);
+    }
+}
+
+===== src/main/java/functions/ShipMaintenanceFunctions.java =====
+package functions;
+
+import classes.ShipMaintenance;
+import database.crud.ShipMaintenanceCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class ShipMaintenanceFunctions {
+    public ShipMaintenanceFunctions() {}
+
+    public void addShipMaintenance(ShipMaintenance obj) throws SQLException {
+        ShipMaintenanceCRUD.addShipMaintenance(obj);
+    }
+
+    public void deleteShipMaintenance(int id) throws SQLException {
+        ShipMaintenanceCRUD.deleteShipMaintenance(id);
+    }
+
+    public void unactivateShipMaintenance(int id) throws SQLException {
+        ShipMaintenanceCRUD.unactivateShipMaintenance(id);
+    }
+
+    public void activateShipMaintenance(int id) throws SQLException {
+        ShipMaintenanceCRUD.activateShipMaintenance(id);
+    }
+
+    public void updateShipMaintenance(ShipMaintenance obj) throws SQLException {
+        ShipMaintenanceCRUD.updateShipMaintenance(obj);
+    }
+
+    public ShipMaintenance getShipMaintenanceById(int id) throws SQLException {
+        return ShipMaintenanceCRUD.getShipMaintenanceById(id);
+    }
+
+    public List<ShipMaintenance> getAllShipMaintenance() throws SQLException {
+        return ShipMaintenanceCRUD.getAllShipMaintenance();
+    }
+
+    public List<ShipMaintenance> getAllActiveShipMaintenance() throws SQLException {
+        return ShipMaintenanceCRUD.getAllActiveShipMaintenance();
+    }
+
+    public List<ShipMaintenance> getAllInactiveShipMaintenance() throws SQLException {
+        return ShipMaintenanceCRUD.getAllInactiveShipMaintenance();
+    }
+}
+
+===== src/main/java/functions/ShipModelFunctions.java =====
+package functions;
+
+import classes.ShipModel;
+import database.crud.ShipModelCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class ShipModelFunctions {
+    public ShipModelFunctions() {}
+
+    public void addShipModel(ShipModel obj) throws SQLException {
+        ShipModelCRUD.addShipModel(obj);
+    }
+
+    public void deleteShipModel(int id) throws SQLException {
+        ShipModelCRUD.deleteShipModel(id);
+    }
+
+    public void unactivateShipModel(int id) throws SQLException {
+        ShipModelCRUD.unactivateShipModel(id);
+    }
+
+    public void activateShipModel(int id) throws SQLException {
+        ShipModelCRUD.activateShipModel(id);
+    }
+
+    public void updateShipModel(ShipModel obj) throws SQLException {
+        ShipModelCRUD.updateShipModel(obj);
+    }
+
+    public ShipModel getShipModelById(int id) throws SQLException {
+        return ShipModelCRUD.getShipModelById(id);
+    }
+
+    public List<ShipModel> getAllShipModel() throws SQLException {
+        return ShipModelCRUD.getAllShipModel();
+    }
+
+    public List<ShipModel> getAllActiveShipModel() throws SQLException {
+        return ShipModelCRUD.getAllActiveShipModel();
+    }
+
+    public List<ShipModel> getAllInactiveShipModel() throws SQLException {
+        return ShipModelCRUD.getAllInactiveShipModel();
+    }
+}
+
+===== src/main/java/functions/TicketFunctions.java =====
+package functions;
+
+import classes.Ticket;
+import database.crud.TicketCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class TicketFunctions {
+    public TicketFunctions() {}
+
+    public int addTicket(Ticket obj) throws SQLException {
+        return TicketCRUD.addTicket(obj);
+    }
+
+    public void deleteTicket(int id) throws SQLException {
+        TicketCRUD.deleteTicket(id);
+    }
+
+    public void unactivateTicket(int id) throws SQLException {
+        TicketCRUD.unactivateTicket(id);
+    }
+
+    public void activateTicket(int id) throws SQLException {
+        TicketCRUD.activateTicket(id);
+    }
+
+    public void updateTicket(Ticket obj) throws SQLException {
+        TicketCRUD.updateTicket(obj);
+    }
+
+    public Ticket getTicketById(int id) throws SQLException {
+        return TicketCRUD.getTicketById(id);
+    }
+
+    public List<Ticket> getAllTicket() throws SQLException {
+        return TicketCRUD.getAllTicket();
+    }
+
+    public List<Ticket> getAllActiveTicket() throws SQLException {
+        return TicketCRUD.getAllActiveTicket();
+    }
+
+    public List<Ticket> getAllInactiveTicket() throws SQLException {
+        return TicketCRUD.getAllInactiveTicket();
+    }
+
+    public boolean validateTicketForSale(Ticket ticket) {
+        if (ticket == null) {
+            return false;
+        }
+        if (ticket.getPassengerId() == null || ticket.getPassengerId() <= 0
+                || ticket.getVoyageId() == null || ticket.getVoyageId() <= 0
+                || ticket.getCabinId() == null || ticket.getCabinId() <= 0) {
+            return false;
+        }
+        return ticket.getTicketPrice() != null && ticket.getTicketPrice().doubleValue() > 0;
+    }
+}
+
+===== src/main/java/functions/TicketTypeFunctions.java =====
+package functions;
+
+import classes.TicketType;
+import database.crud.TicketTypeCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class TicketTypeFunctions {
+    public TicketTypeFunctions() {}
+
+    public void addTicketType(TicketType obj) throws SQLException {
+        TicketTypeCRUD.addTicketType(obj);
+    }
+
+    public void deleteTicketType(int id) throws SQLException {
+        TicketTypeCRUD.deleteTicketType(id);
+    }
+
+    public void unactivateTicketType(int id) throws SQLException {
+        TicketTypeCRUD.unactivateTicketType(id);
+    }
+
+    public void activateTicketType(int id) throws SQLException {
+        TicketTypeCRUD.activateTicketType(id);
+    }
+
+    public void updateTicketType(TicketType obj) throws SQLException {
+        TicketTypeCRUD.updateTicketType(obj);
+    }
+
+    public TicketType getTicketTypeById(int id) throws SQLException {
+        return TicketTypeCRUD.getTicketTypeById(id);
+    }
+
+    public List<TicketType> getAllTicketType() throws SQLException {
+        return TicketTypeCRUD.getAllTicketType();
+    }
+
+    public List<TicketType> getAllActiveTicketType() throws SQLException {
+        return TicketTypeCRUD.getAllActiveTicketType();
+    }
+
+    public List<TicketType> getAllInactiveTicketType() throws SQLException {
+        return TicketTypeCRUD.getAllInactiveTicketType();
+    }
+}
+
+===== src/main/java/functions/VoyageCrewFunctions.java =====
+package functions;
+
+import classes.VoyageCrew;
+import database.crud.VoyageCrewCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class VoyageCrewFunctions {
+    public VoyageCrewFunctions() {}
+
+    public void addVoyageCrew(VoyageCrew obj) throws SQLException {
+        VoyageCrewCRUD.addVoyageCrew(obj);
+    }
+
+    public void deleteVoyageCrew(int id) throws SQLException {
+        VoyageCrewCRUD.deleteVoyageCrew(id);
+    }
+
+    public void unactivateVoyageCrew(int id) throws SQLException {
+        VoyageCrewCRUD.unactivateVoyageCrew(id);
+    }
+
+    public void activateVoyageCrew(int id) throws SQLException {
+        VoyageCrewCRUD.activateVoyageCrew(id);
+    }
+
+    public void updateVoyageCrew(VoyageCrew obj) throws SQLException {
+        VoyageCrewCRUD.updateVoyageCrew(obj);
+    }
+
+    public VoyageCrew getVoyageCrewById(int id) throws SQLException {
+        return VoyageCrewCRUD.getVoyageCrewById(id);
+    }
+
+    public List<VoyageCrew> getAllVoyageCrew() throws SQLException {
+        return VoyageCrewCRUD.getAllVoyageCrew();
+    }
+
+    public List<VoyageCrew> getAllActiveVoyageCrew() throws SQLException {
+        return VoyageCrewCRUD.getAllActiveVoyageCrew();
+    }
+
+    public List<VoyageCrew> getAllInactiveVoyageCrew() throws SQLException {
+        return VoyageCrewCRUD.getAllInactiveVoyageCrew();
+    }
+}
+
+===== src/main/java/functions/VoyageFunctions.java =====
+package functions;
+
+import classes.Voyage;
+import database.crud.VoyageCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class VoyageFunctions {
+    public VoyageFunctions() {}
+
+    public void addVoyage(Voyage obj) throws SQLException {
+        VoyageCRUD.addVoyage(obj);
+    }
+
+    public void deleteVoyage(int id) throws SQLException {
+        VoyageCRUD.deleteVoyage(id);
+    }
+
+    public void unactivateVoyage(int id) throws SQLException {
+        VoyageCRUD.unactivateVoyage(id);
+    }
+
+    public void activateVoyage(int id) throws SQLException {
+        VoyageCRUD.activateVoyage(id);
+    }
+
+    public void updateVoyage(Voyage obj) throws SQLException {
+        VoyageCRUD.updateVoyage(obj);
+    }
+
+    public Voyage getVoyageById(int id) throws SQLException {
+        return VoyageCRUD.getVoyageById(id);
+    }
+
+    public List<Voyage> getAllVoyage() throws SQLException {
+        return VoyageCRUD.getAllVoyage();
+    }
+
+    public List<Voyage> getAllActiveVoyage() throws SQLException {
+        return VoyageCRUD.getAllActiveVoyage();
+    }
+
+    public List<Voyage> getAllInactiveVoyage() throws SQLException {
+        return VoyageCRUD.getAllInactiveVoyage();
+    }
+}
+
+===== src/main/java/functions/VoyageStopFunctions.java =====
+package functions;
+
+import classes.VoyageStop;
+import database.crud.VoyageStopCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class VoyageStopFunctions {
+    public VoyageStopFunctions() {}
+
+    public void addVoyageStop(VoyageStop obj) throws SQLException {
+        VoyageStopCRUD.addVoyageStop(obj);
+    }
+
+    public void deleteVoyageStop(int id) throws SQLException {
+        VoyageStopCRUD.deleteVoyageStop(id);
+    }
+
+    public void unactivateVoyageStop(int id) throws SQLException {
+        VoyageStopCRUD.unactivateVoyageStop(id);
+    }
+
+    public void activateVoyageStop(int id) throws SQLException {
+        VoyageStopCRUD.activateVoyageStop(id);
+    }
+
+    public void updateVoyageStop(VoyageStop obj) throws SQLException {
+        VoyageStopCRUD.updateVoyageStop(obj);
+    }
+
+    public VoyageStop getVoyageStopById(int id) throws SQLException {
+        return VoyageStopCRUD.getVoyageStopById(id);
+    }
+
+    public List<VoyageStop> getAllVoyageStop() throws SQLException {
+        return VoyageStopCRUD.getAllVoyageStop();
+    }
+
+    public List<VoyageStop> getAllActiveVoyageStop() throws SQLException {
+        return VoyageStopCRUD.getAllActiveVoyageStop();
+    }
+
+    public List<VoyageStop> getAllInactiveVoyageStop() throws SQLException {
+        return VoyageStopCRUD.getAllInactiveVoyageStop();
+    }
+}
+
+===== src/main/java/functions/VoyageTicketQuotaFunctions.java =====
+package functions;
+
+import classes.VoyageTicketQuota;
+import database.crud.VoyageTicketQuotaCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class VoyageTicketQuotaFunctions {
+    
+    public VoyageTicketQuotaFunctions() {}
+
+    public void addVoyageTicketQuota(VoyageTicketQuota obj) throws SQLException {
+        VoyageTicketQuotaCRUD.addVoyageTicketQuota(obj);
+    }
+
+    public void deleteVoyageTicketQuota(int id) throws SQLException {
+        VoyageTicketQuotaCRUD.deleteVoyageTicketQuota(id);
+    }
+
+    public void unactivateVoyageTicketQuota(int id) throws SQLException {
+        VoyageTicketQuotaCRUD.unactivateVoyageTicketQuota(id);
+    }
+
+    public void activateVoyageTicketQuota(int id) throws SQLException {
+        VoyageTicketQuotaCRUD.activateVoyageTicketQuota(id);
+    }
+
+    public void updateVoyageTicketQuota(VoyageTicketQuota obj) throws SQLException {
+        VoyageTicketQuotaCRUD.updateVoyageTicketQuota(obj);
+    }
+
+    public VoyageTicketQuota getVoyageTicketQuotaById(int id) throws SQLException {
+        return VoyageTicketQuotaCRUD.getVoyageTicketQuotaById(id);
+    }
+
+    public List<VoyageTicketQuota> getAllVoyageTicketQuota() throws SQLException {
+        return VoyageTicketQuotaCRUD.getAllVoyageTicketQuota();
+    }
+
+    public List<VoyageTicketQuota> getAllActiveVoyageTicketQuota() throws SQLException {
+        return VoyageTicketQuotaCRUD.getAllActiveVoyageTicketQuota();
+    }
+
+    public List<VoyageTicketQuota> getAllInactiveVoyageTicketQuota() throws SQLException {
+        return VoyageTicketQuotaCRUD.getAllInactiveVoyageTicketQuota();
+    }
+    
+    public VoyageTicketQuota getQuotaByVoyageAndTicketType(int voyageId, int ticketTypeId) throws SQLException {
+        return VoyageTicketQuotaCRUD.getQuotaByVoyageAndTicketType(voyageId, ticketTypeId);
+    }
+}
+
+===== src/main/java/functions/VoyageTypeFunctions.java =====
+package functions;
+
+import classes.VoyageType;
+import database.crud.VoyageTypeCRUD;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+public class VoyageTypeFunctions {
+    public VoyageTypeFunctions() {}
+
+    public void addVoyageType(VoyageType obj) throws SQLException {
+        VoyageTypeCRUD.addVoyageType(obj);
+    }
+
+    public void deleteVoyageType(int id) throws SQLException {
+        VoyageTypeCRUD.deleteVoyageType(id);
+    }
+
+    public void unactivateVoyageType(int id) throws SQLException {
+        VoyageTypeCRUD.unactivateVoyageType(id);
+    }
+
+    public void activateVoyageType(int id) throws SQLException {
+        VoyageTypeCRUD.activateVoyageType(id);
+    }
+
+    public void updateVoyageType(VoyageType obj) throws SQLException {
+        VoyageTypeCRUD.updateVoyageType(obj);
+    }
+
+    public VoyageType getVoyageTypeById(int id) throws SQLException {
+        return VoyageTypeCRUD.getVoyageTypeById(id);
+    }
+
+    public List<VoyageType> getAllVoyageType() throws SQLException {
+        return VoyageTypeCRUD.getAllVoyageType();
+    }
+
+    public List<VoyageType> getAllActiveVoyageType() throws SQLException {
+        return VoyageTypeCRUD.getAllActiveVoyageType();
+    }
+
+    public List<VoyageType> getAllInactiveVoyageType() throws SQLException {
+        return VoyageTypeCRUD.getAllInactiveVoyageType();
+    }
+}
+

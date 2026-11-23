@@ -178,6 +178,7 @@ public class LoginScreen extends javax.swing.JFrame {
 
             classes.Admin admin = new functions.AdminFunctions().getAdminById(person.getPersonId());
             if (admin != null && admin.isActive()) {
+                MainScreen.currentUserId = person.getPersonId();
                 AdminScreen screen = new AdminScreen();
                 screen.setVisible(true);
                 this.dispose();

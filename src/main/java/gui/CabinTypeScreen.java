@@ -425,8 +425,8 @@ public class CabinTypeScreen extends javax.swing.JFrame {
 
         txtDoorNumber.setForeground(new java.awt.Color(19, 41, 61));
         txtDoorNumber.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtDoorNumberKeyReleased(evt);
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                txtDoorNumberKeyTyped(evt);
             }
         });
 
@@ -434,8 +434,8 @@ public class CabinTypeScreen extends javax.swing.JFrame {
 
         txtFloor.setForeground(new java.awt.Color(19, 41, 61));
         txtFloor.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtFloorKeyReleased(evt);
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                txtFloorKeyTyped(evt);
             }
         });
 
@@ -444,8 +444,8 @@ public class CabinTypeScreen extends javax.swing.JFrame {
         txtBedCount.setForeground(new java.awt.Color(19, 41, 61));
         txtBedCount.setMinimumSize(new java.awt.Dimension(1200, 700));
         txtBedCount.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtBedCountKeyReleased(evt);
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                txtBedCountKeyTyped(evt);
             }
         });
 
@@ -453,8 +453,8 @@ public class CabinTypeScreen extends javax.swing.JFrame {
 
         txtBasePrice.setForeground(new java.awt.Color(19, 41, 61));
         txtBasePrice.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyReleased(java.awt.event.KeyEvent evt) {
-                txtBasePriceKeyReleased(evt);
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                txtBasePriceKeyTyped(evt);
             }
         });
 
@@ -620,35 +620,37 @@ public class CabinTypeScreen extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_txtTypeNameKeyReleased
 
-    private void txtBasePriceKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBasePriceKeyReleased
+    private void txtBasePriceKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBasePriceKeyTyped
         char c = evt.getKeyChar();
-        if (!Character.isDigit(c) && c != '.' && c != java.awt.event.KeyEvent.VK_BACK_SPACE) {
+        if (!Character.isDigit(c) && c != '.' && !Character.isISOControl(c)) {
             evt.consume();
+            return;
         }
         if (c == '.' && ((javax.swing.JTextField) evt.getSource()).getText().contains(".")) {
             evt.consume();
         }
+    }//GEN-LAST:event_txtBasePriceKeyTyped
 
-    }//GEN-LAST:event_txtBasePriceKeyReleased
-
-    private void txtDoorNumberKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtDoorNumberKeyReleased
+    private void txtDoorNumberKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtDoorNumberKeyTyped
         char c = evt.getKeyChar();
-        if (!Character.isDigit(c) && c != java.awt.event.KeyEvent.VK_BACK_SPACE) {
+        if (!Character.isDigit(c) && !Character.isISOControl(c)) {
             evt.consume();
         }
-    }//GEN-LAST:event_txtDoorNumberKeyReleased
+    }//GEN-LAST:event_txtDoorNumberKeyTyped
 
-    private void txtFloorKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtFloorKeyReleased
+    private void txtFloorKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtFloorKeyTyped
         char c = evt.getKeyChar();
-        if (!Character.isDigit(c) && c != java.awt.event.KeyEvent.VK_BACK_SPACE) {
+        if (!Character.isDigit(c) && !Character.isISOControl(c)) {
             evt.consume();
-        }    }//GEN-LAST:event_txtFloorKeyReleased
+        }
+    }//GEN-LAST:event_txtFloorKeyTyped
 
-    private void txtBedCountKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBedCountKeyReleased
+    private void txtBedCountKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBedCountKeyTyped
         char c = evt.getKeyChar();
-        if (!Character.isDigit(c) && c != java.awt.event.KeyEvent.VK_BACK_SPACE) {
+        if (!Character.isDigit(c) && !Character.isISOControl(c)) {
             evt.consume();
-        }    }//GEN-LAST:event_txtBedCountKeyReleased
+        }
+    }//GEN-LAST:event_txtBedCountKeyTyped
 
     private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
         if (lastSelectedTable == null) {

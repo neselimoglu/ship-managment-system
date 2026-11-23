@@ -1522,7 +1522,7 @@ public class HumanResourcesScreen extends javax.swing.JFrame {
                 clearPersonFields();
                 javax.swing.JOptionPane.showMessageDialog(this, "Person added successfully!");
 
-            } else if (tabIndex == 2) {
+            } else if (tabIndex == 4) {
                 if (selectedPersonFilterId == -1) {
                     javax.swing.JOptionPane.showMessageDialog(this, "Please select a Person from the Personal Informations tab!");
                     return;
@@ -1602,7 +1602,7 @@ public class HumanResourcesScreen extends javax.swing.JFrame {
                     javax.swing.JOptionPane.showMessageDialog(this, "Please fill Phone or Address fields!");
                 }
 
-            } else if (tabIndex == 3) {
+            } else if (tabIndex == 2) {
                 if (selectedPersonFilterId == -1) {
                     javax.swing.JOptionPane.showMessageDialog(this, "Please select a Person first!");
                     return;
@@ -1648,7 +1648,7 @@ public class HumanResourcesScreen extends javax.swing.JFrame {
                 loadEmployeeTable();
                 javax.swing.JOptionPane.showMessageDialog(this, "Employee added successfully!");
 
-            } else if (tabIndex == 4) {
+            } else if (tabIndex == 3) {
                 if (selectedPersonFilterId == -1) {
                     javax.swing.JOptionPane.showMessageDialog(this, "Please select a Person/Employee first!");
                     return;

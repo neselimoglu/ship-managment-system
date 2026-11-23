@@ -1,0 +1,4701 @@
+===== src/main/java/database/crud/AdminCRUD.java =====
+package database.crud;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import classes.Admin;
+import database.DatabaseConnection;
+
+public class AdminCRUD {
+
+    public static void addAdmin(Admin obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Admin (person_id, admin_level) VALUES (?, ?)")) {
+            pstmt.setInt(1, obj.getPersonId());
+            pstmt.setString(2, obj.getAdminLevel());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteAdmin(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Admin WHERE person_id = ? ORDER BY person_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivateAdmin(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Admin SET is_active = FALSE WHERE person_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateAdmin(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Admin SET is_active = TRUE WHERE person_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateAdmin(Admin obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Admin SET is_active = ?, admin_level = ? WHERE person_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setString(2, obj.getAdminLevel());
+            pstmt.setInt(3, obj.getPersonId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static Admin getAdminById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Admin WHERE person_id = ? ORDER BY person_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            Admin obj = null;
+            if (rs.next()) obj = mapAdmin(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Admin> getAllAdmin() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Admin ORDER BY person_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Admin> list = new ArrayList<>();
+            while (rs.next()) list.add(mapAdmin(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Admin> getAllActiveAdmin() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Admin WHERE is_active = TRUE ORDER BY person_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Admin> list = new ArrayList<>();
+            while (rs.next()) list.add(mapAdmin(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Admin> getAllInactiveAdmin() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Admin WHERE is_active = FALSE ORDER BY person_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Admin> list = new ArrayList<>();
+            while (rs.next()) list.add(mapAdmin(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static Admin mapAdmin(ResultSet rs) throws SQLException {
+        Admin obj = new Admin();
+        obj.setPersonId(rs.getInt("person_id"));
+        obj.setAdminLevel(rs.getString("admin_level"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+
+===== src/main/java/database/crud/AgencyCRUD.java =====
+package database.crud;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import classes.Agency;
+import database.DatabaseConnection;
+
+public class AgencyCRUD {
+
+    public static void addAgency(Agency obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Agency (agency_name, contact_person, commission_rate) VALUES (?, ?, ?)")) {
+            pstmt.setString(1, obj.getAgencyName());
+            pstmt.setString(2, obj.getContactPerson());
+            pstmt.setBigDecimal(3, obj.getCommissionRate());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteAgency(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Agency WHERE agency_id = ? ORDER BY agency_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+    
+    public static void unactivateAgency(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Agency SET is_active = FALSE WHERE agency_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateAgency(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Agency SET is_active = TRUE WHERE agency_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateAgency(Agency obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Agency SET is_active = ?, agency_name = ?, contact_person = ?, commission_rate = ? WHERE agency_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setString(2, obj.getAgencyName());
+            pstmt.setString(3, obj.getContactPerson());
+            pstmt.setBigDecimal(4, obj.getCommissionRate());
+            pstmt.setInt(5, obj.getAgencyId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static Agency getAgencyById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Agency WHERE agency_id = ? ORDER BY agency_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            Agency obj = null;
+            if (rs.next()) obj = mapAgency(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Agency> getAllAgency() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Agency ORDER BY agency_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Agency> list = new ArrayList<>();
+            while (rs.next()) list.add(mapAgency(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Agency> getAllActiveAgency() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Agency WHERE is_active = TRUE ORDER BY agency_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Agency> list = new ArrayList<>();
+            while (rs.next()) list.add(mapAgency(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Agency> getAllInactiveAgency() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Agency WHERE is_active = FALSE ORDER BY agency_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Agency> list = new ArrayList<>();
+            while (rs.next()) list.add(mapAgency(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static Agency mapAgency(ResultSet rs) throws SQLException {
+        Agency obj = new Agency();
+        obj.setAgencyId(rs.getInt("agency_id"));
+        obj.setAgencyName(rs.getString("agency_name"));
+        obj.setContactPerson(rs.getString("contact_person"));
+        obj.setCommissionRate(rs.getBigDecimal("commission_rate"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+
+===== src/main/java/database/crud/BaggageCRUD.java =====
+package database.crud;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import database.DatabaseConnection;
+import classes.Baggage;
+
+public class BaggageCRUD {
+
+    public static void addBaggage(Baggage obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Baggage (ticket_id, weight_kg, is_delivered) VALUES (?, ?, ?)")) {
+            pstmt.setInt(1, obj.getTicketId());
+            pstmt.setBigDecimal(2, obj.getWeightKg());
+            pstmt.setBoolean(3, obj.getIsDelivered()); 
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteBaggage(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Baggage WHERE baggage_id = ? ORDER BY baggage_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+        public static void unactivateBaggage(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Baggage SET is_active = FALSE WHERE baggage_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateBaggage(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Baggage SET is_active = TRUE WHERE baggage_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateBaggage(Baggage obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Baggage SET is_active = ?, ticket_id = ?, weight_kg = ?, is_delivered = ? WHERE baggage_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setInt(2, obj.getTicketId());
+            pstmt.setBigDecimal(3, obj.getWeightKg());
+            pstmt.setBoolean(4, obj.getIsDelivered());
+            pstmt.setInt(5, obj.getBaggageId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static Baggage getBaggageById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Baggage WHERE baggage_id = ? ORDER BY baggage_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            Baggage obj = null;
+            if (rs.next()) obj = mapBaggage(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Baggage> getAllBaggage() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Baggage ORDER BY baggage_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Baggage> list = new ArrayList<>();
+            while (rs.next()) list.add(mapBaggage(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Baggage> getAllActiveBaggage() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Baggage WHERE is_active = TRUE ORDER BY baggage_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Baggage> list = new ArrayList<>();
+            while (rs.next()) list.add(mapBaggage(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Baggage> getAllInactiveBaggage() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Baggage WHERE is_active = FALSE ORDER BY baggage_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Baggage> list = new ArrayList<>();
+            while (rs.next()) list.add(mapBaggage(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static Baggage mapBaggage(ResultSet rs) throws SQLException {
+        Baggage obj = new Baggage();
+        obj.setBaggageId(rs.getInt("baggage_id"));
+        obj.setTicketId(rs.getInt("ticket_id"));
+        obj.setWeightKg(rs.getBigDecimal("weight_kg"));
+        obj.setIsDelivered(rs.getBoolean("is_delivered"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+===== src/main/java/database/crud/CabinCRUD.java =====
+    package database.crud;
+
+    import java.sql.Connection;
+    import java.sql.PreparedStatement;
+    import java.sql.ResultSet;
+    import java.sql.SQLException;
+    import java.util.ArrayList;
+    import java.util.List;
+
+    import classes.Cabin;
+    import database.DatabaseConnection;
+
+    public class CabinCRUD {
+
+        public static void addCabin(Cabin obj) throws SQLException {
+            Connection conn = DatabaseConnection.getConnection();
+            try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Cabin (ship_id, cabin_type_id, door_number, floor, bed_count) VALUES (?, ?, ?, ?, ?)")) {
+                pstmt.setInt(1, obj.getShipId());
+                pstmt.setInt(2, obj.getCabinTypeId());
+                pstmt.setString(3, obj.getDoorNumber());
+                pstmt.setInt(4, obj.getFloor());
+                pstmt.setInt(5, obj.getBedCount());
+                pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+        }
+
+        public static void deleteCabin(int id) throws SQLException {
+            Connection conn = DatabaseConnection.getConnection();
+            try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Cabin WHERE cabin_id = ? ORDER BY cabin_id")) {
+                pstmt.setInt(1, id);
+                pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+        }
+
+        public static void unactivateCabin(int id) throws SQLException {
+            Connection conn = DatabaseConnection.getConnection();
+            String sql = "UPDATE Cabin SET is_active = FALSE WHERE cabin_id = ?";
+            try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+                pstmt.setInt(1, id);
+                pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+        }
+
+        public static void activateCabin(int id) throws SQLException {
+            Connection conn = DatabaseConnection.getConnection();
+            String sql = "UPDATE Cabin SET is_active = TRUE WHERE cabin_id = ?";
+            try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+                pstmt.setInt(1, id);
+                pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+        }
+
+        public static void updateCabin(Cabin obj) throws SQLException {
+            Connection conn = DatabaseConnection.getConnection();
+            try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Cabin SET is_active = ?, ship_id = ?, cabin_type_id = ?, door_number = ?, floor = ?, bed_count = ? WHERE cabin_id = ?")) {
+                pstmt.setBoolean(1, obj.isActive());
+                pstmt.setInt(2, obj.getShipId());
+                pstmt.setInt(3, obj.getCabinTypeId());
+                pstmt.setString(4, obj.getDoorNumber());
+                pstmt.setInt(5, obj.getFloor());
+                pstmt.setInt(6, obj.getBedCount());
+                pstmt.setInt(7, obj.getCabinId());
+                pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+        }
+
+        public static Cabin getCabinById(int id) throws SQLException {
+            Connection conn = DatabaseConnection.getConnection();
+            try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cabin WHERE cabin_id = ? ORDER BY cabin_id")) {
+                pstmt.setInt(1, id);
+                try (ResultSet rs = pstmt.executeQuery()) {
+                Cabin obj = null;
+                if (rs.next()) obj = mapCabin(rs);
+                return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+        }
+
+        public static List<Cabin> getAllCabin() throws SQLException {
+            Connection conn = DatabaseConnection.getConnection();
+            try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cabin ORDER BY cabin_id")) {
+                try (ResultSet rs = pstmt.executeQuery()) {
+                List<Cabin> list = new ArrayList<>();
+                while (rs.next()) list.add(mapCabin(rs));
+                return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+        }
+
+        public static List<Cabin> getAllActiveCabin() throws SQLException {
+            Connection conn = DatabaseConnection.getConnection();
+            try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cabin WHERE is_active = TRUE ORDER BY cabin_id")) {
+                try (ResultSet rs = pstmt.executeQuery()) {
+                List<Cabin> list = new ArrayList<>();
+                while (rs.next()) list.add(mapCabin(rs));
+                return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+        }
+
+        public static List<Cabin> getAllInactiveCabin() throws SQLException {
+            Connection conn = DatabaseConnection.getConnection();
+            try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cabin WHERE is_active = FALSE ORDER BY cabin_id")) {
+                try (ResultSet rs = pstmt.executeQuery()) {
+                List<Cabin> list = new ArrayList<>();
+                while (rs.next()) list.add(mapCabin(rs));
+                return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+        }
+
+        private static Cabin mapCabin(ResultSet rs) throws SQLException {
+            Cabin obj = new Cabin();
+            obj.setCabinId(rs.getInt("cabin_id"));
+            obj.setShipId(rs.getInt("ship_id"));
+            obj.setCabinTypeId(rs.getInt("cabin_type_id"));
+            obj.setDoorNumber(rs.getString("door_number"));
+            obj.setFloor(rs.getInt("floor"));
+            obj.setBedCount(rs.getInt("bed_count"));
+            obj.setIsActive(rs.getBoolean("is_active"));
+            return obj;
+        }
+    }
+
+
+===== src/main/java/database/crud/CabinTypeCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.CabinType;
+
+public class CabinTypeCRUD {
+
+    public static void addCabinType(CabinType obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Cabin_Type (type_name, base_price) VALUES (?, ?)")) {
+            pstmt.setString(1, obj.getTypeName());
+            pstmt.setBigDecimal(2, obj.getBasePrice());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteCabinType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Cabin_Type WHERE cabin_type_id = ? ORDER BY cabin_type_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivateCabinType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Cabin_Type SET is_active = FALSE WHERE cabin_type_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateCabinType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Cabin_Type SET is_active = TRUE WHERE cabin_type_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateCabinType(CabinType obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Cabin_Type SET is_active = ?, type_name = ?, base_price = ? WHERE cabin_type_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setString(2, obj.getTypeName());
+            pstmt.setBigDecimal(3, obj.getBasePrice());
+            pstmt.setInt(4, obj.getCabinTypeId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static CabinType getCabinTypeById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cabin_Type WHERE cabin_type_id = ? ORDER BY cabin_type_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            CabinType obj = null;
+            if (rs.next()) obj = mapCabinType(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<CabinType> getAllCabinType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cabin_Type ORDER BY cabin_type_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<CabinType> list = new ArrayList<>();
+            while (rs.next()) list.add(mapCabinType(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<CabinType> getAllActiveCabinType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cabin_Type WHERE is_active = TRUE ORDER BY cabin_type_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<CabinType> list = new ArrayList<>();
+            while (rs.next()) list.add(mapCabinType(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<CabinType> getAllInactiveCabinType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cabin_Type WHERE is_active = FALSE ORDER BY cabin_type_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<CabinType> list = new ArrayList<>();
+            while (rs.next()) list.add(mapCabinType(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static CabinType mapCabinType(ResultSet rs) throws SQLException {
+        CabinType obj = new CabinType();
+        obj.setCabinTypeId(rs.getInt("cabin_type_id"));
+        obj.setTypeName(rs.getString("type_name"));
+        obj.setBasePrice(rs.getBigDecimal("base_price"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+
+===== src/main/java/database/crud/CartCRUD.java =====
+package database.crud;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
+
+import classes.Cart;
+import database.DatabaseConnection;
+
+public class CartCRUD {
+
+    public static int addCart(Cart obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Cart (passenger_id, status) VALUES (?, ?)", Statement.RETURN_GENERATED_KEYS)) {
+            pstmt.setInt(1, obj.getPassengerId());
+            pstmt.setString(2, obj.getStatus());
+            pstmt.executeUpdate();
+            try (ResultSet keys = pstmt.getGeneratedKeys()) {
+            int newId = keys.next() ? keys.getInt(1) : -1;
+            return newId;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteCart(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Cart WHERE cart_id = ? ORDER BY cart_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivateCart(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Cart SET is_active = FALSE WHERE cart_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateCart(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Cart SET is_active = TRUE WHERE cart_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateCart(Cart obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Cart SET is_active = ?, passenger_id = ?, status = ? WHERE cart_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setInt(2, obj.getPassengerId());
+            pstmt.setString(3, obj.getStatus());
+            pstmt.setInt(4, obj.getCartId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static Cart getCartById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart WHERE cart_id = ? ORDER BY cart_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            Cart obj = null;
+            if (rs.next()) obj = mapCart(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Cart> getAllCart() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart ORDER BY cart_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Cart> list = new ArrayList<>();
+            while (rs.next()) list.add(mapCart(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Cart> getAllActiveCart() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart WHERE is_active = TRUE ORDER BY cart_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Cart> list = new ArrayList<>();
+            while (rs.next()) list.add(mapCart(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Cart> getAllInactiveCart() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart WHERE is_active = FALSE ORDER BY cart_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Cart> list = new ArrayList<>();
+            while (rs.next()) list.add(mapCart(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static Cart getActiveCartByPassenger(int passengerId) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart WHERE passenger_id = ? AND status = 'Active' ORDER BY cart_id DESC LIMIT 1")) {
+            pstmt.setInt(1, passengerId);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            Cart obj = null;
+            if (rs.next()) obj = mapCart(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateCartStatus(int cartId, String status) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Cart SET status = ? WHERE cart_id = ?")) {
+            pstmt.setString(1, status);
+            pstmt.setInt(2, cartId);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static Cart mapCart(ResultSet rs) throws SQLException {
+        Cart obj = new Cart();
+        obj.setCartId(rs.getInt("cart_id"));
+        obj.setPassengerId(rs.getInt("passenger_id"));
+        obj.setCreatedDate(rs.getTimestamp("created_date"));
+        obj.setStatus(rs.getString("status"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+
+===== src/main/java/database/crud/CartItemCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.CartItem;
+
+public class CartItemCRUD {
+
+    public static void addCartItem(CartItem obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Cart_Item (cart_id, voyage_id, cabin_id, ticket_type_id, passenger_type_id, unit_price) VALUES (?, ?, ?, ?, ?, ?)")) {
+            pstmt.setInt(1, obj.getCartId());
+            pstmt.setInt(2, obj.getVoyageId());
+            pstmt.setInt(3, obj.getCabinId());
+            pstmt.setInt(4, obj.getTicketTypeId());
+            pstmt.setInt(5, obj.getPassengerTypeId());
+            pstmt.setBigDecimal(6, obj.getUnitPrice());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteCartItem(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Cart_Item WHERE cart_item_id = ? ORDER BY cart_item_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivateCartItem(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Cart_Item SET is_active = FALSE WHERE cart_item_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateCartItem(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Cart_Item SET is_active = TRUE WHERE cart_item_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateCartItem(CartItem obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Cart_Item SET is_active = ?, cart_id = ?, voyage_id = ?, cabin_id = ?, ticket_type_id = ?, passenger_type_id = ?, unit_price = ? WHERE cart_item_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setInt(2, obj.getCartId());
+            pstmt.setInt(3, obj.getVoyageId());
+            pstmt.setInt(4, obj.getCabinId());
+            pstmt.setInt(5, obj.getTicketTypeId());
+            pstmt.setInt(6, obj.getPassengerTypeId());
+            pstmt.setBigDecimal(7, obj.getUnitPrice());
+            pstmt.setInt(8, obj.getCartItemId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static CartItem getCartItemById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart_Item WHERE cart_item_id = ? ORDER BY cart_item_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            CartItem obj = null;
+            if (rs.next()) obj = mapCartItem(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<CartItem> getAllCartItem() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart_Item ORDER BY cart_item_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<CartItem> list = new ArrayList<>();
+            while (rs.next()) list.add(mapCartItem(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<CartItem> getAllActiveCartItem() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart_Item WHERE is_active = TRUE ORDER BY cart_item_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<CartItem> list = new ArrayList<>();
+            while (rs.next()) list.add(mapCartItem(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<CartItem> getAllInactiveCartItem() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart_Item WHERE is_active = FALSE ORDER BY cart_item_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<CartItem> list = new ArrayList<>();
+            while (rs.next()) list.add(mapCartItem(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<CartItem> getCartItemsByCartId(int cartId) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Cart_Item WHERE cart_id = ? ORDER BY cart_item_id")) {
+            pstmt.setInt(1, cartId);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<CartItem> list = new ArrayList<>();
+            while (rs.next()) list.add(mapCartItem(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static CartItem mapCartItem(ResultSet rs) throws SQLException {
+        CartItem obj = new CartItem();
+        obj.setCartItemId(rs.getInt("cart_item_id"));
+        obj.setCartId(rs.getInt("cart_id"));
+        obj.setVoyageId(rs.getInt("voyage_id"));
+        obj.setCabinId(rs.getInt("cabin_id"));
+        obj.setTicketTypeId(rs.getInt("ticket_type_id"));
+        obj.setPassengerTypeId(rs.getInt("passenger_type_id"));
+        obj.setUnitPrice(rs.getBigDecimal("unit_price"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+
+===== src/main/java/database/crud/CityCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.City;
+
+public class CityCRUD {
+
+    public static void addCity(City obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO City (country_id, city_name) VALUES (?, ?)")) {
+            pstmt.setInt(1, obj.getCountryId());
+            pstmt.setString(2, obj.getCityName());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteCity(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM City WHERE city_id = ? ORDER BY city_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivateCity(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE City SET is_active = FALSE WHERE city_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateCity(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE City SET is_active = TRUE WHERE city_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateCity(City obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE City SET is_active = ?, country_id = ?, city_name = ? WHERE city_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setInt(2, obj.getCountryId());
+            pstmt.setString(3, obj.getCityName());
+            pstmt.setInt(4, obj.getCityId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static City getCityById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM City WHERE city_id = ? ORDER BY city_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            City obj = null;
+            if (rs.next()) obj = mapCity(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<City> getAllCity() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM City ORDER BY city_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<City> list = new ArrayList<>();
+            while (rs.next()) list.add(mapCity(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<City> getAllActiveCity() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM City WHERE is_active = TRUE ORDER BY city_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<City> list = new ArrayList<>();
+            while (rs.next()) list.add(mapCity(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<City> getAllInactiveCity() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM City WHERE is_active = FALSE ORDER BY city_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<City> list = new ArrayList<>();
+            while (rs.next()) list.add(mapCity(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static City mapCity(ResultSet rs) throws SQLException {
+        City obj = new City();
+        obj.setCityId(rs.getInt("city_id"));
+        obj.setCountryId(rs.getInt("country_id"));
+        obj.setCityName(rs.getString("city_name"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+
+===== src/main/java/database/crud/CountryCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.Country;
+
+public class CountryCRUD {
+
+    public static void addCountry(Country obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Country (region_id, country_name) VALUES (?, ?)")) {
+            pstmt.setInt(1, obj.getRegionId());
+            pstmt.setString(2, obj.getCountryName());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteCountry(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Country WHERE country_id = ? ORDER BY country_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivateCountry(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Country SET is_active = FALSE WHERE country_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateCountry(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Country SET is_active = TRUE WHERE country_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateCountry(Country obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Country SET is_active = ?, region_id = ?, country_name = ? WHERE country_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setInt(2, obj.getRegionId());
+            pstmt.setString(3, obj.getCountryName());
+            pstmt.setInt(4, obj.getCountryId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static Country getCountryById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Country WHERE country_id = ? ORDER BY country_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            Country obj = null;
+            if (rs.next()) obj = mapCountry(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Country> getAllCountry() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Country ORDER BY country_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Country> list = new ArrayList<>();
+            while (rs.next()) list.add(mapCountry(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Country> getAllActiveCountry() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Country WHERE is_active = TRUE ORDER BY country_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Country> list = new ArrayList<>();
+            while (rs.next()) list.add(mapCountry(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Country> getAllInactiveCountry() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Country WHERE is_active = FALSE ORDER BY country_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Country> list = new ArrayList<>();
+            while (rs.next()) list.add(mapCountry(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static Country mapCountry(ResultSet rs) throws SQLException {
+        Country obj = new Country();
+        obj.setCountryId(rs.getInt("country_id"));
+        obj.setRegionId(rs.getInt("region_id"));
+        obj.setCountryName(rs.getString("country_name"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+
+===== src/main/java/database/crud/EmployeeCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.Employee;
+
+public class EmployeeCRUD {
+
+    public static void addEmployee(Employee obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Employee (person_id, role_id, hire_date, salary) VALUES (?, ?, ?, ?)")) {
+            pstmt.setInt(1, obj.getPersonId());
+            pstmt.setInt(2, obj.getRoleId());
+            pstmt.setDate(3, obj.getHireDate());
+            pstmt.setBigDecimal(4, obj.getSalary());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteEmployee(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Employee WHERE person_id = ? ORDER BY person_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivateEmployee(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Employee SET is_active = FALSE WHERE person_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateEmployee(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Employee SET is_active = TRUE WHERE person_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateEmployee(Employee obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Employee SET is_active = ?, role_id = ?, hire_date = ?, salary = ? WHERE person_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setInt(2, obj.getRoleId());
+            pstmt.setDate(3, obj.getHireDate());
+            pstmt.setBigDecimal(4, obj.getSalary());
+            pstmt.setInt(5, obj.getPersonId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static Employee getEmployeeById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Employee WHERE person_id = ? ORDER BY person_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            Employee obj = null;
+            if (rs.next()) obj = mapEmployee(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Employee> getAllEmployee() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Employee ORDER BY person_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Employee> list = new ArrayList<>();
+            while (rs.next()) list.add(mapEmployee(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Employee> getAllActiveEmployee() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Employee WHERE is_active = TRUE ORDER BY person_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Employee> list = new ArrayList<>();
+            while (rs.next()) list.add(mapEmployee(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Employee> getAllInactiveEmployee() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Employee WHERE is_active = FALSE ORDER BY person_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Employee> list = new ArrayList<>();
+            while (rs.next()) list.add(mapEmployee(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static Employee mapEmployee(ResultSet rs) throws SQLException {
+        Employee obj = new Employee();
+        obj.setPersonId(rs.getInt("person_id"));
+        obj.setRoleId(rs.getInt("role_id"));
+        obj.setHireDate(rs.getDate("hire_date"));
+        obj.setSalary(rs.getBigDecimal("salary"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+
+===== src/main/java/database/crud/InvoiceCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.Invoice;
+
+public class InvoiceCRUD {
+
+    public static int addInvoice(Invoice obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Invoice (ticket_id, invoice_number, total_amount, issue_date) VALUES (?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS)) {
+            pstmt.setInt(1, obj.getTicketId());
+            pstmt.setString(2, obj.getInvoiceNumber());
+            pstmt.setBigDecimal(3, obj.getTotalAmount());
+            pstmt.setTimestamp(4, obj.getIssueDate() != null ? java.sql.Timestamp.valueOf(obj.getIssueDate()) : null);
+            pstmt.executeUpdate();
+            try (ResultSet keys = pstmt.getGeneratedKeys()) {
+            int newId = keys.next() ? keys.getInt(1) : -1;
+            return newId;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteInvoice(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Invoice WHERE invoice_id = ? ORDER BY invoice_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivateInvoice(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Invoice SET is_active = FALSE WHERE invoice_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateInvoice(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Invoice SET is_active = TRUE WHERE invoice_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateInvoice(Invoice obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Invoice SET is_active = ?, ticket_id = ?, invoice_number = ?, total_amount = ?, issue_date = ? WHERE invoice_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setInt(2, obj.getTicketId());
+            pstmt.setString(3, obj.getInvoiceNumber());
+            pstmt.setBigDecimal(4, obj.getTotalAmount());
+            pstmt.setTimestamp(5, obj.getIssueDate() != null ? java.sql.Timestamp.valueOf(obj.getIssueDate()) : null);
+            pstmt.setInt(6, obj.getInvoiceId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static Invoice getInvoiceById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Invoice WHERE invoice_id = ? ORDER BY invoice_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            Invoice obj = null;
+            if (rs.next()) obj = mapInvoice(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Invoice> getAllInvoice() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Invoice ORDER BY invoice_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Invoice> list = new ArrayList<>();
+            while (rs.next()) list.add(mapInvoice(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Invoice> getAllActiveInvoice() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Invoice WHERE is_active = TRUE ORDER BY invoice_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Invoice> list = new ArrayList<>();
+            while (rs.next()) list.add(mapInvoice(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Invoice> getAllInactiveInvoice() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Invoice WHERE is_active = FALSE ORDER BY invoice_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Invoice> list = new ArrayList<>();
+            while (rs.next()) list.add(mapInvoice(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static Invoice mapInvoice(ResultSet rs) throws SQLException {
+        Invoice obj = new Invoice();
+        obj.setInvoiceId(rs.getInt("invoice_id"));
+        obj.setTicketId(rs.getInt("ticket_id"));
+        obj.setInvoiceNumber(rs.getString("invoice_number"));
+        obj.setTotalAmount(rs.getBigDecimal("total_amount"));
+        java.sql.Timestamp issueDate = rs.getTimestamp("issue_date");
+        obj.setIssueDate(issueDate != null ? issueDate.toLocalDateTime() : null);
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+===== src/main/java/database/crud/PassengerCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.Passenger;
+
+public class PassengerCRUD {
+
+    public static void addPassenger(Passenger obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Passenger (person_id, passenger_type_id) VALUES (?, ?)")) {
+            pstmt.setInt(1, obj.getPersonId());
+            pstmt.setInt(2, obj.getPassengerTypeId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deletePassenger(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Passenger WHERE person_id = ? ORDER BY person_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivatePassenger(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Passenger SET is_active = FALSE WHERE person_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activatePassenger(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Passenger SET is_active = TRUE WHERE person_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updatePassenger(Passenger obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Passenger SET is_active = ?, passenger_type_id = ? WHERE person_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setInt(2, obj.getPassengerTypeId());
+            pstmt.setInt(3, obj.getPersonId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static Passenger getPassengerById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Passenger WHERE person_id = ? ORDER BY person_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            Passenger obj = null;
+            if (rs.next()) obj = mapPassenger(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Passenger> getAllPassenger() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Passenger ORDER BY person_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Passenger> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPassenger(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Passenger> getAllActivePassenger() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Passenger WHERE is_active = TRUE ORDER BY person_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Passenger> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPassenger(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Passenger> getAllInactivePassenger() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Passenger WHERE is_active = FALSE ORDER BY person_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Passenger> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPassenger(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static Passenger mapPassenger(ResultSet rs) throws SQLException {
+        Passenger obj = new Passenger();
+        obj.setPersonId(rs.getInt("person_id"));
+        obj.setPassengerTypeId(rs.getInt("passenger_type_id"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+
+===== src/main/java/database/crud/PassengerTypeCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.PassengerType;
+
+public class PassengerTypeCRUD {
+
+    public static void addPassengerType(PassengerType obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Passenger_Type (type_name, discount_rate) VALUES (?, ?)")) {
+            pstmt.setString(1, obj.getTypeName());
+            pstmt.setBigDecimal(2, obj.getDiscountRate());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deletePassengerType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Passenger_Type WHERE passenger_type_id = ? ORDER BY passenger_type_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivatePassengerType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Passenger_Type SET is_active = FALSE WHERE passenger_type_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activatePassengerType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Passenger_Type SET is_active = TRUE WHERE passenger_type_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updatePassengerType(PassengerType obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Passenger_Type SET is_active = ?, type_name = ?, discount_rate = ? WHERE passenger_type_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setString(2, obj.getTypeName());
+            pstmt.setBigDecimal(3, obj.getDiscountRate());
+            pstmt.setInt(4, obj.getPassengerTypeId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static PassengerType getPassengerTypeById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Passenger_Type WHERE passenger_type_id = ? ORDER BY passenger_type_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            PassengerType obj = null;
+            if (rs.next()) obj = mapPassengerType(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<PassengerType> getAllPassengerType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Passenger_Type ORDER BY passenger_type_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<PassengerType> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPassengerType(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<PassengerType> getAllActivePassengerType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Passenger_Type WHERE is_active = TRUE ORDER BY passenger_type_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<PassengerType> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPassengerType(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<PassengerType> getAllInactivePassengerType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Passenger_Type WHERE is_active = FALSE ORDER BY passenger_type_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<PassengerType> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPassengerType(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static PassengerType mapPassengerType(ResultSet rs) throws SQLException {
+        PassengerType obj = new PassengerType();
+        obj.setPassengerTypeId(rs.getInt("passenger_type_id"));
+        obj.setTypeName(rs.getString("type_name"));
+        obj.setDiscountRate(rs.getBigDecimal("discount_rate"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+
+===== src/main/java/database/crud/PaymentCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.Payment;
+
+public class PaymentCRUD {
+
+    public static void addPayment(Payment obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Payment (invoice_id, payment_method_id, payment_date, amount, transaction_reference) VALUES (?, ?, ?, ?, ?)")) {
+            pstmt.setInt(1, obj.getInvoiceId());
+            pstmt.setInt(2, obj.getPaymentMethodId());
+            pstmt.setTimestamp(3, obj.getPaymentDate() != null ? java.sql.Timestamp.valueOf(obj.getPaymentDate()) : null);
+            pstmt.setBigDecimal(4, obj.getAmount());
+            pstmt.setString(5, obj.getTransactionReference());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deletePayment(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Payment WHERE payment_id = ? ORDER BY payment_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivatePayment(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Payment SET is_active = FALSE WHERE payment_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activatePayment(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Payment SET is_active = TRUE WHERE payment_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updatePayment(Payment obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Payment SET is_active = ?, invoice_id = ?, payment_method_id = ?, payment_date = ?, amount = ?, transaction_reference = ? WHERE payment_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setInt(2, obj.getInvoiceId());
+            pstmt.setInt(3, obj.getPaymentMethodId());
+            pstmt.setTimestamp(4, obj.getPaymentDate() != null ? java.sql.Timestamp.valueOf(obj.getPaymentDate()) : null);
+            pstmt.setBigDecimal(5, obj.getAmount());
+            pstmt.setString(6, obj.getTransactionReference());
+            pstmt.setInt(7, obj.getPaymentId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static Payment getPaymentById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Payment WHERE payment_id = ? ORDER BY payment_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            Payment obj = null;
+            if (rs.next()) obj = mapPayment(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Payment> getAllPayment() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Payment ORDER BY payment_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Payment> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPayment(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Payment> getAllActivePayment() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Payment WHERE is_active = TRUE ORDER BY payment_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Payment> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPayment(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Payment> getAllInactivePayment() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Payment WHERE is_active = FALSE ORDER BY payment_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Payment> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPayment(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static Payment mapPayment(ResultSet rs) throws SQLException {
+        Payment obj = new Payment();
+        obj.setPaymentId(rs.getInt("payment_id"));
+        obj.setInvoiceId(rs.getInt("invoice_id"));
+        obj.setPaymentMethodId(rs.getInt("payment_method_id"));
+        java.sql.Timestamp paymentDate = rs.getTimestamp("payment_date");
+        obj.setPaymentDate(paymentDate != null ? paymentDate.toLocalDateTime() : null);
+        obj.setAmount(rs.getBigDecimal("amount"));
+        obj.setTransactionReference(rs.getString("transaction_reference"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+===== src/main/java/database/crud/PaymentMethodCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.PaymentMethod;
+
+public class PaymentMethodCRUD {
+
+    public static void addPaymentMethod(PaymentMethod obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Payment_Method (method_name) VALUES (?)")) {
+            pstmt.setString(1, obj.getMethodName());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deletePaymentMethod(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Payment_Method WHERE payment_method_id = ? ORDER BY payment_method_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+        public static void unactivatePaymentMethod(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Payment_Method SET is_active = FALSE WHERE payment_method_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activatePaymentMethod(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Payment_Method SET is_active = TRUE WHERE payment_method_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updatePaymentMethod(PaymentMethod obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Payment_Method SET is_active = ?, method_name = ? WHERE payment_method_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setString(2, obj.getMethodName());
+            pstmt.setInt(3, obj.getPaymentMethodId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static PaymentMethod getPaymentMethodById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Payment_Method WHERE payment_method_id = ? ORDER BY payment_method_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            PaymentMethod obj = null;
+            if (rs.next()) obj = mapPaymentMethod(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<PaymentMethod> getAllPaymentMethod() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Payment_Method ORDER BY payment_method_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<PaymentMethod> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPaymentMethod(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<PaymentMethod> getAllActivePaymentMethod() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Payment_Method WHERE is_active = TRUE ORDER BY payment_method_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<PaymentMethod> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPaymentMethod(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<PaymentMethod> getAllInactivePaymentMethod() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Payment_Method WHERE is_active = FALSE ORDER BY payment_method_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<PaymentMethod> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPaymentMethod(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static PaymentMethod mapPaymentMethod(ResultSet rs) throws SQLException {
+        PaymentMethod obj = new PaymentMethod();
+        obj.setPaymentMethodId(rs.getInt("payment_method_id"));
+        obj.setMethodName(rs.getString("method_name"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+===== src/main/java/database/crud/PersonAddressCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.PersonAddress;
+
+public class PersonAddressCRUD {
+
+    public static void addPersonAddress(PersonAddress obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Person_Address (person_id, country_id, full_address, postal_code) VALUES (?, ?, ?, ?)")) {
+            pstmt.setInt(1, obj.getPersonId());
+            pstmt.setInt(2, obj.getCountryId());
+            pstmt.setString(3, obj.getFullAddress());
+            pstmt.setString(4, obj.getPostalCode());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deletePersonAddress(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Person_Address WHERE person_address_id = ? ORDER BY person_address_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivatePersonAddress(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Person_Address SET is_active = FALSE WHERE person_address_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activatePersonAddress(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Person_Address SET is_active = TRUE WHERE person_address_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updatePersonAddress(PersonAddress obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Person_Address SET is_active = ?, person_id = ?, country_id = ?, full_address = ?, postal_code = ? WHERE person_address_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setInt(2, obj.getPersonId());
+            pstmt.setInt(3, obj.getCountryId());
+            pstmt.setString(4, obj.getFullAddress());
+            pstmt.setString(5, obj.getPostalCode());
+            pstmt.setInt(6, obj.getPersonAddressId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static PersonAddress getPersonAddressById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Address WHERE person_address_id = ? ORDER BY person_address_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            PersonAddress obj = null;
+            if (rs.next()) obj = mapPersonAddress(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<PersonAddress> getAllPersonAddress() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Address ORDER BY person_address_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<PersonAddress> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPersonAddress(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<PersonAddress> getAllActivePersonAddress() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Address WHERE is_active = TRUE ORDER BY person_address_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<PersonAddress> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPersonAddress(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<PersonAddress> getAllInactivePersonAddress() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Address WHERE is_active = FALSE ORDER BY person_address_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<PersonAddress> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPersonAddress(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static PersonAddress mapPersonAddress(ResultSet rs) throws SQLException {
+        PersonAddress obj = new PersonAddress();
+        obj.setPersonAddressId(rs.getInt("person_address_id"));
+        obj.setPersonId(rs.getInt("person_id"));
+        obj.setCountryId(rs.getInt("country_id"));
+        obj.setFullAddress(rs.getString("full_address"));
+        obj.setPostalCode(rs.getString("postal_code"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+
+===== src/main/java/database/crud/PersonCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.Person;
+
+public class PersonCRUD {
+
+    public static int addPerson(Person obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Person (nationality_id, national_id, passport_number, first_name, last_name, gender, birth_date, email, password) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS)) {
+            pstmt.setInt(1, obj.getNationalityId());
+            pstmt.setString(2, obj.getNationalId());
+            pstmt.setString(3, obj.getPassportNumber());
+            pstmt.setString(4, obj.getFirstName());
+            pstmt.setString(5, obj.getLastName());
+            pstmt.setString(6, obj.getGender());
+            pstmt.setDate(7, obj.getBirthDate());
+            pstmt.setString(8, obj.getEmail());
+            pstmt.setString(9, obj.getPassword());
+            pstmt.executeUpdate();
+            try (ResultSet keys = pstmt.getGeneratedKeys()) {
+            int newId = keys.next() ? keys.getInt(1) : -1;
+            return newId;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deletePerson(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Person WHERE person_id = ? ORDER BY person_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+    
+    public static void unactivatePerson(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Person SET is_active = FALSE WHERE person_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activatePerson(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Person SET is_active = TRUE WHERE person_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updatePerson(Person obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Person SET is_active = ?, nationality_id = ?, national_id = ?, passport_number = ?, first_name = ?, last_name = ?, gender = ?, birth_date = ?, email = ?, password = ? WHERE person_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setInt(2, obj.getNationalityId());
+            pstmt.setString(3, obj.getNationalId());
+            pstmt.setString(4, obj.getPassportNumber());
+            pstmt.setString(5, obj.getFirstName());
+            pstmt.setString(6, obj.getLastName());
+            pstmt.setString(7, obj.getGender());
+            pstmt.setDate(8, obj.getBirthDate());
+            pstmt.setString(9, obj.getEmail());
+            pstmt.setString(10, obj.getPassword());
+            pstmt.setInt(11, obj.getPersonId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static Person getPersonById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person WHERE person_id = ? ORDER BY person_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            Person obj = null;
+            if (rs.next()) obj = mapPerson(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static Person getPersonByEmail(String email) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person WHERE email = ? ORDER BY person_id")) {
+            pstmt.setString(1, email);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            Person obj = null;
+            if (rs.next()) obj = mapPerson(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Person> getAllPerson() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person ORDER BY person_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Person> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPerson(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Person> getAllActivePerson() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person WHERE is_active = TRUE ORDER BY person_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Person> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPerson(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Person> getAllInactivePerson() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person WHERE is_active = FALSE ORDER BY person_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Person> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPerson(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static Person mapPerson(ResultSet rs) throws SQLException {
+        Person obj = new Person();
+        obj.setPersonId(rs.getInt("person_id"));
+        obj.setNationalityId(rs.getInt("nationality_id"));
+        obj.setNationalId(rs.getString("national_id"));
+        obj.setPassportNumber(rs.getString("passport_number"));
+        obj.setFirstName(rs.getString("first_name"));
+        obj.setLastName(rs.getString("last_name"));
+        obj.setGender(rs.getString("gender"));
+        obj.setBirthDate(rs.getDate("birth_date"));
+        obj.setEmail(rs.getString("email"));
+        obj.setPassword(rs.getString("password"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+
+===== src/main/java/database/crud/PersonPhoneCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.PersonPhone;
+
+public class PersonPhoneCRUD {
+
+    public static void addPersonPhone(PersonPhone obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Person_Phone (person_id, phone_number, line_type) VALUES (?, ?, ?)")) {
+            pstmt.setInt(1, obj.getPersonId());
+            pstmt.setString(2, obj.getPhoneNumber());
+            pstmt.setString(3, obj.getLineType());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deletePersonPhone(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Person_Phone WHERE person_phone_id = ? ORDER BY person_phone_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivatePersonPhone(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Person_Phone SET is_active = FALSE WHERE person_phone_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activatePersonPhone(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Person_Phone SET is_active = TRUE WHERE person_phone_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updatePersonPhone(PersonPhone obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Person_Phone SET is_active = ?, person_id = ?, phone_number = ?, line_type = ? WHERE person_phone_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setInt(2, obj.getPersonId());
+            pstmt.setString(3, obj.getPhoneNumber());
+            pstmt.setString(4, obj.getLineType());
+            pstmt.setInt(5, obj.getPersonPhoneId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static PersonPhone getPersonPhoneById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Phone WHERE person_phone_id = ? ORDER BY person_phone_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            PersonPhone obj = null;
+            if (rs.next()) obj = mapPersonPhone(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<PersonPhone> getAllPersonPhone() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Phone ORDER BY person_phone_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<PersonPhone> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPersonPhone(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<PersonPhone> getAllActivePersonPhone() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Phone WHERE is_active = TRUE ORDER BY person_phone_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<PersonPhone> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPersonPhone(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<PersonPhone> getAllInactivePersonPhone() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Person_Phone WHERE is_active = FALSE ORDER BY person_phone_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<PersonPhone> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPersonPhone(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static PersonPhone mapPersonPhone(ResultSet rs) throws SQLException {
+        PersonPhone obj = new PersonPhone();
+        obj.setPersonPhoneId(rs.getInt("person_phone_id"));
+        obj.setPersonId(rs.getInt("person_id"));
+        obj.setPhoneNumber(rs.getString("phone_number"));
+        obj.setLineType(rs.getString("line_type"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+
+===== src/main/java/database/crud/PortCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.Port;
+
+public class PortCRUD {
+
+    public static void addPort(Port obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Port (country_id, port_type_id, port_name, city_id, capacity) VALUES (?, ?, ?, ?, ?)")) {
+            pstmt.setInt(1, obj.getCountryId());
+            pstmt.setInt(2, obj.getPortTypeId());
+            pstmt.setString(3, obj.getPortName());
+            pstmt.setInt(4, obj.getCityId());
+            pstmt.setInt(5, obj.getCapacity());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deletePort(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Port WHERE port_id = ? ORDER BY port_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivatePort(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Port SET is_active = FALSE WHERE port_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activatePort(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Port SET is_active = TRUE WHERE port_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updatePort(Port obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Port SET is_active = ?, country_id = ?, port_type_id = ?, port_name = ?, city_id = ?, capacity = ? WHERE port_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setInt(2, obj.getCountryId());
+            pstmt.setInt(3, obj.getPortTypeId());
+            pstmt.setString(4, obj.getPortName());
+            pstmt.setInt(5, obj.getCityId());
+            pstmt.setInt(6, obj.getCapacity());
+            pstmt.setInt(7, obj.getPortId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static Port getPortById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port WHERE port_id = ? ORDER BY port_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            Port obj = null;
+            if (rs.next()) obj = mapPort(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Port> getAllPort() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port ORDER BY port_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Port> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPort(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Port> getAllActivePort() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port WHERE is_active = TRUE ORDER BY port_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Port> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPort(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Port> getAllInactivePort() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port WHERE is_active = FALSE ORDER BY port_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Port> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPort(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static Port mapPort(ResultSet rs) throws SQLException {
+        Port obj = new Port();
+        obj.setPortId(rs.getInt("port_id"));
+        obj.setCountryId(rs.getInt("country_id"));
+        obj.setPortTypeId(rs.getInt("port_type_id"));
+        obj.setPortName(rs.getString("port_name"));
+        obj.setCityId(rs.getInt("city_id"));
+        obj.setCapacity(rs.getInt("capacity"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+
+===== src/main/java/database/crud/PortTypeCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.PortType;
+
+public class PortTypeCRUD {
+
+    public static void addPortType(PortType obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Port_Type (type_name) VALUES (?)")) {
+            pstmt.setString(1, obj.getTypeName());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deletePortType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Port_Type WHERE port_type_id = ? ORDER BY port_type_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivatePortType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Port_Type SET is_active = FALSE WHERE port_type_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activatePortType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Port_Type SET is_active = TRUE WHERE port_type_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updatePortType(PortType obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Port_Type SET is_active = ?, type_name = ? WHERE port_type_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setString(2, obj.getTypeName());
+            pstmt.setInt(3, obj.getPortTypeId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static PortType getPortTypeById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port_Type WHERE port_type_id = ? ORDER BY port_type_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            PortType obj = null;
+            if (rs.next()) obj = mapPortType(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<PortType> getAllPortType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port_Type ORDER BY port_type_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<PortType> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPortType(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<PortType> getAllActivePortType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port_Type WHERE is_active = TRUE ORDER BY port_type_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<PortType> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPortType(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<PortType> getAllInactivePortType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Port_Type WHERE is_active = FALSE ORDER BY port_type_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<PortType> list = new ArrayList<>();
+            while (rs.next()) list.add(mapPortType(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static PortType mapPortType(ResultSet rs) throws SQLException {
+        PortType obj = new PortType();
+        obj.setPortTypeId(rs.getInt("port_type_id"));
+        obj.setTypeName(rs.getString("type_name"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+
+===== src/main/java/database/crud/RegionCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.Region;
+
+public class RegionCRUD {
+
+    public static void addRegion(Region obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Region (region_name) VALUES (?)")) {
+            pstmt.setString(1, obj.getRegionName());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteRegion(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Region WHERE region_id = ? ORDER BY region_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivateRegion(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Region SET is_active = FALSE WHERE region_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateRegion(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Region SET is_active = TRUE WHERE region_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateRegion(Region obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Region SET is_active = ?, region_name = ? WHERE region_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setString(2, obj.getRegionName());
+            pstmt.setInt(3, obj.getRegionId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static Region getRegionById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Region WHERE region_id = ? ORDER BY region_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            Region obj = null;
+            if (rs.next()) obj = mapRegion(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Region> getAllRegion() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Region ORDER BY region_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Region> list = new ArrayList<>();
+            while (rs.next()) list.add(mapRegion(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Region> getAllActiveRegion() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Region WHERE is_active = TRUE ORDER BY region_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Region> list = new ArrayList<>();
+            while (rs.next()) list.add(mapRegion(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Region> getAllInactiveRegion() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Region WHERE is_active = FALSE ORDER BY region_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Region> list = new ArrayList<>();
+            while (rs.next()) list.add(mapRegion(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static Region mapRegion(ResultSet rs) throws SQLException {
+        Region obj = new Region();
+        obj.setRegionId(rs.getInt("region_id"));
+        obj.setRegionName(rs.getString("region_name"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+
+===== src/main/java/database/crud/RoleCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.Role;
+
+public class RoleCRUD {
+
+    public static void addRole(Role obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Role (role_name, department) VALUES (?, ?)")) {
+            pstmt.setString(1, obj.getRoleName());
+            pstmt.setString(2, obj.getDepartment());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteRole(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Role WHERE role_id = ? ORDER BY role_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivateRole(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Role SET is_active = FALSE WHERE role_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateRole(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Role SET is_active = TRUE WHERE role_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateRole(Role obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Role SET is_active = ?, role_name = ?, department = ? WHERE role_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setString(2, obj.getRoleName());
+            pstmt.setString(3, obj.getDepartment());
+            pstmt.setInt(4, obj.getRoleId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static Role getRoleById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Role WHERE role_id = ? ORDER BY role_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            Role obj = null;
+            if (rs.next()) obj = mapRole(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Role> getAllRole() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Role ORDER BY role_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Role> list = new ArrayList<>();
+            while (rs.next()) list.add(mapRole(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Role> getAllActiveRole() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Role WHERE is_active = TRUE ORDER BY role_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Role> list = new ArrayList<>();
+            while (rs.next()) list.add(mapRole(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Role> getAllInactiveRole() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Role WHERE is_active = FALSE ORDER BY role_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Role> list = new ArrayList<>();
+            while (rs.next()) list.add(mapRole(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static Role mapRole(ResultSet rs) throws SQLException {
+        Role obj = new Role();
+        obj.setRoleId(rs.getInt("role_id"));
+        obj.setRoleName(rs.getString("role_name"));
+        obj.setDepartment(rs.getString("department"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+
+===== src/main/java/database/crud/RouteCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.Route;
+
+public class RouteCRUD {
+
+    public static void addRoute(Route obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Route (route_name) VALUES (?)")) {
+            pstmt.setString(1, obj.getRouteName());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteRoute(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Route WHERE route_id = ? ORDER BY route_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivateRoute(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Route SET is_active = FALSE WHERE route_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateRoute(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Route SET is_active = TRUE WHERE route_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateRoute(Route obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Route SET is_active = ?, route_name = ? WHERE route_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setString(2, obj.getRouteName());
+            pstmt.setInt(3, obj.getRouteId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static Route getRouteById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route WHERE route_id = ? ORDER BY route_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            Route obj = null;
+            if (rs.next()) obj = mapRoute(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Route> getAllRoute() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route ORDER BY route_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Route> list = new ArrayList<>();
+            while (rs.next()) list.add(mapRoute(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Route> getAllActiveRoute() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route WHERE is_active = TRUE ORDER BY route_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Route> list = new ArrayList<>();
+            while (rs.next()) list.add(mapRoute(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Route> getAllInactiveRoute() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route WHERE is_active = FALSE ORDER BY route_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Route> list = new ArrayList<>();
+            while (rs.next()) list.add(mapRoute(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static Route mapRoute(ResultSet rs) throws SQLException {
+        Route obj = new Route();
+        obj.setRouteId(rs.getInt("route_id"));
+        obj.setRouteName(rs.getString("route_name"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+
+===== src/main/java/database/crud/RouteStopCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.RouteStop;
+
+public class RouteStopCRUD {
+
+    public static void addRouteStop(RouteStop obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Route_Stop (route_id, port_id, stop_order) VALUES (?, ?, ?)")) {
+            pstmt.setInt(1, obj.getRouteId());
+            pstmt.setInt(2, obj.getPortId());
+            pstmt.setInt(3, obj.getStopOrder());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteRouteStop(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Route_Stop WHERE route_stop_id = ? ORDER BY route_stop_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivateRouteStop(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Route_Stop SET is_active = FALSE WHERE route_stop_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateRouteStop(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Route_Stop SET is_active = TRUE WHERE route_stop_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateRouteStop(RouteStop obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Route_Stop SET is_active = ?, route_id = ?, port_id = ?, stop_order = ? WHERE route_stop_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setInt(2, obj.getRouteId());
+            pstmt.setInt(3, obj.getPortId());
+            pstmt.setInt(4, obj.getStopOrder());
+            pstmt.setInt(5, obj.getRouteStopId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static RouteStop getRouteStopById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route_Stop WHERE route_stop_id = ? ORDER BY route_stop_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            RouteStop obj = null;
+            if (rs.next()) obj = mapRouteStop(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<RouteStop> getAllRouteStop() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route_Stop ORDER BY route_stop_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<RouteStop> list = new ArrayList<>();
+            while (rs.next()) list.add(mapRouteStop(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<RouteStop> getAllActiveRouteStop() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route_Stop WHERE is_active = TRUE ORDER BY route_stop_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<RouteStop> list = new ArrayList<>();
+            while (rs.next()) list.add(mapRouteStop(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<RouteStop> getAllInactiveRouteStop() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Route_Stop WHERE is_active = FALSE ORDER BY route_stop_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<RouteStop> list = new ArrayList<>();
+            while (rs.next()) list.add(mapRouteStop(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static RouteStop mapRouteStop(ResultSet rs) throws SQLException {
+        RouteStop obj = new RouteStop();
+        obj.setRouteStopId(rs.getInt("route_stop_id"));
+        obj.setRouteId(rs.getInt("route_id"));
+        obj.setPortId(rs.getInt("port_id"));
+        obj.setStopOrder(rs.getInt("stop_order"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+
+===== src/main/java/database/crud/ShipCRUD.java =====
+package database.crud;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import classes.Ship;
+import database.DatabaseConnection;
+
+public class ShipCRUD {
+
+    public static void addShip(Ship obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Ship (ship_model_id, ship_name, registry_number, is_active) VALUES (?, ?, ?, ?)")) {
+            pstmt.setInt(1, obj.getShipModelId());
+            pstmt.setString(2, obj.getShipName());
+            pstmt.setString(3, obj.getRegistryNumber());
+            pstmt.setBoolean(4, obj.getIsActive());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteShip(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Ship WHERE ship_id = ? ORDER BY ship_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivateShip(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Ship SET is_active = FALSE WHERE ship_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateShip(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Ship SET is_active = TRUE WHERE ship_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateShip(Ship obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Ship SET is_active = ?, ship_model_id = ?, ship_name = ?, registry_number = ? WHERE ship_id = ?")) {
+            pstmt.setBoolean(1, obj.getIsActive());
+            pstmt.setInt(2, obj.getShipModelId());
+            pstmt.setString(3, obj.getShipName());
+            pstmt.setString(4, obj.getRegistryNumber());
+            pstmt.setInt(5, obj.getShipId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static Ship getShipById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship WHERE ship_id = ? ORDER BY ship_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            Ship obj = null;
+            if (rs.next()) obj = mapShip(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Ship> getAllShip() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship ORDER BY ship_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Ship> list = new ArrayList<>();
+            while (rs.next()) list.add(mapShip(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Ship> getAllActiveShip() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship WHERE is_active = TRUE ORDER BY ship_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Ship> list = new ArrayList<>();
+            while (rs.next()) list.add(mapShip(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Ship> getAllInactiveShip() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship WHERE is_active = FALSE ORDER BY ship_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Ship> list = new ArrayList<>();
+            while (rs.next()) list.add(mapShip(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static Ship mapShip(ResultSet rs) throws SQLException {
+        Ship obj = new Ship();
+        obj.setShipId(rs.getInt("ship_id"));
+        obj.setShipModelId(rs.getInt("ship_model_id"));
+        obj.setShipName(rs.getString("ship_name"));
+        obj.setRegistryNumber(rs.getString("registry_number"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+===== src/main/java/database/crud/ShipMaintenanceCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.ShipMaintenance;
+
+public class ShipMaintenanceCRUD {
+
+    public static void addShipMaintenance(ShipMaintenance obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Ship_Maintenance (ship_id, maintenance_date, description, cost) VALUES (?, ?, ?, ?)")) {
+            pstmt.setInt(1, obj.getShipId());
+            pstmt.setDate(2, obj.getMaintenanceDate() != null ? java.sql.Date.valueOf(obj.getMaintenanceDate()) : null);
+            pstmt.setString(3, obj.getDescription());
+            pstmt.setBigDecimal(4, obj.getCost());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteShipMaintenance(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Ship_Maintenance WHERE ship_maintenance_id = ? ORDER BY ship_maintenance_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivateShipMaintenance(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Ship_Maintenance SET is_active = FALSE WHERE ship_maintenance_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateShipMaintenance(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Ship_Maintenance SET is_active = TRUE WHERE ship_maintenance_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateShipMaintenance(ShipMaintenance obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Ship_Maintenance SET is_active = ?, ship_id = ?, maintenance_date = ?, description = ?, cost = ? WHERE ship_maintenance_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setInt(2, obj.getShipId());
+            pstmt.setDate(3, obj.getMaintenanceDate() != null ? java.sql.Date.valueOf(obj.getMaintenanceDate()) : null);
+            pstmt.setString(4, obj.getDescription());
+            pstmt.setBigDecimal(5, obj.getCost());
+            pstmt.setInt(6, obj.getShipMaintenanceId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static ShipMaintenance getShipMaintenanceById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship_Maintenance WHERE ship_maintenance_id = ? ORDER BY ship_maintenance_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            ShipMaintenance obj = null;
+            if (rs.next()) obj = mapShipMaintenance(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<ShipMaintenance> getAllShipMaintenance() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship_Maintenance ORDER BY ship_maintenance_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<ShipMaintenance> list = new ArrayList<>();
+            while (rs.next()) list.add(mapShipMaintenance(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<ShipMaintenance> getAllActiveShipMaintenance() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship_Maintenance WHERE is_active = TRUE ORDER BY ship_maintenance_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<ShipMaintenance> list = new ArrayList<>();
+            while (rs.next()) list.add(mapShipMaintenance(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<ShipMaintenance> getAllInactiveShipMaintenance() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship_Maintenance WHERE is_active = FALSE ORDER BY ship_maintenance_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<ShipMaintenance> list = new ArrayList<>();
+            while (rs.next()) list.add(mapShipMaintenance(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static ShipMaintenance mapShipMaintenance(ResultSet rs) throws SQLException {
+        ShipMaintenance obj = new ShipMaintenance();
+        obj.setShipMaintenanceId(rs.getInt("ship_maintenance_id"));
+        obj.setShipId(rs.getInt("ship_id"));
+        java.sql.Date maintenanceDate = rs.getDate("maintenance_date");
+        obj.setMaintenanceDate(maintenanceDate != null ? maintenanceDate.toLocalDate() : null);
+        obj.setDescription(rs.getString("description"));
+        obj.setCost(rs.getBigDecimal("cost"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+===== src/main/java/database/crud/ShipModelCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+import classes.ShipModel;
+
+public class ShipModelCRUD {
+
+    public static void addShipModel(ShipModel obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Ship_Model (model_name, production_year, max_passenger, max_crew) VALUES (?, ?, ?, ?)")) {
+            pstmt.setString(1, obj.getModelName());
+            pstmt.setInt(2, obj.getProductionYear());
+            pstmt.setInt(3, obj.getMaxPassenger());
+            pstmt.setInt(4, obj.getMaxCrew());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteShipModel(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Ship_Model WHERE ship_model_id = ? ORDER BY ship_model_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivateShipModel(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Ship_Model SET is_active = FALSE WHERE ship_model_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateShipModel(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Ship_Model SET is_active = TRUE WHERE ship_model_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateShipModel(ShipModel obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Ship_Model SET is_active = ?, model_name = ?, production_year = ?, max_passenger = ?, max_crew = ? WHERE ship_model_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setString(2, obj.getModelName());
+            pstmt.setInt(3, obj.getProductionYear());
+            pstmt.setInt(4, obj.getMaxPassenger());
+            pstmt.setInt(5, obj.getMaxCrew());
+            pstmt.setInt(6, obj.getShipModelId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static ShipModel getShipModelById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship_Model WHERE ship_model_id = ? ORDER BY ship_model_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            ShipModel obj = null;
+            if (rs.next()) obj = mapShipModel(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<ShipModel> getAllShipModel() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship_Model ORDER BY ship_model_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<ShipModel> list = new ArrayList<>();
+            while (rs.next()) list.add(mapShipModel(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<ShipModel> getAllActiveShipModel() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship_Model WHERE is_active = TRUE ORDER BY ship_model_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<ShipModel> list = new ArrayList<>();
+            while (rs.next()) list.add(mapShipModel(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<ShipModel> getAllInactiveShipModel() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ship_Model WHERE is_active = FALSE ORDER BY ship_model_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<ShipModel> list = new ArrayList<>();
+            while (rs.next()) list.add(mapShipModel(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static ShipModel mapShipModel(ResultSet rs) throws SQLException {
+        ShipModel obj = new ShipModel();
+        obj.setShipModelId(rs.getInt("ship_model_id"));
+        obj.setModelName(rs.getString("model_name"));
+        obj.setProductionYear(rs.getInt("production_year"));
+        obj.setMaxPassenger(rs.getInt("max_passenger"));
+        obj.setMaxCrew(rs.getInt("max_crew"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+
+===== src/main/java/database/crud/TicketCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.Ticket;
+
+public class TicketCRUD {
+
+    public static int addTicket(Ticket obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Ticket (voyage_id, passenger_id, cabin_id, ticket_type_id, agency_id, pnr_code, sale_date, ticket_price, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", Statement.RETURN_GENERATED_KEYS)) {
+            pstmt.setInt(1, obj.getVoyageId());
+            pstmt.setInt(2, obj.getPassengerId());
+            pstmt.setInt(3, obj.getCabinId());
+            pstmt.setInt(4, obj.getTicketTypeId());
+            pstmt.setObject(5, obj.getAgencyId(), Types.INTEGER);
+            pstmt.setString(6, obj.getPnrCode());
+            pstmt.setTimestamp(7, obj.getSaleDate() != null ? java.sql.Timestamp.valueOf(obj.getSaleDate()) : null);
+            pstmt.setBigDecimal(8, obj.getTicketPrice());
+            pstmt.setString(9, obj.getStatus());
+            pstmt.executeUpdate();
+            try (ResultSet keys = pstmt.getGeneratedKeys()) {
+            int newId = keys.next() ? keys.getInt(1) : -1;
+            return newId;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteTicket(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Ticket WHERE ticket_id = ? ORDER BY ticket_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivateTicket(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Ticket SET is_active = FALSE WHERE ticket_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateTicket(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Ticket SET is_active = TRUE WHERE ticket_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateTicket(Ticket obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Ticket SET is_active = ?, voyage_id = ?, passenger_id = ?, cabin_id = ?, ticket_type_id = ?, agency_id = ?, pnr_code = ?, sale_date = ?, ticket_price = ?, status = ? WHERE ticket_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setInt(2, obj.getVoyageId());
+            pstmt.setInt(3, obj.getPassengerId());
+            pstmt.setInt(4, obj.getCabinId());
+            pstmt.setInt(5, obj.getTicketTypeId());
+            pstmt.setObject(6, obj.getAgencyId(), Types.INTEGER);
+            pstmt.setString(7, obj.getPnrCode());
+            pstmt.setTimestamp(8, obj.getSaleDate() != null ? java.sql.Timestamp.valueOf(obj.getSaleDate()) : null);
+            pstmt.setBigDecimal(9, obj.getTicketPrice());
+            pstmt.setString(10, obj.getStatus());
+            pstmt.setInt(11, obj.getTicketId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static Ticket getTicketById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ticket WHERE ticket_id = ? ORDER BY ticket_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            Ticket obj = null;
+            if (rs.next()) obj = mapTicket(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Ticket> getAllTicket() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ticket ORDER BY ticket_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Ticket> list = new ArrayList<>();
+            while (rs.next()) list.add(mapTicket(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Ticket> getAllActiveTicket() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ticket WHERE is_active = TRUE ORDER BY ticket_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Ticket> list = new ArrayList<>();
+            while (rs.next()) list.add(mapTicket(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Ticket> getAllInactiveTicket() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ticket WHERE is_active = FALSE ORDER BY ticket_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Ticket> list = new ArrayList<>();
+            while (rs.next()) list.add(mapTicket(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static Ticket mapTicket(ResultSet rs) throws SQLException {
+        Ticket obj = new Ticket();
+        obj.setTicketId(rs.getInt("ticket_id"));
+        obj.setVoyageId(rs.getInt("voyage_id"));
+        obj.setPassengerId(rs.getInt("passenger_id"));
+        obj.setCabinId(rs.getInt("cabin_id"));
+        obj.setTicketTypeId(rs.getInt("ticket_type_id"));
+        obj.setAgencyId(rs.getObject("agency_id", Integer.class));
+        obj.setPnrCode(rs.getString("pnr_code"));
+        java.sql.Timestamp saleDate = rs.getTimestamp("sale_date");
+        obj.setSaleDate(saleDate != null ? saleDate.toLocalDateTime() : null);
+        obj.setTicketPrice(rs.getBigDecimal("ticket_price"));
+        obj.setStatus(rs.getString("status"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+===== src/main/java/database/crud/TicketTypeCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.TicketType;
+
+public class TicketTypeCRUD {
+
+    public static void addTicketType(TicketType obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Ticket_Type (type_name, price_multiplier, baggage_allowance_kg) VALUES (?, ?, ?)")) {
+            pstmt.setString(1, obj.getTypeName());
+            pstmt.setBigDecimal(2, obj.getPriceMultiplier());
+            pstmt.setInt(3, obj.getBaggageAllowanceKg());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteTicketType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Ticket_Type WHERE ticket_type_id = ? ORDER BY ticket_type_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivateTicketType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Ticket_Type SET is_active = FALSE WHERE ticket_type_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateTicketType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Ticket_Type SET is_active = TRUE WHERE ticket_type_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateTicketType(TicketType obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Ticket_Type SET is_active = ?, type_name = ?, price_multiplier = ?, baggage_allowance_kg = ? WHERE ticket_type_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setString(2, obj.getTypeName());
+            pstmt.setBigDecimal(3, obj.getPriceMultiplier());
+            pstmt.setInt(4, obj.getBaggageAllowanceKg());
+            pstmt.setInt(5, obj.getTicketTypeId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static TicketType getTicketTypeById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ticket_Type WHERE ticket_type_id = ? ORDER BY ticket_type_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            TicketType obj = null;
+            if (rs.next()) obj = mapTicketType(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<TicketType> getAllTicketType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ticket_Type ORDER BY ticket_type_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<TicketType> list = new ArrayList<>();
+            while (rs.next()) list.add(mapTicketType(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<TicketType> getAllActiveTicketType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ticket_Type WHERE is_active = TRUE ORDER BY ticket_type_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<TicketType> list = new ArrayList<>();
+            while (rs.next()) list.add(mapTicketType(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<TicketType> getAllInactiveTicketType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Ticket_Type WHERE is_active = FALSE ORDER BY ticket_type_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<TicketType> list = new ArrayList<>();
+            while (rs.next()) list.add(mapTicketType(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static TicketType mapTicketType(ResultSet rs) throws SQLException {
+        TicketType obj = new TicketType();
+        obj.setTicketTypeId(rs.getInt("ticket_type_id"));
+        obj.setTypeName(rs.getString("type_name"));
+        obj.setPriceMultiplier(rs.getBigDecimal("price_multiplier"));
+        obj.setBaggageAllowanceKg(rs.getInt("baggage_allowance_kg"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+
+===== src/main/java/database/crud/VoyageCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.Voyage;
+
+public class VoyageCRUD {
+
+    public static void addVoyage(Voyage obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Voyage (voyage_type_id, route_id, ship_id, departure_time, estimated_arrival, status) VALUES (?, ?, ?, ?, ?, ?)")) {
+            pstmt.setInt(1, obj.getVoyageTypeId());
+            pstmt.setInt(2, obj.getRouteId());
+            pstmt.setInt(3, obj.getShipId());
+            pstmt.setTimestamp(4, obj.getDepartureTime() != null ? java.sql.Timestamp.valueOf(obj.getDepartureTime()) : null);
+            pstmt.setTimestamp(5, obj.getEstimatedArrival() != null ? java.sql.Timestamp.valueOf(obj.getEstimatedArrival()) : null);
+            pstmt.setString(6, obj.getStatus());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteVoyage(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Voyage WHERE voyage_id = ? ORDER BY voyage_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+    
+    public static void unactivateVoyage(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Voyage SET is_active = FALSE WHERE voyage_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateVoyage(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Voyage SET is_active = TRUE WHERE voyage_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateVoyage(Voyage obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Voyage SET is_active = ?, voyage_type_id = ?, route_id = ?, ship_id = ?, departure_time = ?, estimated_arrival = ?, status = ? WHERE voyage_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setInt(2, obj.getVoyageTypeId());
+            pstmt.setInt(3, obj.getRouteId());
+            pstmt.setInt(4, obj.getShipId());
+            pstmt.setTimestamp(5, obj.getDepartureTime() != null ? java.sql.Timestamp.valueOf(obj.getDepartureTime()) : null);
+            pstmt.setTimestamp(6, obj.getEstimatedArrival() != null ? java.sql.Timestamp.valueOf(obj.getEstimatedArrival()) : null);
+            pstmt.setString(7, obj.getStatus());
+            pstmt.setInt(8, obj.getVoyageId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static Voyage getVoyageById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage WHERE voyage_id = ? ORDER BY voyage_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            Voyage obj = null;
+            if (rs.next()) obj = mapVoyage(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Voyage> getAllVoyage() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage ORDER BY voyage_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Voyage> list = new ArrayList<>();
+            while (rs.next()) list.add(mapVoyage(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Voyage> getAllActiveVoyage() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage WHERE is_active = TRUE ORDER BY voyage_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Voyage> list = new ArrayList<>();
+            while (rs.next()) list.add(mapVoyage(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<Voyage> getAllInactiveVoyage() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage WHERE is_active = FALSE ORDER BY voyage_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<Voyage> list = new ArrayList<>();
+            while (rs.next()) list.add(mapVoyage(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static Voyage mapVoyage(ResultSet rs) throws SQLException {
+        Voyage obj = new Voyage();
+        obj.setVoyageId(rs.getInt("voyage_id"));
+        obj.setVoyageTypeId(rs.getInt("voyage_type_id"));
+        obj.setRouteId(rs.getInt("route_id"));
+        obj.setShipId(rs.getInt("ship_id"));
+        java.sql.Timestamp departureTime = rs.getTimestamp("departure_time");
+        obj.setDepartureTime(departureTime != null ? departureTime.toLocalDateTime() : null);
+        java.sql.Timestamp estimatedArrival = rs.getTimestamp("estimated_arrival");
+        obj.setEstimatedArrival(estimatedArrival != null ? estimatedArrival.toLocalDateTime() : null);
+        obj.setStatus(rs.getString("status"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+===== src/main/java/database/crud/VoyageCrewCRUD.java =====
+package database.crud;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import classes.VoyageCrew;
+import database.DatabaseConnection;
+
+public class VoyageCrewCRUD {
+
+    public static void addVoyageCrew(VoyageCrew obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Voyage_Crew (voyage_id, employee_id, task_details) VALUES (?, ?, ?)")) {
+            pstmt.setInt(1, obj.getVoyageId());
+            pstmt.setInt(2, obj.getEmployeeId());
+            pstmt.setString(3, obj.getTaskDetails());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteVoyageCrew(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Voyage_Crew WHERE voyage_crew_id = ? ORDER BY voyage_crew_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivateVoyageCrew(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Voyage_Crew SET is_active = FALSE WHERE voyage_crew_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateVoyageCrew(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Voyage_Crew SET is_active = TRUE WHERE voyage_crew_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateVoyageCrew(VoyageCrew obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Voyage_Crew SET is_active = ?, voyage_id = ?, employee_id = ?, task_details = ? WHERE voyage_crew_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setInt(2, obj.getVoyageId());
+            pstmt.setInt(3, obj.getEmployeeId());
+            pstmt.setString(4, obj.getTaskDetails());
+            pstmt.setInt(5, obj.getVoyageCrewId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static VoyageCrew getVoyageCrewById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Crew WHERE voyage_crew_id = ? ORDER BY voyage_crew_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            VoyageCrew obj = null;
+            if (rs.next()) obj = mapVoyageCrew(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<VoyageCrew> getAllVoyageCrew() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Crew ORDER BY voyage_crew_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<VoyageCrew> list = new ArrayList<>();
+            while (rs.next()) list.add(mapVoyageCrew(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<VoyageCrew> getAllActiveVoyageCrew() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Crew WHERE is_active = TRUE ORDER BY voyage_crew_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<VoyageCrew> list = new ArrayList<>();
+            while (rs.next()) list.add(mapVoyageCrew(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<VoyageCrew> getAllInactiveVoyageCrew() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Crew WHERE is_active = FALSE ORDER BY voyage_crew_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<VoyageCrew> list = new ArrayList<>();
+            while (rs.next()) list.add(mapVoyageCrew(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static VoyageCrew mapVoyageCrew(ResultSet rs) throws SQLException {
+        VoyageCrew obj = new VoyageCrew();
+        obj.setVoyageCrewId(rs.getInt("voyage_crew_id"));
+        obj.setVoyageId(rs.getInt("voyage_id"));
+        obj.setEmployeeId(rs.getInt("employee_id"));
+        obj.setTaskDetails(rs.getString("task_details"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+
+===== src/main/java/database/crud/VoyageStopCRUD.java =====
+package database.crud;
+
+import database.DatabaseConnection;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import classes.VoyageStop;
+
+public class VoyageStopCRUD {
+
+    public static void addVoyageStop(VoyageStop obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Voyage_Stop (voyage_id, route_stop_id, arrival_time, departure_time) VALUES (?, ?, ?, ?)")) {
+            pstmt.setInt(1, obj.getVoyageId());
+            pstmt.setInt(2, obj.getRouteStopId());
+            pstmt.setTimestamp(3, obj.getArrivalTime() != null ? java.sql.Timestamp.valueOf(obj.getArrivalTime()) : null);
+            pstmt.setTimestamp(4, obj.getDepartureTime() != null ? java.sql.Timestamp.valueOf(obj.getDepartureTime()) : null);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteVoyageStop(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Voyage_Stop WHERE voyage_stop_id = ? ORDER BY voyage_stop_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivateVoyageStop(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Voyage_Stop SET is_active = FALSE WHERE voyage_stop_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateVoyageStop(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Voyage_Stop SET is_active = TRUE WHERE voyage_stop_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateVoyageStop(VoyageStop obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Voyage_Stop SET is_active = ?, voyage_id = ?, route_stop_id = ?, arrival_time = ?, departure_time = ? WHERE voyage_stop_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setInt(2, obj.getVoyageId());
+            pstmt.setInt(3, obj.getRouteStopId());
+            pstmt.setTimestamp(4, obj.getArrivalTime() != null ? java.sql.Timestamp.valueOf(obj.getArrivalTime()) : null);
+            pstmt.setTimestamp(5, obj.getDepartureTime() != null ? java.sql.Timestamp.valueOf(obj.getDepartureTime()) : null);
+            pstmt.setInt(6, obj.getVoyageStopId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static VoyageStop getVoyageStopById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Stop WHERE voyage_stop_id = ? ORDER BY voyage_stop_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            VoyageStop obj = null;
+            if (rs.next()) obj = mapVoyageStop(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<VoyageStop> getAllVoyageStop() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Stop ORDER BY voyage_stop_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<VoyageStop> list = new ArrayList<>();
+            while (rs.next()) list.add(mapVoyageStop(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<VoyageStop> getAllActiveVoyageStop() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Stop WHERE is_active = TRUE ORDER BY voyage_stop_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<VoyageStop> list = new ArrayList<>();
+            while (rs.next()) list.add(mapVoyageStop(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<VoyageStop> getAllInactiveVoyageStop() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Stop WHERE is_active = FALSE ORDER BY voyage_stop_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<VoyageStop> list = new ArrayList<>();
+            while (rs.next()) list.add(mapVoyageStop(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static VoyageStop mapVoyageStop(ResultSet rs) throws SQLException {
+        VoyageStop obj = new VoyageStop();
+        obj.setVoyageStopId(rs.getInt("voyage_stop_id"));
+        obj.setVoyageId(rs.getInt("voyage_id"));
+        obj.setRouteStopId(rs.getInt("route_stop_id"));
+        java.sql.Timestamp arrivalTime = rs.getTimestamp("arrival_time");
+        obj.setArrivalTime(arrivalTime != null ? arrivalTime.toLocalDateTime() : null);
+        java.sql.Timestamp departureTime = rs.getTimestamp("departure_time");
+        obj.setDepartureTime(departureTime != null ? departureTime.toLocalDateTime() : null);
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+===== src/main/java/database/crud/VoyageTicketQuotaCRUD.java =====
+package database.crud;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
+import classes.VoyageTicketQuota;
+import database.DatabaseConnection;
+
+public class VoyageTicketQuotaCRUD {
+
+    public static void addVoyageTicketQuota(VoyageTicketQuota obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Voyage_Ticket_Quota (voyage_id, ticket_type_id, max_quantity) VALUES (?, ?, ?)")) {
+            pstmt.setInt(1, obj.getVoyageId());
+            pstmt.setInt(2, obj.getTicketTypeId());
+            pstmt.setInt(3, obj.getMaxQuantity());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteVoyageTicketQuota(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Voyage_Ticket_Quota WHERE voyage_ticket_quota_id = ? ORDER BY voyage_ticket_quota_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+    
+    public static void unactivateVoyageTicketQuota(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Voyage_Ticket_Quota SET is_active = FALSE WHERE voyage_ticket_quota_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateVoyageTicketQuota(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Voyage_Ticket_Quota SET is_active = TRUE WHERE voyage_ticket_quota_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateVoyageTicketQuota(VoyageTicketQuota obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Voyage_Ticket_Quota SET is_active = ?, voyage_id = ?, ticket_type_id = ?, max_quantity = ? WHERE voyage_ticket_quota_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setInt(2, obj.getVoyageId());
+            pstmt.setInt(3, obj.getTicketTypeId());
+            pstmt.setInt(4, obj.getMaxQuantity());
+            pstmt.setInt(5, obj.getVoyageTicketQuotaId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static VoyageTicketQuota getVoyageTicketQuotaById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Ticket_Quota WHERE voyage_ticket_quota_id = ? ORDER BY voyage_ticket_quota_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            VoyageTicketQuota obj = null;
+            if (rs.next()) obj = mapVoyageTicketQuota(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<VoyageTicketQuota> getAllVoyageTicketQuota() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Ticket_Quota ORDER BY voyage_ticket_quota_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<VoyageTicketQuota> list = new ArrayList<>();
+            while (rs.next()) list.add(mapVoyageTicketQuota(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<VoyageTicketQuota> getAllActiveVoyageTicketQuota() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Ticket_Quota WHERE is_active = TRUE ORDER BY voyage_ticket_quota_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<VoyageTicketQuota> list = new ArrayList<>();
+            while (rs.next()) list.add(mapVoyageTicketQuota(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<VoyageTicketQuota> getAllInactiveVoyageTicketQuota() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Ticket_Quota WHERE is_active = FALSE ORDER BY voyage_ticket_quota_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<VoyageTicketQuota> list = new ArrayList<>();
+            while (rs.next()) list.add(mapVoyageTicketQuota(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static VoyageTicketQuota getQuotaByVoyageAndTicketType(int voyageId, int ticketTypeId) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Ticket_Quota WHERE voyage_id = ? AND ticket_type_id = ? AND is_active = TRUE ORDER BY voyage_ticket_quota_id")) {
+            pstmt.setInt(1, voyageId);
+            pstmt.setInt(2, ticketTypeId);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            VoyageTicketQuota obj = null;
+            if (rs.next()) obj = mapVoyageTicketQuota(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static VoyageTicketQuota mapVoyageTicketQuota(ResultSet rs) throws SQLException {
+        VoyageTicketQuota obj = new VoyageTicketQuota();
+        obj.setVoyageTicketQuotaId(rs.getInt("voyage_ticket_quota_id"));
+        obj.setVoyageId(rs.getInt("voyage_id"));
+        obj.setTicketTypeId(rs.getInt("ticket_type_id"));
+        obj.setMaxQuantity(rs.getInt("max_quantity"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+===== src/main/java/database/crud/VoyageTypeCRUD.java =====
+package database.crud;
+
+import java.sql.*;
+import database.DatabaseConnection;
+
+import java.util.ArrayList;
+import java.util.List;
+import classes.VoyageType;
+
+public class VoyageTypeCRUD {
+
+    public static void addVoyageType(VoyageType obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("INSERT INTO Voyage_Type (type_name) VALUES (?)")) {
+            pstmt.setString(1, obj.getTypeName());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void deleteVoyageType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("DELETE FROM Voyage_Type WHERE voyage_type_id = ? ORDER BY voyage_type_id")) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void unactivateVoyageType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Voyage_Type SET is_active = FALSE WHERE voyage_type_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void activateVoyageType(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        String sql = "UPDATE Voyage_Type SET is_active = TRUE WHERE voyage_type_id = ?";
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            pstmt.executeUpdate();
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static void updateVoyageType(VoyageType obj) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("UPDATE Voyage_Type SET is_active = ?, type_name = ? WHERE voyage_type_id = ?")) {
+            pstmt.setBoolean(1, obj.isActive());
+            pstmt.setString(2, obj.getTypeName());
+            pstmt.setInt(3, obj.getVoyageTypeId());
+            pstmt.executeUpdate(); 
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static VoyageType getVoyageTypeById(int id) throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Type WHERE voyage_type_id = ? ORDER BY voyage_type_id")) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+            VoyageType obj = null;
+            if (rs.next()) obj = mapVoyageType(rs);
+            return obj;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<VoyageType> getAllVoyageType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Type ORDER BY voyage_type_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<VoyageType> list = new ArrayList<>();
+            while (rs.next()) list.add(mapVoyageType(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<VoyageType> getAllActiveVoyageType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Type WHERE is_active = TRUE ORDER BY voyage_type_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<VoyageType> list = new ArrayList<>();
+            while (rs.next()) list.add(mapVoyageType(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    public static List<VoyageType> getAllInactiveVoyageType() throws SQLException {
+        Connection conn = DatabaseConnection.getConnection();
+        try (PreparedStatement pstmt = conn.prepareStatement("SELECT * FROM Voyage_Type WHERE is_active = FALSE ORDER BY voyage_type_id")) {
+            try (ResultSet rs = pstmt.executeQuery()) {
+            List<VoyageType> list = new ArrayList<>();
+            while (rs.next()) list.add(mapVoyageType(rs));
+            return list;
+    }
+    } finally {
+        DatabaseConnection.closeConnection(conn);
+    }
+    }
+
+    private static VoyageType mapVoyageType(ResultSet rs) throws SQLException {
+        VoyageType obj = new VoyageType();
+        obj.setVoyageTypeId(rs.getInt("voyage_type_id"));
+        obj.setTypeName(rs.getString("type_name"));
+        obj.setIsActive(rs.getBoolean("is_active"));
+        return obj;
+    }
+}
+
+

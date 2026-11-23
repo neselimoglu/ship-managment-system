@@ -594,6 +594,10 @@ public class PortTypeScreen extends javax.swing.JFrame {
                 javax.swing.JOptionPane.showMessageDialog(this, "Port type added successfully!");
 
             } else if (!typeText.isEmpty() && !portText.isEmpty()) {
+                if (capacity <= 0) {
+                    javax.swing.JOptionPane.showMessageDialog(this, "Please enter a valid capacity (greater than 0)!");
+                    return;
+                }
                 if (selectedCountry.isEmpty()) {
                     javax.swing.JOptionPane.showMessageDialog(this, "Please select a country for the port!");
                     return;

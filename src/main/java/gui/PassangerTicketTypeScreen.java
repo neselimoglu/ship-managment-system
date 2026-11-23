@@ -711,7 +711,7 @@ public class PassangerTicketTypeScreen extends javax.swing.JFrame {
                         "Are you sure you want to permanently delete this passenger type?",
                         "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION,
                         javax.swing.JOptionPane.WARNING_MESSAGE);
-                if (confirm != javax.swing.JOptionPane.YES_NO_OPTION) {
+                if (confirm != javax.swing.JOptionPane.YES_OPTION) {
                     return;
                 }
 
@@ -741,7 +741,7 @@ public class PassangerTicketTypeScreen extends javax.swing.JFrame {
                         "Are you sure you want to permanently delete this ticket type?",
                         "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION,
                         javax.swing.JOptionPane.WARNING_MESSAGE);
-                if (confirm != javax.swing.JOptionPane.YES_NO_OPTION) {
+                if (confirm != javax.swing.JOptionPane.YES_OPTION) {
                     return;
                 }
 

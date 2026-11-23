@@ -189,9 +189,9 @@ public class VoyageScreen extends javax.swing.JFrame {
                 String countryName = row[4] != null ? row[4].toString() : null;
                 String location = "";
                 if (city != null && !city.isEmpty()) {
-                    location = " — " + city + (countryName != null ? ", " + countryName : "");
+                    location = " - " + city + (countryName != null ? ", " + countryName : "");
                 } else if (countryName != null) {
-                    location = " — " + countryName;
+                    location = " - " + countryName;
                 }
                 itinerary.append(order++).append(". ").append(portName).append(location).append("\n");
 
@@ -219,7 +219,7 @@ public class VoyageScreen extends javax.swing.JFrame {
         String countryName = row[4] != null ? row[4].toString() : null;
         String regionName = row[5] != null ? row[5].toString() : null;
 
-        loc.setText(portName + (city != null && !city.isEmpty() ? " — " + city : ""));
+        loc.setText(portName + (city != null && !city.isEmpty() ? " - " + city : ""));
         type.setText(row[6] != null ? row[6].toString() : "-");
         region.setText(regionName != null ? regionName : (countryName != null ? countryName : "-"));
     }

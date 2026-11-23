@@ -221,7 +221,7 @@ public class PassangerScreen extends javax.swing.JFrame {
                         "Are you sure you want to permanently delete this passenger?",
                         "Confirm Delete", javax.swing.JOptionPane.YES_NO_OPTION,
                         javax.swing.JOptionPane.WARNING_MESSAGE);
-                if (confirm != javax.swing.JOptionPane.YES_NO_OPTION) {
+                if (confirm != javax.swing.JOptionPane.YES_OPTION) {
                     return;
                 }
 

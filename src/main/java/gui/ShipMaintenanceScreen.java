@@ -124,10 +124,12 @@ public class ShipMaintenanceScreen extends javax.swing.JFrame {
 
                     if (tableMaintenance.isRowSelected(selectedRow) && desc.equals(txtDescription.getText())) {
                         tableMaintenance.clearSelection();
+                        lastSelectedTable = null;
                         txtDate.setText("");
                         txtDescription.setText("");
                         txtCost.setText("");
                     } else {
+                        lastSelectedTable = tableMaintenance;
                         txtDate.setText(tableMaintenance.getValueAt(selectedRow, 2).toString());
                         txtDescription.setText(tableMaintenance.getValueAt(selectedRow, 3).toString());
                         txtCost.setText(tableMaintenance.getValueAt(selectedRow, 4).toString());
@@ -424,7 +426,7 @@ public class ShipMaintenanceScreen extends javax.swing.JFrame {
         newMain.setShipId(shipId);
         newMain.setMaintenanceDate(newDate);
         newMain.setDescription(desc);
-        newMain.setMaintenanceDate(java.time.LocalDate.parse(dateStr));
+        newMain.setCost(new java.math.BigDecimal(costStr));
         newMain.setIsActive(true);
 
         mainF.addShipMaintenance(newMain);

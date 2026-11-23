@@ -286,6 +286,10 @@ public class AdminManageScreen extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Please fill in all fields!");
             return false;
         }
+        if (!level.equalsIgnoreCase("Super") && !level.equalsIgnoreCase("Standard")) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Admin level must be 'Super' or 'Standard'!");
+            return false;
+        }
         if (passport.isEmpty() && nationalId.isEmpty()) {
             javax.swing.JOptionPane.showMessageDialog(this, "Please enter a passport number or a national ID!");
             return false;
@@ -558,6 +562,12 @@ public class AdminManageScreen extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnDeleteActionPerformed
 
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        AdminScreen screen = new AdminScreen();
+        screen.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_btnBackActionPerformed
+
     private void checkAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_checkAllActionPerformed
         checkAll.setSelected(true);
         checkActive.setSelected(false);
@@ -602,6 +612,7 @@ public class AdminManageScreen extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         tableAdmin = new javax.swing.JTable();
         jLabel1 = new javax.swing.JLabel();
+        btnBack = new javax.swing.JButton();
         btnAdd = new javax.swing.JButton();
         btnUpdate = new javax.swing.JButton();
         btnSoftDelete = new javax.swing.JButton();
@@ -651,7 +662,15 @@ public class AdminManageScreen extends javax.swing.JFrame {
         getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 70, 570, -1));
 
         jLabel1.setText("Admins");
-        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 30, 60, -1));
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 30, 60, -1));
+
+        btnBack.setBackground(new java.awt.Color(19, 41, 61));
+        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 0, 18)); // NOI18N
+        btnBack.setForeground(new java.awt.Color(255, 255, 255));
+        btnBack.setText("\u2190");
+        btnBack.setFocusPainted(false);
+        btnBack.addActionListener(this::btnBackActionPerformed);
+        getContentPane().add(btnBack, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 20, 60, -1));
 
         btnAdd.setText("ADD");
         btnAdd.addActionListener(this::btnAddActionPerformed);
@@ -774,6 +793,7 @@ public class AdminManageScreen extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdd;
+    private javax.swing.JButton btnBack;
     private javax.swing.JButton btnDelete;
     private javax.swing.JButton btnSoftDelete;
     private javax.swing.JButton btnUpdate;

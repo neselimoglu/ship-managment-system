@@ -536,7 +536,7 @@
                 </Property>
               </Properties>
               <Events>
-                <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtDoorNumberKeyReleased"/>
+                <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtDoorNumberKeyTyped"/>
               </Events>
             </Component>
             <Component class="javax.swing.JTextField" name="txtFloor">
@@ -549,7 +549,7 @@
                 </Property>
               </Properties>
               <Events>
-                <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtFloorKeyReleased"/>
+                <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtFloorKeyTyped"/>
               </Events>
             </Component>
             <Component class="javax.swing.JTextField" name="txtBedCount">
@@ -565,7 +565,7 @@
                 </Property>
               </Properties>
               <Events>
-                <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtBedCountKeyReleased"/>
+                <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtBedCountKeyTyped"/>
               </Events>
             </Component>
             <Component class="javax.swing.JTextField" name="txtBasePrice">
@@ -578,7 +578,7 @@
                 </Property>
               </Properties>
               <Events>
-                <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtBasePriceKeyReleased"/>
+                <EventHandler event="keyTyped" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="txtBasePriceKeyTyped"/>
               </Events>
             </Component>
             <Component class="javax.swing.JTextField" name="txtTypeName">
