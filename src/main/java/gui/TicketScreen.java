@@ -28,7 +28,7 @@ public class TicketScreen extends javax.swing.JFrame {
     
     public TicketScreen() {
         initComponents();
-        
+        this.setResizable(false);
         this.setLocationRelativeTo(null);
         
         DefaultTableModel tableModel = new DefaultTableModel() {
@@ -157,29 +157,25 @@ public class TicketScreen extends javax.swing.JFrame {
         jPanel2.setPreferredSize(new java.awt.Dimension(200, 700));
 
         btnHome.setBackground(new java.awt.Color(0, 100, 148));
-        btnHome.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnHome.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnHome.setForeground(new java.awt.Color(255, 255, 255));
         btnHome.setText("🏠 Home");
         btnHome.addActionListener(this::btnHomeActionPerformed);
 
         btnCart.setBackground(new java.awt.Color(0, 100, 148));
-        btnCart.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnCart.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnCart.setForeground(new java.awt.Color(255, 255, 255));
         btnCart.setText("🛒 Cart");
         btnCart.addActionListener(this::btnCartActionPerformed);
 
         btnProfile.setBackground(new java.awt.Color(19, 41, 61));
-        btnProfile.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnProfile.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnProfile.setForeground(new java.awt.Color(255, 255, 255));
         btnProfile.setText("👤 Profile");
         btnProfile.addActionListener(this::btnProfileActionPerformed);
 
         btnLogout.setBackground(new java.awt.Color(165, 42, 52));
-        btnLogout.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnLogout.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnLogout.setForeground(new java.awt.Color(255, 255, 255));
         btnLogout.setText("🚪 Logout");
         btnLogout.addActionListener(this::btnLogoutActionPerformed);
@@ -213,8 +209,7 @@ public class TicketScreen extends javax.swing.JFrame {
 
         jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 200, -1));
 
-        tableTicket.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        tableTicket.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         tableTicket.setForeground(new java.awt.Color(19, 41, 61));
         tableTicket.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {

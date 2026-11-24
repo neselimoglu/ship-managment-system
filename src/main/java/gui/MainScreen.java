@@ -36,7 +36,7 @@ public class MainScreen extends javax.swing.JFrame {
     
     public MainScreen() {
         initComponents();
-        
+        this.setResizable(false);
         this.setLocationRelativeTo(null);
         
         listVoyage.setModel(listModel);

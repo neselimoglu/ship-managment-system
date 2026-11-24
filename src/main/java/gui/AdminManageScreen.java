@@ -22,6 +22,7 @@ public class AdminManageScreen extends javax.swing.JFrame {
     public AdminManageScreen() {
         initComponents();
         this.setLocationRelativeTo(null);
+        this.setResizable(false);
         if (!isSuperAdmin()) {
             accessDenied = true;
             javax.swing.JOptionPane.showMessageDialog(this,

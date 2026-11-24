@@ -26,6 +26,7 @@ public class RegionCountryScreen extends javax.swing.JFrame {
 
     public RegionCountryScreen() {
         initComponents();
+        this.setResizable(false);
         loadRegionAndCountryTables();
 
         tableCountry.setDefaultEditor(Object.class, null);
@@ -296,59 +297,50 @@ public class RegionCountryScreen extends javax.swing.JFrame {
         jPanel3.setPreferredSize(new java.awt.Dimension(200, 700));
 
         btnAdd.setBackground(new java.awt.Color(32, 150, 95));
-        btnAdd.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnAdd.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnAdd.setForeground(new java.awt.Color(255, 255, 255));
         btnAdd.setText("✚ Add");
         btnAdd.addActionListener(this::btnAddActionPerformed);
 
         btnSoftDelete.setBackground(new java.awt.Color(210, 130, 40));
-        btnSoftDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnSoftDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnSoftDelete.setForeground(new java.awt.Color(255, 255, 255));
         btnSoftDelete.setText("<html><center>⊘ Soft<br>Delete</center></html>");
         btnSoftDelete.addActionListener(this::btnSoftDeleteActionPerformed);
 
         btnUpdate.setBackground(new java.awt.Color(36, 123, 160));
-        btnUpdate.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnUpdate.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnUpdate.setForeground(new java.awt.Color(255, 255, 255));
         btnUpdate.setText("✎ Update");
         btnUpdate.addActionListener(this::btnUpdateActionPerformed);
 
         btnDelete.setBackground(new java.awt.Color(205, 65, 75));
-        btnDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnDelete.setForeground(new java.awt.Color(255, 255, 255));
         btnDelete.setText("✖ Delete");
         btnDelete.addActionListener(this::btnDeleteActionPerformed);
 
-        checkInactive.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        checkInactive.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         checkInactive.setForeground(new java.awt.Color(255, 255, 255));
         checkInactive.setText("INACTIVE");
         checkInactive.addActionListener(this::checkInactiveActionPerformed);
 
-        checkActive.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        checkActive.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         checkActive.setForeground(new java.awt.Color(255, 255, 255));
         checkActive.setText("ACTIVE");
         checkActive.addActionListener(this::checkActiveActionPerformed);
 
-        checkAll.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        checkAll.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         checkAll.setForeground(new java.awt.Color(255, 255, 255));
         checkAll.setText("ALL");
         checkAll.addActionListener(this::checkAllActionPerformed);
 
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(255, 255, 255));
         jLabel7.setText("FILTER");
 
         btnBack.setBackground(new java.awt.Color(19, 41, 61));
-        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnBack.setForeground(new java.awt.Color(255, 255, 255));
         btnBack.setText("↩");
         btnBack.addActionListener(this::btnBackActionPerformed);
@@ -402,26 +394,24 @@ public class RegionCountryScreen extends javax.swing.JFrame {
         jPanel4.setPreferredSize(new java.awt.Dimension(1000, 700));
         jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        txtCountry.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtCountry.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtCountry.setForeground(new java.awt.Color(19, 41, 61));
         txtCountry.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtCountryKeyReleased(evt);
             }
         });
-        jPanel4.add(txtCountry, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 610, 260, 30));
+        jPanel4.add(txtCountry, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 610, 260, 30));
 
-        labelCountry.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        labelCountry.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         labelCountry.setForeground(new java.awt.Color(19, 41, 61));
         labelCountry.setText("Country");
-        jPanel4.add(labelCountry, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 20, 350, 20));
+        jPanel4.add(labelCountry, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 220, 350, 20));
 
         jScrollPane2.setForeground(new java.awt.Color(19, 41, 61));
 
-        tableCountry.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        tableCountry.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        tableCountry.setForeground(new java.awt.Color(19, 41, 61));
         tableCountry.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -435,28 +425,24 @@ public class RegionCountryScreen extends javax.swing.JFrame {
         ));
         jScrollPane2.setViewportView(tableCountry);
 
-        jPanel4.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 60, 470, 230));
+        jPanel4.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 260, 940, 140));
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(19, 41, 61));
         jLabel2.setText("Country Name:");
-        jPanel4.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 610, 120, -1));
+        jPanel4.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 610, 120, -1));
 
-        labelRegion.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        labelRegion.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         labelRegion.setForeground(new java.awt.Color(19, 41, 61));
         labelRegion.setText("Region");
         jPanel4.add(labelRegion, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 320, 30));
 
-        labelCountry1.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        labelCountry1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         labelCountry1.setForeground(new java.awt.Color(19, 41, 61));
         labelCountry1.setText("City");
-        jPanel4.add(labelCountry1, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 320, 350, 20));
+        jPanel4.add(labelCountry1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 410, 350, 20));
 
-        txtRegion.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtRegion.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtRegion.setForeground(new java.awt.Color(19, 41, 61));
         txtRegion.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -467,8 +453,8 @@ public class RegionCountryScreen extends javax.swing.JFrame {
 
         jScrollPane3.setForeground(new java.awt.Color(19, 41, 61));
 
-        tableCity.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        tableCity.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        tableCity.setForeground(new java.awt.Color(19, 41, 61));
         tableCity.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -482,28 +468,26 @@ public class RegionCountryScreen extends javax.swing.JFrame {
         ));
         jScrollPane3.setViewportView(tableCity);
 
-        jPanel4.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 360, 470, 210));
+        jPanel4.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 450, 940, 140));
 
-        txtCity.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtCity.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtCity.setForeground(new java.awt.Color(19, 41, 61));
         txtCity.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtCityKeyReleased(evt);
             }
         });
-        jPanel4.add(txtCity, new org.netbeans.lib.awtextra.AbsoluteConstraints(660, 650, 260, 30));
+        jPanel4.add(txtCity, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 650, 260, 30));
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(19, 41, 61));
         jLabel3.setText("City Name:");
-        jPanel4.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 650, 100, -1));
+        jPanel4.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 650, 100, -1));
 
         jScrollPane1.setForeground(new java.awt.Color(19, 41, 61));
 
-        tableRegion.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        tableRegion.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        tableRegion.setForeground(new java.awt.Color(19, 41, 61));
         tableRegion.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -517,10 +501,9 @@ public class RegionCountryScreen extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tableRegion);
 
-        jPanel4.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 60, 470, 510));
+        jPanel4.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 60, 950, 130));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(19, 41, 61));
         jLabel1.setText("Region Name:");
         jPanel4.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 610, 140, 50));

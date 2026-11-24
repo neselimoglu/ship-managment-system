@@ -34,6 +34,7 @@ public class PassangerScreen extends javax.swing.JFrame {
     
     public PassangerScreen() {
         initComponents();
+        this.setResizable(false);
         this.setLocationRelativeTo(null);
         loadData();
         loadPassengerTable();
@@ -283,45 +284,38 @@ public class PassangerScreen extends javax.swing.JFrame {
         jPanel2.setPreferredSize(new java.awt.Dimension(200, 700));
 
         btnGoBack.setBackground(new java.awt.Color(19, 41, 61));
-        btnGoBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnGoBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnGoBack.setForeground(new java.awt.Color(255, 255, 255));
         btnGoBack.setText("↩");
         btnGoBack.addActionListener(this::btnGoBackActionPerformed);
 
-        checkInactive.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        checkInactive.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         checkInactive.setForeground(new java.awt.Color(255, 255, 255));
         checkInactive.setText("INACTIVE");
         checkInactive.addActionListener(this::checkInactiveActionPerformed);
 
-        checkActive.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        checkActive.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         checkActive.setForeground(new java.awt.Color(255, 255, 255));
         checkActive.setText("ACTIVE");
         checkActive.addActionListener(this::checkActiveActionPerformed);
 
-        checkAll.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        checkAll.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         checkAll.setForeground(new java.awt.Color(255, 255, 255));
         checkAll.setText("ALL");
         checkAll.addActionListener(this::checkAllActionPerformed);
 
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(255, 255, 255));
         jLabel7.setText("FILTER");
 
         btnBack.setBackground(new java.awt.Color(36, 123, 160));
-        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnBack.setForeground(new java.awt.Color(255, 255, 255));
         btnBack.setText("◀  Back");
         btnBack.addActionListener(this::btnBackActionPerformed);
 
         btnDelete.setBackground(new java.awt.Color(205, 65, 75));
-        btnDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnDelete.setForeground(new java.awt.Color(255, 255, 255));
         btnDelete.setText("✖ Delete");
 
@@ -366,8 +360,7 @@ public class PassangerScreen extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(232, 241, 242));
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        tablePassanger.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        tablePassanger.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         tablePassanger.setForeground(new java.awt.Color(19, 41, 61));
         tablePassanger.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -384,8 +377,7 @@ public class PassangerScreen extends javax.swing.JFrame {
 
         jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, 950, 570));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(19, 41, 61));
         jLabel1.setText("Passanger");
         jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 30, -1, -1));

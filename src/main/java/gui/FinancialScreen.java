@@ -16,6 +16,7 @@ public class FinancialScreen extends javax.swing.JFrame {
     
     public FinancialScreen() {
         initComponents();
+        this.setResizable(false);
         refreshDashboard();
         setupListeners();
         jTable1.setDefaultEditor(Object.class, null);
@@ -152,9 +153,9 @@ public class FinancialScreen extends javax.swing.JFrame {
 
         jPanel2.setBackground(new java.awt.Color(232, 241, 242));
         jPanel2.setPreferredSize(new java.awt.Dimension(1000, 700));
+        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jTable1.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jTable1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jTable1.setForeground(new java.awt.Color(19, 41, 61));
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -169,61 +170,63 @@ public class FinancialScreen extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(jTable1);
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18));
+        jPanel2.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 76, 960, 140));
 
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(19, 41, 61));
         jLabel1.setText("Voyage");
+        jPanel2.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 39, 110, -1));
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(19, 41, 61));
         jLabel2.setText("Start Date");
+        jPanel2.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 590, 90, -1));
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(19, 41, 61));
         jLabel3.setText("End Date");
+        jPanel2.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 630, 90, -1));
 
         txtEndDate.setForeground(new java.awt.Color(19, 41, 61));
-        txtEndDate.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtEndDate.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtEndDate.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtEndDateKeyTyped(evt);
             }
         });
+        jPanel2.add(txtEndDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 630, 140, -1));
 
         txtStartDate.setForeground(new java.awt.Color(19, 41, 61));
-        txtStartDate.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtStartDate.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtStartDate.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtStartDateKeyTyped(evt);
             }
         });
+        jPanel2.add(txtStartDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 590, 140, -1));
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(19, 41, 61));
         jLabel4.setText("Total Revenue");
+        jPanel2.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 600, 130, -1));
 
-        labelRevenue.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        labelRevenue.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         labelRevenue.setForeground(new java.awt.Color(19, 41, 61));
         labelRevenue.setText("NUMBER");
+        jPanel2.add(labelRevenue, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 600, 120, -1));
+        jPanel2.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(612, 360, -1, -1));
 
-        labelTickets.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        labelTickets.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         labelTickets.setForeground(new java.awt.Color(19, 41, 61));
         labelTickets.setText("NUMBER");
+        jPanel2.add(labelTickets, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 640, 120, -1));
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(19, 41, 61));
         jLabel6.setText("Total Tickets");
+        jPanel2.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 640, 120, -1));
 
-        tablePayment.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        tablePayment.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         tablePayment.setForeground(new java.awt.Color(19, 41, 61));
         tablePayment.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -238,8 +241,9 @@ public class FinancialScreen extends javax.swing.JFrame {
         ));
         jScrollPane2.setViewportView(tablePayment);
 
-        tableInvoice.setFont(new java.awt.Font("Segoe UI", 0, 18));
+        jPanel2.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 440, 960, 120));
 
+        tableInvoice.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         tableInvoice.setForeground(new java.awt.Color(19, 41, 61));
         tableInvoice.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -254,88 +258,17 @@ public class FinancialScreen extends javax.swing.JFrame {
         ));
         jScrollPane3.setViewportView(tableInvoice);
 
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18));
+        jPanel2.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 260, 960, 140));
 
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(19, 41, 61));
         jLabel7.setText("Payment");
+        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 410, -1, -1));
 
-        jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(19, 41, 61));
         jLabel8.setText("Invoice");
-
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(40, 40, 40)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 566, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel5))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel2)
-                            .addComponent(jLabel3))
-                        .addGap(18, 18, 18)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtStartDate, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtEndDate, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(74, 74, 74)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel6)
-                            .addComponent(jLabel4))
-                        .addGap(20, 20, 20)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(labelTickets)
-                            .addComponent(labelRevenue)))
-                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 36, Short.MAX_VALUE)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel8)
-                    .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 360, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel7)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(42, 42, 42))
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(360, 360, 360)
-                        .addComponent(jLabel5))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(39, 39, 39)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel1))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(56, 56, 56)
-                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(txtStartDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel2)
-                                    .addComponent(jLabel4)
-                                    .addComponent(labelRevenue))
-                                .addGap(8, 8, 8)
-                                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                                    .addComponent(txtEndDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(jLabel3)
-                                    .addComponent(jLabel6)
-                                    .addComponent(labelTickets)))
-                            .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 270, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(24, 24, 24)
-                                .addComponent(jLabel7)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                .addContainerGap(43, Short.MAX_VALUE))
-        );
+        jPanel2.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 230, -1, 20));
 
         jPanel3.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 0, 1050, 700));
 
@@ -343,15 +276,13 @@ public class FinancialScreen extends javax.swing.JFrame {
         jPanel1.setPreferredSize(new java.awt.Dimension(200, 700));
 
         btnFilter.setBackground(new java.awt.Color(0, 100, 148));
-        btnFilter.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnFilter.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnFilter.setForeground(new java.awt.Color(255, 255, 255));
         btnFilter.setText("☰  Filter");
         btnFilter.addActionListener(this::btnFilterActionPerformed);
 
         btnBack.setBackground(new java.awt.Color(19, 41, 61));
-        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 0, 18));
-
+        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 0, 18)); // NOI18N
         btnBack.setForeground(new java.awt.Color(255, 255, 255));
         btnBack.setText("↩");
         btnBack.addActionListener(this::btnBackActionPerformed);

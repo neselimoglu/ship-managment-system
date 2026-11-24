@@ -245,7 +245,7 @@
                         <Component class="javax.swing.JTable" name="tableRole">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Segoe UI" size="18" style="0"/>
+                              <Font name="Segoe UI" size="14" style="0"/>
                             </Property>
                             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="3d" green="29" red="13" type="rgb"/>
@@ -448,7 +448,7 @@
                             <Component class="javax.swing.JTable" name="tablePerson">
                               <Properties>
                                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                                  <Font name="Segoe UI" size="18" style="0"/>
+                                  <Font name="Segoe UI" size="14" style="0"/>
                                 </Property>
                                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                                   <Color blue="3d" green="29" red="13" type="rgb"/>
@@ -875,7 +875,7 @@
                         <Component class="javax.swing.JTable" name="tableEmployee">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Segoe UI" size="18" style="0"/>
+                              <Font name="Segoe UI" size="14" style="0"/>
                             </Property>
                             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="3d" green="29" red="13" type="rgb"/>
@@ -1115,12 +1115,17 @@
                   </Layout>
                   <SubComponents>
                     <Container class="javax.swing.JScrollPane" name="jScrollPane7">
+                      <Properties>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="3d" green="29" red="13" type="rgb"/>
+                        </Property>
+                      </Properties>
                       <AuxValues>
                         <AuxValue name="autoScrollPane" type="java.lang.Boolean" value="true"/>
                       </AuxValues>
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                          <AbsoluteConstraints x="22" y="27" width="470" height="450"/>
+                          <AbsoluteConstraints x="22" y="27" width="950" height="240"/>
                         </Constraint>
                       </Constraints>
 
@@ -1129,7 +1134,7 @@
                         <Component class="javax.swing.JTable" name="tableCrewVoyage">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Segoe UI" size="18" style="0"/>
+                              <Font name="Segoe UI" size="14" style="0"/>
                             </Property>
                             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="3d" green="29" red="13" type="rgb"/>
@@ -1152,7 +1157,7 @@
                       </AuxValues>
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                          <AbsoluteConstraints x="520" y="27" width="460" height="450"/>
+                          <AbsoluteConstraints x="20" y="287" width="960" height="190"/>
                         </Constraint>
                       </Constraints>
 
@@ -1161,7 +1166,7 @@
                         <Component class="javax.swing.JTable" name="tableVoyage">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Segoe UI" size="18" style="0"/>
+                              <Font name="Segoe UI" size="14" style="0"/>
                             </Property>
                             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="3d" green="29" red="13" type="rgb"/>
@@ -1328,7 +1333,7 @@
                       </AuxValues>
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                          <AbsoluteConstraints x="500" y="30" width="480" height="440"/>
+                          <AbsoluteConstraints x="30" y="260" width="940" height="210"/>
                         </Constraint>
                       </Constraints>
 
@@ -1337,7 +1342,7 @@
                         <Component class="javax.swing.JTable" name="tableAdress">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Segoe UI" size="18" style="0"/>
+                              <Font name="Segoe UI" size="14" style="0"/>
                             </Property>
                             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="3d" green="29" red="13" type="rgb"/>
@@ -1366,7 +1371,7 @@
                       </Properties>
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                          <AbsoluteConstraints x="180" y="520" width="-1" height="-1"/>
+                          <AbsoluteConstraints x="180" y="500" width="-1" height="-1"/>
                         </Constraint>
                       </Constraints>
                     </Component>
@@ -1382,7 +1387,7 @@
                       </Properties>
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                          <AbsoluteConstraints x="180" y="560" width="-1" height="-1"/>
+                          <AbsoluteConstraints x="180" y="540" width="-1" height="-1"/>
                         </Constraint>
                       </Constraints>
                     </Component>
@@ -1400,7 +1405,7 @@
                       </Events>
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                          <AbsoluteConstraints x="320" y="520" width="120" height="-1"/>
+                          <AbsoluteConstraints x="320" y="500" width="160" height="-1"/>
                         </Constraint>
                       </Constraints>
                     </Component>
@@ -1416,7 +1421,7 @@
                       </Properties>
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                          <AbsoluteConstraints x="510" y="520" width="-1" height="-1"/>
+                          <AbsoluteConstraints x="510" y="490" width="-1" height="-1"/>
                         </Constraint>
                       </Constraints>
                     </Component>
@@ -1432,7 +1437,7 @@
                       </Properties>
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                          <AbsoluteConstraints x="510" y="560" width="-1" height="-1"/>
+                          <AbsoluteConstraints x="510" y="530" width="-1" height="-1"/>
                         </Constraint>
                       </Constraints>
                     </Component>
@@ -1450,7 +1455,7 @@
                       </Events>
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                          <AbsoluteConstraints x="660" y="560" width="120" height="-1"/>
+                          <AbsoluteConstraints x="660" y="530" width="300" height="-1"/>
                         </Constraint>
                       </Constraints>
                     </Component>
@@ -1466,7 +1471,7 @@
                       </Properties>
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                          <AbsoluteConstraints x="510" y="600" width="-1" height="-1"/>
+                          <AbsoluteConstraints x="510" y="570" width="-1" height="-1"/>
                         </Constraint>
                       </Constraints>
                     </Component>
@@ -1487,7 +1492,7 @@
                       </AuxValues>
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                          <AbsoluteConstraints x="320" y="560" width="120" height="-1"/>
+                          <AbsoluteConstraints x="320" y="540" width="160" height="-1"/>
                         </Constraint>
                       </Constraints>
                     </Component>
@@ -1497,7 +1502,7 @@
                       </AuxValues>
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                          <AbsoluteConstraints x="20" y="30" width="440" height="440"/>
+                          <AbsoluteConstraints x="30" y="20" width="940" height="220"/>
                         </Constraint>
                       </Constraints>
 
@@ -1506,7 +1511,7 @@
                         <Component class="javax.swing.JTable" name="tablePhone">
                           <Properties>
                             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                              <Font name="Segoe UI" size="18" style="0"/>
+                              <Font name="Segoe UI" size="14" style="0"/>
                             </Property>
                             <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                               <Color blue="3d" green="29" red="13" type="rgb"/>
@@ -1540,7 +1545,7 @@
                       </AuxValues>
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                          <AbsoluteConstraints x="660" y="520" width="120" height="-1"/>
+                          <AbsoluteConstraints x="660" y="490" width="300" height="-1"/>
                         </Constraint>
                       </Constraints>
                     </Component>
@@ -1555,7 +1560,7 @@
                       </AuxValues>
                       <Constraints>
                         <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                          <AbsoluteConstraints x="660" y="600" width="300" height="50"/>
+                          <AbsoluteConstraints x="660" y="570" width="300" height="80"/>
                         </Constraint>
                       </Constraints>
 

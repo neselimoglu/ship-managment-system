@@ -8,6 +8,7 @@ public class AdminScreen extends javax.swing.JFrame {
     
     public AdminScreen() {
         initComponents();
+        this.setResizable(false);
         this.setLocationRelativeTo(null);
 
     }
@@ -102,16 +103,19 @@ public class AdminScreen extends javax.swing.JFrame {
         jPanel2.setBackground(new java.awt.Color(232, 241, 242));
         jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(232, 241, 242)));
         jPanel2.setPreferredSize(new java.awt.Dimension(1200, 640));
+        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jPanel4.setBackground(new java.awt.Color(218, 227, 233));
         jPanel4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(135, 165, 188)));
         jPanel4.setMaximumSize(new java.awt.Dimension(560, 260));
         jPanel4.setMinimumSize(new java.awt.Dimension(560, 260));
         jPanel4.setPreferredSize(new java.awt.Dimension(560, 260));
+        jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(19, 41, 61));
         jLabel2.setText("Geography & Port Management");
+        jPanel4.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(7, 7, -1, -1));
 
         btnRegionandCountry.setBackground(new java.awt.Color(0, 100, 148));
         btnRegionandCountry.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -119,6 +123,7 @@ public class AdminScreen extends javax.swing.JFrame {
         btnRegionandCountry.setText("Region & Country Management");
         btnRegionandCountry.setFocusPainted(false);
         btnRegionandCountry.addActionListener(this::btnRegionandCountryActionPerformed);
+        jPanel4.add(btnRegionandCountry, new org.netbeans.lib.awtextra.AbsoluteConstraints(7, 38, 380, -1));
 
         btnPortanTerminal.setBackground(new java.awt.Color(0, 100, 148));
         btnPortanTerminal.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -126,40 +131,21 @@ public class AdminScreen extends javax.swing.JFrame {
         btnPortanTerminal.setText("Port & Terminal Management");
         btnPortanTerminal.setFocusPainted(false);
         btnPortanTerminal.addActionListener(this::btnPortanTerminalActionPerformed);
+        jPanel4.add(btnPortanTerminal, new org.netbeans.lib.awtextra.AbsoluteConstraints(7, 88, 380, -1));
 
-        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
-        jPanel4.setLayout(jPanel4Layout);
-        jPanel4Layout.setHorizontalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel2)
-                    .addComponent(btnRegionandCountry)
-                    .addComponent(btnPortanTerminal))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        jPanel4Layout.setVerticalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnRegionandCountry)
-                .addGap(18, 18, 18)
-                .addComponent(btnPortanTerminal)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
+        jPanel2.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(31, 21, -1, 185));
 
         jPanel5.setBackground(new java.awt.Color(218, 227, 233));
         jPanel5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(135, 165, 188)));
         jPanel5.setMaximumSize(new java.awt.Dimension(560, 260));
         jPanel5.setMinimumSize(new java.awt.Dimension(560, 260));
         jPanel5.setPreferredSize(new java.awt.Dimension(560, 260));
+        jPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(19, 41, 61));
         jLabel3.setText("Fleet Management");
+        jPanel5.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(7, 7, -1, -1));
 
         btnShipModelInventory.setBackground(new java.awt.Color(0, 100, 148));
         btnShipModelInventory.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -167,6 +153,7 @@ public class AdminScreen extends javax.swing.JFrame {
         btnShipModelInventory.setText("Ship & Model Inventory");
         btnShipModelInventory.setFocusPainted(false);
         btnShipModelInventory.addActionListener(this::btnShipModelInventoryActionPerformed);
+        jPanel5.add(btnShipModelInventory, new org.netbeans.lib.awtextra.AbsoluteConstraints(7, 38, 390, -1));
 
         btnCabinandCapacityManagement.setBackground(new java.awt.Color(0, 100, 148));
         btnCabinandCapacityManagement.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -174,6 +161,7 @@ public class AdminScreen extends javax.swing.JFrame {
         btnCabinandCapacityManagement.setText("Cabin & Capacity Management");
         btnCabinandCapacityManagement.setFocusPainted(false);
         btnCabinandCapacityManagement.addActionListener(this::btnCabinandCapacityManagementActionPerformed);
+        jPanel5.add(btnCabinandCapacityManagement, new org.netbeans.lib.awtextra.AbsoluteConstraints(7, 88, 390, -1));
 
         btnShipMaintenanceTracking.setBackground(new java.awt.Color(0, 100, 148));
         btnShipMaintenanceTracking.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -181,43 +169,21 @@ public class AdminScreen extends javax.swing.JFrame {
         btnShipMaintenanceTracking.setText("Ship Maintenance Tracking");
         btnShipMaintenanceTracking.setFocusPainted(false);
         btnShipMaintenanceTracking.addActionListener(this::btnShipMaintenanceTrackingActionPerformed);
+        jPanel5.add(btnShipMaintenanceTracking, new org.netbeans.lib.awtextra.AbsoluteConstraints(7, 138, 390, -1));
 
-        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
-        jPanel5.setLayout(jPanel5Layout);
-        jPanel5Layout.setHorizontalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel5Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel3)
-                    .addComponent(btnShipModelInventory)
-                    .addComponent(btnCabinandCapacityManagement)
-                    .addComponent(btnShipMaintenanceTracking))
-                .addContainerGap(237, Short.MAX_VALUE))
-        );
-        jPanel5Layout.setVerticalGroup(
-            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel5Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel3)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnShipModelInventory)
-                .addGap(18, 18, 18)
-                .addComponent(btnCabinandCapacityManagement)
-                .addGap(18, 18, 18)
-                .addComponent(btnShipMaintenanceTracking)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
+        jPanel2.add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(615, 21, -1, 185));
 
         jPanel6.setBackground(new java.awt.Color(218, 227, 233));
         jPanel6.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(135, 165, 188)));
         jPanel6.setMaximumSize(new java.awt.Dimension(560, 260));
         jPanel6.setMinimumSize(new java.awt.Dimension(560, 260));
         jPanel6.setPreferredSize(new java.awt.Dimension(560, 260));
+        jPanel6.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(19, 41, 61));
         jLabel4.setText("Route & Voyage");
+        jPanel6.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(7, 7, -1, 30));
 
         btnRoutePlanningCenter.setBackground(new java.awt.Color(0, 100, 148));
         btnRoutePlanningCenter.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -225,6 +191,7 @@ public class AdminScreen extends javax.swing.JFrame {
         btnRoutePlanningCenter.setText("Route Planning Center");
         btnRoutePlanningCenter.setFocusPainted(false);
         btnRoutePlanningCenter.addActionListener(this::btnRoutePlanningCenterActionPerformed);
+        jPanel6.add(btnRoutePlanningCenter, new org.netbeans.lib.awtextra.AbsoluteConstraints(7, 43, 380, -1));
 
         btnVoyageScheduleManagement.setBackground(new java.awt.Color(0, 100, 148));
         btnVoyageScheduleManagement.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -232,6 +199,7 @@ public class AdminScreen extends javax.swing.JFrame {
         btnVoyageScheduleManagement.setText("Voyage Schedule Management");
         btnVoyageScheduleManagement.setFocusPainted(false);
         btnVoyageScheduleManagement.addActionListener(this::btnVoyageScheduleManagementActionPerformed);
+        jPanel6.add(btnVoyageScheduleManagement, new org.netbeans.lib.awtextra.AbsoluteConstraints(7, 93, 380, -1));
 
         btnVoyageQuotaandnventoryManagement.setBackground(new java.awt.Color(0, 100, 148));
         btnVoyageQuotaandnventoryManagement.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -239,43 +207,21 @@ public class AdminScreen extends javax.swing.JFrame {
         btnVoyageQuotaandnventoryManagement.setText("Voyage Quota & Inventory Management");
         btnVoyageQuotaandnventoryManagement.setFocusPainted(false);
         btnVoyageQuotaandnventoryManagement.addActionListener(this::btnVoyageQuotaandnventoryManagementActionPerformed);
+        jPanel6.add(btnVoyageQuotaandnventoryManagement, new org.netbeans.lib.awtextra.AbsoluteConstraints(7, 143, -1, -1));
 
-        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
-        jPanel6.setLayout(jPanel6Layout);
-        jPanel6Layout.setHorizontalGroup(
-            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel6Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel4)
-                    .addComponent(btnRoutePlanningCenter)
-                    .addComponent(btnVoyageScheduleManagement)
-                    .addComponent(btnVoyageQuotaandnventoryManagement))
-                .addContainerGap(153, Short.MAX_VALUE))
-        );
-        jPanel6Layout.setVerticalGroup(
-            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel6Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnRoutePlanningCenter)
-                .addGap(18, 18, 18)
-                .addComponent(btnVoyageScheduleManagement)
-                .addGap(18, 18, 18)
-                .addComponent(btnVoyageQuotaandnventoryManagement)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
+        jPanel2.add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(31, 232, -1, 185));
 
         jPanel7.setBackground(new java.awt.Color(218, 227, 233));
         jPanel7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(135, 165, 188)));
         jPanel7.setMaximumSize(new java.awt.Dimension(560, 260));
         jPanel7.setMinimumSize(new java.awt.Dimension(560, 260));
         jPanel7.setPreferredSize(new java.awt.Dimension(560, 260));
+        jPanel7.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(19, 41, 61));
         jLabel6.setText("Customer & Operations");
+        jPanel7.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(7, 7, -1, -1));
 
         btnCustomerRelations.setBackground(new java.awt.Color(0, 100, 148));
         btnCustomerRelations.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -283,37 +229,21 @@ public class AdminScreen extends javax.swing.JFrame {
         btnCustomerRelations.setText("Customer Relations");
         btnCustomerRelations.setFocusPainted(false);
         btnCustomerRelations.addActionListener(this::btnCustomerRelationsActionPerformed);
+        jPanel7.add(btnCustomerRelations, new org.netbeans.lib.awtextra.AbsoluteConstraints(7, 38, 390, -1));
 
-        javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
-        jPanel7.setLayout(jPanel7Layout);
-        jPanel7Layout.setHorizontalGroup(
-            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel7Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel6)
-                    .addComponent(btnCustomerRelations))
-                .addContainerGap(341, Short.MAX_VALUE))
-        );
-        jPanel7Layout.setVerticalGroup(
-            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel7Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel6)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnCustomerRelations)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
+        jPanel2.add(jPanel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(615, 232, -1, 185));
 
         jPanel8.setBackground(new java.awt.Color(218, 227, 233));
         jPanel8.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(135, 165, 188)));
         jPanel8.setMaximumSize(new java.awt.Dimension(560, 260));
         jPanel8.setMinimumSize(new java.awt.Dimension(560, 260));
         jPanel8.setPreferredSize(new java.awt.Dimension(560, 260));
+        jPanel8.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(19, 41, 61));
         jLabel1.setText("Finance & Rules");
+        jPanel8.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(7, 7, -1, -1));
 
         btnPricingRules.setBackground(new java.awt.Color(0, 100, 148));
         btnPricingRules.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -321,6 +251,7 @@ public class AdminScreen extends javax.swing.JFrame {
         btnPricingRules.setText("Pricing Rules");
         btnPricingRules.setFocusPainted(false);
         btnPricingRules.addActionListener(this::btnPricingRulesActionPerformed);
+        jPanel8.add(btnPricingRules, new org.netbeans.lib.awtextra.AbsoluteConstraints(7, 38, 380, -1));
 
         btnAgencyandPaymentManagement.setBackground(new java.awt.Color(0, 100, 148));
         btnAgencyandPaymentManagement.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -328,6 +259,7 @@ public class AdminScreen extends javax.swing.JFrame {
         btnAgencyandPaymentManagement.setText("Agency & Payment Management");
         btnAgencyandPaymentManagement.setFocusPainted(false);
         btnAgencyandPaymentManagement.addActionListener(this::btnAgencyandPaymentManagementActionPerformed);
+        jPanel8.add(btnAgencyandPaymentManagement, new org.netbeans.lib.awtextra.AbsoluteConstraints(7, 88, 380, -1));
 
         btnFinancialReportingandSummary.setBackground(new java.awt.Color(0, 100, 148));
         btnFinancialReportingandSummary.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -335,39 +267,16 @@ public class AdminScreen extends javax.swing.JFrame {
         btnFinancialReportingandSummary.setText("Financial Reporting & Summary");
         btnFinancialReportingandSummary.setFocusPainted(false);
         btnFinancialReportingandSummary.addActionListener(this::btnFinancialReportingandSummaryActionPerformed);
+        jPanel8.add(btnFinancialReportingandSummary, new org.netbeans.lib.awtextra.AbsoluteConstraints(7, 138, 380, -1));
 
-        javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
-        jPanel8.setLayout(jPanel8Layout);
-        jPanel8Layout.setHorizontalGroup(
-            jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel8Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel1)
-                    .addComponent(btnPricingRules)
-                    .addComponent(btnAgencyandPaymentManagement)
-                    .addComponent(btnFinancialReportingandSummary))
-                .addContainerGap(224, Short.MAX_VALUE))
-        );
-        jPanel8Layout.setVerticalGroup(
-            jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel8Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnPricingRules)
-                .addGap(18, 18, 18)
-                .addComponent(btnAgencyandPaymentManagement)
-                .addGap(18, 18, 18)
-                .addComponent(btnFinancialReportingandSummary)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
+        jPanel2.add(jPanel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(31, 444, -1, 185));
 
         jPanel9.setBackground(new java.awt.Color(218, 227, 233));
         jPanel9.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(135, 165, 188)));
         jPanel9.setMaximumSize(new java.awt.Dimension(560, 260));
         jPanel9.setMinimumSize(new java.awt.Dimension(560, 260));
         jPanel9.setPreferredSize(new java.awt.Dimension(560, 260));
+        jPanel9.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         btnPersonnelandCrewManagement.setBackground(new java.awt.Color(0, 100, 148));
         btnPersonnelandCrewManagement.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -375,6 +284,7 @@ public class AdminScreen extends javax.swing.JFrame {
         btnPersonnelandCrewManagement.setText("Personnel & Crew Management");
         btnPersonnelandCrewManagement.setFocusPainted(false);
         btnPersonnelandCrewManagement.addActionListener(this::btnPersonnelandCrewManagementActionPerformed);
+        jPanel9.add(btnPersonnelandCrewManagement, new org.netbeans.lib.awtextra.AbsoluteConstraints(7, 38, 390, -1));
 
         btnAdminADD.setBackground(new java.awt.Color(0, 100, 148));
         btnAdminADD.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -382,73 +292,14 @@ public class AdminScreen extends javax.swing.JFrame {
         btnAdminADD.setText("Admin Add Screen");
         btnAdminADD.setFocusPainted(false);
         btnAdminADD.addActionListener(this::btnAdminADDActionPerformed);
+        jPanel9.add(btnAdminADD, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 90, 390, -1));
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(19, 41, 61));
         jLabel5.setText("Human Resources");
+        jPanel9.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(7, 7, -1, -1));
 
-        javax.swing.GroupLayout jPanel9Layout = new javax.swing.GroupLayout(jPanel9);
-        jPanel9.setLayout(jPanel9Layout);
-        jPanel9Layout.setHorizontalGroup(
-            jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel9Layout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel5)
-                    .addComponent(btnPersonnelandCrewManagement)
-                    .addComponent(btnAdminADD))
-                .addContainerGap(231, Short.MAX_VALUE))
-        );
-        jPanel9Layout.setVerticalGroup(
-            jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel9Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel5)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnPersonnelandCrewManagement)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnAdminADD)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(30, 30, 30)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel2Layout.createSequentialGroup()
-                        .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 584, Short.MAX_VALUE))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jPanel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addGap(24, 24, 24)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap())
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(20, 20, 20)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
-                .addGap(26, 26, 26)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jPanel7, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(27, 27, 27)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jPanel8, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, 185, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(10, Short.MAX_VALUE))
-        );
+        jPanel2.add(jPanel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(615, 444, -1, 185));
 
         jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, -1, 640));
 

@@ -22,6 +22,7 @@ public class PortTypeScreen extends javax.swing.JFrame {
     
     public PortTypeScreen() {
         initComponents();
+        this.setResizable(false);
         this.setLocationRelativeTo(null);
         loadPortAndPortTypeTables();
 
@@ -298,61 +299,52 @@ public class PortTypeScreen extends javax.swing.JFrame {
         jPanel2.setPreferredSize(new java.awt.Dimension(200, 700));
 
         btnAdd.setBackground(new java.awt.Color(32, 150, 95));
-        btnAdd.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnAdd.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnAdd.setForeground(new java.awt.Color(255, 255, 255));
         btnAdd.setText("✚ Add");
         btnAdd.addActionListener(this::btnAddActionPerformed);
 
         btnUpdate.setBackground(new java.awt.Color(36, 123, 160));
-        btnUpdate.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnUpdate.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnUpdate.setForeground(new java.awt.Color(255, 255, 255));
         btnUpdate.setText("✎ Update");
         btnUpdate.addActionListener(this::btnUpdateActionPerformed);
 
         btnSoftDelete.setBackground(new java.awt.Color(210, 130, 40));
-        btnSoftDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnSoftDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnSoftDelete.setForeground(new java.awt.Color(255, 255, 255));
         btnSoftDelete.setText("<html><center>⊘ Soft<br>Delete</center></html>");
         btnSoftDelete.addActionListener(this::btnSoftDeleteActionPerformed);
 
         btnDelete.setBackground(new java.awt.Color(205, 65, 75));
-        btnDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnDelete.setForeground(new java.awt.Color(255, 255, 255));
         btnDelete.setText("✖ Delete");
 
         buttonGroup1.add(checkAll);
-        checkAll.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        checkAll.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         checkAll.setForeground(new java.awt.Color(255, 255, 255));
         checkAll.setText("ALL");
         checkAll.addActionListener(this::checkAllActionPerformed);
 
         buttonGroup1.add(checkActive);
-        checkActive.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        checkActive.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         checkActive.setForeground(new java.awt.Color(255, 255, 255));
         checkActive.setText("ACTIVE");
         checkActive.addActionListener(this::checkActiveActionPerformed);
 
         buttonGroup1.add(checkInactive);
-        checkInactive.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        checkInactive.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         checkInactive.setForeground(new java.awt.Color(255, 255, 255));
         checkInactive.setText("INACTIVE");
         checkInactive.addActionListener(this::checkInactiveActionPerformed);
 
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(255, 255, 255));
         jLabel7.setText("FILTER");
 
         btnBack.setBackground(new java.awt.Color(19, 41, 61));
-        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnBack.setForeground(new java.awt.Color(255, 255, 255));
         btnBack.setText("↩");
         btnBack.addActionListener(this::btnBackActionPerformed);
@@ -405,13 +397,14 @@ public class PortTypeScreen extends javax.swing.JFrame {
         jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         jPanel3.setBackground(new java.awt.Color(232, 241, 242));
+        jPanel3.setForeground(new java.awt.Color(19, 41, 61));
         jPanel3.setPreferredSize(new java.awt.Dimension(1000, 700));
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jScrollPane1.setForeground(new java.awt.Color(19, 41, 61));
 
-        tablePortType.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        tablePortType.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        tablePortType.setForeground(new java.awt.Color(19, 41, 61));
         tablePortType.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -425,12 +418,12 @@ public class PortTypeScreen extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tablePortType);
 
-        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 80, -1, 460));
+        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 70, 930, 200));
 
         jScrollPane2.setForeground(new java.awt.Color(19, 41, 61));
 
-        tablePort.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        tablePort.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        tablePort.setForeground(new java.awt.Color(19, 41, 61));
         tablePort.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -444,89 +437,77 @@ public class PortTypeScreen extends javax.swing.JFrame {
         ));
         jScrollPane2.setViewportView(tablePort);
 
-        jPanel3.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 80, -1, 460));
+        jPanel3.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 320, 920, 200));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(19, 41, 61));
         jLabel1.setText("Port Type");
         jPanel3.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 30, 261, 41));
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(19, 41, 61));
         jLabel2.setText("Port");
-        jPanel3.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 30, 256, -1));
+        jPanel3.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 280, 730, -1));
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(19, 41, 61));
         jLabel3.setText("Port Type:");
-        jPanel3.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 580, 90, 35));
+        jPanel3.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 550, 90, 35));
 
-        txtPortType.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtPortType.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtPortType.setForeground(new java.awt.Color(19, 41, 61));
         txtPortType.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtPortTypeKeyReleased(evt);
             }
         });
-        jPanel3.add(txtPortType, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 580, 340, -1));
+        jPanel3.add(txtPortType, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 550, 340, -1));
 
-        txtPort.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtPort.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtPort.setForeground(new java.awt.Color(19, 41, 61));
         txtPort.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtPortKeyReleased(evt);
             }
         });
-        jPanel3.add(txtPort, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 550, 310, -1));
+        jPanel3.add(txtPort, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 540, 310, -1));
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(19, 41, 61));
         jLabel4.setText("Port:");
-        jPanel3.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 550, 100, 30));
+        jPanel3.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 540, 100, 30));
 
-        comboCountry.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        comboCountry.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         comboCountry.setForeground(new java.awt.Color(19, 41, 61));
-        jPanel3.add(comboCountry, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 590, 310, -1));
+        jPanel3.add(comboCountry, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 580, 310, -1));
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(19, 41, 61));
         jLabel5.setText("Country");
-        jPanel3.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 590, -1, -1));
+        jPanel3.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 580, -1, -1));
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(19, 41, 61));
         jLabel6.setText("City");
-        jPanel3.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 670, 80, -1));
+        jPanel3.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 660, 80, -1));
 
-        txtCapacity.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtCapacity.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtCapacity.setForeground(new java.awt.Color(19, 41, 61));
         txtCapacity.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtCapacityKeyTyped(evt);
             }
         });
-        jPanel3.add(txtCapacity, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 630, 310, -1));
+        jPanel3.add(txtCapacity, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 620, 310, -1));
 
-        jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(19, 41, 61));
         jLabel8.setText("Capacity");
-        jPanel3.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 630, -1, -1));
+        jPanel3.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 620, -1, -1));
 
-        txtCity.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtCity.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtCity.setForeground(new java.awt.Color(19, 41, 61));
-        jPanel3.add(txtCity, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 670, 310, -1));
+        jPanel3.add(txtCity, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 660, 310, -1));
 
         jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 0, -1, -1));
 

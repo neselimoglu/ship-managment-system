@@ -19,6 +19,7 @@ public class ShipMaintenanceScreen extends javax.swing.JFrame {
     
     public ShipMaintenanceScreen() {
         initComponents();
+        this.setResizable(false);
         this.setLocationRelativeTo(null);
         tableShip.setDefaultEditor(Object.class, null);
         tableMaintenance.setDefaultEditor(Object.class, null);
@@ -179,59 +180,50 @@ public class ShipMaintenanceScreen extends javax.swing.JFrame {
         jPanel2.setPreferredSize(new java.awt.Dimension(200, 700));
 
         btnAdd.setBackground(new java.awt.Color(32, 150, 95));
-        btnAdd.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnAdd.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnAdd.setForeground(new java.awt.Color(255, 255, 255));
         btnAdd.setText("✚ Add");
         btnAdd.addActionListener(this::btnAddActionPerformed);
 
         btnSoftDelete.setBackground(new java.awt.Color(210, 130, 40));
-        btnSoftDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnSoftDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnSoftDelete.setForeground(new java.awt.Color(255, 255, 255));
         btnSoftDelete.setText("<html><center>⊘ Soft<br>Delete</center></html>");
         btnSoftDelete.addActionListener(this::btnSoftDeleteActionPerformed);
 
         btnDelete.setBackground(new java.awt.Color(205, 65, 75));
-        btnDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnDelete.setForeground(new java.awt.Color(255, 255, 255));
         btnDelete.setText("✖ Delete");
         btnDelete.addActionListener(this::btnDeleteActionPerformed);
 
         btnUpdate.setBackground(new java.awt.Color(36, 123, 160));
-        btnUpdate.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnUpdate.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnUpdate.setForeground(new java.awt.Color(255, 255, 255));
         btnUpdate.setText("✎ Update");
         btnUpdate.addActionListener(this::btnUpdateActionPerformed);
 
-        checkInactive.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        checkInactive.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         checkInactive.setForeground(new java.awt.Color(255, 255, 255));
         checkInactive.setText("INACTIVE");
         checkInactive.addActionListener(this::checkInactiveActionPerformed);
 
-        checkActive.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        checkActive.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         checkActive.setForeground(new java.awt.Color(255, 255, 255));
         checkActive.setText("ACTIVE");
         checkActive.addActionListener(this::checkActiveActionPerformed);
 
-        checkAll.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        checkAll.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         checkAll.setForeground(new java.awt.Color(255, 255, 255));
         checkAll.setText("ALL");
         checkAll.addActionListener(this::checkAllActionPerformed);
 
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(255, 255, 255));
         jLabel7.setText("FILTER");
 
         btnBack.setBackground(new java.awt.Color(19, 41, 61));
-        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnBack.setForeground(new java.awt.Color(255, 255, 255));
         btnBack.setText("↩");
         btnBack.addActionListener(this::btnBackActionPerformed);
@@ -285,20 +277,20 @@ public class ShipMaintenanceScreen extends javax.swing.JFrame {
         jPanel3.setPreferredSize(new java.awt.Dimension(1000, 700));
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(19, 41, 61));
         jLabel1.setText("Ships");
         jPanel3.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 20, -1, -1));
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(19, 41, 61));
         jLabel2.setText("Maintenance");
-        jPanel3.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 20, -1, -1));
+        jPanel3.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 300, 590, -1));
 
         jScrollPane1.setForeground(new java.awt.Color(19, 41, 61));
 
+        tableShip.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        tableShip.setForeground(new java.awt.Color(19, 41, 61));
         tableShip.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -312,10 +304,12 @@ public class ShipMaintenanceScreen extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tableShip);
 
-        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 70, 470, 500));
+        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 70, 950, 210));
 
         jScrollPane2.setForeground(new java.awt.Color(19, 41, 61));
 
+        tableMaintenance.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        tableMaintenance.setForeground(new java.awt.Color(19, 41, 61));
         tableMaintenance.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -329,22 +323,19 @@ public class ShipMaintenanceScreen extends javax.swing.JFrame {
         ));
         jScrollPane2.setViewportView(tableMaintenance);
 
-        jPanel3.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(512, 70, 470, 500));
+        jPanel3.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 350, 960, 220));
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(19, 41, 61));
         jLabel3.setText("Date:");
         jPanel3.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 610, -1, -1));
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(19, 41, 61));
         jLabel4.setText("Description:");
         jPanel3.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(520, 620, -1, -1));
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(19, 41, 61));
         jLabel5.setText("Cost:");
         jPanel3.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 620, -1, -1));
@@ -352,15 +343,13 @@ public class ShipMaintenanceScreen extends javax.swing.JFrame {
         jScrollPane3.setForeground(new java.awt.Color(19, 41, 61));
 
         txtDescription.setColumns(20);
-        txtDescription.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtDescription.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtDescription.setRows(5);
         jScrollPane3.setViewportView(txtDescription);
 
         jPanel3.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 620, 350, 60));
 
-        txtCost.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtCost.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtCost.setForeground(new java.awt.Color(19, 41, 61));
         txtCost.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
@@ -370,8 +359,7 @@ public class ShipMaintenanceScreen extends javax.swing.JFrame {
         jPanel3.add(txtCost, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 620, 130, -1));
 
         txtDate.setForeground(new java.awt.Color(19, 41, 61));
-        txtDate.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtDate.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jPanel3.add(txtDate, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 620, 130, -1));
 
         jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 0, -1, -1));

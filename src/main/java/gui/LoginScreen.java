@@ -8,7 +8,7 @@ public class LoginScreen extends javax.swing.JFrame {
     
     public LoginScreen() {
         initComponents();
-        
+        this.setResizable(false);
         this.setLocationRelativeTo(null);
         
         txtErrorEmail.setText(" ");
@@ -80,6 +80,9 @@ public class LoginScreen extends javax.swing.JFrame {
         btnRegister.setText("Register");
         btnRegister.addActionListener(this::btnRegisterActionPerformed);
 
+        txtPassField.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtPassField.setForeground(new java.awt.Color(19, 41, 61));
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -120,7 +123,7 @@ public class LoginScreen extends javax.swing.JFrame {
                 .addComponent(txtErrorPassword)
                 .addGap(73, 73, 73)
                 .addComponent(btnLogin)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 135, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 99, Short.MAX_VALUE)
                 .addComponent(btnRegister)
                 .addGap(72, 72, 72))
         );

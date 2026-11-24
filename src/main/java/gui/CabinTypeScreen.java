@@ -23,6 +23,7 @@ public class CabinTypeScreen extends javax.swing.JFrame {
     
     public CabinTypeScreen() {
         initComponents();
+        this.setResizable(false);
         this.setLocationRelativeTo(null);
         loadTables();
         setupListeners();
@@ -241,59 +242,50 @@ public class CabinTypeScreen extends javax.swing.JFrame {
         jPanel2.setPreferredSize(new java.awt.Dimension(200, 700));
 
         btnAdd.setBackground(new java.awt.Color(32, 150, 95));
-        btnAdd.setFont(new java.awt.Font("Segoe UI Symbol", 0, 18));
-
+        btnAdd.setFont(new java.awt.Font("Segoe UI Symbol", 0, 18)); // NOI18N
         btnAdd.setForeground(new java.awt.Color(255, 255, 255));
         btnAdd.setText("✚ Add");
         btnAdd.addActionListener(this::btnAddActionPerformed);
 
         btnUpdate.setBackground(new java.awt.Color(36, 123, 160));
-        btnUpdate.setFont(new java.awt.Font("Segoe UI Symbol", 0, 18));
-
+        btnUpdate.setFont(new java.awt.Font("Segoe UI Symbol", 0, 18)); // NOI18N
         btnUpdate.setForeground(new java.awt.Color(255, 255, 255));
         btnUpdate.setText("✎ Update");
         btnUpdate.addActionListener(this::btnUpdateActionPerformed);
 
         btnSoftDelete.setBackground(new java.awt.Color(210, 130, 40));
-        btnSoftDelete.setFont(new java.awt.Font("Segoe UI Symbol", 0, 18));
-
+        btnSoftDelete.setFont(new java.awt.Font("Segoe UI Symbol", 0, 18)); // NOI18N
         btnSoftDelete.setForeground(new java.awt.Color(255, 255, 255));
         btnSoftDelete.setText("<html><center>⊘ Soft<br>Delete</center></html>");
         btnSoftDelete.addActionListener(this::btnSoftDeleteActionPerformed);
 
         btnDelete.setBackground(new java.awt.Color(205, 65, 75));
-        btnDelete.setFont(new java.awt.Font("Segoe UI Symbol", 0, 18));
-
+        btnDelete.setFont(new java.awt.Font("Segoe UI Symbol", 0, 18)); // NOI18N
         btnDelete.setForeground(new java.awt.Color(255, 255, 255));
         btnDelete.setText("✖ Delete");
         btnDelete.addActionListener(this::btnDeleteActionPerformed);
 
-        jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(255, 255, 255));
         jLabel9.setText("FILTER");
 
-        checkAll.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        checkAll.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         checkAll.setForeground(new java.awt.Color(255, 255, 255));
         checkAll.setText("ALL");
         checkAll.addActionListener(this::checkAllActionPerformed);
 
-        checkActive.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        checkActive.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         checkActive.setForeground(new java.awt.Color(255, 255, 255));
         checkActive.setText("ACTIVE");
         checkActive.addActionListener(this::checkActiveActionPerformed);
 
-        checkInactive.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        checkInactive.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         checkInactive.setForeground(new java.awt.Color(255, 255, 255));
         checkInactive.setText("INACTIVE");
         checkInactive.addActionListener(this::checkInactiveActionPerformed);
 
         btnBack.setBackground(new java.awt.Color(19, 41, 61));
-        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnBack.setForeground(new java.awt.Color(255, 255, 255));
         btnBack.setText("↩");
         btnBack.addActionListener(this::btnBackActionPerformed);
@@ -344,19 +336,19 @@ public class CabinTypeScreen extends javax.swing.JFrame {
 
         jPanel3.setBackground(new java.awt.Color(232, 241, 242));
         jPanel3.setPreferredSize(new java.awt.Dimension(1000, 700));
+        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(19, 41, 61));
         jLabel1.setText("Cabin Type");
+        jPanel3.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(29, 52, -1, -1));
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(19, 41, 61));
         jLabel2.setText("Cabin");
+        jPanel3.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 300, -1, -1));
 
-        tableCabinType.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        tableCabinType.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         tableCabinType.setForeground(new java.awt.Color(19, 41, 61));
         tableCabinType.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -371,8 +363,9 @@ public class CabinTypeScreen extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tableCabinType);
 
-        tableCabin.setFont(new java.awt.Font("Segoe UI", 0, 18));
+        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(29, 83, 980, 200));
 
+        tableCabin.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         tableCabin.setForeground(new java.awt.Color(19, 41, 61));
         tableCabin.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -387,60 +380,61 @@ public class CabinTypeScreen extends javax.swing.JFrame {
         ));
         jScrollPane2.setViewportView(tableCabin);
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18));
+        jPanel3.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(28, 330, 990, 180));
 
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(19, 41, 61));
         jLabel3.setText("Room Type:");
+        jPanel3.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(34, 580, -1, -1));
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(19, 41, 61));
         jLabel4.setText("Base Price:");
+        jPanel3.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(34, 629, -1, -1));
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(19, 41, 61));
         jLabel5.setText("Ship Name:");
+        jPanel3.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(34, 531, -1, -1));
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(19, 41, 61));
         jLabel6.setText("Door Number:");
+        jPanel3.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(556, 531, -1, -1));
 
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(19, 41, 61));
         jLabel7.setText("Floor:");
+        jPanel3.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(556, 580, -1, -1));
 
-        jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(19, 41, 61));
         jLabel8.setText("Bed Count:");
+        jPanel3.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(556, 629, -1, -1));
 
-        comboShip.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        comboShip.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         comboShip.setForeground(new java.awt.Color(19, 41, 61));
+        jPanel3.add(comboShip, new org.netbeans.lib.awtextra.AbsoluteConstraints(184, 528, 230, -1));
 
-        txtDoorNumber.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtDoorNumber.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtDoorNumber.setForeground(new java.awt.Color(19, 41, 61));
         txtDoorNumber.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtDoorNumberKeyTyped(evt);
             }
         });
+        jPanel3.add(txtDoorNumber, new org.netbeans.lib.awtextra.AbsoluteConstraints(738, 528, 100, -1));
 
-        txtFloor.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtFloor.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtFloor.setForeground(new java.awt.Color(19, 41, 61));
         txtFloor.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtFloorKeyTyped(evt);
             }
         });
+        jPanel3.add(txtFloor, new org.netbeans.lib.awtextra.AbsoluteConstraints(738, 577, 100, -1));
 
-        txtBedCount.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtBedCount.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtBedCount.setForeground(new java.awt.Color(19, 41, 61));
         txtBedCount.setMinimumSize(new java.awt.Dimension(1200, 700));
         txtBedCount.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -448,105 +442,25 @@ public class CabinTypeScreen extends javax.swing.JFrame {
                 txtBedCountKeyTyped(evt);
             }
         });
+        jPanel3.add(txtBedCount, new org.netbeans.lib.awtextra.AbsoluteConstraints(738, 626, 100, -1));
 
-        txtBasePrice.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtBasePrice.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtBasePrice.setForeground(new java.awt.Color(19, 41, 61));
         txtBasePrice.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 txtBasePriceKeyTyped(evt);
             }
         });
+        jPanel3.add(txtBasePrice, new org.netbeans.lib.awtextra.AbsoluteConstraints(184, 626, 230, -1));
 
-        txtTypeName.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtTypeName.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtTypeName.setForeground(new java.awt.Color(19, 41, 61));
         txtTypeName.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 txtTypeNameKeyReleased(evt);
             }
         });
-
-        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-        jPanel3.setLayout(jPanel3Layout);
-        jPanel3Layout.setHorizontalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                .addContainerGap(29, Short.MAX_VALUE)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel1)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 488, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addGap(5, 5, 5)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jLabel4)
-                                    .addComponent(jLabel3))
-                                .addGap(54, 54, 54)
-                                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(txtTypeName)
-                                    .addComponent(txtBasePrice)))
-                            .addGroup(jPanel3Layout.createSequentialGroup()
-                                .addComponent(jLabel5)
-                                .addGap(59, 59, 59)
-                                .addComponent(comboShip, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                .addGap(39, 39, 39)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 462, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel2)
-                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addGroup(jPanel3Layout.createSequentialGroup()
-                            .addComponent(jLabel8)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtBedCount, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(jPanel3Layout.createSequentialGroup()
-                            .addComponent(jLabel7)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(txtFloor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(jPanel3Layout.createSequentialGroup()
-                            .addComponent(jLabel6)
-                            .addGap(67, 67, 67)
-                            .addComponent(txtDoorNumber, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(22, 22, 22))
-        );
-        jPanel3Layout.setVerticalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                .addContainerGap(52, Short.MAX_VALUE)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel1))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel6)
-                    .addComponent(txtDoorNumber, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel5)
-                    .addComponent(comboShip, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel7)
-                            .addComponent(txtFloor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel8)
-                            .addComponent(txtBedCount, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel3)
-                            .addComponent(txtTypeName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 18, 18)
-                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel4)
-                            .addComponent(txtBasePrice, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(43, 43, 43))
-        );
+        jPanel3.add(txtTypeName, new org.netbeans.lib.awtextra.AbsoluteConstraints(184, 577, 230, -1));
 
         jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 0, 1040, -1));
 

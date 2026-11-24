@@ -31,6 +31,7 @@ public class VoyageManageScreen extends javax.swing.JFrame {
     
     public VoyageManageScreen() {
         initComponents();
+        this.setResizable(false);
         this.setLocationRelativeTo(null);
         loadStaticComboBoxes();
         loadDynamicComboBoxes();
@@ -322,59 +323,50 @@ public class VoyageManageScreen extends javax.swing.JFrame {
         jPanel2.setPreferredSize(new java.awt.Dimension(200, 700));
 
         btnAdd.setBackground(new java.awt.Color(32, 150, 95));
-        btnAdd.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnAdd.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnAdd.setForeground(new java.awt.Color(255, 255, 255));
         btnAdd.setText("✚ Add");
         btnAdd.addActionListener(this::btnAddActionPerformed);
 
         btnUpdate.setBackground(new java.awt.Color(36, 123, 160));
-        btnUpdate.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnUpdate.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnUpdate.setForeground(new java.awt.Color(255, 255, 255));
         btnUpdate.setText("✎ Update");
         btnUpdate.addActionListener(this::btnUpdateActionPerformed);
 
         btnSoftDelete.setBackground(new java.awt.Color(210, 130, 40));
-        btnSoftDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnSoftDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnSoftDelete.setForeground(new java.awt.Color(255, 255, 255));
         btnSoftDelete.setText("<html><center>⊘ Soft<br>Delete</center></html>");
         btnSoftDelete.addActionListener(this::btnSoftDeleteActionPerformed);
 
         btnDelete.setBackground(new java.awt.Color(205, 65, 75));
-        btnDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnDelete.setForeground(new java.awt.Color(255, 255, 255));
         btnDelete.setText("✖ Delete");
         btnDelete.addActionListener(this::btnDeleteActionPerformed);
 
-        jLabel12.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel12.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel12.setForeground(new java.awt.Color(255, 255, 255));
         jLabel12.setText("FILTER");
 
-        checkAll.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        checkAll.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         checkAll.setForeground(new java.awt.Color(255, 255, 255));
         checkAll.setText("ALL");
         checkAll.addActionListener(this::checkAllActionPerformed);
 
-        checkActive.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        checkActive.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         checkActive.setForeground(new java.awt.Color(255, 255, 255));
         checkActive.setText("ACTIVE");
         checkActive.addActionListener(this::checkActiveActionPerformed);
 
-        checkInactive.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        checkInactive.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         checkInactive.setForeground(new java.awt.Color(255, 255, 255));
         checkInactive.setText("INACTIVE");
         checkInactive.addActionListener(this::checkInactiveActionPerformed);
 
         btnBack.setBackground(new java.awt.Color(19, 41, 61));
-        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnBack.setForeground(new java.awt.Color(255, 255, 255));
         btnBack.setText("↩");
         btnBack.addActionListener(this::btnBackActionPerformed);
@@ -427,22 +419,20 @@ public class VoyageManageScreen extends javax.swing.JFrame {
         jPanel3.setPreferredSize(new java.awt.Dimension(1000, 700));
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(19, 41, 61));
         jLabel1.setText("Voyage");
         jPanel3.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(19, 41, 61));
         jLabel2.setText("Voyage Stop");
-        jPanel3.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 20, -1, -1));
+        jPanel3.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 270, -1, -1));
 
         jScrollPane1.setForeground(new java.awt.Color(19, 41, 61));
 
-        tableVoyage.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        tableVoyage.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        tableVoyage.setForeground(new java.awt.Color(19, 41, 61));
         tableVoyage.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -456,12 +446,12 @@ public class VoyageManageScreen extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tableVoyage);
 
-        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 60, 490, 460));
+        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 60, 950, 190));
 
         jScrollPane2.setForeground(new java.awt.Color(19, 41, 61));
 
-        tableVoyageStop.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        tableVoyageStop.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        tableVoyageStop.setForeground(new java.awt.Color(19, 41, 61));
         tableVoyageStop.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -475,105 +465,87 @@ public class VoyageManageScreen extends javax.swing.JFrame {
         ));
         jScrollPane2.setViewportView(tableVoyageStop);
 
-        jPanel3.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 60, -1, 460));
+        jPanel3.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 310, 940, 200));
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(19, 41, 61));
         jLabel3.setText("Voyage Type");
         jPanel3.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 550, -1, -1));
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(19, 41, 61));
         jLabel4.setText("Route");
         jPanel3.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 590, -1, -1));
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(19, 41, 61));
         jLabel5.setText("Ship");
         jPanel3.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 630, -1, -1));
 
         txtEstimatedArrival.setForeground(new java.awt.Color(19, 41, 61));
-        txtEstimatedArrival.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtEstimatedArrival.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtEstimatedArrival.addActionListener(this::txtEstimatedArrivalActionPerformed);
         jPanel3.add(txtEstimatedArrival, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 590, 140, -1));
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(19, 41, 61));
         jLabel6.setText("Departure Time");
         jPanel3.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 550, -1, -1));
 
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(19, 41, 61));
         jLabel7.setText("Estimated Arrival");
         jPanel3.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 590, -1, -1));
 
         txtDepartureTime.setForeground(new java.awt.Color(19, 41, 61));
-        txtDepartureTime.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtDepartureTime.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jPanel3.add(txtDepartureTime, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 550, 140, -1));
 
-        jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(19, 41, 61));
         jLabel8.setText("Status");
         jPanel3.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 630, -1, -1));
 
-        comboRouteStop.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        comboRouteStop.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         comboRouteStop.setForeground(new java.awt.Color(19, 41, 61));
         jPanel3.add(comboRouteStop, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 550, 210, 30));
 
-        comboVoyageType.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        comboVoyageType.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         comboVoyageType.setForeground(new java.awt.Color(19, 41, 61));
         jPanel3.add(comboVoyageType, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 550, 140, 30));
 
-        comboRoute.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        comboRoute.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         comboRoute.setForeground(new java.awt.Color(19, 41, 61));
         jPanel3.add(comboRoute, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 590, 140, 30));
 
-        comboShip.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        comboShip.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         comboShip.setForeground(new java.awt.Color(19, 41, 61));
         jPanel3.add(comboShip, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 630, 140, 30));
 
-        jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(19, 41, 61));
         jLabel9.setText("Route Stop");
         jPanel3.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 550, -1, 20));
 
-        jLabel10.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel10.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(19, 41, 61));
         jLabel10.setText("Stop Arrival");
         jPanel3.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 590, -1, 20));
 
         txtStopArrival.setForeground(new java.awt.Color(19, 41, 61));
-        txtStopArrival.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtStopArrival.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jPanel3.add(txtStopArrival, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 590, 210, 30));
 
-        jLabel11.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel11.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel11.setForeground(new java.awt.Color(19, 41, 61));
         jLabel11.setText("Stop Departure");
         jPanel3.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 630, -1, 20));
 
         txtStopDeparture.setForeground(new java.awt.Color(19, 41, 61));
-        txtStopDeparture.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtStopDeparture.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jPanel3.add(txtStopDeparture, new org.netbeans.lib.awtextra.AbsoluteConstraints(770, 630, 210, 30));
 
-        comboStatus.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        comboStatus.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         comboStatus.setForeground(new java.awt.Color(19, 41, 61));
         jPanel3.add(comboStatus, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 630, 140, -1));
 

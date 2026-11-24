@@ -30,6 +30,7 @@ public class RegisterScreen extends javax.swing.JFrame {
     
     public RegisterScreen(String screenMode, String previousScreen) {
         initComponents();
+        this.setResizable(false);
         profileMode = !"Register".equals(screenMode);
         
         this.setLocationRelativeTo(null);

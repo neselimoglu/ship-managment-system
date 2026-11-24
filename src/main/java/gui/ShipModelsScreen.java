@@ -20,6 +20,7 @@ public class ShipModelsScreen extends javax.swing.JFrame {
     
     public ShipModelsScreen() {
         initComponents();
+        this.setResizable(false);
         this.setLocationRelativeTo(null);
 
         jTable1.setDefaultEditor(Object.class, null);
@@ -213,59 +214,50 @@ public class ShipModelsScreen extends javax.swing.JFrame {
         jPanel2.setPreferredSize(new java.awt.Dimension(200, 700));
 
         btnSoftDelete.setBackground(new java.awt.Color(210, 130, 40));
-        btnSoftDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnSoftDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnSoftDelete.setForeground(new java.awt.Color(255, 255, 255));
         btnSoftDelete.setText("<html><center>⊘ Soft<br>Delete</center></html>");
         btnSoftDelete.addActionListener(this::btnSoftDeleteActionPerformed);
 
         btnDelete.setBackground(new java.awt.Color(205, 65, 75));
-        btnDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnDelete.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnDelete.setForeground(new java.awt.Color(255, 255, 255));
         btnDelete.setText("✖ Delete");
         btnDelete.addActionListener(this::btnDeleteActionPerformed);
 
         btnUpdate.setBackground(new java.awt.Color(36, 123, 160));
-        btnUpdate.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnUpdate.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnUpdate.setForeground(new java.awt.Color(255, 255, 255));
         btnUpdate.setText("✎ Update");
         btnUpdate.addActionListener(this::btnUpdateActionPerformed);
 
         btnAdd.setBackground(new java.awt.Color(32, 150, 95));
-        btnAdd.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnAdd.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnAdd.setForeground(new java.awt.Color(255, 255, 255));
         btnAdd.setText("✚ Add");
         btnAdd.addActionListener(this::btnAddActionPerformed);
 
-        checkInactive.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        checkInactive.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         checkInactive.setForeground(new java.awt.Color(255, 255, 255));
         checkInactive.setText("INACTIVE");
         checkInactive.addActionListener(this::checkInactiveActionPerformed);
 
-        checkActive.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        checkActive.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         checkActive.setForeground(new java.awt.Color(255, 255, 255));
         checkActive.setText("ACTIVE");
         checkActive.addActionListener(this::checkActiveActionPerformed);
 
-        checkAll.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        checkAll.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         checkAll.setForeground(new java.awt.Color(255, 255, 255));
         checkAll.setText("ALL");
         checkAll.addActionListener(this::checkAllActionPerformed);
 
-        jLabel10.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel10.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(255, 255, 255));
         jLabel10.setText("FILTER");
 
         btnBack.setBackground(new java.awt.Color(19, 41, 61));
-        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnBack.setForeground(new java.awt.Color(255, 255, 255));
         btnBack.setText("↩");
         btnBack.addActionListener(this::btnBackActionPerformed);
@@ -320,8 +312,8 @@ public class ShipModelsScreen extends javax.swing.JFrame {
 
         jScrollPane1.setForeground(new java.awt.Color(19, 41, 61));
 
-        jTable1.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jTable1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jTable1.setForeground(new java.awt.Color(19, 41, 61));
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -335,12 +327,12 @@ public class ShipModelsScreen extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(jTable1);
 
-        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 60, 450, 450));
+        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 60, 940, 190));
 
         jScrollPane2.setForeground(new java.awt.Color(19, 41, 61));
 
-        jTable2.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jTable2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jTable2.setForeground(new java.awt.Color(19, 41, 61));
         jTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
@@ -354,64 +346,54 @@ public class ShipModelsScreen extends javax.swing.JFrame {
         ));
         jScrollPane2.setViewportView(jTable2);
 
-        jPanel3.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 60, 480, 450));
+        jPanel3.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 310, 950, 200));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(19, 41, 61));
         jLabel1.setText("Ship Model");
         jPanel3.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(19, 41, 61));
         jLabel2.setText("Ships");
-        jPanel3.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 20, -1, -1));
+        jPanel3.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 270, 520, -1));
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(19, 41, 61));
         jLabel3.setText("Max Crew:");
         jPanel3.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 650, 90, 30));
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(19, 41, 61));
         jLabel4.setText("Model Name:");
         jPanel3.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 530, 110, 30));
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(19, 41, 61));
         jLabel5.setText("Production Year:");
         jPanel3.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 570, 130, 30));
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(19, 41, 61));
         jLabel6.setText("Max Passanger:");
         jPanel3.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 610, 130, 30));
 
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(19, 41, 61));
         jLabel7.setText("Ship Name:");
         jPanel3.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 530, 120, -1));
 
-        jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(19, 41, 61));
         jLabel8.setText("Ship Model:");
         jPanel3.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 610, -1, -1));
 
-        jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(19, 41, 61));
         jLabel9.setText("Registiry Number: ");
         jPanel3.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 570, -1, -1));
 
-        txtMaxCrew.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtMaxCrew.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtMaxCrew.setForeground(new java.awt.Color(19, 41, 61));
         txtMaxCrew.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -420,8 +402,7 @@ public class ShipModelsScreen extends javax.swing.JFrame {
         });
         jPanel3.add(txtMaxCrew, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 650, 180, 30));
 
-        txtModelName.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtModelName.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtModelName.setForeground(new java.awt.Color(19, 41, 61));
         txtModelName.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -430,8 +411,7 @@ public class ShipModelsScreen extends javax.swing.JFrame {
         });
         jPanel3.add(txtModelName, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 530, 180, 30));
 
-        txtProductionYear.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtProductionYear.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtProductionYear.setForeground(new java.awt.Color(19, 41, 61));
         txtProductionYear.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -440,8 +420,7 @@ public class ShipModelsScreen extends javax.swing.JFrame {
         });
         jPanel3.add(txtProductionYear, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 570, 180, 30));
 
-        txtMaxPassanger.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtMaxPassanger.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtMaxPassanger.setForeground(new java.awt.Color(19, 41, 61));
         txtMaxPassanger.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -450,8 +429,7 @@ public class ShipModelsScreen extends javax.swing.JFrame {
         });
         jPanel3.add(txtMaxPassanger, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 610, 180, 30));
 
-        txtRegisteryNumber.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtRegisteryNumber.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtRegisteryNumber.setForeground(new java.awt.Color(19, 41, 61));
         txtRegisteryNumber.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -460,8 +438,7 @@ public class ShipModelsScreen extends javax.swing.JFrame {
         });
         jPanel3.add(txtRegisteryNumber, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 570, 190, -1));
 
-        txtShipName.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtShipName.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtShipName.setForeground(new java.awt.Color(19, 41, 61));
         txtShipName.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -470,8 +447,7 @@ public class ShipModelsScreen extends javax.swing.JFrame {
         });
         jPanel3.add(txtShipName, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 530, 190, -1));
 
-        comboShipModel.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        comboShipModel.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         comboShipModel.setForeground(new java.awt.Color(19, 41, 61));
         jPanel3.add(comboShipModel, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 610, 190, -1));
 

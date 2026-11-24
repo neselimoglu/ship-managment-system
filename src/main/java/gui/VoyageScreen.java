@@ -58,7 +58,7 @@ public class VoyageScreen extends javax.swing.JFrame {
     public VoyageScreen(int voyageId, Ticket ticket) {
         this.viewTicket = ticket;
         initComponents();
-        
+        this.setResizable(false);
         this.setLocationRelativeTo(null);
         
         txtAreaDescription.setEditable(false);
