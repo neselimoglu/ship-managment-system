@@ -85,7 +85,7 @@ public class RegisterScreen extends javax.swing.JFrame {
     }
 
     private static final java.awt.Color PROMPT_COLOR = new java.awt.Color(110, 110, 110);
-    private static final java.awt.Color INPUT_COLOR = new java.awt.Color(255, 255, 255);
+    private static final java.awt.Color INPUT_COLOR = new java.awt.Color(19, 41, 61);
 
     private void installPrompts() {
         installPrompt(txtName, "Enter your first name");
@@ -185,7 +185,7 @@ public class RegisterScreen extends javax.swing.JFrame {
         btnRegister = new javax.swing.JButton();
         btnBack = new javax.swing.JButton();
         jLabel13 = new javax.swing.JLabel();
-        txtCountry = new javax.swing.JComboBox<>();
+        txtCountry = new javax.swing.JComboBox();
         txtNationalityID = new javax.swing.JTextField();
         jLabel14 = new javax.swing.JLabel();
 
@@ -202,148 +202,123 @@ public class RegisterScreen extends javax.swing.JFrame {
         jPanel2.setBackground(new java.awt.Color(232, 241, 242));
         jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(232, 241, 242)));
 
-        lblTitle.setFont(new java.awt.Font("Segoe UI", 3, 36));
-
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 3, 36)); // NOI18N
         lblTitle.setForeground(new java.awt.Color(19, 41, 61));
         lblTitle.setText("Register");
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(0, 100, 148));
         jLabel1.setText("Name :");
 
         txtPhoneNumber.setBackground(new java.awt.Color(255, 255, 255));
-        txtPhoneNumber.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtPhoneNumber.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtPhoneNumber.setForeground(new java.awt.Color(19, 41, 61));
         txtPhoneNumber.setText("jTextField1");
         txtPhoneNumber.setBorder(null);
 
-        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(0, 100, 148));
         jLabel2.setText("Surname :");
 
         txtSurname.setBackground(new java.awt.Color(255, 255, 255));
-        txtSurname.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtSurname.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtSurname.setForeground(new java.awt.Color(19, 41, 61));
         txtSurname.setText("jTextField1");
         txtSurname.setBorder(null);
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(0, 100, 148));
         jLabel3.setText("Gender :");
 
         cBoxGender.setBackground(new java.awt.Color(255, 255, 255));
-        cBoxGender.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        cBoxGender.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         cBoxGender.setForeground(new java.awt.Color(19, 41, 61));
         cBoxGender.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Male", "Female" }));
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(0, 100, 148));
         jLabel4.setText("Birth Date :");
 
         txtBirthDate.setBackground(new java.awt.Color(255, 255, 255));
-        txtBirthDate.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtBirthDate.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtBirthDate.setForeground(new java.awt.Color(19, 41, 61));
         txtBirthDate.setText("jTextField1");
         txtBirthDate.setBorder(null);
         txtBirthDate.addActionListener(this::txtBirthDateActionPerformed);
 
         cBoxNationality.setBackground(new java.awt.Color(255, 255, 255));
-        cBoxNationality.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        cBoxNationality.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         cBoxNationality.setForeground(new java.awt.Color(19, 41, 61));
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(0, 100, 148));
         jLabel5.setText("Nationality :");
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(0, 100, 148));
         jLabel6.setText("Passaport Number :");
 
         txtPassaportNumber.setBackground(new java.awt.Color(255, 255, 255));
-        txtPassaportNumber.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtPassaportNumber.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtPassaportNumber.setForeground(new java.awt.Color(19, 41, 61));
         txtPassaportNumber.setText("jTextField1");
         txtPassaportNumber.setBorder(null);
 
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel7.setForeground(new java.awt.Color(0, 100, 148));
         jLabel7.setText("Email :");
 
         txtEmail.setBackground(new java.awt.Color(255, 255, 255));
-        txtEmail.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtEmail.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtEmail.setForeground(new java.awt.Color(19, 41, 61));
         txtEmail.setText("jTextField1");
         txtEmail.setBorder(null);
 
         txtPassword.setBackground(new java.awt.Color(255, 255, 255));
-        txtPassword.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtPassword.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtPassword.setForeground(new java.awt.Color(19, 41, 61));
         txtPassword.setText("jTextField1");
         txtPassword.setBorder(null);
 
-        jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel8.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(0, 100, 148));
         jLabel8.setText("Password :");
 
-        jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(0, 100, 148));
         jLabel9.setText("Line Type :");
 
         cBoxLineType.setBackground(new java.awt.Color(255, 255, 255));
-        cBoxLineType.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        cBoxLineType.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         cBoxLineType.setForeground(new java.awt.Color(19, 41, 61));
 
-        jLabel10.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel10.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(0, 100, 148));
         jLabel10.setText("Phone Number :");
 
         txtName.setBackground(new java.awt.Color(255, 255, 255));
-        txtName.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
-        txtName.setForeground(new java.awt.Color(19, 41, 61));
+        txtName.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtName.setForeground(new java.awt.Color(1, 1, 1));
         txtName.setText("jTextField1");
         txtName.setBorder(null);
 
-        jLabel11.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel11.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel11.setForeground(new java.awt.Color(0, 100, 148));
         jLabel11.setText("Postal Code :");
 
         txtPostalCode.setBackground(new java.awt.Color(255, 255, 255));
-        txtPostalCode.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtPostalCode.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtPostalCode.setForeground(new java.awt.Color(19, 41, 61));
         txtPostalCode.setText("jTextField1");
         txtPostalCode.setBorder(null);
 
-        jLabel12.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel12.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel12.setForeground(new java.awt.Color(0, 100, 148));
         jLabel12.setText("Address :");
 
         txtAreaAddress.setBackground(new java.awt.Color(255, 255, 255));
         txtAreaAddress.setColumns(20);
-        txtAreaAddress.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtAreaAddress.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtAreaAddress.setForeground(new java.awt.Color(19, 41, 61));
         txtAreaAddress.setLineWrap(true);
         txtAreaAddress.setRows(5);
@@ -352,37 +327,31 @@ public class RegisterScreen extends javax.swing.JFrame {
         jScrollPane2.setViewportView(txtAreaAddress);
 
         btnRegister.setBackground(new java.awt.Color(27, 152, 224));
-        btnRegister.setFont(new java.awt.Font("Segoe UI", 1, 18));
-
+        btnRegister.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         btnRegister.setForeground(new java.awt.Color(255, 255, 255));
         btnRegister.setText("Register");
         btnRegister.addActionListener(this::btnRegisterActionPerformed);
 
         btnBack.setBackground(new java.awt.Color(27, 152, 224));
-        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18));
-
+        btnBack.setFont(new java.awt.Font("Segoe UI Symbol", 1, 18)); // NOI18N
         btnBack.setForeground(new java.awt.Color(255, 255, 255));
         btnBack.setText("↩");
         btnBack.addActionListener(this::btnBackActionPerformed);
 
-        jLabel13.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel13.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel13.setForeground(new java.awt.Color(0, 100, 148));
         jLabel13.setText("Country :");
 
-        txtCountry.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtCountry.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtCountry.setForeground(new java.awt.Color(19, 41, 61));
 
         txtNationalityID.setBackground(new java.awt.Color(255, 255, 255));
-        txtNationalityID.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        txtNationalityID.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         txtNationalityID.setForeground(new java.awt.Color(19, 41, 61));
         txtNationalityID.setText("jTextField1");
         txtNationalityID.setBorder(null);
 
-        jLabel14.setFont(new java.awt.Font("Segoe UI", 0, 18));
-
+        jLabel14.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         jLabel14.setForeground(new java.awt.Color(0, 100, 148));
         jLabel14.setText("Nationality Number :");
 
@@ -432,11 +401,11 @@ public class RegisterScreen extends javax.swing.JFrame {
                                 .addComponent(cBoxLineType, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(txtPhoneNumber)
                                 .addComponent(txtPostalCode)
-                                .addComponent(txtCountry, javax.swing.GroupLayout.PREFERRED_SIZE, 288, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(txtCountry, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 423, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 73, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(92, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
@@ -918,7 +887,6 @@ public class RegisterScreen extends javax.swing.JFrame {
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
-
         
         java.awt.EventQueue.invokeLater(() -> new RegisterScreen("Register", "Login").setVisible(true));
     }
@@ -950,7 +918,7 @@ public class RegisterScreen extends javax.swing.JFrame {
     private javax.swing.JLabel lblTitle;
     private javax.swing.JTextArea txtAreaAddress;
     private javax.swing.JTextField txtBirthDate;
-    private javax.swing.JComboBox<String> txtCountry;
+    private javax.swing.JComboBox txtCountry;
     private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtName;
     private javax.swing.JTextField txtNationalityID;
