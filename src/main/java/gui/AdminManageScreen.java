@@ -286,10 +286,6 @@ public class AdminManageScreen extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Please fill in all fields!");
             return false;
         }
-        if (!level.equalsIgnoreCase("Super") && !level.equalsIgnoreCase("Standard")) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Admin level must be 'Super' or 'Standard'!");
-            return false;
-        }
         if (passport.isEmpty() && nationalId.isEmpty()) {
             javax.swing.JOptionPane.showMessageDialog(this, "Please enter a passport number or a national ID!");
             return false;
