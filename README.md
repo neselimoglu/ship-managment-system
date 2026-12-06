@@ -107,15 +107,15 @@ The administrative interfaces provide management tools for the company's operati
 
 - **Admin Panel**
 
-  ![Admin Panel](images/adminpanel.jpg)
+  ![Admin Panel](images/adminpanel.jpeg)
 
 - **Region, Country & City Management**
 
-  ![Region, Country & City Management](images/regionscreen.jpg)
+  ![Region, Country & City Management](images/regionscreen.jpeg)
 
 - **Voyage & Ticket Booking Screen**
 
-  ![Voyage & Ticket Booking Screen](images/ticketscreen.jpg)
+  ![Voyage & Ticket Booking Screen](images/ticketscreen.jpeg)
 
 ## Technologies Used
 
@@ -146,11 +146,11 @@ The application follows a layered structure that separates database access, appl
 
 ### Domain Entity UML Diagram
 
-![Domain Entity UML Diagram](images/Relational_Schema_Diagram.jpg)
+![Domain Entity UML Diagram](images/Relational_Schema_Diagram.png)
 
 ### Layered Architecture UML Diagram
 
-![Layered Architecture UML Diagram](images/Layered_Architecture_UML_Class_Diagram.jpg)
+![Layered Architecture UML Diagram](images/Layered_Architecture_UML_Class_Diagram.png)
 
 ## Installation and Setup
 
