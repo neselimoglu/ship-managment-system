@@ -41,15 +41,15 @@ The conceptual and physical database designs are documented through the followin
 
 1. **Chen Notation ER Diagram**
 
-   ![Chen Notation ER Diagram](images/Chen_ER_Diagram.jpg)
+   ![Chen Notation ER Diagram](images/Chen_ER_Diagram.png)
 
 2. **ER Diagram with Cardinalities and Participation Constraints**
 
-   ![ER Diagram with Cardinalities and Participation Constraints](images/Chen_ER_Diagram_NM.jpg)
+   ![ER Diagram with Cardinalities and Participation Constraints](images/Chen_ER_Diagram_NM.png)
 
 3. **Relational Schema Diagram**
 
-   ![Relational Schema Diagram](images/Relational_Schema_Diagram.jpg)
+   ![Relational Schema Diagram](images/Relational_Schema_Diagram.png)
 
 ## Key Database Features
 
